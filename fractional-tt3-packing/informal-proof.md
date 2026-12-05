@@ -11,7 +11,7 @@ n-vertex tournaments, for every n. The proof
 is the triangle-removal proof of Turán's theorem, applied to the weighted dual. By the Nutov–Yuster theorem the
 integral and fractional packing numbers differ by o(n²), so every n-vertex tournament has n²/6 − o(n²) arc-disjoint
 transitive triples. This proves Yuster's 2004 conjecture on transitive triples in its asymptotic form. The best refereed asymptotic lower
-bound we found is ν(n) ≥ (85/588)n² − o(n²) (Yuster, 2019), where ν(n) is the minimum integral packing number over
+bound we found is ν(n) ≥ (85/588)n² − o(n²), implied by Theorem 4 of Yuster (2019), where ν(n) is the minimum integral packing number over
 n-vertex tournaments. Schubr's unrefereed December 2026 preprint claims ν(n) ≥ cn² − o(n²) with c ≈ 0.1478. The exact integral conjecture, ν(T) ≥ ⌈n(n−3)/6⌉ (Open Problem Garden;
 Yuster 2004), is not settled here.
 
@@ -149,10 +149,13 @@ from the image of a compact box. The rounding is formalised too: the induction i
 - The integral conjecture ν(T) ≥ ⌈n(n−3)/6⌉ remains open; the weighted triangle-removal argument does not by
   itself give an integral packing.
 - Earlier asymptotic lower bounds ν(n) ≥ c n² − o(n²) that we found: c = 41/300 (Kabiya–Yuster 2008); c = 85/588,
-  from Yuster's vector clique decompositions (2019). An unrefereed
-  preprint claims c ≈ 0.1478 by flag algebras (Schubr, 2026). Yuster (2019, Table 1) reports
-  computations of fractional triangle decompositions on 10–14 vertices (keeping only the transitive triples gives
-  fractional TT3-packings); we found no earlier proof of the formula for every n, but novelty is not
+  implied by Theorem 4 of Yuster's vector clique decompositions (2019). An unrefereed
+  preprint claims c ≈ 0.1478 by flag algebras (Schubr, 2026).
+- Small cases were known: Yuster (2004) verified the integral conjecture for n ≤ 8, which gives the fractional
+  bound there since ν ≤ ν*; Kabiya–Yuster (2008, Section 3) determined ν₃*(10) = 12; and Yuster (2019, Section 3.1)
+  verified by computer that every tournament on 10 or 14 vertices has a fractional triangle decomposition whose
+  transitive triples carry weight at least 12 or 26 respectively, which gives the fractional bound for n = 10 and 14.
+  We found no earlier proof of the formula for every n, or of the asymptotic consequence, but novelty is not
   established: literature searches are not a guarantee, and this note makes no claim of priority.
 
 ## References

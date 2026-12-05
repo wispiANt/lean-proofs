@@ -15,8 +15,8 @@ determine that minimum for every n. The integral conjecture is still open.
 
 **Proof idea.** By LP duality, the lower bound is a weighted Turán theorem: arc weights in
 [0, 1] with total weight at most 2 on every transitive triple sum to at most ⌊n²/3⌋. The
-proof removes a heaviest triangle and inducts. In Lean, the duality step is proved
-directly by Hahn–Banach separation.
+proof removes a heaviest triangle and inducts. In Lean, the direction of LP duality the proof
+needs is proved directly by Hahn–Banach separation.
 
 **Consequence: Yuster's transitive-triple conjecture, asymptotically.** By the [Nutov–Yuster
 theorem](https://doi.org/10.1016/j.dam.2006.04.033) (Theorem 1.2; used the same way in Kabiya–Yuster,
@@ -24,10 +24,13 @@ Corollaries 2.2–2.3; not formalized here), integral and fractional packings di
 tournament on n vertices has n²/6 − o(n²) arc-disjoint transitive triples, and 1/6 is sharp since there
 are only n(n−1)/2 arcs. This is the asymptotic form of Yuster's 2004 conjecture on transitive triples; the exact integral
 conjecture is still open. The earlier asymptotic lower bounds we found are ν₃(n) ≥ c n² − o(n²) with
-c = 41/300 (Kabiya–Yuster 2008) and c = 85/588 (Yuster, *Vector clique decompositions*, SODA 2019); an
-unrefereed [preprint](https://doi.org/10.5281/zenodo.24782082) (Schubr, December 2026) claims c ≈ 0.1478 by flag algebras. Yuster (2019, Table 1) reports
-computations of fractional triangle decompositions on 10–14 vertices (keeping only the transitive triples gives
-fractional TT3-packings); we found no earlier proof of the formula for every n, but novelty is not
+c = 41/300 (Kabiya–Yuster 2008) and c = 85/588 (implied by Theorem 4 of Yuster, *Vector clique decompositions*, SODA 2019); an
+unrefereed [preprint](https://doi.org/10.5281/zenodo.24782082) (Schubr, December 2026) claims c ≈ 0.1478 by flag algebras.
+Small cases were known: Yuster (2004) verified the integral conjecture for n ≤ 8, which gives the fractional
+bound there since ν ≤ ν*; Kabiya–Yuster (2008, Section 3) determined ν₃*(10) = 12; and Yuster (2019, Section 3.1)
+verified by computer that every tournament on 10 or 14 vertices has a fractional triangle decomposition whose
+transitive triples carry weight at least 12 or 26 respectively, which gives the fractional bound for n = 10 and 14.
+We found no earlier proof of the formula for every n, or of the asymptotic consequence, but novelty is not
 established: literature searches are not a guarantee, and this is not a claim of priority.
 
 **Files.**

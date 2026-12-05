@@ -12,7 +12,7 @@ project:
     then has n^2/6 - o(n^2) arc-disjoint transitive triples: Yuster's 2004 conjecture on
     transitive triples in asymptotic form (the exact integral conjecture remains open). The proof is a weighted
     triangle-removal proof of Turan's theorem applied to the dual covering program; in Lean
-    the duality step is proved by Hahn-Banach separation. The proof was found and formalized with AI assistance.
+    the needed direction of LP duality is proved by Hahn-Banach separation. The proof was found and formalized with AI assistance.
   authors:
     - "wispiANt"
   license: "Apache-2.0"
@@ -76,9 +76,10 @@ sources:
     location: "Proceedings of SODA 2019"
     relationship: background
     note: >-
-      Gives the earlier asymptotic lower bound nu_3(n) >= (85/588) n^2 - o(n^2). Table 1 reports
-      computations of fractional triangle decompositions on 10 to 14 vertices; keeping only the
-      transitive triples gives fractional TT3-packings.
+      Theorem 4 (nu_v >= 85/98) implies the earlier asymptotic lower bound
+      nu_3(n) >= (85/588) n^2 - o(n^2). Section 3.1 verifies by computer that every tournament on 10
+      or 14 vertices has a fractional triangle decomposition whose transitive triples carry weight at
+      least 12 or 26, which gives the fractional bound for n = 10 and 14.
     author_endorsement: not-contacted
   - title: "Packing transitive triples in tournaments: a flag-algebra lower bound"
     authors:
