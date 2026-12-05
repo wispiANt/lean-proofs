@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Fractional packings of transitive triples in tournaments"
+  description: >-
+    Every tournament on n vertices has a fractional packing of transitive triples
+    (TT3) of total weight at least ceil(n(n-3)/6) = ceil(n(n-1)/6 - n/3). Together with
+    the cyclic three-part construction of Kabiya and Yuster (Annals of Combinatorics,
+    2008, Section 2.4), this determines the minimum fractional TT3-packing number over
+    all n-vertex tournaments. The proof is a weighted triangle-removal proof of Turan's theorem
+    applied to the dual covering program; in Lean the duality step is proved by
+    Hahn-Banach separation. The proof was found and formalized with AI assistance.
+  authors:
+    - "wispiANt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "wispiANt"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C70", "05C35"]
+
+sources:
+  - title: "Fractional TT3-packing lower bound in tournaments"
+    type: original-proof
+    relationship: other
+    location: "https://github.com/wispiANt/lean-proofs/blob/main/fractional-tt3-packing/informal-proof.md"
+    note: >-
+      Companion informal write-up (informal-proof.md in this folder), reviewed by a
+      separate AI reviewer. This entry makes no claim of publication priority.
+  - title: "Packing transitive triples in a tournament"
+    authors:
+      - "Mohamad Kabiya"
+      - "Raphael Yuster"
+    id: "doi:10.1007/s00026-008-0352-3"
+    type: article
+    location: "Annals of Combinatorics 12(3) (2008) 291-306; https://math.haifa.ac.il/raphy/papers/tt3.pdf"
+    relationship: background
+    note: >-
+      Section 2.4 proves the upper bound on the minimum fractional TT3-packing number
+      by a cyclic three-part construction. The formalized theorem is the matching lower
+      bound.
+    author_endorsement: not-contacted
+  - title: "The number of edge-disjoint transitive triples in a tournament"
+    authors:
+      - "Raphael Yuster"
+    id: "arXiv:math/0304180"
+    type: article
+    location: "Discrete Mathematics 287 (2004) 187-191"
+    relationship: background
+    note: "States the integral conjecture nu_3(n) = ceil(n(n-1)/6 - n/3), which remains open."
+    author_endorsement: not-contacted
+  - title: "Packing directed cycles efficiently"
+    authors:
+      - "Zeev Nutov"
+      - "Raphael Yuster"
+    id: "doi:10.1016/j.dam.2006.04.033"
+    type: article
+    location: "Discrete Applied Mathematics 155(2) (2007) 82-91"
+    relationship: background
+    note: "Transfers the fractional lower bound to an integral asymptotic bound n^2/6 - o(n^2); not formalized here."
+    author_endorsement: not-contacted
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: for every n and every tournament on Fin n, a fractional TT3-packing of
+    total weight at least ceil(n(n-3)/6) exists (FracTT3.fractional_tt3_packing).
+    Not formalized: the matching upper bound (the Kabiya-Yuster construction showing
+    the bound is attained), the definition of nu_3*(T) as a maximum and nu_3*(n) as a
+    minimum, and the integral conjecture, which remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "Claude Fable 5.2", "GPT-6.2 Astra", "GPT-6.2 Sol", "Gemini 4 Neon"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.5 coordinated other AI models (Claude Fable 5.2, GPT-6.2 Astra,
+        GPT-6.2 Sol, Gemini 4 Neon). AI agent sessions found the proof, wrote the informal write-up and the Lean 4 /
+        Mathlib proof, and ran LP computations (scipy/HiGHS) as numerical checks; a
+        separate agent reviewed the informal proof. Lean checked locally with the
+        kernel and #print axioms.
+      cost:
+        wall_time: "about 2 days of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; local Lean checks on a desktop machine"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author (wispiANt) directed AI agent sessions; the agents produced the proof, the
+    write-up and the formalization. Human review: none. Correctness rests on the
+    Lean kernel check and Comparator; the informal proof was reviewed only by AI agents.
+
+fidelity:
+  divergences: >-
+    Kabiya and Yuster (Section 2.4) prove the upper bound nu_3*(n) <= ceil(n(n-1)/6 - n/3)
+    by a construction. The Challenge states only the matching lower
+    bound nu_3*(T) >= ceil(n(n-3)/6), as existence of a packing; the upper bound is
+    their construction and is not formalized. Tournaments are relations on Fin n;
+    transitive triples are indexed by their unique (source, middle, sink) ordering.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (informal proof)"
+    - "AI reviewer (statement audit)"
+  notes: >-
+    Statement audited against Section 2.4 of Kabiya-Yuster by an AI agent. The informal
+    proof was reviewed by a separate AI agent. No human mathematical review.
+
+alignment:
+  namespace: "FracTT3"
+  statements:
+    - source: "Kabiya-Yuster, Section 2.4 (matching lower bound for the fractional packing number)"
+      lean: "FracTT3.fractional_tt3_packing"
+      module: "Challenge"
+      status: "partial"
+      note: >-
+        Proves nu_3*(T) >= ceil(n(n-3)/6) for every tournament T; with the paper's
+        construction this gives nu_3*(n) = ceil(n(n-1)/6 - n/3).
+
+acknowledgements: "Mathlib; Lean 4."
