@@ -10,9 +10,9 @@ layout. A proof is added here only once it is complete and checked.
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
-| [fractional-tt3-packing](fractional-tt3-packing/) | Every n-vertex tournament has a fractional packing of transitive triples of weight at least ⌈n(n−3)/6⌉ | [PALOMAR-2026-12-05-000016](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000016&version=1) |
-| [rotation-distance](rotation-distance/) | For n ≥ 11, the largest rotation distance between two binary trees with n internal nodes is 2n − 6 (Sleator–Tarjan–Thurston, Pournin) | not yet submitted |
-| [sidon-char3](sidon-char3/) | In 𝔽₃-space of order n², the missing differences of a Sidon set of size n form, with 0, a subgroup | not yet submitted |
+| [fractional-tt3-packing](fractional-tt3-packing/) | Every n-vertex tournament has a fractional packing of transitive triples of weight at least ⌈n(n−3)/6⌉; hence n²/6 − o(n²) arc-disjoint transitive triples | [PALOMAR-2026-12-05-000016](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000016&version=1) |
+| [rotation-distance](rotation-distance/) | For n ≥ 11, the largest rotation distance between two binary trees with n internal nodes is 2n − 6 (Sleator–Tarjan–Thurston, Pournin) | [PALOMAR-2026-12-05-000058](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000058&version=1) |
+| [sidon-char3](sidon-char3/) | In 𝔽₃-space of order n², the missing differences of a Sidon set of size n form, with 0, a subgroup | [PALOMAR-2026-12-05-000060](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000060&version=1) |
 
 The formalizations were written by AI agents under human direction; each folder's
 `formalization.yaml` and README say what is original and what is adapted from published work.

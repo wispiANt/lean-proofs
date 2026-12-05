@@ -18,9 +18,16 @@ determine that minimum for every n. The integral conjecture is still open.
 proof removes a heaviest triangle and inducts. In Lean, the duality step is proved
 directly by Hahn–Banach separation.
 
-**Context.** Using the [Nutov–Yuster theorem](https://doi.org/10.1016/j.dam.2006.04.033)
-(not formalized here), the result gives n²/6 − o(n²) arc-disjoint transitive triples in
-every tournament.
+**Consequence: Yuster's transitive-triple conjecture, asymptotically.** By the [Nutov–Yuster
+theorem](https://doi.org/10.1016/j.dam.2006.04.033) (Theorem 1.2; used the same way in Kabiya–Yuster,
+Corollaries 2.2–2.3; not formalized here), integral and fractional packings differ by o(n²). So every
+tournament on n vertices has n²/6 − o(n²) arc-disjoint transitive triples, and 1/6 is sharp since there
+are only n(n−1)/2 arcs. This is the asymptotic form of Yuster's 2004 conjecture on transitive triples; the exact integral
+conjecture is still open. The earlier asymptotic lower bounds we found are ν₃(n) ≥ c n² − o(n²) with
+c = 41/300 (Kabiya–Yuster 2008), c = 85/588 (Yuster, *Vector clique decompositions*, SODA 2019) and
+c ≈ 0.14778 (Schubr, flag algebras, [preprint](https://doi.org/10.5281/zenodo.24782082), December 2026). Fractional values for
+n ≤ 14 were known (Yuster 2019); the formula for every n is new. Literature searches are not a guarantee;
+this is not a claim of priority.
 
 **Files.**
 - `Challenge.lean`: the statement (`FracTT3.fractional_tt3_packing`).

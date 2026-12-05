@@ -8,9 +8,11 @@ project:
     (TT3) of total weight at least ceil(n(n-3)/6) = ceil(n(n-1)/6 - n/3). Together with
     the cyclic three-part construction of Kabiya and Yuster (Annals of Combinatorics,
     2008, Section 2.4), this determines the minimum fractional TT3-packing number over
-    all n-vertex tournaments. The proof is a weighted triangle-removal proof of Turan's theorem
-    applied to the dual covering program; in Lean the duality step is proved by
-    Hahn-Banach separation. The proof was found and formalized with AI assistance.
+    all n-vertex tournaments. By the Nutov-Yuster theorem (not formalized), every tournament
+    then has n^2/6 - o(n^2) arc-disjoint transitive triples: Yuster's 2004 conjecture on
+    transitive triples in asymptotic form (the exact integral conjecture remains open). The proof is a weighted
+    triangle-removal proof of Turan's theorem applied to the dual covering program; in Lean
+    the duality step is proved by Hahn-Banach separation. The proof was found and formalized with AI assistance.
   authors:
     - "wispiANt"
   license: "Apache-2.0"
@@ -25,16 +27,18 @@ sources:
   - title: "Fractional TT3-packing lower bound in tournaments"
     type: original-proof
     relationship: other
-    location: "https://github.com/wispiANt/lean-proofs/blob/main/fractional-tt3-packing/informal-proof.md"
+    location: "informal-proof.md (in the submitted package)"
     note: >-
       Companion informal write-up (informal-proof.md in this folder), reviewed by a
-      separate AI reviewer. This entry makes no claim of publication priority.
+      separate AI reviewer. Two independent AI literature searches found no earlier proof of
+      the exact fractional value for every n or of the asymptotic consequence; this entry makes
+      no claim of publication priority.
   - title: "Packing transitive triples in a tournament"
     authors:
       - "Mohamad Kabiya"
       - "Raphael Yuster"
     id: "doi:10.1007/s00026-008-0352-3"
-    type: article
+    type: paper
     location: "Annals of Combinatorics 12(3) (2008) 291-306; https://math.haifa.ac.il/raphy/papers/tt3.pdf"
     relationship: background
     note: >-
@@ -46,7 +50,7 @@ sources:
     authors:
       - "Raphael Yuster"
     id: "arXiv:math/0304180"
-    type: article
+    type: paper
     location: "Discrete Mathematics 287 (2004) 187-191"
     relationship: background
     note: "States the integral conjecture nu_3(n) = ceil(n(n-1)/6 - n/3), which remains open."
@@ -56,10 +60,34 @@ sources:
       - "Zeev Nutov"
       - "Raphael Yuster"
     id: "doi:10.1016/j.dam.2006.04.033"
-    type: article
+    type: paper
     location: "Discrete Applied Mathematics 155(2) (2007) 82-91"
     relationship: background
-    note: "Transfers the fractional lower bound to an integral asymptotic bound n^2/6 - o(n^2); not formalized here."
+    note: >-
+      Theorem 1.2 (integral and fractional packing numbers of a fixed family in n-vertex oriented
+      graphs differ by o(n^2)), applied as in Kabiya-Yuster, Corollaries 2.2-2.3, transfers the
+      fractional bound to n^2/6 - o(n^2) arc-disjoint transitive triples. Not formalized here.
+    author_endorsement: not-contacted
+  - title: "Vector clique decompositions"
+    authors:
+      - "Raphael Yuster"
+    id: "arXiv:1902.00682"
+    type: paper
+    location: "Proceedings of SODA 2019"
+    relationship: background
+    note: >-
+      Gives the earlier asymptotic lower bound nu_3(n) >= (85/588) n^2 - o(n^2) and fractional
+      values for n <= 14
+      (Table 1).
+    author_endorsement: not-contacted
+  - title: "Packing transitive triples in tournaments: a flag-algebra lower bound"
+    authors:
+      - "Scott Schubr"
+    id: "doi:10.5281/zenodo.24782082"
+    type: paper
+    location: "Preprint, Zenodo (2026-12-03)"
+    relationship: background
+    note: "The most recent earlier asymptotic lower bound we found, nu_3(n) >= c n^2 - o(n^2) with c ~ 0.14778."
     author_endorsement: not-contacted
 
 related_formalizations: []
@@ -70,7 +98,8 @@ status:
     total weight at least ceil(n(n-3)/6) exists (FracTT3.fractional_tt3_packing).
     Not formalized: the matching upper bound (the Kabiya-Yuster construction showing
     the bound is attained), the definition of nu_3*(T) as a maximum and nu_3*(n) as a
-    minimum, and the integral conjecture, which remains open.
+    minimum, the Nutov-Yuster transfer to integral packings (n^2/6 - o(n^2)), and the
+    exact integral conjecture, which remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]

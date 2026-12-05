@@ -9,8 +9,10 @@ least ⌈n(n−3)/6⌉. Combined with the cyclic three-part construction of Kabi
 tournament*, Section 2.4), this gives the minimum of the fractional transitive-triple packing number over
 n-vertex tournaments, for every n. The proof
 is the triangle-removal proof of Turán's theorem, applied to the weighted dual. By the Nutov–Yuster theorem the
-integral and fractional packing numbers differ by o(n²), so the integral packing number is n²/6 − o(n²). The exact integral conjecture,
-ν(T) ≥ ⌈n(n−3)/6⌉ (Open Problem Garden; Yuster 2004), is not settled here.
+integral and fractional packing numbers differ by o(n²), so every n-vertex tournament has n²/6 − o(n²) arc-disjoint
+transitive triples. This proves Yuster's 2004 conjecture on transitive triples in its asymptotic form; the previous best asymptotic lower bound
+we found is ν(n) ≥ c n² − o(n²) with c ≈ 0.14778 (Schubr, 2026). The exact integral conjecture, ν(T) ≥ ⌈n(n−3)/6⌉ (Open Problem Garden;
+Yuster 2004), is not settled here.
 
 ## 1. Definitions and statement
 
@@ -33,8 +35,9 @@ with one vertex in each part is cyclic. So every TT3 contains an arc inside a pa
 therefore has weight at most the number of such arcs, which is C(n,2) − ⌊n²/3⌋ (the arcs not in the Turán graph
 T₃(n)).
 
-**Corollary (asymptotic).** By Nutov–Yuster (ν ≥ ν* − o(n²) for packings of a fixed family into orientations),
-every n-vertex tournament has n²/6 − o(n²) arc-disjoint transitive triples.
+**Corollary (asymptotic).** By Nutov–Yuster (Theorem 1.2: ν ≥ ν* − o(n²) for packings of a fixed family into
+n-vertex oriented graphs; Kabiya–Yuster, Corollaries 2.2–2.3, for transitive tournaments), every n-vertex tournament
+has n²/6 − o(n²) arc-disjoint transitive triples. Counting arcs gives at most n(n−1)/6, so the constant 1/6 is sharp.
 
 ## 2. Proof
 
@@ -144,6 +147,12 @@ from the image of a compact box. The rounding is formalised too: the induction i
 
 - The integral conjecture ν(T) ≥ ⌈n(n−3)/6⌉ remains open; the weighted triangle-removal argument does not by
   itself give an integral packing.
+- Earlier asymptotic lower bounds ν(n) ≥ c n² − o(n²) that we found: c = 41/300 (Kabiya–Yuster 2008); c = 85/588,
+  from Yuster's vector clique decompositions (2019); c = 173788893311971579/1176000000000000000 ≈ 0.14778, by flag
+  algebras (Schubr, 2026). Exact values for small n:
+  ν(9) = 9 and ν(10) = 12 (Kirtchakov, 2026), ν(11) = 15 (Zeng, 2026). Yuster (2019, Table 1) also gives the
+  fractional values for n = 10, …, 14; the formula for every n is what is new here. Literature searches are not a
+  guarantee, and this note makes no claim of priority.
 
 ## References
 
@@ -153,6 +162,13 @@ from the image of a compact box. The rounding is formalised too: the induction i
   https://arxiv.org/abs/math/0304180
 - Z. Nutov, R. Yuster, Packing directed cycles efficiently, Discrete Applied Mathematics 155(2) (2007) 82–91
   (the integral–fractional packing theorem for fixed families of orientations; Theorem 2.1 in Kabiya–Yuster).
+- R. Yuster, Vector clique decompositions, SODA 2019. https://arxiv.org/abs/1902.00682
+- S. Schubr, Packing transitive triples in tournaments: a flag-algebra lower bound, preprint (2026).
+  https://doi.org/10.5281/zenodo.24782082
+- Kirtchakov, The minimum number of arc-disjoint transitive triples in a tournament: a first certified
+  determination of ν₃(9) = 9 and ν₃(10) = 12, preprint (2026). https://doi.org/10.5281/zenodo.21816010
+- Zeng, A certified determination of ν₃(11) = 15 for arc-disjoint transitive triples in tournaments, preprint
+  (2026). https://github.com/ArtificialZeng/AI-Has-Taste/blob/main/pdfs/BigMac1/BM1-AF04-P07_A_certified_determination_of_nu3_11_15_for_arc_disjoint_transitive_triples_in_tournaments.pdf
 - P. Turán, On an extremal problem in graph theory (1941).
 - Open Problem Garden, Minimum number of arc-disjoint transitive subtournaments of order 3 in a tournament.
   https://openproblemgarden.org/op/minimum_number_of_transitive_subtournaments_of_order_3_in_a_tournament
