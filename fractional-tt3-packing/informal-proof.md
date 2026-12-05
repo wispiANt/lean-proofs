@@ -30,7 +30,7 @@ packing number ν(T) is the same maximum with φ restricted to {0, 1}, so ν(T) 
 
 **Corollary (exact value).** min over n-vertex tournaments T of ν*(T) = ⌈n(n−3)/6⌉.
 
-*Upper bound for the corollary (Kabiya–Yuster, Section 2.4).* Split V into V1, V2, V3 as equally as possible. Orient
+*Upper bound for the corollary (Kabiya–Yuster, Section 2.4, using the construction of Yuster 2004, Section 4).* Split V into V1, V2, V3 as equally as possible. Orient
 every arc from V1 to V2, from V2 to V3 and from V3 to V1, and orient arcs inside each part arbitrarily. A triangle
 with one vertex in each part is cyclic. So every TT3 contains an arc inside a part. Every fractional packing
 therefore has weight at most the number of such arcs, which is C(n,2) − ⌊n²/3⌋ (the arcs not in the Turán graph
@@ -152,9 +152,10 @@ from the image of a compact box. The rounding is formalised too: the induction i
   implied by Theorem 4 of Yuster's vector clique decompositions (2019). An unrefereed
   preprint claims c ≈ 0.1478 by flag algebras (Schubr, 2026).
 - Small cases were known: Yuster (2004) verified the integral conjecture for n ≤ 8, which gives the fractional
-  bound there since ν ≤ ν*; Kabiya–Yuster (2008, Section 3) determined ν₃*(10) = 12; and Yuster (2019, Section 3.1)
-  verified by computer that every tournament on 10 or 14 vertices has a fractional triangle decomposition whose
-  transitive triples carry weight at least 12 or 26 respectively, which gives the fractional bound for n = 10 and 14.
+  bound there since ν ≤ ν*; Kabiya–Yuster (2008, Section 3) determined ν₃*(10) = 12; and Yuster (2019, Section 3.1,
+  Lemma 3.1 and Table 1) showed by computer that every tournament on n = 10, …, 14 vertices has a fractional triangle
+  decomposition whose transitive triples carry weight at least 12, 15, 18, 22 and 26 respectively, which gives the
+  fractional bound for those n.
   We found no earlier proof of the formula for every n, or of the asymptotic consequence, but novelty is not
   established: literature searches are not a guarantee, and this note makes no claim of priority.
 

@@ -7,8 +7,8 @@ A fractional packing puts a weight φ ≥ 0 on each transitive triple so that th
 through any arc carry total weight at most 1.
 
 **Where the question comes from.** Kabiya and Yuster, *Packing transitive triples in a
-tournament*, Annals of Combinatorics 12 (2008) 291–306, Section 2.4, show with a cyclic three-part
-tournament that the minimum fractional packing number over all n-vertex tournaments is at
+tournament*, Annals of Combinatorics 12 (2008) 291–306, Section 2.4, show with the cyclic three-part
+tournament of Yuster (2004, Section 4) that the minimum fractional packing number over all n-vertex tournaments is at
 most ⌈n(n−1)/6 − n/3⌉, the value Yuster (Discrete Math. 287, 2004) conjectured for the
 integral packing number. This project proves the matching lower bound, so together the two results
 determine that minimum for every n. The integral conjecture is still open.
@@ -27,9 +27,10 @@ conjecture is still open. The earlier asymptotic lower bounds we found are ν₃
 c = 41/300 (Kabiya–Yuster 2008) and c = 85/588 (implied by Theorem 4 of Yuster, *Vector clique decompositions*, SODA 2019); an
 unrefereed [preprint](https://doi.org/10.5281/zenodo.24782082) (Schubr, December 2026) claims c ≈ 0.1478 by flag algebras.
 Small cases were known: Yuster (2004) verified the integral conjecture for n ≤ 8, which gives the fractional
-bound there since ν ≤ ν*; Kabiya–Yuster (2008, Section 3) determined ν₃*(10) = 12; and Yuster (2019, Section 3.1)
-verified by computer that every tournament on 10 or 14 vertices has a fractional triangle decomposition whose
-transitive triples carry weight at least 12 or 26 respectively, which gives the fractional bound for n = 10 and 14.
+bound there since ν ≤ ν*; Kabiya–Yuster (2008, Section 3) determined ν₃*(10) = 12; and Yuster (2019, Section 3.1,
+Lemma 3.1 and Table 1) showed by computer that every tournament on n = 10, …, 14 vertices has a fractional triangle
+decomposition whose transitive triples carry weight at least 12, 15, 18, 22 and 26 respectively, which gives the
+fractional bound for those n.
 We found no earlier proof of the formula for every n, or of the asymptotic consequence, but novelty is not
 established: literature searches are not a guarantee, and this is not a claim of priority.
 

@@ -6,8 +6,8 @@ project:
   description: >-
     Every tournament on n vertices has a fractional packing of transitive triples
     (TT3) of total weight at least ceil(n(n-3)/6) = ceil(n(n-1)/6 - n/3). Together with
-    the cyclic three-part construction of Kabiya and Yuster (Annals of Combinatorics,
-    2008, Section 2.4), this determines the minimum fractional TT3-packing number over
+    the cyclic three-part construction of Yuster (2004), applied to fractional packings by
+    Kabiya and Yuster (Annals of Combinatorics, 2008, Section 2.4), this determines the minimum fractional TT3-packing number over
     all n-vertex tournaments. By the Nutov-Yuster theorem (not formalized), every tournament
     then has n^2/6 - o(n^2) arc-disjoint transitive triples: Yuster's 2004 conjecture on
     transitive triples in asymptotic form (the exact integral conjecture remains open). The proof is a weighted
@@ -43,7 +43,7 @@ sources:
     relationship: background
     note: >-
       Section 2.4 proves the upper bound on the minimum fractional TT3-packing number
-      by a cyclic three-part construction. The formalized theorem is the matching lower
+      by the cyclic three-part construction of Yuster (2004, Section 4). The formalized theorem is the matching lower
       bound.
     author_endorsement: not-contacted
   - title: "The number of edge-disjoint transitive triples in a tournament"
@@ -77,9 +77,9 @@ sources:
     relationship: background
     note: >-
       Theorem 4 (nu_v >= 85/98) implies the earlier asymptotic lower bound
-      nu_3(n) >= (85/588) n^2 - o(n^2). Section 3.1 verifies by computer that every tournament on 10
-      or 14 vertices has a fractional triangle decomposition whose transitive triples carry weight at
-      least 12 or 26, which gives the fractional bound for n = 10 and 14.
+      nu_3(n) >= (85/588) n^2 - o(n^2). Section 3.1 (Lemma 3.1, Table 1) shows by computer that every
+      tournament on n = 10, ..., 14 vertices has a fractional triangle decomposition whose transitive
+      triples carry weight at least 12, 15, 18, 22 and 26, which gives the fractional bound for those n.
     author_endorsement: not-contacted
   - title: "Packing transitive triples in tournaments: a flag-algebra lower bound"
     authors:
