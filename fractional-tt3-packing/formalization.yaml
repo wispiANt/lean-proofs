@@ -87,7 +87,7 @@ sources:
     type: paper
     location: "Preprint, Zenodo (2026-12-03)"
     relationship: background
-    note: "The most recent earlier asymptotic lower bound we found, nu_3(n) >= c n^2 - o(n^2) with c ~ 0.14778."
+    note: "Unrefereed preprint claiming nu_3(n) >= c n^2 - o(n^2) with c ~ 0.1478; the best refereed earlier bound we found is 85/588 (Yuster 2019)."
     author_endorsement: not-contacted
 
 related_formalizations: []
