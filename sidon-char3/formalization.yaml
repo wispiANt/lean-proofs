@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Missing differences of a maximum Sidon set in characteristic 3"
+  description: >-
+    Let V be a finite vector space over F_3 with |V| = n^2 and S a Sidon set in V with |S| = n.
+    Then 0 together with the nonzero vectors that are not differences of two elements of S
+    form a subgroup of V. This extends to every even dimension over F_3 the subgroup property
+    that Eberhard and Manners conjectured for Sidon sets of size p in F_p^2 (Conjecture 5.3),
+    whose case p = 3 is immediate; it does not address p > 3. The proof reduces the subgroup
+    property, in any abelian group of odd order n^2, to the evenness of midpoint counts, and
+    checks that evenness in characteristic 3 with a fixed-point-free involution. The proof was found and formalized
+    with AI assistance.
+  authors:
+    - "wispiANt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "wispiANt"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B13", "05B10", "51E15"]
+
+sources:
+  - title: "Missing differences of a maximum Sidon set in characteristic 3"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md, Theorem and Steps 1-2 (in the submitted package)"
+    note: >-
+      Companion informal write-up (informal-proof.md in this folder), reviewed by a separate
+      AI reviewer. Two AI literature searches found no earlier statement of the general
+      even-dimensional result; this entry makes no claim of publication priority.
+  - title: "Sidon sets and 2-caps in F_3^n"
+    authors:
+      - "Yixuan Huang"
+      - "Michael Tait"
+      - "Robert Won"
+    id: "arXiv:1809.05117"
+    type: paper
+    location: "Involve 12(6) (2019) 995-1003"
+    relationship: background
+    note: >-
+      Shows that the largest Sidon sets in F_3^d, d even, have size 3^(d/2), and asks in
+      Question 3.7 whether they are all affinely equivalent.
+    author_endorsement: not-contacted
+  - title: "The apparent structure of dense Sidon sets"
+    authors:
+      - "Sean Eberhard"
+      - "Freddie Manners"
+    id: "arXiv:2107.05744"
+    type: paper
+    location: "Electronic Journal of Combinatorics 30(1) (2023) P1.33"
+    relationship: background
+    note: >-
+      Conjecture 5.3 asks for the same subgroup property for Sidon sets of size p in F_p^2,
+      p prime. Its case p = 3 is immediate; this entry extends that case to every even
+      dimension over F_3 and does not address p > 3.
+    author_endorsement: not-contacted
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: for every finite F_3-vector space V with |V| = n^2 and every Sidon set S in V
+    with |S| = n, the set {v | v = 0 or v is not in S - S} is the carrier of an additive
+    subgroup (SidonChar3.missing_add_subgroup). Not formalized: the consequence that S is a
+    relative difference set and, up to a linear change of coordinates, the graph of a planar
+    function; and the general odd-order reduction as a stand-alone statement in the Challenge
+    (it is proved in SidonChar3/Basic.lean as sub_notMem_diffs_of_parity).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "Claude Fable 5.2", "GPT-6.2 Astra", "GPT-6.2 Sol", "Gemini 4 Neon"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.5 coordinated other AI models (Claude Fable 5.2, GPT-6.2 Astra,
+        GPT-6.2 Sol, Gemini 4 Neon). AI agent sessions found the proof, wrote the informal
+        write-up and the Lean 4 / Mathlib proof, and ran exhaustive searches of small cases as
+        computational checks; a separate agent reviewed the informal proof. Lean checked locally
+        with the kernel and #print axioms.
+      cost:
+        wall_time: "about 1 day of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; local Lean checks on a desktop machine"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author (wispiANt) directed AI agent sessions; the agents produced the proof, the
+    write-up and the formalization. Human review: none. Correctness rests on the
+    Lean kernel check and Comparator; the informal proof was reviewed only by AI agents.
+
+fidelity:
+  divergences: >-
+    Sidon sets are stated through differences: a - b = c - d with a != b (all in S) forces
+    a = c and b = d, which in an abelian group is equivalent to all sums a + b being distinct up
+    to order. V is any finite F_3-vector space (a module over ZMod 3) of cardinality n^2, which
+    forces n = 3^k and dim V = 2k. S - S is the set of all differences, including 0.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (informal proof)"
+    - "AI reviewer (statement audit)"
+  notes: >-
+    The argument was checked by a separate AI agent; the statement and claims are audited by
+    a separate AI agent before submission. No human mathematical review.
+
+alignment:
+  namespace: "SidonChar3"
+  statements:
+    - source: "informal-proof.md, Theorem"
+      lean: "SidonChar3.missing_add_subgroup"
+      module: "Challenge"
+      status: "complete"
+      note: "The subgroup of missing differences, for every even dimension over F_3."
+
+acknowledgements: "Mathlib; Lean 4."
