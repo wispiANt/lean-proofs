@@ -11,8 +11,9 @@ layout. A proof is added here only once it is complete and checked.
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
 | [fractional-tt3-packing](fractional-tt3-packing/) | Every n-vertex tournament has a fractional packing of transitive triples of weight at least ⌈n(n−3)/6⌉ | [PALOMAR-2026-12-05-000016](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000016&version=1) |
+| [rotation-distance](rotation-distance/) | For n ≥ 11, the largest rotation distance between two binary trees with n internal nodes is 2n − 6 (Sleator–Tarjan–Thurston, Pournin) | not yet submitted |
 
-The proofs were found and formalized by AI agents under human direction; each folder's
-`formalization.yaml` and README describe how.
+The formalizations were written by AI agents under human direction; each folder's
+`formalization.yaml` and README say what is original and what is adapted from published work.
 
 Licence: Apache-2.0 (`LICENSE`).

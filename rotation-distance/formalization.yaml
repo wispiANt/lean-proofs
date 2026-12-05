@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The diameter of the rotation graph of binary trees"
+  description: >-
+    For every n >= 11, the rotation graph of binary trees with n internal nodes has diameter
+    2n - 6 (OEIS A005152). Sleator, Tarjan and Thurston (1988) proved the upper bound for
+    every n >= 11 and that it is reached for all sufficiently large n; Pournin (2014) gave a
+    combinatorial proof that it is reached for every n >= 11. This project formalizes both
+    bounds in Lean 4 / Mathlib on an inductive type of binary trees with single rotations:
+    the upper bound by the fan argument, the lower bound by Pournin's deletion recurrence
+    carried out directly on binary trees. It is a formalization of published results. The
+    Lean was written by AI agents.
+  authors:
+    - "wispiANt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "wispiANt"
+
+classification:
+  arxiv: ["math.CO", "cs.DS"]
+  msc2020: ["05C12", "05C05", "68P05"]
+
+sources:
+  - title: "Rotation distance, triangulations, and hyperbolic geometry"
+    authors:
+      - "Daniel D. Sleator"
+      - "Robert E. Tarjan"
+      - "William P. Thurston"
+    id: "doi:10.1090/S0894-0347-1988-0928904-4"
+    type: paper
+    location: "Journal of the American Mathematical Society 1(3) (1988) 647-681"
+    relationship: formalizes
+    note: "Lemma 2 (upper bound 2n - 6 for n >= 11) is formalized. The paper's own proof that the bound is reached for large n (hyperbolic geometry) is not used; the lower bound follows Pournin."
+    author_endorsement: not-contacted
+  - title: "The diameter of associahedra"
+    authors:
+      - "Lionel Pournin"
+    id: "arXiv:1207.6296"
+    type: paper
+    location: "Advances in Mathematics 259 (2014) 13-42"
+    relationship: formalizes
+    note: "Theorem 11 gives the deletion recurrence, Theorem 12 derives the lower bound for the constructed pair, and Theorem 13 gives the exact diameter."
+    author_endorsement: not-contacted
+status:
+  scope: >-
+    Formalized: for every n >= 11, the rotation graph of binary trees with n internal nodes
+    has extended diameter (SimpleGraph.ediam) 2n - 6 (RotDist.rotation_graph_diameter). Not
+    formalized: the values for n <= 10, and the equivalent statement for triangulations of
+    polygons (flip distance), which the sources use. It makes no priority claim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.2 Sol", "Claude Opus 5.5"]
+      framework: "Codex; Claude Code"
+      tool_setup: >-
+        GPT-6.2 Sol (through Codex) wrote the proof of the two bounds under the author's
+        direction. Claude Opus 5.5 (through Claude Code) wrote the statement and the bridge
+        from rotation paths to the rotation graph.
+  notes: >-
+    The author (wispiANt) directed the AI agents that wrote the Lean. Human review: none.
+    Correctness rests on the Lean kernel check and Comparator.
+
+fidelity:
+  divergences: >-
+    A tree with n internal nodes corresponds to a triangulation of a convex polygon with
+    n + 2 vertices and to an associahedron of dimension d = n - 1; Pournin uses d + 3 polygon
+    vertices. The polygon equivalence is not formalized here; this formalization uses binary
+    trees with single rotations at any node. The diameter is Mathlib's extended diameter
+    (ediam), which is infinite for a disconnected graph, so the theorem also shows the graph
+    is connected.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (statement and claims)"
+    - "AI reviewer (pre-publication scan)"
+  notes: >-
+    Independent AI reviews before submission checked the statement against the sources and
+    every claim, and scanned for errors and leaks. No human mathematical review.
+
+alignment:
+  namespace: "RotDist"
+  statements:
+    - source: "Sleator-Tarjan-Thurston (1988), Lemma 2; Pournin (2014), Theorems 11-13"
+      lean: "RotDist.rotation_graph_diameter"
+      module: "Challenge"
+      status: "complete"
+      note: "The exact diameter 2n - 6 for n >= 11, as the rotation graph of binary trees."
+
+acknowledgements: "Mathlib; Lean 4."
