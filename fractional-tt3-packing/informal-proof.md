@@ -150,8 +150,8 @@ from the image of a compact box. The rounding is formalised too: the induction i
 - Earlier asymptotic lower bounds ν(n) ≥ c n² − o(n²) that we found: c = 41/300 (Kabiya–Yuster 2008); c = 85/588,
   from Yuster's vector clique decompositions (2019); and an unrefereed
   preprint claims c ≈ 0.1478 by flag algebras (Schubr, 2026). Yuster (2019, Table 1) gives the
-  fractional values for n = 10, …, 14; the formula for every n is what is new here. Literature searches are not a
-  guarantee, and this note makes no claim of priority.
+  fractional values for n = 10, …, 14; we found no earlier proof of the formula for every n, but novelty is not
+  established: literature searches are not a guarantee, and this note makes no claim of priority.
 
 ## References
 

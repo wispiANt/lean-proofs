@@ -26,8 +26,8 @@ are only n(n−1)/2 arcs. This is the asymptotic form of Yuster's 2004 conjectur
 conjecture is still open. The earlier asymptotic lower bounds we found are ν₃(n) ≥ c n² − o(n²) with
 c = 41/300 (Kabiya–Yuster 2008) and c = 85/588 (Yuster, *Vector clique decompositions*, SODA 2019); an
 unrefereed [preprint](https://doi.org/10.5281/zenodo.24782082) (Schubr, December 2026) claims c ≈ 0.1478 by flag algebras. Fractional values for
-n ≤ 14 were known (Yuster 2019); the formula for every n is new. Literature searches are not a guarantee;
-this is not a claim of priority.
+n ≤ 14 were known (Yuster 2019); we found no earlier proof of the formula for every n, but novelty is not
+established: literature searches are not a guarantee, and this is not a claim of priority.
 
 **Files.**
 - `Challenge.lean`: the statement (`FracTT3.fractional_tt3_packing`).

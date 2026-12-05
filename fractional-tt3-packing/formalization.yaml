@@ -146,12 +146,13 @@ review:
 alignment:
   namespace: "FracTT3"
   statements:
-    - source: "Kabiya-Yuster, Section 2.4 (matching lower bound for the fractional packing number)"
+    - source: "Original proof (informal-proof.md, Theorem in Section 1): lower bound for the fractional packing number"
       lean: "FracTT3.fractional_tt3_packing"
       module: "Challenge"
       status: "partial"
       note: >-
-        Proves nu_3*(T) >= ceil(n(n-3)/6) for every tournament T; with the paper's
-        construction this gives nu_3*(n) = ceil(n(n-1)/6 - n/3).
+        Proves nu_3*(T) >= ceil(n(n-3)/6) for every tournament T. The matching upper bound is
+        the construction of Kabiya-Yuster, Section 2.4 (not formalized); together they give
+        nu_3*(n) = ceil(n(n-1)/6 - n/3).
 
 acknowledgements: "Mathlib; Lean 4."
