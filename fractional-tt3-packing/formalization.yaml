@@ -76,8 +76,9 @@ sources:
     location: "Proceedings of SODA 2019"
     relationship: background
     note: >-
-      Gives the earlier asymptotic lower bound nu_3(n) >= (85/588) n^2 - o(n^2) and reports
-      fractional packing computations for n = 10, ..., 14 (Table 1).
+      Gives the earlier asymptotic lower bound nu_3(n) >= (85/588) n^2 - o(n^2). Table 1 reports
+      computations of fractional triangle decompositions on 10 to 14 vertices; keeping only the
+      transitive triples gives fractional TT3-packings.
     author_endorsement: not-contacted
   - title: "Packing transitive triples in tournaments: a flag-algebra lower bound"
     authors:
@@ -139,8 +140,8 @@ review:
     - "AI reviewer (informal proof)"
     - "AI reviewer (statement audit)"
   notes: >-
-    An AI agent audited the Lean statement. Kabiya-Yuster, Section 2.4 supplies the matching
-    upper bound, not the formalized lower bound. The informal
+    An AI agent audited the Lean statement. Section 2.4 of Kabiya and Yuster supplies the
+    matching upper bound, not the formalized lower bound. The informal
     proof was reviewed by a separate AI agent. No human mathematical review.
 
 alignment:
