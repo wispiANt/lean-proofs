@@ -10,8 +10,9 @@ tournament*, Section 2.4), this gives the minimum of the fractional transitive-t
 n-vertex tournaments, for every n. The proof
 is the triangle-removal proof of Turán's theorem, applied to the weighted dual. By the Nutov–Yuster theorem the
 integral and fractional packing numbers differ by o(n²), so every n-vertex tournament has n²/6 − o(n²) arc-disjoint
-transitive triples. This proves Yuster's 2004 conjecture on transitive triples in its asymptotic form; the best refereed asymptotic lower
-bound we found is ν(n) ≥ (85/588) n² − o(n²) (Yuster, 2019), and an unrefereed December 2026 preprint claims about 0.1478 n² (Schubr). The exact integral conjecture, ν(T) ≥ ⌈n(n−3)/6⌉ (Open Problem Garden;
+transitive triples. This proves Yuster's 2004 conjecture on transitive triples in its asymptotic form. The best refereed asymptotic lower
+bound we found is ν(n) ≥ (85/588)n² − o(n²) (Yuster, 2019), where ν(n) is the minimum integral packing number over
+n-vertex tournaments. Schubr's unrefereed December 2026 preprint claims ν(n) ≥ cn² − o(n²) with c ≈ 0.1478. The exact integral conjecture, ν(T) ≥ ⌈n(n−3)/6⌉ (Open Problem Garden;
 Yuster 2004), is not settled here.
 
 ## 1. Definitions and statement
@@ -148,7 +149,7 @@ from the image of a compact box. The rounding is formalised too: the induction i
 - The integral conjecture ν(T) ≥ ⌈n(n−3)/6⌉ remains open; the weighted triangle-removal argument does not by
   itself give an integral packing.
 - Earlier asymptotic lower bounds ν(n) ≥ c n² − o(n²) that we found: c = 41/300 (Kabiya–Yuster 2008); c = 85/588,
-  from Yuster's vector clique decompositions (2019); and an unrefereed
+  from Yuster's vector clique decompositions (2019). An unrefereed
   preprint claims c ≈ 0.1478 by flag algebras (Schubr, 2026). Yuster (2019, Table 1) gives the
   fractional values for n = 10, …, 14; we found no earlier proof of the formula for every n, but novelty is not
   established: literature searches are not a guarantee, and this note makes no claim of priority.

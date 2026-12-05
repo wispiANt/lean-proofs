@@ -76,9 +76,8 @@ sources:
     location: "Proceedings of SODA 2019"
     relationship: background
     note: >-
-      Gives the earlier asymptotic lower bound nu_3(n) >= (85/588) n^2 - o(n^2) and fractional
-      values for n <= 14
-      (Table 1).
+      Gives the earlier asymptotic lower bound nu_3(n) >= (85/588) n^2 - o(n^2) and reports
+      fractional packing computations for n = 10, ..., 14 (Table 1).
     author_endorsement: not-contacted
   - title: "Packing transitive triples in tournaments: a flag-algebra lower bound"
     authors:
@@ -140,7 +139,8 @@ review:
     - "AI reviewer (informal proof)"
     - "AI reviewer (statement audit)"
   notes: >-
-    Statement audited against Section 2.4 of Kabiya-Yuster by an AI agent. The informal
+    An AI agent audited the Lean statement. Kabiya-Yuster, Section 2.4 supplies the matching
+    upper bound, not the formalized lower bound. The informal
     proof was reviewed by a separate AI agent. No human mathematical review.
 
 alignment:
@@ -149,7 +149,7 @@ alignment:
     - source: "Original proof (informal-proof.md, Theorem in Section 1): lower bound for the fractional packing number"
       lean: "FracTT3.fractional_tt3_packing"
       module: "Challenge"
-      status: "partial"
+      status: "complete"
       note: >-
         Proves nu_3*(T) >= ceil(n(n-3)/6) for every tournament T. The matching upper bound is
         the construction of Kabiya-Yuster, Section 2.4 (not formalized); together they give
