@@ -17,6 +17,9 @@ Source SHA-256: 3f7ad72f07e3031f924b53b45888f7e063fe2d64ade12c1ff5b5a6ec67c0ec31
 
 namespace Tuza32
 
+-- Only one certificate reduction at a time in this Lean process.
+set_option Elab.async false
+
 /-- Unpack a master entry on `n` points. -/
 def unpackM (n x : Nat) : Triangle × Nat := ((x / (n * n) % n, x / n % n, x % n), x / (n * n * n))
 
@@ -1662,13 +1665,49 @@ def m23p11 : List Nat := [
 def master23 : List (Triangle × Nat) :=
   (m23p00 ++ m23p01 ++ m23p02 ++ m23p03 ++ m23p04 ++ m23p05 ++ m23p06 ++ m23p07 ++ m23p08 ++ m23p09 ++ m23p10 ++ m23p11).map (unpackM 138)
 
-set_option maxRecDepth 200000 in
-set_option maxHeartbeats 0 in
-theorem master23_checked : checkG 6 23 0 (master23.map Prod.fst) = true := by decide +kernel
+-- Each opaque row or class lemma below certifies one iteration of the original checker.
+private abbrev masterRow (t : Nat) (md : List (Triangle × Nat)) (i : Nat) : Bool :=
+  checkRowsG 6 t 0 (16*i) (16*(i+1)) (md.map Prod.fst)
 
-set_option maxRecDepth 200000 in
-set_option maxHeartbeats 0 in
-theorem master23_classes : parCheck (6 * 23 + 0) 7 master23 = true := by decide +kernel
+private abbrev masterClass (n : Nat) (md : List (Triangle × Nat)) (i : Nat) : Bool :=
+  ((md.filter fun q => q.2 == i).flatMap fun q => vertsOf q.1).isPerm (List.range n)
+
+section
+
+set_option maxRecDepth 200000
+set_option maxHeartbeats 0
+
+private theorem master23_row0 : masterRow 23 master23 0 = true := by decide +kernel
+private theorem master23_row1 : masterRow 23 master23 1 = true := by decide +kernel
+private theorem master23_row2 : masterRow 23 master23 2 = true := by decide +kernel
+private theorem master23_row3 : masterRow 23 master23 3 = true := by decide +kernel
+private theorem master23_row4 : masterRow 23 master23 4 = true := by decide +kernel
+private theorem master23_row5 : masterRow 23 master23 5 = true := by decide +kernel
+private theorem master23_row6 : masterRow 23 master23 6 = true := by decide +kernel
+private theorem master23_row7 : masterRow 23 master23 7 = true := by decide +kernel
+private theorem master23_row8 : masterRow 23 master23 8 = true := by decide +kernel
+
+theorem master23_checked : checkG 6 23 0 (master23.map Prod.fst) = true := by
+  change [0, 1, 2, 3, 4, 5, 6, 7, 8].all (masterRow 23 master23) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true_iff]
+  exact ⟨master23_row0, master23_row1, master23_row2, master23_row3, master23_row4, master23_row5,
+    master23_row6, master23_row7, master23_row8⟩
+
+private theorem master23_class0 : masterClass 138 master23 0 = true := by decide +kernel
+private theorem master23_class1 : masterClass 138 master23 1 = true := by decide +kernel
+private theorem master23_class2 : masterClass 138 master23 2 = true := by decide +kernel
+private theorem master23_class3 : masterClass 138 master23 3 = true := by decide +kernel
+private theorem master23_class4 : masterClass 138 master23 4 = true := by decide +kernel
+private theorem master23_class5 : masterClass 138 master23 5 = true := by decide +kernel
+private theorem master23_class6 : masterClass 138 master23 6 = true := by decide +kernel
+
+theorem master23_classes : parCheck (6 * 23 + 0) 7 master23 = true := by
+  change [0, 1, 2, 3, 4, 5, 6].all (masterClass 138 master23) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true_iff]
+  exact ⟨master23_class0, master23_class1, master23_class2, master23_class3, master23_class4,
+    master23_class5, master23_class6⟩
+
+end
 
 /-- `12^23 h^1` for every even `h ≤ 28`, by Lemma R on `M_23`. -/
 theorem hasGDD12_master23 (h : Nat) (hh : Even h) (hle : h ≤ 28) : Designs.HasGDD12 23 h :=
@@ -2040,13 +2079,43 @@ def m24p12 : List Nat := [
 def master24 : List (Triangle × Nat) :=
   (m24p00 ++ m24p01 ++ m24p02 ++ m24p03 ++ m24p04 ++ m24p05 ++ m24p06 ++ m24p07 ++ m24p08 ++ m24p09 ++ m24p10 ++ m24p11 ++ m24p12).map (unpackM 144)
 
-set_option maxRecDepth 200000 in
-set_option maxHeartbeats 0 in
-theorem master24_checked : checkG 6 24 0 (master24.map Prod.fst) = true := by decide +kernel
+section
 
-set_option maxRecDepth 200000 in
-set_option maxHeartbeats 0 in
-theorem master24_classes : parCheck (6 * 24 + 0) 7 master24 = true := by decide +kernel
+set_option maxRecDepth 200000
+set_option maxHeartbeats 0
+
+private theorem master24_row0 : masterRow 24 master24 0 = true := by decide +kernel
+private theorem master24_row1 : masterRow 24 master24 1 = true := by decide +kernel
+private theorem master24_row2 : masterRow 24 master24 2 = true := by decide +kernel
+private theorem master24_row3 : masterRow 24 master24 3 = true := by decide +kernel
+private theorem master24_row4 : masterRow 24 master24 4 = true := by decide +kernel
+private theorem master24_row5 : masterRow 24 master24 5 = true := by decide +kernel
+private theorem master24_row6 : masterRow 24 master24 6 = true := by decide +kernel
+private theorem master24_row7 : masterRow 24 master24 7 = true := by decide +kernel
+private theorem master24_row8 : masterRow 24 master24 8 = true := by decide +kernel
+private theorem master24_row9 : masterRow 24 master24 9 = true := by decide +kernel
+
+theorem master24_checked : checkG 6 24 0 (master24.map Prod.fst) = true := by
+  change [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].all (masterRow 24 master24) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true_iff]
+  exact ⟨master24_row0, master24_row1, master24_row2, master24_row3, master24_row4, master24_row5,
+    master24_row6, master24_row7, master24_row8, master24_row9⟩
+
+private theorem master24_class0 : masterClass 144 master24 0 = true := by decide +kernel
+private theorem master24_class1 : masterClass 144 master24 1 = true := by decide +kernel
+private theorem master24_class2 : masterClass 144 master24 2 = true := by decide +kernel
+private theorem master24_class3 : masterClass 144 master24 3 = true := by decide +kernel
+private theorem master24_class4 : masterClass 144 master24 4 = true := by decide +kernel
+private theorem master24_class5 : masterClass 144 master24 5 = true := by decide +kernel
+private theorem master24_class6 : masterClass 144 master24 6 = true := by decide +kernel
+
+theorem master24_classes : parCheck (6 * 24 + 0) 7 master24 = true := by
+  change [0, 1, 2, 3, 4, 5, 6].all (masterClass 144 master24) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true_iff]
+  exact ⟨master24_class0, master24_class1, master24_class2, master24_class3, master24_class4,
+    master24_class5, master24_class6⟩
+
+end
 
 /-- `12^24 h^1` for every even `h ≤ 28`, by Lemma R on `M_24`. -/
 theorem hasGDD12_master24 (h : Nat) (hh : Even h) (hle : h ≤ 28) : Designs.HasGDD12 24 h :=

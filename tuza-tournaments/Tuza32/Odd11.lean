@@ -12,7 +12,7 @@ from `n = 59`.
 
 `n = 12t + 23 = 2μ + 1`, `μ = 6t + 11`, `t ≥ 3`. Let `x` be a regular vertex (score `μ`). For a vertex `z ≠ x`
 (reverse `T` so that `z → x`), `T - z` has order `12t + 22 ≡ 10 (mod 12)` and `x` has score `μ` there: `x` is a most
-balanced vertex of `T - z` with `a = μ` odd, `κ = 2`. Run lean20's Lemma D (class 10, `κ = 2` states, certificate
+balanced vertex of `T - z` with `a = μ` odd, `κ = 2`. Run Lemma D (class 10, `κ = 2` states, certificate
 `cert_pos_e1_k2`) on `T - z`, and add the triangles `{z, r, r'}` for the `2d = 6t + 6` dipole leave edges `{r, r'}`.
 Their edges are used nowhere else. With `Z = ∅` every dipole leave edge has one label on each side, so each such
 block is a uniform triple `{z, o, i}` (`o ∈ O`, `i ∈ I \ {z}`), transitive with probability `1 - c_z/(μ(μ-1))`,
@@ -544,11 +544,11 @@ theorem zfrac_bound {adj : Fin (12 * t + 22 + 1) → Fin (12 * t + 22 + 1) → P
     mul_le_mul_of_nonneg_left hczq (by positivity)
   nlinarith
 
-/-! ## 5. Lemma D on `T - z` at `κ = 2` (lean20 `core10`, the LP step) -/
+/-! ## 5. Lemma D on `T - z` at `κ = 2` (`core10`, the LP step) -/
 
 set_option maxHeartbeats 1000000 in
-/-- For an anchor of score `6t + 11` in a tournament on `12t + 22` vertices, the `κ = 2` weights of
-lean20 give `g(n-1) - 1 < m + ∑ W_i f_i`. -/
+/-- For an anchor of score `6t + 11` in a tournament on `12t + 22` vertices, the `κ = 2` weights
+give `g(n-1) - 1 < m + ∑ W_i f_i`. -/
 theorem lp11 {adj : Fin (12 * t + 22) → Fin (12 * t + 22) → Prop} (hT : IsTournament adj)
     (x : Fin (12 * t + 22)) (hdeg : outdeg adj x = 6 * t + 11) :
     gg (t : ℚ) - 1 < mm (t : ℚ) + ∑ i ∈ range 4, Wk2 (t : ℚ) i * ff adj x i := by
@@ -686,7 +686,7 @@ theorem lp11 {adj : Fin (12 * t + 22) → Fin (12 * t + 22) → Prop} (hT : IsTo
 
 /-! ## 6. One deleted vertex `z → x` -/
 
-/-- The `κ = 2` star states of lean20 (`a` odd). -/
+/-- The `κ = 2` star states (`a` odd). -/
 def S4 : Finset (Finset ℕ) := {{0, 1}, {0, 2}, {1, 3}, {2, 3}}
 
 lemma gN_odd11 (t : ℕ) : gN (12 * t + 22 + 1) = 18 * t ^ 2 + 66 * t + 61 := by

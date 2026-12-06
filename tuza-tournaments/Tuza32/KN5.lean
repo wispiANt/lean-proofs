@@ -10,7 +10,7 @@ public import Tuza32.Masters
 Paper: the GDD route (H) ("five factors of
 `K_6` fill each 6-group against the same five hole points"). `N = 6u + 5`:
 * a 3-GDD `6^u` on the first `6u` points (`hasGDD6_sched`, every `u ≥ 3`: Lemma W2 with `h = 0`
-  for `u ≡ 3 (mod 6)`, the 15 lean7 masters as `6^t` GDDs (`checkG 6 t 0`), and the hole trick
+  for `u ≡ 3 (mod 6)`, the 15 masters (Masters.lean) as `6^t` GDDs (`checkG 6 t 0`), and the hole trick
   on 6-groups with the same `(u, r)` choices as the 12-group schedule);
 * each 6-group together with the 5 last points filled by `K_11 − K_5` (one 1-factor of `K_6`
   joined to each hole point; data, `checkG 1 6 5`).
@@ -26,7 +26,7 @@ set_option linter.unusedSectionVars false
 
 /-! ## Canonical `6^t s^1` designs -/
 
-/-- Group of `x` in a `6^t s^1` design on `Fin (6t+s)`: `min t (x / 6)` (lean3 `groupG 6 t`). -/
+/-- Group of `x` in a `6^t s^1` design on `Fin (6t+s)`: `min t (x / 6)` (`groupG 6 t`). -/
 def grp6 (t : ℕ) {n : ℕ} (x : Fin n) : ℕ := min t (x.val / 6)
 
 def HasGDD6 (t s : ℕ) : Prop :=
@@ -37,7 +37,7 @@ theorem hasGDD6_of {t s n : ℕ} (hn : n = 6 * t + s)
     HasGDD6 t s := by
   subst hn; exact h
 
-/-- Hole trick on 6-groups (lean7 `holeTrick` with 12 replaced by 6). -/
+/-- Hole trick on 6-groups (`holeTrick` with 12 replaced by 6). -/
 theorem holeTrick6 {u r s : ℕ} (hout : HasGDD6 u (6 * r + s)) (hin : HasGDD6 r s) :
     HasGDD6 (u + r) s := by
   obtain ⟨B1, h1⟩ := hout
@@ -183,7 +183,7 @@ def k5c (N : ℕ) : SimpleGraph (Fin N) where
 theorem k5c_adj {N : ℕ} {x y : Fin N} :
     (k5c N).Adj x y ↔ x ≠ y ∧ ¬ (N - 5 ≤ x.val ∧ N - 5 ≤ y.val) := Iff.rfl
 
-/-- `K_{m+5} − K_5` is the `1^m 5^1` GDD of lean3's checker. -/
+/-- `K_{m+5} − K_5` is the `1^m 5^1` GDD of the checker. -/
 theorem k5c_eq_gdd (m : ℕ) :
     k5c (1 * m + 5) = gdd (fun x : Fin (1 * m + 5) => groupG 1 m x.val) := by
   ext x y

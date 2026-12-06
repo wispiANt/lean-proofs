@@ -9,7 +9,7 @@ public import Tuza32.C4Base
 
 * `sum_tri`: for a triangle `b` of the design, the sum over the dipole states of `φ (#vertices of b on O)`
   is `|St| · HK … (ttype n b)`: it depends only on the type key of `b`.
-* `sum_types`: a sum over the design of a function of the type key is the sum over lean11's type table
+* `sum_types`: a sum over the design of a function of the type key is the sum over the type table
   `table 4` weighted by the counts `a + b t + c t²` (from `FSpec.counts`).
 * `exists_state`: some dipole state does at least as well as the table average.
 -/

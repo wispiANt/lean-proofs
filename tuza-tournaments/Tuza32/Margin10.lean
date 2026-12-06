@@ -12,7 +12,7 @@ Paper: Lemma D, the family `F(n)`
 and the weak-duality certificate,
 Lemma B and the type-count argument.
 
-The design hypothesis is lean11's `FSpec n B` (DesignSpec.lean) as it stands; `Fill.fdesign` supplies it for
+The design hypothesis is `FSpec n B` (DesignSpec.lean) as it stands; `Fill.fdesign` supplies it for
 every `n ≡ 10 (mod 12)` with `n ≥ 58`, and `fdesign_small` for `n = 22`.
 
 `P_class10`: every tournament on `n ≡ 10 (mod 12)`, `n ≥ 22` vertices has an arc-disjoint packing of at

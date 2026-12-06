@@ -8,7 +8,7 @@ public import Tuza32.DesignSpec
 /-!
 # Tuza 32, Lemma D for `n ≡ 8 (mod 12)`: tripole states, sides and the per-triangle state sum
 
-Labels are lean11's layout (DesignSpec.lean) on `Fin n`, `n = 4d + 8`: `0` the anchor `x`, `1` the
+Labels follow the layout of DesignSpec.lean on `Fin n`, `n = 4d + 8`: `0` the anchor `x`, `1` the
 label `u`, `2..7` the tripole (pair `p = (v-2)/2`), and `8 + 4j + 2r + e` element `e` of pair `r` of
 dipole `j < d`. A state is a tripole state `st` (which tripole pairs go to the out-side `O`), a set `Z`
 of dipoles sent wholly to `O`, and for every other dipole the pair `o j` sent to `O`
@@ -16,8 +16,8 @@ of dipoles sent wholly to `O`, and for every other dipole the pair `o j` sent to
 all three tripole pairs on `O`, or exactly two).
 
 `sum_tri`: for one design triangle `b`, the sum over `(Z, o)` (with `|Z| = K`) of `φ(#labels of b on O)`
-is `C(d,K) 2^d ∑ᵢ wB (ttype n b) … i φ i`, a function of lean11's triangle type only. The dipole part
-reuses lean10's `sumGen`, `sumDiag`, `sumU` through the encoding `enc` into lean10's labels.
+is `C(d,K) 2^d ∑ᵢ wB (ttype n b) … i φ i`, a function of the triangle type only. The dipole part
+reuses `sumGen`, `sumDiag`, `sumU` through the encoding `enc` into its labels.
 -/
 
 open Finset
@@ -54,7 +54,7 @@ def lab {n d : ℕ} (uO : Bool) (st : TSt) (Z : Finset (Fin d)) (o : Fin d → B
 def Ocnt {n d : ℕ} (uO : Bool) (st : TSt) (Z : Finset (Fin d)) (o : Fin d → Bool) (b : Finset (Fin n)) :
     ℕ := (b.filter fun v => lab uO st Z o v = 1).card
 
-/-- A dipole label as a lean10 label. -/
+/-- A dipole label as a label of States10.lean. -/
 def enc (d v : ℕ) : Lbl d :=
   if h : (v - 8) / 4 < d then Margin.lp ⟨(v - 8) / 4, h⟩ (decide ((v - 8) / 2 % 2 = 1)) (decide (v % 2 = 1))
   else none
@@ -63,7 +63,7 @@ def enc (d v : ℕ) : Lbl d :=
 def Dip {n : ℕ} (d : ℕ) (Z : Finset (Fin d)) (o : Fin d → Bool) (Db : Finset (Fin n)) : ℕ :=
   ((Db.image fun v => enc d v.val).filter fun L => labC false Z o L = 1).card
 
-/-- The dipole multiplicities of `Db`, as in lean11's `tkey`. -/
+/-- The dipole multiplicities of `Db`, as in `tkey`. -/
 def ddOf {n : ℕ} (Db : Finset (Fin n)) : Multiset ℕ :=
   (Db.val.map fun v => 2 + (v.val - 8) / 4).dedup.map
     fun j => (Db.val.map fun v => 2 + (v.val - 8) / 4).count j

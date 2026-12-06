@@ -6,9 +6,9 @@ public import Tuza32.DesignSpec
 @[expose] public section
 
 /-!
-# Tuza 32, `n ≡ 6 (mod 12)`: from lean11's `FSpec n B` to `Design6`
+# Tuza 32, `n ≡ 6 (mod 12)`: from `FSpec n B` to `Design6`
 
-lean11 (`DesignSpec.lean`) lays out `F(n)` on `Fin n`: `0` is `x`, `1` is `u`, and for `n ≡ 6 (mod 12)`
+`DesignSpec.lean` lays out `F(n)` on `Fin n`: `0` is `x`, `1` is `u`, and for `n ≡ 6 (mod 12)`
 there is no star and no tripole (`nSpec n = 0`), so dipole `j` is the labels `2 + 4j, …, 5 + 4j` with
 pairs `{2+4j, 3+4j}`, `{4+4j, 5+4j}`. `enc` sends the label `lp j r e` of `Lbl d` to `2 + 4j + 2r + e`.
 
@@ -110,7 +110,7 @@ theorem kind_of_props (B : Finset (Lbl d)) (h3 : B.card = 3) (hx : (none : Lbl d
     · right; right
       exact ⟨j₁, j₂, j₃, r₁, e₁, r₂, e₂, r₃, e₃, h12, h13, h23, rfl⟩
 
-/-! ## The encoding of labels into lean11's layout -/
+/-! ## The encoding of labels into the `FSpec` layout -/
 
 /-- `x ↦ 0`, `u ↦ 1`, `lp j r e ↦ 2 + 4j + 2r + e`. -/
 def enc : Lbl d → ℕ
@@ -403,7 +403,7 @@ lemma pull_injective : Function.Injective (pull t) := by
   rw [← push_pull t b, ← push_pull t b', e]
 
 open scoped Classical in
-/-- **The adapter.** lean11's `FSpec (12t + 18) B` gives the design hypothesis `Design6 t`. -/
+/-- **The adapter.** `FSpec (12t + 18) B` gives the design hypothesis `Design6 t`. -/
 theorem design6_of_fspec {B : Finset (Finset (Fin (12 * t + 18)))} (h : FSpec (12 * t + 18) B) :
     Nonempty (Design6 t) := by
   have hcnt := h.counts
@@ -459,7 +459,7 @@ theorem design6_of_fspec {B : Finset (Finset (Fin (12 * t + 18)))} (h : FSpec (1
 
 end Adapter
 
-/-- **`P(n)` for `n ≡ 6 (mod 12)`, `n ≥ 18`, given lean11's design `FSpec n B`.** -/
+/-- **`P(n)` for `n ≡ 6 (mod 12)`, `n ≥ 18`, given the design `FSpec n B`.** -/
 theorem P_class6_fspec (n : ℕ) (hn : n % 12 = 6) (h18 : 18 ≤ n) {B : Finset (Finset (Fin n))}
     (h : FSpec n B) : NuLB n (gN n) := by
   obtain ⟨t, rfl⟩ : ∃ t, n = 12 * t + 18 := ⟨(n - 18) / 12, by omega⟩

@@ -7,7 +7,7 @@ public import Tuza32.C0Weights
 /-!
 # Tuza 32, `n ≡ 0 (mod 12)`: label sides and the averaged state sums
 
-Labels are those of lean11's `FSpec` (DesignSpec.lean) for `n = 12t + 24`: `0` is the anchor `x`,
+Labels are those of `FSpec` (DesignSpec.lean) for `n = 12t + 24`: `0` is the anchor `x`,
 `1` is `u`, `2..7` the tripole (pairs `0, 1, 2`), and `8 + 4j .. 11 + 4j` dipole `j < d = 3t + 4`
 with pairs `{8+4j, 9+4j}` (`dr = false`) and `{10+4j, 11+4j}` (`dr = true`).
 

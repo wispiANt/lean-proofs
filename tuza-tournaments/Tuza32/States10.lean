@@ -12,7 +12,7 @@ Paper: Lemma D, the family `F(n)`
 and its weights, the type
 counts.
 
-The design is lean11's `FSpec n B` with `n = 12t + 22`: label `0` is the anchor `x`, label `1` is `u`, the
+The design is `FSpec n B` with `n = 12t + 22`: label `0` is the anchor `x`, label `1` is `u`, the
 labels `2..9` are the four pairs of the star (pair `i` is `{2+2i, 3+2i}`), and the labels `10..n-1` are the
 `d = 3t + 3` dipoles: dipole `j` has the pairs `{10+4j, 11+4j}` and `{12+4j, 13+4j}`.
 
@@ -23,7 +23,7 @@ of `symb.py` for residue 10):
 * `κ = 2` (and `a` odd): `SO ∈ {{0,1},{0,2},{1,3},{2,3}}` and `Z = ∅`.
 
 `tri_sum`: the state sum of `ψ(#labels of a design triangle on O)` depends only on the triangle's type
-(lean11's `ttype`); `total_sum` regroups the design by its type counts (`FSpec.counts`).
+(`ttype`); `total_sum` regroups the design by its type counts (`FSpec.counts`).
 -/
 
 open Finset

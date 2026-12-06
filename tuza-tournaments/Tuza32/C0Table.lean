@@ -8,7 +8,7 @@ public import Tuza32.C0WW
 /-!
 # Tuza 32, `n ≡ 0 (mod 12)`: the type table evaluates to the compact weights
 
-`table0_eval`: summing the tripole mixture `Gk` over lean11's type table for class `0`
+`table0_eval`: summing the tripole mixture `Gk` over the type table for class `0`
 (DesignSpec.lean `table 0`, the w11 type counts) gives `Qd · ∑ᵢ WWc i φ(i)`, with the compact
 weights `WWc` of C0WW.lean (generated from symb.py, residue 0).
 -/

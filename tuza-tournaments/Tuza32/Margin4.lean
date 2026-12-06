@@ -10,7 +10,7 @@ public import Tuza32.C4CertE1
 /-!
 # Tuza 32: `P(n)` for `n ≡ 4 (mod 12)`, `n ≥ 64`, given the design
 
-`n = 12t + 28`, `t ≥ 3`. The design is lean11's `Spec.FSpec n B` (the design triangles `B` of the
+`n = 12t + 28`, `t ≥ 3`. The design is `Spec.FSpec n B` (the design triangles `B` of the
 star/tripole layout). Anchor `x` with `a = outdeg x ≥ n/2` (else reverse), `a = 2d + 2κ + e`,
 `d = 3t + 3`; Lemma B gives `2κ + e ≤ 3t + 14`, and `2a ≥ n` gives `κ ≥ 4`.
 
@@ -19,8 +19,8 @@ star/tripole layout). Anchor `x` with `a = outdeg x ≥ n/2` (else reverse), `a 
 * `κ ≥ 6`: those 3 with `κ - 5` dipoles on `O`, and `cA3` (6 pairs) with `κ - 6`; weights `WWs t κ`.
 
 Each regime: the weights are a convex combination of the per-state table averages (`mix*`), so one state
-reaches them; that state gives a packing (`pack_state`); lean10's LP bound and lean8's CertR04 certificate
-(`cert_pos_*`) finish exactly as in lean10's `core2`.
+reaches them; that state gives a packing (`pack_state`); the LP bound and the CertR04 certificate
+(`cert_pos_*`) finish exactly as in `core2`.
 -/
 
 open Finset
@@ -373,7 +373,7 @@ theorem core4 (t : ℕ) (ht : 3 ≤ t) {B : Finset (Finset (Fin (12 * t + 28)))}
 
 /-- **`P(n)` for `n ≡ 4 (mod 12)`, `n ≥ 64`, given the design.** Every tournament on `12t + 28`
 vertices (`t ≥ 3`) has at least `g(12t + 28)` arc-disjoint transitive triangles, for any design `B`
-in lean11's `FSpec` shape. -/
+in the `FSpec` shape. -/
 theorem P_class4 (t : ℕ) (ht : 3 ≤ t) (B : Finset (Finset (Fin (12 * t + 28))))
     (hB : Spec.FSpec (12 * t + 28) B) : NuLB (12 * t + 28) (gN (12 * t + 28)) := by
   rw [gN_class4]

@@ -13,7 +13,7 @@ tripole `011`, `101`, `110` (5 pairs on `O`) and `111` (6 pairs)); `cB0 … cB14
 (4 pairs on `O`). A state is the set of special pair indices sent to `O`.
 
 `W_<c>_<uO> T dQ k i`: the table-4 average weight of `i` labels on `O` for special state `c`, `u` on `O`
-iff `uO`, `k` dipoles wholly on `O`; `E_<c>_<uO>` proves it from lean11's type table.
+iff `uO`, `k` dipoles wholly on `O`; `E_<c>_<uO>` proves it from the type table.
 `mix*`: the mixtures of the states (weights as in symb.weights) equal the closed forms `WWs`, `WW4`.
 -/
 

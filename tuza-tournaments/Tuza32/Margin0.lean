@@ -11,9 +11,9 @@ public import Tuza32.MarginCert0E1
 # Tuza 32: `P(n)` for every `n ≡ 0 (mod 12)`, `n ≥ 24`, given an `FSpec` design (Lemma D end to end)
 
 Paper: Lemma D, the family
-`F(n)` and the weak-duality certificate, Lemma B and the type-count argument. Model: lean10's Margin2.lean (`n ≡ 2 (mod 12)`).
+`F(n)` and the weak-duality certificate, Lemma B and the type-count argument. Model: Margin2.lean (`n ≡ 2 (mod 12)`).
 
-The design hypothesis is lean11's `FSpec n B` (DesignSpec.lean) itself: a triangle decomposition of
+The design hypothesis is `FSpec n B` (DesignSpec.lean) itself: a triangle decomposition of
 `K_n` minus the x-edges, the pairs and the cluster leave, with the u-condition and the class-`0` type
 counts. `Fill.fdesign` supplies it for every `n ≡ 0 (mod 12)`, `n ≥ 60`; `fdesign_small` for `n = 24`.
 
@@ -39,7 +39,7 @@ lemma gN_class0 (t : ℕ) : ((12 * t + 24 - 1) ^ 2 / 4 + 1) / 2 = (6 * t + 11) *
   generalize t ^ 2 = T
   omega
 
-/-! ## Copied from lean10 Margin2.lean (block type fractions) -/
+/-! ## Copied from Margin2.lean (block type fractions) -/
 
 variable {n : ℕ} {adj : Fin n → Fin n → Prop}
 
@@ -738,7 +738,7 @@ theorem core0 (t : ℕ) (B : Finset (Finset (Fin (12 * t + 24)))) (hB : FSpec (1
   have hfinal : (((6 * t + 11) * (6 * t + 12) / 2 : ℕ) : ℤ) ≤ (P.card : ℤ) := by linarith
   exact_mod_cast hfinal
 
-/-- **`P(n)` for `n ≡ 0 (mod 12)`, `n ≥ 24`, given lean11's design `FSpec n B`.** Every tournament on
+/-- **`P(n)` for `n ≡ 0 (mod 12)`, `n ≥ 24`, given the design `FSpec n B`.** Every tournament on
 `12t + 24` vertices has at least `g(12t + 24) = ((n-1)²/4 + 1)/2` arc-disjoint transitive triangles. -/
 theorem P_class0 (t : ℕ) (B : Finset (Finset (Fin (12 * t + 24)))) (hB : FSpec (12 * t + 24) B) :
     NuLB (12 * t + 24) (((12 * t + 24 - 1) ^ 2 / 4 + 1) / 2) := by

@@ -7,7 +7,7 @@ public import Tuza32.C4Sum
 /-!
 # Tuza 32, `n ≡ 4 (mod 12)`: one state gives a packing (anchored Theorem A)
 
-For a state `(uO, c, s)` whose out-side has exactly `outdeg x` labels, lean6's `theoremP` with the design
+For a state `(uO, c, s)` whose out-side has exactly `outdeg x` labels, `theoremP` with the design
 triangles of `FSpec (12t+28) B` and the `6t+13` triangles `{x, 2+2i, 3+2i}` (always transitive: both
 labels of a pair lie on one side) gives a packing of at least `⌈6t+13 + ∑_b ff (#b on O)⌉` triangles.
 -/

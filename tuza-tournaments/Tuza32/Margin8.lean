@@ -6,13 +6,13 @@ public import Tuza32.Margin2
 @[expose] public section
 
 /-!
-# Tuza 32: `P(n)` for every `n ≡ 8 (mod 12)`, `n ≥ 56`, given lean11's design `FSpec n B`
+# Tuza 32: `P(n)` for every `n ≡ 8 (mod 12)`, `n ≥ 56`, given the design `FSpec n B`
 
 Paper: Lemma D with a tripole,
 the family `F(n)` and the weak-duality certificate, Lemma B and the type-count argument.
 
 `P_class8 t (3 ≤ t) B (FSpec (12t+20) B)`: every tournament on `n = 12t + 20` vertices has at least
-`g(n) = ⌈⌊(n-1)²/4⌋/2⌉` arc-disjoint transitive triangles. The design hypothesis is exactly lean11's
+`g(n) = ⌈⌊(n-1)²/4⌋/2⌉` arc-disjoint transitive triangles. The design hypothesis is exactly
 `Spec.FSpec n B` (DesignSpec.lean), which `Fill.fdesign` supplies for every even `n ≥ classStart`.
 -/
 
@@ -651,7 +651,7 @@ theorem core8 (t : ℕ) (ht : 3 ≤ t) {B : Finset (Finset (Fin (12 * t + 20)))}
   have hfinal : ((18 * t ^ 2 + 57 * t + 45 : ℕ) : ℤ) ≤ (P.card : ℤ) := by linarith
   exact_mod_cast hfinal
 
-/-- **`P(n)` for `n ≡ 8 (mod 12)`, `n ≥ 56`, given lean11's design `FSpec n B`.** Every tournament on
+/-- **`P(n)` for `n ≡ 8 (mod 12)`, `n ≥ 56`, given the design `FSpec n B`.** Every tournament on
 `12t + 20` vertices has at least `g(12t + 20)` arc-disjoint transitive triangles. -/
 theorem P_class8 (t : ℕ) (ht : 3 ≤ t) (B : Finset (Finset (Fin (12 * t + 20))))
     (hB : FSpec (12 * t + 20) B) : NuLB (12 * t + 20) (gN (12 * t + 20)) := by

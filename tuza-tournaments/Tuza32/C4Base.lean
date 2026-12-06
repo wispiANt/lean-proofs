@@ -11,13 +11,13 @@ public import Tuza32.DesignSpec
 Paper: Lemma D with special groups,
 the type counts of `F(n)`.
 
-Layout of lean11's `FSpec (12t+28) B` (DesignSpec.lean): vertex `0` is the anchor `x`, vertex `1` is `u`,
+Layout of `FSpec (12t+28) B` (DesignSpec.lean): vertex `0` is the anchor `x`, vertex `1` is `u`,
 the pairs `{2+2i, 3+2i}` with `i < 4` form the star and `4 ≤ i < 7` the tripole (the specials), and
 the vertices `v ≥ 16` form `d = 3t+3` dipoles: `v` lies in dipole `(v-16)/4`, in pair `((v-16)/2) % 2`
 of that dipole.
 
 A **state** is a special state `c : ℕ → Bool` (pair `i < 7` sent to the out-side `O` iff `c i`), the side
-`uO` of `u`, and lean10's dipole state `(Z, o) ∈ St d κ'` (dipoles in `Z` wholly on `O`, otherwise pair
+`uO` of `u`, and the dipole state `(Z, o) ∈ St d κ'` (dipoles in `Z` wholly on `O`, otherwise pair
 `o j` of dipole `j` on `O`). `labN` is the induced class labelling of `Fin (12t+28)`.
 
 For a design triangle, the number of its vertices on `O` is a base part read off its type key

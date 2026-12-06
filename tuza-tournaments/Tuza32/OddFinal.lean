@@ -11,8 +11,8 @@ public import Tuza32.Fill
 
 * `n ≡ 11 (mod 12)`, `n ≥ 59` (`P11`): Lemma Z. If some vertex has score `(n-1)/2`, the balanced branch
   `Odd11.bal11` with the class-10 design `Fill.fdesign (n-1)` (`n - 1 ≡ 10 (mod 12)`, `n - 1 ≥ 58`).
-  Otherwise no vertex is regular (`r = 0`) and lean21's off-balance branch `k5_branch_11` applies.
-* every other odd `n ≥ 5`: lean21's `P_odd`.
+  Otherwise no vertex is regular (`r = 0`) and the off-balance branch `k5_branch_11` applies.
+* every other odd `n ≥ 5`: `P_odd`.
 -/
 
 open Finset

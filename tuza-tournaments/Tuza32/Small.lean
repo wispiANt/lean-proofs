@@ -8,8 +8,8 @@ open Finset
 
 namespace Tuza32
 
-/-! The packing bounds use one Boolean per unordered pair. The checks only search
-ordered triples and pairs of triples, not all subsets of triples. -/
+/-! The four-vertex bound checks the six pair orientations. The five-vertex bound
+pairs the neighbors of a vertex of even out-degree. -/
 
 private abbrev Upper (n : ℕ) := {p : Fin n × Fin n // p.1 < p.2}
 
@@ -53,34 +53,6 @@ private theorem tt_of_mem {n : ℕ} {bits : Upper n → Bool} {t : Triple n}
 private theorem four_check (bits : Upper 4 → Bool) : transitiveList bits ≠ [] := by
   revert bits
   decide
-
-set_option maxRecDepth 4096 in
-set_option maxHeartbeats 0 in
-private theorem five_check (bits : Upper 5 → Bool) :
-    ((transitiveList bits).any fun t => (transitiveList bits).any fun u =>
-      decide (t ≠ u ∧ Disjoint (arcs t) (arcs u))) = true := by
-  revert bits
-  decide +kernel
-
-/-- Every tournament on five vertices has two arc-disjoint transitive triples. -/
-theorem nuLB_five : NuLB 5 2 := by
-  intro adj hT
-  obtain ⟨bits, rfl⟩ := orient_rep adj hT
-  obtain ⟨t, ht, hu⟩ := List.any_eq_true.mp (five_check bits)
-  obtain ⟨u, hu, hpair⟩ := List.any_eq_true.mp hu
-  obtain ⟨hne, hdisj⟩ := of_decide_eq_true hpair
-  refine ⟨{t, u}, ⟨?_, ?_⟩, by simp [hne]⟩
-  · intro x hx
-    rcases (show x = t ∨ x = u by simpa using hx) with rfl | rfl
-    · exact tt_of_mem ht
-    · exact tt_of_mem hu
-  · intro x hx y hy hxy
-    simp only [mem_coe, mem_insert, mem_singleton] at hx hy
-    rcases hx with rfl | rfl <;> rcases hy with rfl | rfl
-    · exact (hxy rfl).elim
-    · exact hdisj
-    · exact hdisj.symm
-    · exact (hxy rfl).elim
 
 /-- Every tournament on four vertices has a transitive triple. -/
 theorem nuLB_four : NuLB 4 1 := by
@@ -127,6 +99,93 @@ private theorem sum_outdeg (hT : IsTournament adj) :
     simp only [← sum_add_distrib, he, hrow, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
   simp only [hd, scoreMean]
   linarith
+
+-- The two vertices on the same side of v can be ordered by their mutual arc.
+private theorem centeredTriple {adj : Fin 5 → Fin 5 → Prop} (hT : IsTournament adj)
+    {v a b : Fin 5} (hva : v ≠ a) (hvb : v ≠ b) (hab : a ≠ b)
+    (same : adj v a ↔ adj v b) :
+    ∃ t, TT adj t ∧ arcs t = arcs (v, a, b) := by
+  have perm (x y z : Fin 5) :
+      arcs (x, z, y) = arcs (x, y, z) ∧ arcs (y, z, x) = arcs (x, y, z) := by
+    constructor <;> ext e <;>
+      simp only [arcs, mem_insert, mem_singleton, Sym2.eq_swap, or_comm, or_left_comm, or_assoc]
+  by_cases ha : adj v a
+  · have hb := same.mp ha
+    by_cases h : adj a b
+    · exact ⟨(v, a, b), ⟨ha, h, hb⟩, rfl⟩
+    · exact ⟨(v, b, a), ⟨hb, (hT.tour b a hab.symm).2 h, ha⟩, (perm v a b).1⟩
+  · have hav := (hT.tour a v hva.symm).2 ha
+    have hbv := (hT.tour b v hvb.symm).2 (fun hb => ha (same.mpr hb))
+    by_cases h : adj a b
+    · exact ⟨(a, b, v), ⟨h, hbv, hav⟩, (perm v a b).2⟩
+    · exact ⟨(b, a, v), ⟨(hT.tour b a hab.symm).2 h, hav, hbv⟩,
+        (perm v b a).2.trans (perm v a b).1⟩
+
+private theorem packAtCenter {adj : Fin 5 → Fin 5 → Prop} (hT : IsTournament adj)
+    {v a b c d : Fin 5} (hn : [v, a, b, c, d].Nodup)
+    (hab : adj v a ↔ adj v b) (hcd : adj v c ↔ adj v d) :
+    ∃ P, IsPacking adj P ∧ 2 ≤ P.card := by
+  simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or] at hn
+  obtain ⟨t, ht, hta⟩ := centeredTriple hT (by tauto) (by tauto) (by tauto) hab
+  obtain ⟨u, hu, hua⟩ := centeredTriple hT (by tauto) (by tauto) (by tauto) hcd
+  have hdisj : Disjoint (arcs t) (arcs u) := by
+    rw [hta, hua]
+    clear hta hua
+    obtain ⟨⟨hva, hvb, hvc, hvd⟩, ⟨hab', hac, had⟩, ⟨hbc, hbd⟩, hcd', -⟩ := hn
+    simp [arcs, *, Ne.symm]
+  have hne : t ≠ u := by
+    rintro rfl
+    exact (Finset.disjoint_left.mp hdisj) (a := s(t.1, t.2.1)) (by simp [arcs]) (by simp [arcs])
+  refine ⟨{t, u}, ⟨?_, ?_⟩, by simp [hne]⟩
+  · intro x hx
+    rcases (show x = t ∨ x = u by simpa using hx) with rfl | rfl <;> assumption
+  · intro x hx y hy hxy
+    simp only [mem_coe, mem_insert, mem_singleton] at hx hy
+    rcases hx with rfl | rfl <;> rcases hy with rfl | rfl
+    · exact (hxy rfl).elim
+    · exact hdisj
+    · exact hdisj.symm
+    · exact (hxy rfl).elim
+
+-- On four vertices, an even color class allows both pairs to be monochromatic.
+private theorem pairFour (p : Fin 5 → Prop) [DecidablePred p] {a b c d : Fin 5}
+    (hn : [a, b, c, d].Nodup) (he : Even (({a, b, c, d} : Finset _).filter p).card) :
+    ((p a ↔ p b) ∧ (p c ↔ p d)) ∨ ((p a ↔ p c) ∧ (p b ↔ p d)) ∨
+      ((p a ↔ p d) ∧ (p b ↔ p c)) := by
+  simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or] at hn
+  by_cases ha : p a <;> by_cases hb : p b <;> by_cases hc : p c <;> by_cases hd : p d <;>
+    simp_all [Finset.filter_insert, Finset.filter_singleton, Nat.even_iff, eq_comm]
+
+/-- Every tournament on five vertices has two arc-disjoint transitive triples. -/
+theorem nuLB_five : NuLB 5 2 := by
+  classical
+  intro adj hT
+  have hsum : ∑ v, outdeg adj v = 10 := by
+    have h := sum_outdeg hT
+    norm_num [scoreMean, ← Nat.cast_sum] at h
+    exact_mod_cast h
+  obtain ⟨v, hv⟩ : ∃ v, Even (outdeg adj v) := by
+    by_contra! h
+    have odd_all (i : Fin 5) : Odd (outdeg adj i) := Nat.not_even_iff_odd.mp (h i)
+    have he : Even (∑ i, outdeg adj i) := by rw [hsum]; decide
+    have h5 : Even 5 := by
+      simpa [odd_all] using (Finset.even_sum_iff_even_card_odd (outdeg adj)).mp he
+    exact (by decide : ¬ Even 5) h5
+  have h4 : (univ.erase v).card = 4 := by simp
+  obtain ⟨a, b, c, d, hab, hac, had, hbc, hbd, hcd, hrest⟩ := card_eq_four.mp h4
+  have hvrest : v ∉ ({a, b, c, d} : Finset _) := hrest ▸ (Finset.notMem_erase v univ)
+  obtain ⟨hva, hvb, hvc, hvd⟩ : v ≠ a ∧ v ≠ b ∧ v ≠ c ∧ v ≠ d := by simpa using hvrest
+  have hn : [v, a, b, c, d].Nodup := by simp [*]
+  have he : Even (({a, b, c, d} : Finset _).filter (adj v)).card := by
+    rw [← hrest, filter_erase, erase_eq_of_notMem]
+    · exact hv
+    · simp [hT.irrefl]
+  rcases pairFour (adj v) (List.nodup_cons.mp hn).2 he with h | h | h
+  · exact packAtCenter hT hn h.1 h.2
+  · exact packAtCenter hT (by simp [*, Ne.symm] :
+      [v, a, c, b, d].Nodup) h.1 h.2
+  · exact packAtCenter hT (by simp [*, Ne.symm] :
+      [v, a, d, b, c].Nodup) h.1 h.2
 
 /-- The transitive-triple count equals the score variance term plus the mean term. -/
 theorem ttCount_score (hT : IsTournament adj) :

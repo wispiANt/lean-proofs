@@ -8,20 +8,20 @@ public import Tuza32.Check
 /-!
 # Hole trick, Lemma R and the checker bridge (Tuza Problem 32 design route)
 
-On top of `Designs.lean` (lean4), `LemmaW.lean` (lean5) and `Check.lean` (lean3), all unchanged.
+On top of `Designs.lean`, `LemmaW.lean` and `Check.lean`, all unchanged.
 
 * `holeFill`: the hole trick on `IsTriangleDecomposition` / `gdd`: a GDD whose hole is filled by
   a decomposition of the regrouped hole is a GDD for the new grouping.
 * `HasGDD12 t s`: a 3-GDD of type `12^t s^1` on `Fin (12t+s)` with groups `min t (x / 12)`
-  (lean3's `group`). `holeTrick`: `HasGDD12 u (12r+s) → HasGDD12 r s → HasGDD12 (u+r) s`.
-* `hasGDD12_lemmaW`: lean5's Lemma W in this canonical form.
+  (`group` of Check.lean). `holeTrick`: `HasGDD12 u (12r+s) → HasGDD12 r s → HasGDD12 (u+r) s`.
+* `hasGDD12_lemmaW`: Lemma W in this canonical form.
 * `lemmaR_gen` / `lemmaR`: any 3-GDD with `c` pairwise disjoint parallel classes, inflated by a
   weight-`k` filling (`k = 2`: the octahedron pieces of W2), gives a 3-GDD with every group
   scaled by `k` plus a hole of every even size `h ≤ 2kc` (`h ≤ 4c` for `k = 2`). This is
   `lemmaW_gen` with the Bose core replaced by a master given as data.
-* `checkG g t s`: lean3's sliced checker for any group size `g` (lean3's `check` is `g = 12`);
+* `checkG g t s`: the sliced checker for any group size `g` (`check` of Check.lean is `g = 12`);
   `designG_td`: a checked list of triples is a triangle decomposition of the `g^t s^1` GDD;
-  `hasGDD12_of_design`: the bridge from lean3's `Design t s ts`.
+  `hasGDD12_of_design`: the bridge from `Design t s ts`.
 * `master_hasGDD12`: a master `6^t` given as labelled triples, with `checkG 6 t 0` and the class
   check `parCheck`, gives `HasGDD12 t h` for every even `h ≤ 4c`.
 
@@ -117,7 +117,7 @@ end Glue
 /-! ## Canonical `12^t s^1` designs -/
 
 /-- The canonical group of `x` in a `12^t s^1` design on `Fin (12t+s)`: `min t (x / 12)`, so
-groups `0, …, t−1` have 12 points and group `t` is the hole (lean3's `Tuza32.group`). -/
+groups `0, …, t−1` have 12 points and group `t` is the hole (`Tuza32.group`). -/
 def grp12 (t : ℕ) {n : ℕ} (x : Fin n) : ℕ := min t (x.val / 12)
 
 /-- A 3-GDD of type `12^t s^1` exists: a triangle decomposition of the complete multipartite
@@ -564,8 +564,8 @@ end Tuza32.Designs
 
 /-! ## A sliced checker for `g^t s^1` designs and its bridge to `IsTriangleDecomposition`
 
-`groupG`, `RequiredG`, `DesignG`, `checkG` are lean3's `group`, `Required`, `Design`, `check`
-with the group size `12` replaced by `g`; the soundness proof is lean3's, generalised. -/
+`groupG`, `RequiredG`, `DesignG`, `checkG` are Check.lean's `group`, `Required`, `Design`, `check`
+with the group size `12` replaced by `g`; the soundness proof is that of Check.lean, generalised. -/
 
 namespace Tuza32
 
@@ -584,7 +584,7 @@ instance (g t s : Nat) (p : Edge) : Decidable (RequiredG g t s p) :=
 def DesignG (g t s : Nat) (ts : List Triangle) : Prop :=
   ∀ p : Edge, (edges ts).count p = if RequiredG g t s p then 1 else 0
 
-/-- lean3's `Design` is the case `g = 12`. -/
+/-- `Design` is the case `g = 12`. -/
 theorem design_iff_designG {t s : Nat} {ts : List Triangle} :
     Design t s ts ↔ DesignG 12 t s ts := Iff.rfl
 
@@ -874,7 +874,7 @@ theorem designG_td {g t s : Nat} {ts : List Triangle} (hD : DesignG g t s ts) :
     rw [← edges_eq] at this
     omega
 
-/-- **Bridge from lean3.** A list of triples with lean3's `Design t s ts` (e.g. from
+/-- **Bridge from Check.lean.** A list of triples with `Design t s ts` (e.g. from
 `check_sound`) gives a 3-GDD of type `12^t s^1`. -/
 theorem hasGDD12_of_design {t s : Nat} {ts : List Triangle} (h : Design t s ts) :
     Designs.HasGDD12 t s :=

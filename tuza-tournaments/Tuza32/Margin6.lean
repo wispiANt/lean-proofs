@@ -14,12 +14,12 @@ Lemma B and the type-count argument.
 
 For `n = 12t + 18` the filler of the special group is `D_18`, whose clusters are four dipoles, so the
 class has no star and no tripole (w11 §2: "for classes 2 and 6 there are no specials"). The labels are
-`Lbl (3t + 4)`: the anchor `x`, `u`, and `3t + 4` dipoles. The proof is lean10's class-2 proof
+`Lbl (3t + 4)`: the anchor `x`, `u`, and `3t + 4` dipoles. The proof is the class-2 proof
 (`Margin2.lean`) with `d = 3t + 4` dipoles in place of `3t`; the generic lemmas are imported from it.
 
 `Design6 t`: a family of `24t² + 62t + 40` triangles avoiding `x`, pairwise sharing at most one label,
 each a `u`-triangle, a diagonal triangle or a triangle on three dipoles, with `6t + 8` of each of the
-first two kinds (lean11 `table 6`). `Class6Spec.lean` builds it from lean11's `FSpec`.
+first two kinds (`table 6`). `Class6Spec.lean` builds it from `FSpec`.
 -/
 
 open Finset

@@ -14,7 +14,7 @@ public import Tuza32.Finite47
 odd `n ≥ 5` except `n ≡ 11 (mod 12)` with `n ≥ 59`:
 * `n ≡ 1, 3 (mod 6)`: `P_sts` (STS + Theorem A);
 * `n ≡ 5 (mod 12)`: `P_k5` (`K_5` + `K_n − K_5` + Theorem A);
-* `n = 11`: lean6 `nuLB_eleven`; `n = 23, 35, 47`: lean12 `Tuza32.Finite.nuLB_23/35/47`.
+* `n = 11`: `nuLB_eleven`; `n = 23, 35, 47`: `Tuza32.Finite.nuLB_23/35/47`.
 For `n ≡ 11 (mod 12)`, `n ≥ 59`, only Lemma Z's off-balance branch is proved (`k5_branch_11`).
 -/
 

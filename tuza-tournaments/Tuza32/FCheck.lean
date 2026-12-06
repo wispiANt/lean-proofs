@@ -8,7 +8,7 @@ public import Tuza32.DesignSpec
 /-!
 # A checker for frozen `F(n)` designs given as data
 
-`checkF n ts` is lean7's sliced bitmask checker (`checkG`) with the GDD pairs replaced by the
+`checkF n ts` is the sliced bitmask checker of HoleR.lean (`checkG`) with the GDD pairs replaced by the
 pairs of `Spec.fGraph n`; `designF_td` turns a passing list of triples into a triangle
 decomposition. `fspec_of_checks` adds the u-condition and the type counts (both checked on the
 list) and gives `Spec.FSpec n (blocks n ts)`.

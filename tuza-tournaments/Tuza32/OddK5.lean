@@ -9,7 +9,7 @@ public import Tuza32.KN5
 # Tuza 32, odd orders: the five-clique route
 
 Paper: the review of Lemma Z ("Z: nonregular anchor" and the last paragraph): a `K_5`
-block (carrying `ν_min(5) = 2`) plus a triangle decomposition of `K_n − K_5` (lean11 `kN_minus_K5`),
+block (carrying `ν_min(5) = 2`) plus a triangle decomposition of `K_n − K_5` (`kN_minus_K5`),
 averaged by Theorem A. With `t(T) ≥ t_min(n)` alone this gives `P(n)` for `n ≡ 5 (mod 12)`
 (margin `(n+7)/(4(n-2))`). For `n ≡ 11 (mod 12)` the same blocks give `P(n)` whenever enough
 vertices have a non-mean score (`k5_branch_11`, the off-balance branch of Lemma Z).
@@ -145,13 +145,13 @@ section OffBalance
 
 variable {n : ℕ} {adj : Fin n → Fin n → Prop}
 
-/-- Vertices with score `q` (the mean score at odd order `n = 2q + 1`). Same as lean12's
+/-- Vertices with score `q` (the mean score at odd order `n = 2q + 1`). Same as
 `Tuza32.Finite.regular`. -/
 def regular (adj : Fin n → Fin n → Prop) (q : ℕ) : Finset (Fin n) :=
   univ.filter fun v => outdeg adj v = q
 
 /-- Score bound at odd order: every vertex off the mean score adds at least `1/2`.
-(Restated from lean12 `FiniteOddScore.odd_score`, same proof, to avoid its import chain.) -/
+(Restated from `FiniteOddScore.odd_score`, same proof, to avoid its import chain.) -/
 theorem odd_score (hT : IsTournament adj) {q : ℕ} (hn : n = 2 * q + 1) :
     tMin n + ((n : ℚ) - (regular adj q).card) / 2 ≤ ttCount adj := by
   have hq : (n : ℚ) = 2 * (q : ℚ) + 1 := by exact_mod_cast hn

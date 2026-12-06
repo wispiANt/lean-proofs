@@ -8,7 +8,7 @@ public import Tuza32.FCheck
 # The frozen `F(64)` design (n64.json): S-structured, not from a GDD
 
 Each design is a sorted list of triples (labels as in `DesignSpec`: x = 0 never occurs,
-u = 1, pairs {2+2i, 3+2i}); four `decide +kernel` checks give `Spec.FSpec n (blocks n w<n>)`.
+u = 1, pairs {2+2i, 3+2i}); the row, ordering, u-condition and count checks give `Spec.FSpec n (blocks n w<n>)`.
 Sources: 64: n64.json.
 -/
 
@@ -81,7 +81,21 @@ def w64 : List Triangle := [
   (34, 44, 46), (35, 37, 39), (35, 42, 58), (36, 38, 47), (36, 48, 50), (36, 49, 59), (37, 40, 62), (37, 41, 55), (38, 40, 42), (41, 43, 60),
   (44, 49, 51), (44, 54, 58), (45, 51, 53), (48, 53, 62), (48, 56, 58), (50, 53, 55), (51, 52, 54), (52, 56, 63), (52, 57, 60), (54, 61, 63)]
 
-theorem w64_td : checkF 64 w64 = true := by decide +kernel
+-- Keep the clamped final band at row 64 as required by `checkF`.
+private abbrev w64Row (i : Nat) : Bool :=
+  checkRowsF 64 (16*i) (16*(i+1)) w64
+
+private theorem w64_row0 : w64Row 0 = true := by decide +kernel
+private theorem w64_row1 : w64Row 1 = true := by decide +kernel
+private theorem w64_row2 : w64Row 2 = true := by decide +kernel
+private theorem w64_row3 : w64Row 3 = true := by decide +kernel
+private theorem w64_row4 : w64Row 4 = true := by decide +kernel
+
+theorem w64_td : checkF 64 w64 = true := by
+  change [0, 1, 2, 3, 4].all w64Row = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true_iff]
+  exact ⟨w64_row0, w64_row1, w64_row2, w64_row3, w64_row4⟩
+
 theorem w64_sorted : sortedCheck 64 w64 = true := by decide +kernel
 theorem w64_uc : ucCheck 64 w64 = true := by decide +kernel
 theorem w64_cnt : countCheck 64 w64 = true := by decide +kernel

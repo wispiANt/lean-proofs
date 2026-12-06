@@ -8,7 +8,7 @@ public import Tuza32.Fill
 /-!
 # Tuza 32: `P(n)` for every `n ≡ 6 (mod 12)`, `n ≥ 18`
 
-The designs come from lean11 (`Fill.fdesign` for `n ≥ 54 = classStart 6`, `Fill.fdesign_small` for
+The designs come from DesignSpec.lean and Fill.lean (`Fill.fdesign` for `n ≥ 54 = classStart 6`, `Fill.fdesign_small` for
 `n = 18, 30, 42`); the margin argument is `Class6Spec.P_class6_fspec`.
 -/
 
