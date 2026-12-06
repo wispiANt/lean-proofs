@@ -10,7 +10,7 @@ public import Tuza32.N64
 /-!
 # The filled designs `F(n)` for every even `n` from the class start
 
-Paper: the lower-bound write-up, §2 and §4. `FillTD.lean`
+Informal proof: §5.2. `FillTD.lean`
 glues the pieces into a triangle decomposition of `fGraph n`; here:
 
 * the u-condition of the union (from the fillers' u-condition; GDD triangles avoid `u`);
@@ -643,14 +643,14 @@ theorem fdesign_general (n : ℕ) (hn : n % 2 = 0) (hstart : classStart (n % 12)
   exact ⟨_, glue hnt (by omega) (sok_schS _ (by omega) (by omega)) rfl rfl
     (classCheck_even _ (by omega) (by omega)) hBS Witness.fspec14 hB0⟩
 
-/-- **(2) + (4): `F(n)` for every even `n` from the class start** (`n = 64` from `n64.json`). -/
+/-- **(2) + (4): `F(n)` for every even `n` from the class start** (`n = 64` from its explicit design). -/
 theorem fdesign (n : ℕ) (hn : n % 2 = 0) (hstart : classStart (n % 12) ≤ n) :
     ∃ B : Finset (Finset (Fin n)), FSpec n B := by
   by_cases h64 : n = 64
   · subst h64; exact ⟨_, Witness.fspec64⟩
   · exact fdesign_general n hn hstart h64
 
-/-- **(4) The frozen small designs**: the fillers and the witnesses 14, 26, 30, 42, and 64. -/
+/-- **(4) The explicit small designs**: the fillers and the witnesses 14, 26, 30, 42, and 64. -/
 theorem fdesign_small (n : ℕ) (hn : n ∈ ([14, 18, 20, 22, 24, 26, 28, 30, 42, 64] : List ℕ)) :
     ∃ B : Finset (Finset (Fin n)), FSpec n B := by
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hn

@@ -5,7 +5,7 @@ public import Tuza32.FiniteScore
 
 @[expose] public section
 
-/-! Frozen w5-design blocks and checked side assignments for order 32. -/
+/-! Explicit design blocks and checked side assignments for order 32. -/
 
 open Finset
 namespace Tuza32.Finite

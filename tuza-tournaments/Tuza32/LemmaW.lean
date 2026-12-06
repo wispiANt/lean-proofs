@@ -17,8 +17,8 @@ public import Tuza32.Designs
 * `lemmaW2`: the weight-2 variant (octahedron fillings), type `6^u h^1` for even `h ≤ 4u`.
 * Both are instances of `lemmaW_gen` (any weight `k` with a kernel-checked `Filling k`).
 
-Paper: the GDD route, §2B–2D, with the fixes of its review
-(`I_0` is the XOR Latin square). Standard axioms only; the five `K_{4,4,4}` fillings (k444.json)
+Informal proof: Lemmas P and W (§5.2;
+`I_0` is the XOR Latin square). Standard axioms only; the five `K_{4,4,4}` fillings
 and the three octahedron fillings are checked by `decide +kernel`.
 -/
 
@@ -616,7 +616,7 @@ theorem loc_isTD (hF : F.OK) {j : ℕ} (hj : j ≤ k) : IsTriangleDecomposition 
 
 end Filling
 
-/-- Weight 4 (k444.json): triangles of `I_j` on `Fin 12` (parts `0-3`, `4-7`, `8-11`); `I_0` is
+/-- Weight 4: triangles of `I_j` on `Fin 12` (parts `0-3`, `4-7`, `8-11`); `I_0` is
 the XOR Latin square. -/
 def triL4 : ℕ → List (Fin 12 × Fin 12 × Fin 12)
   | 0 => [(0, 4, 8), (0, 5, 9), (0, 6, 10), (0, 7, 11), (1, 4, 9), (1, 5, 8), (1, 6, 11),
@@ -629,7 +629,7 @@ def triL4 : ℕ → List (Fin 12 × Fin 12 × Fin 12)
   | 3 => [(0, 4, 11), (1, 7, 10), (2, 5, 9), (3, 6, 8)]
   | _ => []
 
-/-- Weight 4 (k444.json): the `2j` perfect matchings of `I_j`, as partner tables. -/
+/-- Weight 4: the `2j` perfect matchings of `I_j`, as partner tables. -/
 def pmL4 : ℕ → List (List (Fin 12))
   | 0 => []
   | 1 => [[4, 8, 5, 11, 0, 2, 9, 10, 1, 6, 7, 3], [10, 7, 9, 6, 8, 11, 3, 1, 4, 2, 0, 5]]

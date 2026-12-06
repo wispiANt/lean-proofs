@@ -8,7 +8,7 @@ public import Tuza32.DesignSpec
 /-!
 # Tuza 32, Lemma D for `n ≡ 10 (mod 12)`: the states on the filled design `F(n)`
 
-Paper: Lemma D, the family `F(n)`
+Informal proof: Lemma D, the family `F(n)`
 and its weights, the type
 counts.
 
@@ -18,7 +18,7 @@ labels `2..9` are the four pairs of the star (pair `i` is `{2+2i, 3+2i}`), and t
 
 A state is a set `SO` of star pairs sent to the out-side `O`, a set `Z` of dipoles sent wholly to `O`, and
 for every other dipole the pair `o j` sent to `O`. Two families of states are used (the minimum-cost states
-of `symb.py` for residue 10):
+for residue 10):
 * `κ ≥ 3` (stable): `SO = {1,2,3}` and `|Z| = κ - 3`;
 * `κ = 2` (and `a` odd): `SO ∈ {{0,1},{0,2},{1,3},{2,3}}` and `Z = ∅`.
 

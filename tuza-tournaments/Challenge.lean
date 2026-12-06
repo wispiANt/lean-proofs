@@ -7,9 +7,9 @@ public import Mathlib
 /-!
 # Tuza's conjecture for transitive triangles in tournaments
 
-Tuza's Problem 32 asks whether, in every tournament, the transitive triangles (copies of TT3) can be
-covered by at most twice as many arcs as the largest number of arc-disjoint transitive triangles:
-`τ_TT(T) ≤ 2 ν_TT(T)`. The theorem below proves this for every tournament on `n` vertices, every `n`.
+Tuza's Problem 32 asks for `τ_TT ≤ 2 ν_TT` in every oriented graph: the transitive triangles
+(copies of TT3) can be covered by at most twice as many arcs as the largest number of arc-disjoint
+transitive triangles. The theorem below proves the tournament case for every order `n`.
 
 Encoding. A tournament on `Fin n` is an irreflexive relation `adj` (`adj u v` means the arc
 `u → v`) with exactly one arc between any two distinct vertices. A transitive triangle is

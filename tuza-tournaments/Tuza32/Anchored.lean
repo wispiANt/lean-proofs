@@ -7,7 +7,7 @@ public import Tuza32.Small
 /-!
 # Tuza's Problem 32 for tournaments: anchored (partition-respecting) averaging
 
-Paper: the cases n = 10, 11 and the restricted averaging of Lemma D.
+Informal proof: the cases n = 10, 11 (§3) and the anchored averaging of §2.
 
 * `theoremP`: Theorem A, averaged only over relabelings `σ` with `col (σ v) = lab v` for all `v`
   (labels in class `k` go to vertices in class `k`). An anchor `x` is a one-vertex class; a side
@@ -15,7 +15,7 @@ Paper: the cases n = 10, 11 and the restricted averaging of Lemma D.
   `typeFrac`: the fraction of transitive 3-sets among all 3-sets of the same class profile as `B`.
 * `sum_cycAt`: `∑_x c_x = 3c`; `card_cycSets`: `c + t = C(n,3)`.
 * Arc reversal (`rev`) preserves tournaments, transitive 3-sets, cyclic 3-sets and packings.
-* `AnchoredSmall.lean` uses this for `NuLB 10 10` and `NuLB 11 13` (the 13 designs of w10).
+* `AnchoredSmall.lean` uses this for `NuLB 10 10` and `NuLB 11 13` (13 explicit designs).
 -/
 
 open Finset

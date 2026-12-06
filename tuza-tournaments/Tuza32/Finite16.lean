@@ -4,7 +4,7 @@ public import Tuza32.FiniteCases
 
 @[expose] public section
 
-/-! Frozen w3 anchored designs for order 16. -/
+/-! Explicit anchored designs for order 16. -/
 
 open Finset
 namespace Tuza32.Finite

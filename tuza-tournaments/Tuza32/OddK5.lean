@@ -8,7 +8,7 @@ public import Tuza32.KN5
 /-!
 # Tuza 32, odd orders: the five-clique route
 
-Paper: the review of Lemma Z ("Z: nonregular anchor" and the last paragraph): a `K_5`
+Informal proof: §4 (Lemma Z, no vertex of score μ). A `K_5`
 block (carrying `ν_min(5) = 2`) plus a triangle decomposition of `K_n − K_5` (`kN_minus_K5`),
 averaged by Theorem A. With `t(T) ≥ t_min(n)` alone this gives `P(n)` for `n ≡ 5 (mod 12)`
 (margin `(n+7)/(4(n-2))`). For `n ≡ 11 (mod 12)` the same blocks give `P(n)` whenever enough
@@ -182,7 +182,7 @@ theorem odd_score (hT : IsTournament adj) {q : ℕ} (hn : n = 2 * q + 1) :
 
 /-- **Lemma Z, off-balance branch** (`n ≡ 11 (mod 12)`, `μ = (n-1)/2`, `r` vertices of score `μ`):
 the `K_5` route gives `P(n)` whenever `n μ (μ - 5) < (2μ² + μ - 10)(n - r)`. With `r = 0` this
-holds for every such `n` (margin `(μ + 6 - 10/μ)/(2(2μ-1))`, w6 read); in general it covers
+holds for every such `n` (margin `(μ + 6 - 10/μ)/(2(2μ-1))`); in general it covers
 `r ≤ μ + 5`. -/
 theorem k5_branch_11 (hn : n % 12 = 11) (hT : IsTournament adj)
     (hr : (n : ℚ) * (((n : ℚ) - 1) / 2) * (((n : ℚ) - 1) / 2 - 5) <

@@ -8,7 +8,7 @@ public import Tuza32.DesignSpec
 /-!
 # The even design schedule: `12^t s^1` for every `(t, s)` the even route uses
 
-Paper: Lemma R and the unbounded design schedule. Only `hasGDD12_lemmaW` (Lemma W,
+Informal proof: Lemma R and the design schedule (§5.2). Only `hasGDD12_lemmaW` (Lemma W,
 `u ≡ 3 mod 6`, `h ≤ 8u`), `hasGDD12_masters` (15 masters, Lemma R, `h ≤ 28`) and `holeTrick`
 are used; the `s = 0` family `12^t` comes from the same three (`h = 0`), so no separate Bose or
 STS inflation is needed.
@@ -36,7 +36,7 @@ theorem w_of {t s : ℕ} (ht : t % 6 = 3) (hs : Even s) (hle : s ≤ 8 * t) : Ha
   hasGDD12_lemmaW t s ht hs hle
 
 /-- **The schedule.** A 3-GDD of type `12^t s^1` for every `t ≥ 3` and even `s ≤ 28`, except
-`(t, s) = (3, 26), (3, 28)` (order 64 uses `n64.json` instead). Includes `s = 0`. -/
+`(t, s) = (3, 26), (3, 28)` (order 64 uses an explicit design instead). Includes `s = 0`. -/
 theorem hasGDD12_sched (t s : ℕ) (ht : 3 ≤ t) (hs : Even s) (h28 : s ≤ 28)
     (h3 : t = 3 → s ≤ 24) : HasGDD12 t s := by
   by_cases hbig : 30 ≤ t

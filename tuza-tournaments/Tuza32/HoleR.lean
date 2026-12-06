@@ -25,7 +25,7 @@ On top of `Designs.lean`, `LemmaW.lean` and `Check.lean`, all unchanged.
 * `master_hasGDD12`: a master `6^t` given as labelled triples, with `checkG 6 t 0` and the class
   check `parCheck`, gives `HasGDD12 t h` for every even `h ≤ 4c`.
 
-Paper: Lemma R, and the hole trick of the GDD route (§2E).
+Informal proof: Lemma R and the hole trick (§5.2).
 -/
 
 namespace Tuza32.Designs
@@ -168,7 +168,7 @@ theorem holeTrick {u r s : ℕ} (hout : HasGDD12 u (12 * r + s)) (hin : HasGDD12
     simp only [grp12] at hxy hu ⊢
     omega
 
-/-- Lean5's **Lemma W** in canonical form: `12^u h^1` for `u ≡ 3 (mod 6)`, even `h ≤ 8u`. -/
+/-- **Lemma W** in canonical form: `12^u h^1` for `u ≡ 3 (mod 6)`, even `h ≤ 8u`. -/
 theorem hasGDD12_lemmaW (u h : ℕ) (hu : u % 6 = 3) (hh : Even h) (hle : h ≤ 8 * u) :
     HasGDD12 u h := by
   have : NeZero u := ⟨by omega⟩
@@ -549,7 +549,7 @@ theorem lemmaR_gen {P ι : Type*} [Fintype P] [DecidableEq P] {k : ℕ} [NeZero 
     exact hu b' ⟨hcls' n hn b' hb', hp'⟩
   exact ⟨_, (Master.mk g B hB c cls hpar').lemmaR_gen hF h (Nat.even_iff.1 hh) hle⟩
 
-/-- **Lemma R** (w11 §4). A 3-GDD on `P` with `c` pairwise disjoint parallel classes, inflated
+/-- **Lemma R** (§5.2). A 3-GDD on `P` with `c` pairwise disjoint parallel classes, inflated
 by 2 with the octahedron pieces (`F2`, the W2 ingredients), gives for every even `h ≤ 4c` a
 3-GDD on `(P × Fin 2) ⊕ Fin h` with groups `{group} × Fin 2` and the hole. For a master of type
 `6^t` this is type `12^t h^1` (`master_hasGDD12`). -/

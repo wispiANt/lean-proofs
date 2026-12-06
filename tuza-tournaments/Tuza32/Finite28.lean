@@ -6,7 +6,7 @@ public import Tuza32.Witness
 
 @[expose] public section
 
-/-! Order 28: the frozen filler with anchor-pair triangles, checked at each score. -/
+/-! Order 28: the explicit filler with anchor-pair triangles, checked at each score. -/
 
 open Finset
 namespace Tuza32.Finite

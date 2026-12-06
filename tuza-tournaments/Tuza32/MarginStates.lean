@@ -14,7 +14,7 @@ of dipole `j`. The matching `M` pairs `(j, r, false)` with `(j, r, true)`.
 A cluster state with no same-side `R`-edge beyond the minimum is a set `Z` of `κ` dipoles sent wholly to
 the out-side `O`, and for every other dipole the pair `o j` sent to `O`. We average over
 `Z ∈ powersetCard κ` and all `o : Fin d → Bool` (the orientation bits of dipoles in `Z` are ignored, which
-only repeats each state `2^κ` times). This is the minimum-cost distribution of `symb.py` for residue 2.
+only repeats each state `2^κ` times). This is the minimum-cost distribution for residue 2.
 
 `sumU`, `sumDiag`, `sumGen`: the state sum of `φ(#labels on O)` over a triangle of each type equals
 `|St| ∑ᵢ wᵢ φ i`, with the exact hypergeometric weights `wU`, `wD`, `wG`.

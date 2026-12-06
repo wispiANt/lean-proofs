@@ -8,7 +8,7 @@ public import Tuza32.Margin2
 /-!
 # Tuza 32: `P(n)` for every `n ≡ 8 (mod 12)`, `n ≥ 56`, given the design `FSpec n B`
 
-Paper: Lemma D with a tripole,
+Informal proof: Lemma D with a tripole,
 the family `F(n)` and the weak-duality certificate, Lemma B and the type-count argument.
 
 `P_class8 t (3 ≤ t) B (FSpec (12t+20) B)`: every tournament on `n = 12t + 20` vertices has at least

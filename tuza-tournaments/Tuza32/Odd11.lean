@@ -7,7 +7,7 @@ public import Tuza32.Margin10
 /-!
 # Tuza 32: Lemma Z, balanced branch, `n ≡ 11 (mod 12)`, `n ≥ 59`
 
-Paper: Lemma Z, its balanced branch
+Informal proof: Lemma Z, its balanced branch
 from `n = 59`.
 
 `n = 12t + 23 = 2μ + 1`, `μ = 6t + 11`, `t ≥ 3`. Let `x` be a regular vertex (score `μ`). For a vertex `z ≠ x`
@@ -19,7 +19,7 @@ block is a uniform triple `{z, o, i}` (`o ∈ O`, `i ∈ I \ {z}`), transitive w
 where `c_z` counts the cyclic triples `{z, o, i}`. Averaging over `z ≠ x`: `∑ c_z ≤ 2c ≤ 2U`,
 `U = C(n,3) - t_min(n) = (2μ+1)μ(μ+1)/6`. So some `z` has `6 c_z ≤ (2μ+1)(μ+1)`, and then the `6t+6` blocks add at
 least `(μ+1)/2 = g(n) - g(n-1)` (this needs `μ³ - 29μ² + 47μ + 5 ≥ 0`, true for `μ ≥ 29`). The star leave edges are not
-used (the paper's `S = μ - 5/2`; here `S = μ - 5` suffices for `t ≥ 3`).
+used (`S = μ - 5` suffices for `t ≥ 3`).
 
 Main result: `bal11`: for `t ≥ 3`, a design `FSpec (12t+22) B`, and a tournament on `12t+23` vertices with a vertex of
 score `6t+11`, there is a packing of `g(12t+23) = 18t² + 66t + 61` transitive triangles.

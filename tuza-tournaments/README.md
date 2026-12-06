@@ -20,9 +20,9 @@ established: literature searches are not a guarantee, and this is not a claim of
 **Proof idea.** Keeping only the arcs inside the two halves of a balanced bipartition gives a cover
 with ⌊(n−1)²/4⌋ arcs. So it is enough to find ⌈⌊(n−1)²/4⌋/2⌉ arc-disjoint transitive triangles
 in every tournament on n ≥ 4 vertices.
-- *Averaging (Theorem A).* Take a decomposition of the complete graph on n labels into triangles
-  and larger cliques. Average over all relabellings of the tournament: the expected number of
-  transitive triangles picked up is at least the target, so some relabelling attains it.
+- *Averaging (Theorem A).* Use triangles and larger blocks that pairwise share at most one label.
+  The average packing size exceeds the integer target minus one, so some relabelling reaches the
+  target.
 - *Designs by class mod 12.* Even orders use group-divisible designs of type 12^t s^1, built from
   Bose 3-GDDs (inflated by 4), a hole trick and 15 explicit master designs, then filled to a full
   design F(n). A version of the averaging anchored on dipoles (Lemma D), with exact positivity
@@ -37,7 +37,7 @@ in every tournament on n ≥ 4 vertices.
 - `Challenge.lean`: the statement (`Tuza32.tuza_tournaments`).
 - `Solution.lean`: the statement proved by the library.
 - `informal-proof.md`: the paper proof, following the route of the Lean proof.
-- `Tuza32/`: the proof (89 modules). `Assembly.lean` splits the orders by class; `Cover.lean`
+- `Tuza32/`: the proof (90 modules). `Assembly.lean` splits the orders by class; `Cover.lean`
   gives the cover and the step from packings to τ ≤ 2ν.
 
 **AI disclosure.** AI agent sessions (Claude Opus 5.5 working with Claude Fable 5.2, GPT-6.2 Astra,

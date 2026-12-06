@@ -7,8 +7,8 @@ public import Tuza32.Masters
 /-!
 # `K_N − K_5` into triangles for every `N ≡ 5 (mod 6)`
 
-Paper: the GDD route (H) ("five factors of
-`K_6` fill each 6-group against the same five hole points"). `N = 6u + 5`:
+Informal proof: §4 (the five 1-factors of
+`K_6` fill each 6-group against the same five hole points). `N = 6u + 5`:
 * a 3-GDD `6^u` on the first `6u` points (`hasGDD6_sched`, every `u ≥ 3`: Lemma W2 with `h = 0`
   for `u ≡ 3 (mod 6)`, the 15 masters (Masters.lean) as `6^t` GDDs (`checkG 6 t 0`), and the hole trick
   on 6-groups with the same `(u, r)` choices as the 12-group schedule);
@@ -74,7 +74,7 @@ theorem holeTrick6 {u r s : ℕ} (hout : HasGDD6 u (6 * r + s)) (hin : HasGDD6 r
     simp only [grp6] at hxy hu ⊢
     omega
 
-/-- Lean5's **Lemma W2** in canonical form: `6^u h^1` for `u ≡ 3 (mod 6)`, even `h ≤ 4u`. -/
+/-- **Lemma W2** in canonical form: `6^u h^1` for `u ≡ 3 (mod 6)`, even `h ≤ 4u`. -/
 theorem hasGDD6_lemmaW2 (u h : ℕ) (hu : u % 6 = 3) (hh : Even h) (hle : h ≤ 4 * u) :
     HasGDD6 u h := by
   have : NeZero u := ⟨by omega⟩

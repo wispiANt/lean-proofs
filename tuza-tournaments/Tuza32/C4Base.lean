@@ -8,7 +8,7 @@ public import Tuza32.DesignSpec
 /-!
 # Tuza 32, `n ≡ 4 (mod 12)`: states of the star/tripole layout and the state sums of a design
 
-Paper: Lemma D with special groups,
+Informal proof: Lemma D with special groups,
 the type counts of `F(n)`.
 
 Layout of `FSpec (12t+28) B` (DesignSpec.lean): vertex `0` is the anchor `x`, vertex `1` is `u`,

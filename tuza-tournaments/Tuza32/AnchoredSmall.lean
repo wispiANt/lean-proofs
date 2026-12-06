@@ -5,12 +5,12 @@ public import Tuza32.Anchored
 @[expose] public section
 
 /-!
-# P(10) and P(11) from the anchored averaging (w10 designs)
+# P(10) and P(11) from the anchored averaging (explicit designs)
 
 Anchor `x` (a vertex in the most cyclic triples, after reversing `T` if needed so that
 `a = d⁺(x) ≥ b = d⁻(x)`). Vertex classes: `x` (0), `O = N⁺(x)` (1), `I = N⁻(x)` (2). Label classes:
 label `n - 1` (0), labels `< a` (1), the rest (2). Blocks: the anchored triangles `{n-1, p, p'}` on a
-matching inside each side (always transitive), and the w10 design on labels `0..n-2`.
+matching inside each side (always transitive), and an explicit design on labels `0..n-2`.
 `y j` counts the cyclic 3-sets avoiding `x` with `j` vertices in `O`; a design triangle with `j`
 labels below `a` has transitive fraction at least `1 - y j / (C(a,j) C(b,3-j))`.
 -/

@@ -7,7 +7,7 @@ public import Tuza32.Anchored
 /-!
 # Tuza 32, Lemma D: the tournament side of the margin
 
-Paper: Lemma D, the weak-duality certificate and Lemma B.
+Informal proof: Lemma D, the weak-duality certificate and Lemma B.
 
 For a vertex `x` with out-neighbourhood `O` (size `a`) and in-neighbourhood `I` (size `b`):
 * `TS i j`: the 3-sets with `i` vertices in `O`, `j` in `I` (and not `x`); `card_TS`: `C(a,i) C(b,j)`.

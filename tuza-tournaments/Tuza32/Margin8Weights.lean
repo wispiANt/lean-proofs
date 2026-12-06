@@ -11,7 +11,7 @@ public import Tuza32.MarginCert8
 `tabW t κ uO i` sums, over the type table for `n ≡ 8 (mod 12)` (`Spec.table 8`, counts at
 `t = tOf n`), the count of each type times its state weight `uw` (Margin8States.lean, `d = 3t + 3`).
 `tabW_eq`: it equals `Wn · R8.WW t κ uO i`, with `Wn = 3 + q₁₁₁ = (9t + 14 - κ)/(3t + 6 - κ)` the total
-state weight and `R8.WW` the closed-form weights of MarginCert8.lean (w11 symb.weights, residue 8).
+state weight and `R8.WW` the closed-form weights of MarginCert8.lean (residue 8).
 -/
 
 open Finset

@@ -6,7 +6,7 @@ public import Tuza32.DesignSpec
 @[expose] public section
 
 /-!
-# A checker for frozen `F(n)` designs given as data
+# A checker for explicit `F(n)` designs given as data
 
 `checkF n ts` is the sliced bitmask checker of HoleR.lean (`checkG`) with the GDD pairs replaced by the
 pairs of `Spec.fGraph n`; `designF_td` turns a passing list of triples into a triangle
@@ -365,7 +365,7 @@ def ucCheck (n : Nat) (ts : List Triangle) : Bool :=
     (tr.1 = 1 → cid n tr.2.1 ≠ cid n tr.2.2) ∧ (tr.2.1 = 1 → cid n tr.1 ≠ cid n tr.2.2) ∧
     (tr.2.2 = 1 → cid n tr.1 ≠ cid n tr.2.1)
 
-/-- **Frozen designs.** The three list checks give `FSpec`. -/
+/-- **Explicit designs.** The three list checks give `FSpec`. -/
 theorem fspec_of_checks {n : Nat} {ts : List Triangle} (h1 : checkF n ts = true)
     (h2 : sortedCheck n ts = true) (h3 : ucCheck n ts = true) (h4 : countCheck n ts = true) :
     FSpec n (blocks n ts) := by

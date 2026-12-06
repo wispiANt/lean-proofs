@@ -5,11 +5,11 @@ public import Tuza32.Designs
 @[expose] public section
 
 /-!
-# The filled design `F(n)`: the statement the margin job consumes
+# The filled design `F(n)`: the statement the margin proofs use
 
-Paper: S-structured designs and their type counts; symb.setup / fam2.types_of_S give the counts.
+Informal proof: §5.2, the designs `F(n)` and their type counts.
 
-**Layout** (the same for every even `n`; it is w5/w11 `build.structure(n)`):
+**Layout** (the same for every even `n`):
 vertex `0` is the anchor `x`, vertex `1` is `u`, and the labels `2, …, n−1` form the pairs
 `{2+2i, 3+2i}`, `i < m = (n−2)/2`. The pairs are grouped into clusters, in this order:
 * a **star** on pairs `0..3` when `n ≡ 4 (mod 6)`, leave `R = {2-4, 2-6, 2-8, 5-7, 3-9}`;
@@ -37,7 +37,7 @@ namespace Tuza32.Spec
 
 open Tuza32.Designs
 
-/-- Size `s` of the special group by `n % 12` (filler `D_{s+2}` of w6). -/
+/-- Size `s` of the special group by `n % 12` (filler `D_{s+2}`). -/
 def schS : ℕ → ℕ
   | 6 => 16
   | 8 => 18
@@ -49,7 +49,7 @@ def schS : ℕ → ℕ
 /-- Number of 12-groups: `n = 12 t + s + 2`. -/
 def tOf (n : ℕ) : ℕ := (n - 2 - schS (n % 12)) / 12
 
-/-- The first order of each even class from which the uniform route runs (w11 §6). -/
+/-- The first order of each even class from which the uniform route runs (§5.2). -/
 def classStart : ℕ → ℕ
   | 2 => 38
   | 6 => 54
@@ -112,7 +112,7 @@ def tkey (n : ℕ) (ms : Multiset ℕ) : Key :=
 /-- The type of a triangle of `Fin n`. -/
 def ttype (n : ℕ) (b : Finset (Fin n)) : Key := tkey n (b.val.map Fin.val)
 
-/-- Type-count table of class `n % 12` (from w11 symb.setup): entry `(k, a, b, c)` means the
+/-- Type-count table of class `n % 12` : entry `(k, a, b, c)` means the
 design has `a + b t + c t^2` triangles of type `k`, `t = tOf n`; types not listed have none. -/
 def table : ℕ → List (Key × ℤ × ℤ × ℤ)
   | 2 => [

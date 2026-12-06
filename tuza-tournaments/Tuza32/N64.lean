@@ -5,11 +5,10 @@ public import Tuza32.FCheck
 @[expose] public section
 
 /-!
-# The frozen `F(64)` design (n64.json): S-structured, not from a GDD
+# Explicit F(64) design, not obtained from a GDD
 
 Each design is a sorted list of triples (labels as in `DesignSpec`: x = 0 never occurs,
 u = 1, pairs {2+2i, 3+2i}); the row, ordering, u-condition and count checks give `Spec.FSpec n (blocks n w<n>)`.
-Sources: 64: n64.json.
 -/
 
 namespace Tuza32.Witness

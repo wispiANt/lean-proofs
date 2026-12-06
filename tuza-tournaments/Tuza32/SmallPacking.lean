@@ -4,8 +4,8 @@ public import Tuza32.Small
 
 @[expose] public section
 
-/-! Packing bounds at orders 4–9. The four triangle families are those of the
-paper's `small.py`; their block sizes and pairwise intersections are checked by Lean. -/
+/-! Packing bounds at orders 4–9. The four triangle families are those of
+§3; their block sizes and pairwise intersections are checked by Lean. -/
 
 open Finset
 

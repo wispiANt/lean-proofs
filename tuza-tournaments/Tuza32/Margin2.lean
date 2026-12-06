@@ -7,7 +7,7 @@ public import Tuza32.MarginCert2
 /-!
 # Tuza 32: `P(n)` for every `n ≡ 2 (mod 12)`, `n ≥ 14`, given a design (Lemma D end to end)
 
-Paper: Lemma D, the family `F(n)`
+Informal proof: Lemma D, the family `F(n)`
 and the weak-duality certificate,
 Lemma B and the type-count argument.
 
@@ -15,8 +15,8 @@ Lemma B and the type-count argument.
 `M`-pairs each), a family of `24t² - 2t` triangles avoiding `x`, pairwise sharing at most one label, each
 a `u`-triangle on two different dipoles, a diagonal triangle (one label from each pair of a dipole plus a
 label of another dipole) or a triangle on three different dipoles, with exactly `6t` of the first two
-kinds. These are the triangle-type counts of an S-structured design with no special group (w11 §2);
-the schedule job supplies the designs.
+kinds. These are the triangle-type counts of an S-structured design with no special group (§5.2);
+the design schedule supplies the designs.
 
 `P_class2`: every tournament on `12t + 2` vertices, `t ≥ 1`, has an arc-disjoint packing of at least
 `g(n) = ⌈⌊(n-1)²/4⌋/2⌉` transitive triangles, given `Design2 t`.

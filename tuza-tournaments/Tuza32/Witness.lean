@@ -5,11 +5,10 @@ public import Tuza32.FCheck
 @[expose] public section
 
 /-!
-# Frozen `F(n)` designs: the fillers `D_14 .. D_28` and the witnesses at 26, 30, 42
+# Explicit `F(n)` designs: the fillers `D_14 .. D_28` and the witnesses at 26, 30, 42
 
 Each design is a sorted list of triples (labels as in `DesignSpec`: x = 0 never occurs,
 u = 1, pairs {2+2i, 3+2i}); four `decide +kernel` checks give `Spec.FSpec n (blocks n w<n>)`.
-Sources: 14: Sdesigns.json; 18: Sdesigns.json; 20: Sdesigns.json; 22: Sdesigns.json; 24: Sdesigns.json; 28: Sdesigns.json; 26: build.build(26, seed=1); 30: build.build(30, seed=1); 42: build.build(42, seed=1).
 -/
 
 namespace Tuza32.Witness

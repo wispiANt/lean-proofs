@@ -7,7 +7,7 @@ public import Mathlib
 /-!
 # Tuza's Problem 32 for tournaments: Theorem A (averaging over relabelings)
 
-Paper source: "Theorem A" of the informal proof.
+Informal proof: Theorem A (§2).
 
 Let `T` be a tournament on `Fin n` and let `B i` (`i : ι`) be vertex sets ("blocks") on the labels
 `Fin n` that pairwise share at most one vertex (so the cliques they span are edge-disjoint).
@@ -16,7 +16,7 @@ bound `m i` on the TT3-packing number of every tournament on `(B i).card` vertic
 Then some relabeling `σ` gives an arc-disjoint TT3 packing of size at least `⌈E⌉`, where
 `E = ∑_{i ∉ Tri} m i + #Tri * t(T) / C(n,3)`, and `t(T) = ∑_v C(d⁺(v), 2)`.
 
-## Relation to the fractional package (`palomar-tt3frac`, namespace `FracTT3`)
+## Relation to `fractional-tt3-packing` (`FracTT3`)
 * `TT` below is verbatim `FracTT3.TT`: the ordered triple `(a, b, c)` with `a → b → c`, `a → c`.
 * `IsTournament adj` bundles exactly the package's hypotheses `hirr` and `htour`.
 * `IsPacking adj P`: every element of `P` is a `TT` triple, and distinct elements share no

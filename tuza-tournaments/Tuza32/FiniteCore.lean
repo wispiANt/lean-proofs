@@ -29,7 +29,7 @@ abbrev weight (lab : Fin n → Fin 3) := weightBy (blockCode lab)
 def profilesOK (lab : Fin n → Fin 3) (bs : List (Finset (Fin n))) : Bool :=
   bs.all fun B => decide (∀ c : Fin 3, (B.filter fun v => lab v = c).card = profOf (blockCode lab B) c)
 
-/-- Computable label map for frozen certificates. `labA` itself uses classical decidability. -/
+/-- Computable label map for the explicit certificates. `labA` itself uses classical decidability. -/
 def labels (n a : ℕ) (v : Fin n) : Fin 3 :=
   if v.val + 1 = n then 0 else if v.val < a then 1 else 2
 

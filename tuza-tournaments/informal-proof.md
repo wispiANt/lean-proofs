@@ -86,14 +86,15 @@ same holds for the in-side, and the two sets cover V.) So δ ≤ m/2 and b ≥ m
   The margin over g(n) − 1 is (n+7)/(4(n−2)).
 - **n ≡ 11 (mod 12), n ≥ 59: Lemma Z.** Write n = 12t + 23 = 2μ + 1, t ≥ 3.
   - *No vertex has score μ.* Then t(T) ≥ t_min(n) + n/2, and the K_5 route above gives P(n).
-  - *Some vertex x has score μ.* For z ≠ x, let c_z be the number of cyclic triangles {z, o, i} with o ∈ O, i ∈ I.
-    A 3-set has at most two such z, so Σ_z c_z ≤ 2c ≤ 2(C(n,3) − t_min(n)), and some z has 6c_z ≤ (2μ+1)(μ+1).
-    Reverse T if needed so that z → x. In T − z (order n − 1 ≡ 10 mod 12) x has score μ, so x is a most balanced
-    vertex with a = μ odd and κ = 2 in the notation of §5; run Lemma D there. Add the triangles {z, r, r'} for the
-    2d = 6t + 6 dipole leave edges rr'; their arcs are used nowhere else. In the κ = 2 states no dipole is wholly on
-    one side, so each such edge has one end in O and one in I, and the triangle is transitive with probability
-    1 − c_z/(μ(μ−1)). These blocks add at least (μ+1)/2 = g(n) − g(n−1) once μ³ − 29μ² + 47μ + 5 ≥ 0, which holds
-    for μ ≥ 29. The star leave edges are not needed.
+  - *Some vertex x has score μ.* For z ≠ x, let c_z be the number of cyclic triangles {z, o, i} with o ∈ O \ {z}
+    and i ∈ I \ {z}. A 3-set has at most two such z, so Σ_{z≠x} c_z ≤ 2c ≤ 2(C(n,3) − t_min(n)), and some z has
+    6c_z ≤ (2μ+1)(μ+1). Reverse T if needed so that z → x. In T − z (order n − 1 ≡ 10 mod 12) x has score μ, so x is
+    a most balanced vertex with a = μ odd and κ = 2 in the notation of §5; run Lemma D there. In each of the four
+    κ = 2 star states, every dipole has one pair on each side. Add {z, r, r'} on each of the 2d = 6t + 6 dipole leave
+    edges rr' before averaging; their arcs are used nowhere else. Use one relabelling for the whole design, fixing
+    both x and z. Each added block contributes at least 1 − c_z/[μ(μ−1)] to the mean. This adds at least
+    (μ+1)/2 = g(n) − g(n−1) to the even-order mean bound once μ³ − 29μ² + 47μ + 5 ≥ 0, which holds for μ ≥ 29, so
+    the combined mean exceeds g(n) − 1; round up only then. The star leave edges are not needed.
 - **n = 23, 35, 47** are finite cases (§6).
 
 The K_n − K_5 decompositions (n ≡ 5 mod 6): take a 3-GDD of type 6^u on the first 6u points and fill each 6-group
@@ -112,9 +113,9 @@ nothing through x, such that every triangle through u has its other two labels i
 *u-condition*). The leave and the edge xu are unused.
 
 Take x a most balanced vertex, reversed so that a = d⁺(x) ≥ n/2. A *state* sends ⌊a/2⌋ whole pairs to O (and u to
-the side of odd size) at minimum cost, the cost being the number of R-edges with both ends on one side; for dipoles
-this means κ = ⌊a/2⌋ − d dipoles wholly on O (d the number of dipoles) and one pair of every other dipole on O, with
-the special clusters in a few fixed states. Averaging over states and side-respecting bijections, every
+the side of odd size) at minimum cost, the cost being the number of R-edges with both ends on one side. Put
+κ = ⌊a/2⌋ − d (d the number of dipoles). If the chosen special-cluster state puts s₀ pairs on O, send κ − s₀ dipoles
+wholly to O and one pair of every other dipole to O. Use the class-specific weighted distribution of states. Averaging over states and side-respecting bijections, every
 {x, p, p'} is transitive, so
 
   ν(T) ≥ ⌈m + Σ_i w_i f_i⌉,
@@ -134,8 +135,8 @@ checking the positive part.
 
 Write n = 12t + s + 2 with s fixed by the class: s = 0, 26, 16, 18, 20, 22 for n ≡ 2, 4, 6, 8, 10, 0 (mod 12). On the
 labels 2..n−1 take a 3-GDD of type 12^t s^1. Fill each 12-group together with u by a copy of a fixed 14-point filler
-D_14 (three dipoles), and the s-group S together with u by a filler D_{s+2} (D_18, D_20, D_22, D_24, D_28) carrying
-the star and tripole. Cross-group edges lie in the GDD, every edge inside a group or from u to it lies in its filler
+D_14 (three dipoles), and the s-group S together with u by a filler D_{s+2} (D_18, D_20, D_22, D_24, D_28) that
+contains the special clusters required by that class. Cross-group edges lie in the GDD, every edge inside a group or from u to it lies in its filler
 or its leave, and every u-triangle lies in a filler, so F(n) is a Lemma D design.
 
 **Type counts are forced.** Every GDD triangle meets three groups, and each S-label lies in 6t GDD triangles. So the
@@ -145,7 +146,7 @@ class and parity e = a mod 2. Lemma B bounds κ, and the certificate covers ever
 
 **The GDDs, with no appeal to existence theorems.**
 - *Bose core.* Bose's Steiner triple system on Z_u × Z_3 (u odd) without its vertical blocks is a 3-GDD of type 3^u.
-- *Lemma P.* For u ≡ 3 (mod 6) and 3 ∤ d, the sets P_{d,c} = {T(x,d,a) : x ≡ c (mod 3)} are pairwise disjoint
+- *Lemma P.* For u ≡ 3 (mod 6), 0 < 2d < u, 3 ∤ d and c ∈ {0, 1, 2}, the sets P_{d,c} = {T(x,d,a) : x ≡ c (mod 3)} are pairwise disjoint
   parallel classes of the core, at least u of them.
 - *Lemma W.* For u ≡ 3 (mod 6) and every even h ≤ 8u there is a 3-GDD of type 12^u h^1: inflate the core by 4, replace
   each core triangle by a decomposition of K_{4,4,4} into 16 − 4j triangles and 2j perfect matchings (j = 0..4; I_0 is
@@ -159,7 +160,7 @@ class and parity e = a mod 2. Lemma B bounds κ, and the certificate covers ever
 - *Schedule.* For t ≥ 3 and even s ≤ 28, except (t, s) = (3, 26), (3, 28): Lemma W for t ≡ 3 (mod 6); Lemma R for a
   master size; the hole trick with (u, r) = (15,4), (15,5), (15,7), (21,4), (21,5), (21,7), (21,8) for
   t = 19, 20, 22, 25, 26, 28, 29; and for t ≥ 30, r = 9, 4, 5, 7, 8 for t ≡ 0, 1, 2, 4, 5 (mod 6) with u = t − r ≥ 21,
-  where 12r + s ≤ 134 < 8u.
+  where 12r + s ≤ 136 < 8u.
 
 The schedule gives F(n) for every even n from 38, 64, 54, 56, 58, 60 in the classes 2, 4, 6, 8, 10, 0 (mod 12).
 Order 64 has no 12^3 26^1 GDD (the 26-point hole needs 26 ≤ 12·2); it uses an explicit design with the same layout
@@ -181,25 +182,28 @@ and the odd orders 23, 35, 47. In the special classes t = 1, 2 cannot carry a de
 F(n) shape with the fixed filler; at 20 and 28 the filler is used as the design, but with the finite certificate.
 
 - **Even orders.** One explicit design: triangles avoiding x and the matching, plus the triangles {x, 2i, 2i+1}.
-  The anchor is a vertex in the most cyclic triangles (n = 12, 16) or a most balanced vertex (the rest). For each
-  possible score a ≥ n/2 one explicit side assignment of the labels is given (two, averaged, in a few cases). The
-  bound is an integer weak-duality certificate: with weights w_j of the six block profiles (four avoiding x, two
-  through x on one side), integers s, λ with s·w_j ≤ λ·N_j and a cap C on v·Σ y_j,
-  v·s·(target) + λ·C < v·s·Σ_j w_j, so the packing exceeds target = g(n) − 1.
+  At 12 and 16 use score-specific block lists and an anchor in the most cyclic triangles. At the other finite
+  even orders use a fixed list and a most balanced anchor. For each feasible score use one side assignment, except
+  at the minimum scores of 34 and 40, where two assignments are combined with weights 1 and 3. Apply the loss
+  certificate to the four profiles avoiding x; the two same-side anchored profiles contribute their full weight. In
+  a weighted case scale the target by the sum of the weights. The bound is an integer weak-duality certificate:
+  with weights w_j of the six block profiles, integers s, λ with s·w_j ≤ λ·N_j for the four profiles avoiding x and
+  a cap C on v·Σ y_j, v·s·(target) + λ·C < v·s·Σ_j w_j, so the packing exceeds target = g(n) − 1.
 - **Odd orders 23, 35, 47.** Let r be the number of vertices of score μ. If r is below a cutoff (17, 23, 29 at n = 23, 35, 47), the K_5
   route with t ≥ t_min(n) + (n − r)/2 suffices. Otherwise take x of score μ in the most cyclic triangles among those
   r. The design on all n labels has the matching triangles at x, triangles through the last label z on edges of the
   leave, and one *mixed* triangle {x, o, i} through x, transitive with probability 1 − c_x/μ². Two mirrored side
-  assignments are averaged. The cycle cap bounds Σ y_j + (7/40)c_x using r·c_x ≥ 3c − (n − r)(μ² − 1) (a
-  non-regular vertex lies in at most μ² − 1 cyclic triangles).
+  assignments are averaged. The certificate bounds Σ_j y_j + (7/40)c_x using r·c_x ≥ 3c − (n − r)μ² and
+  c ≤ C(n,3) − t_min(n) − (n − r)/2.
 
 ## 7. What is checked by exact computation in Lean
 
-All of the following are decided by the Lean kernel (`decide +kernel`), with no native code:
+Lean verifies these exact computations without native code: the four-vertex case uses `decide`; separate verified
+checks and `decide +kernel` certify the explicit designs, profiles, type counts and margins. They cover:
 - the 2⁶ orientations at n = 4;
 - block lists of every explicit design: edge-disjointness (a bit-mask scan), profiles and type counts; the GDDs, the
   15 masters and their parallel classes, the fillers D_14..D_28, the designs at 26, 30, 42, 64, the K_{4,4,4} and
-  octahedron fillings, K_11 − K_5 and K_17 − K_5, by one verified sliced checker;
+  octahedron fillings, K_11 − K_5 and K_17 − K_5;
 - the per-class tables of type counts that F(n) produces from its pieces;
 - the positivity certificates of §5.3 (a coefficient identity links each margin expression to its certified ratio)
   and the integer certificates of §6.
@@ -226,7 +230,7 @@ trick, the schedule, Bose, Skolem, and the cover) are ordinary Lean proofs.
 ## 9. Remarks
 
 - **Prior work.** The tournament case was known for all large n. Kabiya and Yuster prove that every n-vertex
-  tournament has more than (41/300)n²(1 − o(1)) arc-disjoint TT3s; since 41/300 > 1/8, twice this exceeds
+  tournament has at least (41/300)n²(1 − o(1)) arc-disjoint TT3s; since 41/300 > 1/8, twice this exceeds
   ⌊(n−1)²/4⌋, the balanced-cut cover, for all n past a threshold the paper does not state. Yuster's vector clique
   decompositions (2019) improve the asymptotic constant; again only for large n. Yuster (arXiv:2312.01901,
   Theorem 1.7) proves τ_H(D) ≤ f(H)ν*_H(D) for every arc-weighted directed multigraph D, and Corollary 1.10 gives
@@ -234,7 +238,8 @@ trick, the schedule, Bose, Skolem, and the cover) are ordinary Lean proofs.
   subgraph of H, which is ⌊k²/4⌋ for a k-vertex tournament. The paper does not name the transitive triangle;
   specialised to H = TT3 (k = 3, f ≤ 2) these give τ_TT ≤ 2ν*_TT and τ_TT ≤ 2ν_TT + o(n²) for all oriented graphs.
   Aharoni and Zerbib (Theorems 2.1 and 2.3, for 3-uniform hypergraphs with pair covers and pair packings) give,
-  applied to the triples spanning a TT3 in an oriented graph, τ_TT ≤ (66/23)ν_TT and τ_TT < 2ν*_TT.
+  applied to the triples spanning a TT3 in an oriented graph, τ_TT ≤ (66/23)ν_TT and τ_TT ≤ 2ν*_TT, with strict
+  inequality in the fractional bound when a transitive triangle exists.
 - **Scope.** The exact statement τ_TT ≤ 2ν_TT for every tournament, at every order, has not appeared to our
   knowledge; literature searches are not a guarantee, and this note makes no claim of priority. It is not a proof of
   Problem 32, which asks for every oriented graph and is open (it contains Tuza's triangle conjecture: orient a
@@ -244,8 +249,9 @@ trick, the schedule, Bose, Skolem, and the cover) are ordinary Lean proofs.
 ## 10. Verification
 
 The paper argument was read by separate AI reviewers, section by section, and its exact computations were rerun
-independently. Where the Lean proof takes a different route (orders 20 and 28, the finite even orders, orders 23,
-35 and 47, and the balanced odd branch), the Lean kernel is the only check. No human mathematical review was performed. The Lean formalization is the check of record:
+independently. For the branches that differ from the earlier argument (orders 20 and 28, the finite even orders,
+orders 23, 35 and 47, and the balanced odd branch), this note follows the Lean proof; the formal verification is the
+check of record. No human mathematical review was performed. The Lean formalization is the check of record:
 `Tuza32.tuza_tournaments`, no sorry, axioms propext, Classical.choice and Quot.sound only.
 
 ## References

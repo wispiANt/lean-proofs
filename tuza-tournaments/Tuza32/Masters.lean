@@ -12,7 +12,6 @@ parallel classes (`c = 9` for `t = 4`, else 7). Entries are packed as
 `((label * 6t + a) * 6t + b) * 6t + c` for the triple `(a, b, c)`; `label < c` is its class,
 `label = c` means no class. `checkG 6 t 0` checks the triples, `parCheck` the classes, both by
 `decide +kernel`; `master_hasGDD12` (Lemma R) then gives `12^t h^1` for every even `h ≤ 4c`.
-Source SHA-256: 3f7ad72f07e3031f924b53b45888f7e063fe2d64ade12c1ff5b5a6ec67c0ec31.
 -/
 
 namespace Tuza32

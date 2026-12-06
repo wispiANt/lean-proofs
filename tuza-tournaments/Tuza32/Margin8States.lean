@@ -12,7 +12,7 @@ Labels follow the layout of DesignSpec.lean on `Fin n`, `n = 4d + 8`: `0` the an
 label `u`, `2..7` the tripole (pair `p = (v-2)/2`), and `8 + 4j + 2r + e` element `e` of pair `r` of
 dipole `j < d`. A state is a tripole state `st` (which tripole pairs go to the out-side `O`), a set `Z`
 of dipoles sent wholly to `O`, and for every other dipole the pair `o j` sent to `O`
-(Lemma D; the minimum-cost states of symb.weights for residue 8:
+(Lemma D; the minimum-cost states for residue 8:
 all three tripole pairs on `O`, or exactly two).
 
 `sum_tri`: for one design triangle `b`, the sum over `(Z, o)` (with `|Z| = K`) of `φ(#labels of b on O)`
@@ -500,7 +500,7 @@ def uw (k : Key) (uO : Bool) (d κ : ℚ) (i : ℕ) : ℚ :=
   q111 d κ * wB k uO s111 d (κ - 3) i + ∑ p : Fin 3, wB k uO (sI p) d (κ - 2) i
 
 /-- The weighted state sum: the all-out tripole state (weight `2`, `|Z| = κ - 3`) and the three
-two-out states (weight `1`, `|Z| = κ - 2`). These are w11 symb's minimum-cost states with their
+two-out states (weight `1`, `|Z| = κ - 2`). These are the minimum-cost states with their
 multiplicities `C(d, nOO) 2^(d - nOO)` (here each `(Z, o)` repeats `2^|Z|` times). -/
 def TS {d : ℕ} (κ : ℕ) (F : TSt → Finset (Fin d) × (Fin d → Bool) → ℚ) : ℚ :=
   (if 3 ≤ κ then 2 * ∑ s ∈ St d (κ - 3), F s111 s else 0) + ∑ p : Fin 3, ∑ s ∈ St d (κ - 2), F (sI p) s

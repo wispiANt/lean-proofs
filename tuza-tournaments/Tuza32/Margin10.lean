@@ -8,7 +8,7 @@ public import Tuza32.Margin2
 /-!
 # Tuza 32: `P(n)` for every `n ≡ 10 (mod 12)`, `n ≥ 22`, given the design `FSpec n B` (Lemma D end to end)
 
-Paper: Lemma D, the family `F(n)`
+Informal proof: Lemma D, the family `F(n)`
 and the weak-duality certificate,
 Lemma B and the type-count argument.
 
