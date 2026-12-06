@@ -1,0 +1,145 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Tuza's covering-versus-packing bound for transitive triangles in tournaments"
+  description: >-
+    In every tournament, the transitive triangles can be covered by at most twice as many arcs
+    as an arc-disjoint packing of transitive triangles has members: tau_TT(T) <= 2 nu_TT(T).
+    This is the tournament case of Tuza's Problem 32 (BRICS Lecture Series LS-01-1, 2001), which
+    asks for the bound in every oriented graph. A balanced bipartition gives a cover with
+    floor((n-1)^2/4) arcs; the proof shows that every tournament on n >= 4 vertices has
+    ceil(floor((n-1)^2/4)/2) arc-disjoint transitive triangles, by averaging over relabellings
+    of triangle and clique designs (group-divisible designs by residue class mod 12, Steiner
+    triple systems for odd orders, explicit designs for the leftover orders) with exact
+    positivity certificates. The proof was found and formalized with AI assistance.
+  authors:
+    - "wispiANt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "wispiANt"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C70", "05B07"]
+
+sources:
+  - title: "Covering versus packing of transitive triangles in tournaments"
+    type: original-proof
+    relationship: other
+    location: "Tuza32/ (the Lean modules of this package)"
+    note: >-
+      The informal proof was reviewed twice by separate AI reviewers. An AI literature search
+      found no earlier proof of the bound for tournaments of every order; this entry makes no
+      claim of publication priority.
+  - title: "Unsolved Combinatorial Problems, Part I"
+    authors:
+      - "Zsolt Tuza"
+    type: paper
+    location: "BRICS Lecture Series LS-01-1 (2001), Problem 32, p. 14; https://www.brics.dk/LS/01/1/BRICS-LS-01-1.pdf"
+    relationship: background
+    note: >-
+      Problem 32 asks for tau <= 2 nu for the hypergraph of transitive triangles of an oriented
+      graph. The formalized theorem is the case of tournaments.
+    author_endorsement: not-contacted
+  - title: "Packing transitive triples in a tournament"
+    authors:
+      - "Mohamad Kabiya"
+      - "Raphael Yuster"
+    id: "doi:10.1007/s00026-008-0352-3"
+    type: paper
+    location: "Annals of Combinatorics 12(3) (2008) 291-306"
+    relationship: background
+    note: >-
+      Theorem 1.2 (nu >= (41/300 - o(1)) n^2) with the balanced-cut cover gives the bound for
+      sufficiently large tournaments, not at every order.
+    author_endorsement: not-contacted
+  - title: "Vector clique decompositions"
+    authors:
+      - "Raphael Yuster"
+    id: "arXiv:1902.00682"
+    type: paper
+    location: "Proceedings of SODA 2019"
+    relationship: background
+    note: "Improves the large-n packing bound; again only for sufficiently large n."
+    author_endorsement: not-contacted
+  - title: "A generalization of Tuza's conjecture"
+    authors:
+      - "Ron Aharoni"
+      - "Shira Zerbib"
+    id: "arXiv:1611.07497"
+    type: paper
+    location: "Journal of Graph Theory 94 (2020) 445-462"
+    relationship: background
+    note: >-
+      Theorems 2.1 and 2.3 concern covers and packings by vertex pairs in 3-uniform hypergraphs.
+      Applied to the hypergraph of transitive triangles of an oriented graph, they give
+      tau <= (66/23) nu and tau <= 2 nu*, with strict inequality in the latter when a
+      transitive triangle exists.
+    author_endorsement: not-contacted
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: for every n and every tournament on Fin n, there are an arc cover C of the
+    transitive triangles and an arc-disjoint packing P of transitive triangles with
+    |C| <= 2 |P| (Tuza32.tuza_tournaments). Not formalized: the definitions of tau_TT and nu_TT
+    as a minimum and a maximum (the witnesses imply the bound for them), and Tuza's question for
+    oriented graphs that are not tournaments, which remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "Claude Fable 5.2", "GPT-6.2 Astra", "GPT-6.2 Sol", "Gemini 4 Neon"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.5 coordinated other AI models (Claude Fable 5.2, GPT-6.2 Astra,
+        GPT-6.2 Sol, Gemini 4 Neon). AI agent sessions found the proof, wrote the informal write-up and the Lean 4 /
+        Mathlib proof, and ran exact-arithmetic computations (Python) to find the designs and
+        margin certificates; separate agents reviewed the informal proof. Lean checked locally with the
+        kernel and #print axioms and Comparator (Lean kernel and nanoda).
+      cost:
+        wall_time: "about 2 days of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; local Lean checks on a desktop machine"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author (wispiANt) directed AI agent sessions; the agents produced the proof, the
+    write-up and the formalization. Human review: none. Correctness rests on the
+    Lean kernel check and Comparator; the informal proof was reviewed only by AI agents.
+
+fidelity:
+  divergences: >-
+    Tuza states the problem for oriented graphs; the Challenge covers tournaments only. Instead of
+    defining tau_TT and nu_TT, the Challenge asks for a cover C and a packing P with
+    |C| <= 2 |P|, which implies tau_TT <= |C| <= 2 |P| <= 2 nu_TT. Tournaments are relations on
+    Fin n; transitive triangles are indexed by their unique (source, middle, sink) ordering; arcs
+    are unordered pairs (Sym2), and a cover may use only non-diagonal pairs, each of which is
+    exactly one arc of the tournament.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (informal proof)"
+    - "AI reviewer (informal proof, second read)"
+  notes: >-
+    Two separate AI agents read the informal proof and found it valid. No human mathematical
+    review.
+
+alignment:
+  namespace: "Tuza32"
+  statements:
+    - source: "Tuza, BRICS LS-01-1, Problem 32 (the case of tournaments)"
+      lean: "Tuza32.tuza_tournaments"
+      module: "Challenge"
+      status: "partial"
+      note: >-
+        Proves tau_TT(T) <= 2 nu_TT(T) for every tournament T. Problem 32 asks for every oriented
+        graph; that case is open.
+
+acknowledgements: "Mathlib; Lean 4."
