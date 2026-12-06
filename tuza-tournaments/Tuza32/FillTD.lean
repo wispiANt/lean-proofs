@@ -8,9 +8,9 @@ public import Tuza32.DesignSpec
 /-!
 # Gluing `F(n)`: the triangle decomposition (counts and the final theorem: `Fill.lean`)
 
-Paper: tuza32-w11-opus-lower/RESULT.md §2, §4 (`family_check.py`: the GDD `12^t s^1`, each
+Paper: the lower-bound write-up, §2 and §4 (`family_check.py`: the GDD `12^t s^1`, each
 12-group plus `u` filled with `D_14`, `S` plus `u` with `D_{s+2}`) with
-tuza32-w12-sol-read/REVIEW.md ("Type counts and non-GDD witnesses").
+its review ("Type counts and non-GDD witnesses").
 
 `n = 12t + s + 2`. Labels: `S = 2 .. s+1` (filler `D_{s+2}` on `S ∪ {u}`, the identity),
 group `g < t` = labels `s+2+12g .. s+13+12g` (`D_14` relabelled by `dv`), GDD point `p`

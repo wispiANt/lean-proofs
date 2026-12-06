@@ -7,8 +7,7 @@ public import Tuza32.Designs
 /-!
 # The filled design `F(n)`: the statement the margin job consumes
 
-Paper: tuza32-w11-opus-lower/RESULT.md §2 (S-structured designs, type counts) with
-tuza32-w12-sol-read/REVIEW.md; symb.setup / fam2.types_of_S give the counts.
+Paper: S-structured designs and their type counts; symb.setup / fam2.types_of_S give the counts.
 
 **Layout** (the same for every even `n`; it is w5/w11 `build.structure(n)`):
 vertex `0` is the anchor `x`, vertex `1` is `u`, and the labels `2, …, n−1` form the pairs

@@ -8,10 +8,8 @@ public import Tuza32.Margin2
 /-!
 # Tuza 32: `P(n)` for every `n ≡ 8 (mod 12)`, `n ≥ 56`, given lean11's design `FSpec n B`
 
-Paper: Lemma D with a tripole (tuza32-w5-opus-redesign/RESULT.md; read tuza32-w6-sol-read/REVIEW.md),
-the family `F(n)` and the weak-duality certificate (tuza32-w6-opus-general/RESULT.md §1-2;
-tuza32-w7-sol-read/REVIEW.md), Lemma B and the type-count argument (tuza32-w11-opus-lower/RESULT.md §1-2;
-tuza32-w12-sol-read/REVIEW.md).
+Paper: Lemma D with a tripole,
+the family `F(n)` and the weak-duality certificate, Lemma B and the type-count argument.
 
 `P_class8 t (3 ≤ t) B (FSpec (12t+20) B)`: every tournament on `n = 12t + 20` vertices has at least
 `g(n) = ⌈⌊(n-1)²/4⌋/2⌉` arc-disjoint transitive triangles. The design hypothesis is exactly lean11's

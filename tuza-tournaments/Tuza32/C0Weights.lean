@@ -8,9 +8,9 @@ public import Tuza32.DesignSpec
 /-!
 # Tuza 32, `n ≡ 0 (mod 12)`: weights of the dipole patterns and the tripole mixture
 
-Paper: Lemma D (tuza32-w5-opus-redesign/RESULT.md; read tuza32-w6-sol-read/REVIEW.md), the family
-`F(n)` and symb.py (tuza32-w6-opus-general/RESULT.md §2; tuza32-w7-sol-read/REVIEW.md), the type
-counts (tuza32-w11-opus-lower/RESULT.md §2; tuza32-w12-sol-read/REVIEW.md).
+Paper: Lemma D, the family
+`F(n)` and symb.py, the type
+counts.
 
 For `n = 12t + 24` the design has one tripole (pairs `0, 1, 2`) and `d = 3t + 4` dipoles. The
 minimum-cost states of Lemma D send `κ' = κ - spp` dipoles wholly to `O` (`κ = ⌊a/2⌋ - d`), where the

@@ -1,5 +1,6 @@
 module
 
+public import Tuza32.MarginLink
 public import Tuza32.States10
 public import Tuza32.CertR10
 
@@ -877,8 +878,198 @@ theorem sumW_k2 (t : ℚ) (ht : 0 ≤ t) : ∑ i ∈ range 4, Wk2 t i = 24 * t ^
   simp only [F3, D3]
   ring
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
+/-! ### Links by coefficient arithmetic (`margin_link`, MarginLink.lean) -/
+
+def lA : Bool → BP
+  | false => [[6, 6], [2]]
+  | true => [[7, 6], [2]]
+def lB : Bool → BP
+  | false => [[15, 6], [-2]]
+  | true => [[14, 6], [-2]]
+def lM : BP := [[10, 6]]
+def lRN : BP := [[378, 468, 144]]
+def lRD : BP := [[7980, 14388, 8640, 1728]]
+theorem aa_poly (t k : ℚ) (e : Bool) : aa t k e = poly (lA e) t k := by
+  cases e <;> (simp only [aa, bb, mm, lA, lB, lM, poly, uni, ev]; push_cast; ring)
+theorem bb_poly (t k : ℚ) (e : Bool) : bb t k e = poly (lB e) t k := by
+  cases e <;> (simp only [aa, bb, mm, lA, lB, lM, poly, uni, ev]; push_cast; ring)
+theorem mm_poly (t k : ℚ) : mm t = poly lM t k := by
+  simp only [aa, bb, mm, lA, lB, lM, poly, uni, ev]; push_cast; ring
+theorem RD_poly (t k : ℚ) : poly lRD t k = 6 * Ntot t := by
+  simp only [lRD, Ntot, poly, uni, ev]; push_cast; ring
+theorem rho_poly (t k : ℚ) : rho t = poly lRN t k / poly lRD t k := by
+  rw [rho, Ntot, div_div_eq_mul_div]
+  congr 1 <;> (simp only [lRN, lRD, poly, uni, ev]; push_cast; ring)
+def lWD : BP := [[48, 264, 432, 216]]
+def lW : Bool → ℕ → BP
+  | false, 0 => [[1056, 6846, 14517, 12483, 4698, 648], [-458, -2850, -5313, -3294, -648], [65, 393, 630, 216], [-3, -18, -24]]
+  | false, 1 => [[1536, 9366, 21825, 24759, 11826, 1944], [30, 582, 675, -1350, -648], [-99, -651, -1026, -216], [9, 54, 72]]
+  | false, 2 => [[240, 3282, 10863, 13905, 8910, 1944], [450, 2058, 3645, 3510, 648], [3, 123, 162, -216], [-9, -54, -72]]
+  | false, 3 => [[192, 882, 1755, 2493, 1782, 648], [-22, 210, 993, 1134, 648], [31, 135, 234, 216], [3, 18, 24]]
+  | true, 0 => [[840, 5514, 11961, 10863, 4374, 648], [-398, -2490, -4701, -3078, -648], [61, 369, 594, 216], [-3, -18, -24]]
+  | true, 1 => [[1512, 9378, 21861, 24003, 11502, 1944], [-54, 30, -297, -1566, -648], [-87, -579, -918, -216], [9, 54, 72]]
+  | true, 2 => [[456, 4326, 12555, 15525, 9234, 1944], [438, 2082, 3753, 3294, 648], [-9, 51, 54, -216], [-9, -54, -72]]
+  | true, 3 => [[216, 1158, 2583, 3249, 2106, 648], [14, 378, 1245, 1350, 648], [35, 159, 270, 216], [3, 18, 24]]
+  | _, _ => []
+theorem WD_poly (t k : ℚ) : poly lWD t k = 8 * D3 (3 * t + 3) := by
+  simp only [lWD, D3, poly, uni, ev]; push_cast; ring
+theorem W_poly_0_0 (t k : ℚ) :
+    Wst t (k - 3) false 0 = poly (lW false 0) t k / poly lWD t k := by
+  simp only [Wst]
+  congr 1 <;> (simp only [F3, D3, lW, lWD, poly, uni, ev]; push_cast; ring)
+theorem W_poly_0_1 (t k : ℚ) :
+    Wst t (k - 3) false 1 = poly (lW false 1) t k / poly lWD t k := by
+  simp only [Wst]
+  congr 1 <;> (simp only [F3, D3, lW, lWD, poly, uni, ev]; push_cast; ring)
+theorem W_poly_0_2 (t k : ℚ) :
+    Wst t (k - 3) false 2 = poly (lW false 2) t k / poly lWD t k := by
+  simp only [Wst]
+  congr 1 <;> (simp only [F3, D3, lW, lWD, poly, uni, ev]; push_cast; ring)
+theorem W_poly_0_3 (t k : ℚ) :
+    Wst t (k - 3) false 3 = poly (lW false 3) t k / poly lWD t k := by
+  simp only [Wst]
+  congr 1 <;> (simp only [F3, D3, lW, lWD, poly, uni, ev]; push_cast; ring)
+theorem W_poly_1_0 (t k : ℚ) :
+    Wst t (k - 3) true 0 = poly (lW true 0) t k / poly lWD t k := by
+  simp only [Wst]
+  congr 1 <;> (simp only [F3, D3, lW, lWD, poly, uni, ev]; push_cast; ring)
+theorem W_poly_1_1 (t k : ℚ) :
+    Wst t (k - 3) true 1 = poly (lW true 1) t k / poly lWD t k := by
+  simp only [Wst]
+  congr 1 <;> (simp only [F3, D3, lW, lWD, poly, uni, ev]; push_cast; ring)
+theorem W_poly_1_2 (t k : ℚ) :
+    Wst t (k - 3) true 2 = poly (lW true 2) t k / poly lWD t k := by
+  simp only [Wst]
+  congr 1 <;> (simp only [F3, D3, lW, lWD, poly, uni, ev]; push_cast; ring)
+theorem W_poly_1_3 (t k : ℚ) :
+    Wst t (k - 3) true 3 = poly (lW true 3) t k / poly lWD t k := by
+  simp only [Wst]
+  congr 1 <;> (simp only [F3, D3, lW, lWD, poly, uni, ev]; push_cast; ring)
+def dat (e : Bool) : MData := ⟨lA e, lB e, lM, lRN, lRD, lWD, lW e 0, lW e 1, lW e 2, lW e 3⟩
+theorem W0_poly_0_0 (t : ℚ) : Wst t 0 false 0 = poly (lW false 0) t 3 / poly lWD t 3 := by
+  have h := W_poly_0_0 t 3
+  rwa [show (3 : ℚ) - 3 = 0 by norm_num] at h
+theorem W0_poly_0_1 (t : ℚ) : Wst t 0 false 1 = poly (lW false 1) t 3 / poly lWD t 3 := by
+  have h := W_poly_0_1 t 3
+  rwa [show (3 : ℚ) - 3 = 0 by norm_num] at h
+theorem W0_poly_0_2 (t : ℚ) : Wst t 0 false 2 = poly (lW false 2) t 3 / poly lWD t 3 := by
+  have h := W_poly_0_2 t 3
+  rwa [show (3 : ℚ) - 3 = 0 by norm_num] at h
+theorem W0_poly_0_3 (t : ℚ) : Wst t 0 false 3 = poly (lW false 3) t 3 / poly lWD t 3 := by
+  have h := W_poly_0_3 t 3
+  rwa [show (3 : ℚ) - 3 = 0 by norm_num] at h
+theorem W0_poly_1_0 (t : ℚ) : Wst t 0 true 0 = poly (lW true 0) t 3 / poly lWD t 3 := by
+  have h := W_poly_1_0 t 3
+  rwa [show (3 : ℚ) - 3 = 0 by norm_num] at h
+theorem W0_poly_1_1 (t : ℚ) : Wst t 0 true 1 = poly (lW true 1) t 3 / poly lWD t 3 := by
+  have h := W_poly_1_1 t 3
+  rwa [show (3 : ℚ) - 3 = 0 by norm_num] at h
+theorem W0_poly_1_2 (t : ℚ) : Wst t 0 true 2 = poly (lW true 2) t 3 / poly lWD t 3 := by
+  have h := W_poly_1_2 t 3
+  rwa [show (3 : ℚ) - 3 = 0 by norm_num] at h
+theorem W0_poly_1_3 (t : ℚ) : Wst t 0 true 3 = poly (lW true 3) t 3 / poly lWD t 3 := by
+  have h := W_poly_1_3 t 3
+  rwa [show (3 : ℚ) - 3 = 0 by norm_num] at h
+def lWD2 : BP := [[192, 1056, 1728, 864]]
+def lW2 : Bool → ℕ → BP
+  | true, 0 => [[1008, 7128, 18360, 21960, 12312, 2592]]
+  | true, 1 => [[4560, 30696, 73656, 80568, 40824, 7776]]
+  | true, 2 => [[5040, 33624, 79560, 85320, 42120, 7776]]
+  | true, 3 => [[1488, 10056, 24264, 26712, 13608, 2592]]
+  | _, _ => []
+theorem WD2_poly (t k : ℚ) : poly lWD2 t k = 32 * D3 (3 * t + 3) := by
+  simp only [lWD2, D3, poly, uni, ev]; push_cast; ring
+theorem W2_poly_1_0 (t k : ℚ) :
+    Wk2 t 0 = poly (lW2 true 0) t k / poly lWD2 t k := by
+  simp only [Wk2]
+  congr 1 <;> (simp only [F3, D3, lW2, lWD2, poly, uni, ev]; push_cast; ring)
+theorem W2_poly_1_1 (t k : ℚ) :
+    Wk2 t 1 = poly (lW2 true 1) t k / poly lWD2 t k := by
+  simp only [Wk2]
+  congr 1 <;> (simp only [F3, D3, lW2, lWD2, poly, uni, ev]; push_cast; ring)
+theorem W2_poly_1_2 (t k : ℚ) :
+    Wk2 t 2 = poly (lW2 true 2) t k / poly lWD2 t k := by
+  simp only [Wk2]
+  congr 1 <;> (simp only [F3, D3, lW2, lWD2, poly, uni, ev]; push_cast; ring)
+theorem W2_poly_1_3 (t k : ℚ) :
+    Wk2 t 3 = poly (lW2 true 3) t k / poly lWD2 t k := by
+  simp only [Wk2]
+  congr 1 <;> (simp only [F3, D3, lW2, lWD2, poly, uni, ev]; push_cast; ring)
+def dat2 (e : Bool) : MData := ⟨lA e, lB e, lM, lRN, lRD, lWD2, lW2 e 0, lW2 e 1, lW2 e 2, lW2 e 3⟩
+
+theorem link0 (t k : ℚ) (b₀ b₁ b₂ b₃ : Bool) (num den : BP) (hN : Ntot t ≠ 0) (hX : D3 (3 * t + 3) ≠ 0)
+    (ha1 : aa t k false - 1 ≠ 0) (ha2 : aa t k false - 2 ≠ 0) (hb1 : bb t k false - 1 ≠ 0)
+    (hb2 : bb t k false - 2 ≠ 0) (hden : poly den t k ≠ 0)
+    (hc : marginCheck (dat false) b₀ b₁ b₂ b₃ num den = true) :
+    exprB (Wst t (k - 3) false) t k false b₀ b₁ b₂ b₃ = poly num t k / poly den t k := by
+  have hg : exprB (Wst t (k - 3) false) t k false b₀ b₁ b₂ b₃ = gExpr (aa t k false) (bb t k false) (mm t) (rho t)
+      (Wst t (k - 3) false 0) (Wst t (k - 3) false 1) (Wst t (k - 3) false 2) (Wst t (k - 3) false 3) b₀ b₁ b₂ b₃ := rfl
+  rw [hg, aa_poly, bb_poly, mm_poly t k, rho_poly t k, W_poly_0_0 t k, W_poly_0_1 t k, W_poly_0_2 t k, W_poly_0_3 t k]
+  rw [aa_poly] at ha1 ha2
+  rw [bb_poly] at hb1 hb2
+  have hrd : poly lRD t k ≠ 0 := by rw [RD_poly]; exact mul_ne_zero (by norm_num) hN
+  have hwd : poly lWD t k ≠ 0 := by rw [WD_poly]; exact mul_ne_zero (by norm_num) hX
+  exact margin_link (dat false) t k b₀ b₁ b₂ b₃ num den hrd hwd ha1 ha2 hb1 hb2 hden hc
+
+theorem linkK30 (t : ℚ) (b₀ b₁ b₂ b₃ : Bool) (num den : List ℤ) (hN : Ntot t ≠ 0) (hX : D3 (3 * t + 3) ≠ 0)
+    (ha1 : aa t 3 false - 1 ≠ 0) (ha2 : aa t 3 false - 2 ≠ 0) (hb1 : bb t 3 false - 1 ≠ 0)
+    (hb2 : bb t 3 false - 2 ≠ 0) (hden : uni den t ≠ 0)
+    (hc : marginCheck ((dat false).at 3) b₀ b₁ b₂ b₃ [num] [den] = true) :
+    exprB (Wst t 0 false) t 3 false b₀ b₁ b₂ b₃ = uni num t / uni den t := by
+  have hg : exprB (Wst t 0 false) t 3 false b₀ b₁ b₂ b₃ = gExpr (aa t 3 false) (bb t 3 false) (mm t) (rho t)
+      (Wst t 0 false 0) (Wst t 0 false 1) (Wst t 0 false 2) (Wst t 0 false 3) b₀ b₁ b₂ b₃ := rfl
+  rw [hg, aa_poly, bb_poly, mm_poly t 3, rho_poly t 3, W0_poly_0_0 t, W0_poly_0_1 t, W0_poly_0_2 t, W0_poly_0_3 t]
+  rw [aa_poly] at ha1 ha2
+  rw [bb_poly] at hb1 hb2
+  have hrd : poly lRD t 3 ≠ 0 := by rw [RD_poly]; exact mul_ne_zero (by norm_num) hN
+  have hwd : poly lWD t 3 ≠ 0 := by rw [WD_poly]; exact mul_ne_zero (by norm_num) hX
+  exact margin_link_at (dat false) 3 t 3 (by norm_num) b₀ b₁ b₂ b₃ num den hrd hwd ha1 ha2
+    hb1 hb2 hden hc
+
+theorem link1 (t k : ℚ) (b₀ b₁ b₂ b₃ : Bool) (num den : BP) (hN : Ntot t ≠ 0) (hX : D3 (3 * t + 3) ≠ 0)
+    (ha1 : aa t k true - 1 ≠ 0) (ha2 : aa t k true - 2 ≠ 0) (hb1 : bb t k true - 1 ≠ 0)
+    (hb2 : bb t k true - 2 ≠ 0) (hden : poly den t k ≠ 0)
+    (hc : marginCheck (dat true) b₀ b₁ b₂ b₃ num den = true) :
+    exprB (Wst t (k - 3) true) t k true b₀ b₁ b₂ b₃ = poly num t k / poly den t k := by
+  have hg : exprB (Wst t (k - 3) true) t k true b₀ b₁ b₂ b₃ = gExpr (aa t k true) (bb t k true) (mm t) (rho t)
+      (Wst t (k - 3) true 0) (Wst t (k - 3) true 1) (Wst t (k - 3) true 2) (Wst t (k - 3) true 3) b₀ b₁ b₂ b₃ := rfl
+  rw [hg, aa_poly, bb_poly, mm_poly t k, rho_poly t k, W_poly_1_0 t k, W_poly_1_1 t k, W_poly_1_2 t k, W_poly_1_3 t k]
+  rw [aa_poly] at ha1 ha2
+  rw [bb_poly] at hb1 hb2
+  have hrd : poly lRD t k ≠ 0 := by rw [RD_poly]; exact mul_ne_zero (by norm_num) hN
+  have hwd : poly lWD t k ≠ 0 := by rw [WD_poly]; exact mul_ne_zero (by norm_num) hX
+  exact margin_link (dat true) t k b₀ b₁ b₂ b₃ num den hrd hwd ha1 ha2 hb1 hb2 hden hc
+
+theorem linkK31 (t : ℚ) (b₀ b₁ b₂ b₃ : Bool) (num den : List ℤ) (hN : Ntot t ≠ 0) (hX : D3 (3 * t + 3) ≠ 0)
+    (ha1 : aa t 3 true - 1 ≠ 0) (ha2 : aa t 3 true - 2 ≠ 0) (hb1 : bb t 3 true - 1 ≠ 0)
+    (hb2 : bb t 3 true - 2 ≠ 0) (hden : uni den t ≠ 0)
+    (hc : marginCheck ((dat true).at 3) b₀ b₁ b₂ b₃ [num] [den] = true) :
+    exprB (Wst t 0 true) t 3 true b₀ b₁ b₂ b₃ = uni num t / uni den t := by
+  have hg : exprB (Wst t 0 true) t 3 true b₀ b₁ b₂ b₃ = gExpr (aa t 3 true) (bb t 3 true) (mm t) (rho t)
+      (Wst t 0 true 0) (Wst t 0 true 1) (Wst t 0 true 2) (Wst t 0 true 3) b₀ b₁ b₂ b₃ := rfl
+  rw [hg, aa_poly, bb_poly, mm_poly t 3, rho_poly t 3, W0_poly_1_0 t, W0_poly_1_1 t, W0_poly_1_2 t, W0_poly_1_3 t]
+  rw [aa_poly] at ha1 ha2
+  rw [bb_poly] at hb1 hb2
+  have hrd : poly lRD t 3 ≠ 0 := by rw [RD_poly]; exact mul_ne_zero (by norm_num) hN
+  have hwd : poly lWD t 3 ≠ 0 := by rw [WD_poly]; exact mul_ne_zero (by norm_num) hX
+  exact margin_link_at (dat true) 3 t 3 (by norm_num) b₀ b₁ b₂ b₃ num den hrd hwd ha1 ha2
+    hb1 hb2 hden hc
+
+theorem linkK21 (t : ℚ) (b₀ b₁ b₂ b₃ : Bool) (num den : List ℤ) (hN : Ntot t ≠ 0) (hX : D3 (3 * t + 3) ≠ 0)
+    (ha1 : aa t 2 true - 1 ≠ 0) (ha2 : aa t 2 true - 2 ≠ 0) (hb1 : bb t 2 true - 1 ≠ 0)
+    (hb2 : bb t 2 true - 2 ≠ 0) (hden : uni den t ≠ 0)
+    (hc : marginCheck ((dat2 true).at 2) b₀ b₁ b₂ b₃ [num] [den] = true) :
+    exprB (Wk2 t) t 2 true b₀ b₁ b₂ b₃ = uni num t / uni den t := by
+  have hg : exprB (Wk2 t) t 2 true b₀ b₁ b₂ b₃ = gExpr (aa t 2 true) (bb t 2 true) (mm t) (rho t)
+      (Wk2 t 0) (Wk2 t 1) (Wk2 t 2) (Wk2 t 3) b₀ b₁ b₂ b₃ := rfl
+  rw [hg, aa_poly, bb_poly, mm_poly t 2, rho_poly t 2, W2_poly_1_0 t 2, W2_poly_1_1 t 2, W2_poly_1_2 t 2, W2_poly_1_3 t 2]
+  rw [aa_poly] at ha1 ha2
+  rw [bb_poly] at hb1 hb2
+  have hrd : poly lRD t 2 ≠ 0 := by rw [RD_poly]; exact mul_ne_zero (by norm_num) hN
+  have hwd : poly lWD2 t 2 ≠ 0 := by rw [WD2_poly]; exact mul_ne_zero (by norm_num) hX
+  exact margin_link_at (dat2 true) 2 t 2 (by norm_num) b₀ b₁ b₂ b₃ num den hrd hwd ha1 ha2
+    hb1 hb2 hden hc
+
 theorem link_e0_stable_m00 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10)
     (hden : poly CertR10.e0_stable_m00_den t k ≠ 0) :
     base t k false - (0 + 0 + 0 + 0) = poly CertR10.e0_stable_m00_num t k / poly CertR10.e0_stable_m00_den t k := by
@@ -888,19 +1079,8 @@ theorem link_e0_stable_m00 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_stable_m00_num, CertR10.e0_stable_m00_den]
-  push_cast
-  ring
+  exact link0 t k false false false false CertR10.e0_stable_m00_num CertR10.e0_stable_m00_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_stable_m00 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10) :
     0 < poly CertR10.e0_stable_m00_num t k ∧ 0 < poly CertR10.e0_stable_m00_den t k := by
@@ -926,8 +1106,6 @@ theorem pos_e0_stable_m00 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e0_stable_m00 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_stable_m01 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10)
     (hden : poly CertR10.e0_stable_m01_den t k ≠ 0) :
     base t k false - (term (Wst t (k - 3) false) t k false 0 + 0 + 0 + 0) = poly CertR10.e0_stable_m01_num t k / poly CertR10.e0_stable_m01_den t k := by
@@ -937,19 +1115,8 @@ theorem link_e0_stable_m01 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_stable_m01_num, CertR10.e0_stable_m01_den]
-  push_cast
-  ring
+  exact link0 t k true false false false CertR10.e0_stable_m01_num CertR10.e0_stable_m01_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_stable_m01 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10) :
     0 < poly CertR10.e0_stable_m01_num t k ∧ 0 < poly CertR10.e0_stable_m01_den t k := by
@@ -975,8 +1142,6 @@ theorem pos_e0_stable_m01 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e0_stable_m01 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_stable_m02 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10)
     (hden : poly CertR10.e0_stable_m02_den t k ≠ 0) :
     base t k false - (0 + term (Wst t (k - 3) false) t k false 1 + 0 + 0) = poly CertR10.e0_stable_m02_num t k / poly CertR10.e0_stable_m02_den t k := by
@@ -986,19 +1151,8 @@ theorem link_e0_stable_m02 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_stable_m02_num, CertR10.e0_stable_m02_den]
-  push_cast
-  ring
+  exact link0 t k false true false false CertR10.e0_stable_m02_num CertR10.e0_stable_m02_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_stable_m02 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10) :
     0 < poly CertR10.e0_stable_m02_num t k ∧ 0 < poly CertR10.e0_stable_m02_den t k := by
@@ -1024,8 +1178,6 @@ theorem pos_e0_stable_m02 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e0_stable_m02 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_stable_m03 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10)
     (hden : poly CertR10.e0_stable_m03_den t k ≠ 0) :
     base t k false - (term (Wst t (k - 3) false) t k false 0 + term (Wst t (k - 3) false) t k false 1 + 0 + 0) = poly CertR10.e0_stable_m03_num t k / poly CertR10.e0_stable_m03_den t k := by
@@ -1035,19 +1187,8 @@ theorem link_e0_stable_m03 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_stable_m03_num, CertR10.e0_stable_m03_den]
-  push_cast
-  ring
+  exact link0 t k true true false false CertR10.e0_stable_m03_num CertR10.e0_stable_m03_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_stable_m03 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10) :
     0 < poly CertR10.e0_stable_m03_num t k ∧ 0 < poly CertR10.e0_stable_m03_den t k := by
@@ -1073,8 +1214,6 @@ theorem pos_e0_stable_m03 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e0_stable_m03 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_stable_m04 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10)
     (hden : poly CertR10.e0_stable_m04_den t k ≠ 0) :
     base t k false - (0 + 0 + term (Wst t (k - 3) false) t k false 2 + 0) = poly CertR10.e0_stable_m04_num t k / poly CertR10.e0_stable_m04_den t k := by
@@ -1084,19 +1223,8 @@ theorem link_e0_stable_m04 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_stable_m04_num, CertR10.e0_stable_m04_den]
-  push_cast
-  ring
+  exact link0 t k false false true false CertR10.e0_stable_m04_num CertR10.e0_stable_m04_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_stable_m04 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10) :
     0 < poly CertR10.e0_stable_m04_num t k ∧ 0 < poly CertR10.e0_stable_m04_den t k := by
@@ -1122,8 +1250,6 @@ theorem pos_e0_stable_m04 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e0_stable_m04 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_stable_m05 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10)
     (hden : poly CertR10.e0_stable_m05_den t k ≠ 0) :
     base t k false - (term (Wst t (k - 3) false) t k false 0 + 0 + term (Wst t (k - 3) false) t k false 2 + 0) = poly CertR10.e0_stable_m05_num t k / poly CertR10.e0_stable_m05_den t k := by
@@ -1133,19 +1259,8 @@ theorem link_e0_stable_m05 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_stable_m05_num, CertR10.e0_stable_m05_den]
-  push_cast
-  ring
+  exact link0 t k true false true false CertR10.e0_stable_m05_num CertR10.e0_stable_m05_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_stable_m05 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10) :
     0 < poly CertR10.e0_stable_m05_num t k ∧ 0 < poly CertR10.e0_stable_m05_den t k := by
@@ -1171,8 +1286,6 @@ theorem pos_e0_stable_m05 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e0_stable_m05 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_stable_m06 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10)
     (hden : poly CertR10.e0_stable_m06_den t k ≠ 0) :
     base t k false - (0 + term (Wst t (k - 3) false) t k false 1 + term (Wst t (k - 3) false) t k false 2 + 0) = poly CertR10.e0_stable_m06_num t k / poly CertR10.e0_stable_m06_den t k := by
@@ -1182,19 +1295,8 @@ theorem link_e0_stable_m06 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_stable_m06_num, CertR10.e0_stable_m06_den]
-  push_cast
-  ring
+  exact link0 t k false true true false CertR10.e0_stable_m06_num CertR10.e0_stable_m06_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_stable_m06 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10) :
     0 < poly CertR10.e0_stable_m06_num t k ∧ 0 < poly CertR10.e0_stable_m06_den t k := by
@@ -1220,8 +1322,6 @@ theorem pos_e0_stable_m06 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e0_stable_m06 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_stable_m07 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10)
     (hden : poly CertR10.e0_stable_m07_den t k ≠ 0) :
     base t k false - (term (Wst t (k - 3) false) t k false 0 + term (Wst t (k - 3) false) t k false 1 + term (Wst t (k - 3) false) t k false 2 + 0) = poly CertR10.e0_stable_m07_num t k / poly CertR10.e0_stable_m07_den t k := by
@@ -1231,19 +1331,8 @@ theorem link_e0_stable_m07 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_stable_m07_num, CertR10.e0_stable_m07_den]
-  push_cast
-  ring
+  exact link0 t k true true true false CertR10.e0_stable_m07_num CertR10.e0_stable_m07_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_stable_m07 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10) :
     0 < poly CertR10.e0_stable_m07_num t k ∧ 0 < poly CertR10.e0_stable_m07_den t k := by
@@ -1269,8 +1358,6 @@ theorem pos_e0_stable_m07 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e0_stable_m07 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_stable_m08 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10)
     (hden : poly CertR10.e0_stable_m08_den t k ≠ 0) :
     base t k false - (0 + 0 + 0 + term (Wst t (k - 3) false) t k false 3) = poly CertR10.e0_stable_m08_num t k / poly CertR10.e0_stable_m08_den t k := by
@@ -1280,19 +1367,8 @@ theorem link_e0_stable_m08 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_stable_m08_num, CertR10.e0_stable_m08_den]
-  push_cast
-  ring
+  exact link0 t k false false false true CertR10.e0_stable_m08_num CertR10.e0_stable_m08_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_stable_m08 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10) :
     0 < poly CertR10.e0_stable_m08_num t k ∧ 0 < poly CertR10.e0_stable_m08_den t k := by
@@ -1318,8 +1394,6 @@ theorem pos_e0_stable_m08 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e0_stable_m08 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_stable_m09 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10)
     (hden : poly CertR10.e0_stable_m09_den t k ≠ 0) :
     base t k false - (term (Wst t (k - 3) false) t k false 0 + 0 + 0 + term (Wst t (k - 3) false) t k false 3) = poly CertR10.e0_stable_m09_num t k / poly CertR10.e0_stable_m09_den t k := by
@@ -1329,19 +1403,8 @@ theorem link_e0_stable_m09 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_stable_m09_num, CertR10.e0_stable_m09_den]
-  push_cast
-  ring
+  exact link0 t k true false false true CertR10.e0_stable_m09_num CertR10.e0_stable_m09_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_stable_m09 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10) :
     0 < poly CertR10.e0_stable_m09_num t k ∧ 0 < poly CertR10.e0_stable_m09_den t k := by
@@ -1367,8 +1430,6 @@ theorem pos_e0_stable_m09 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e0_stable_m09 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_stable_m10 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10)
     (hden : poly CertR10.e0_stable_m10_den t k ≠ 0) :
     base t k false - (0 + term (Wst t (k - 3) false) t k false 1 + 0 + term (Wst t (k - 3) false) t k false 3) = poly CertR10.e0_stable_m10_num t k / poly CertR10.e0_stable_m10_den t k := by
@@ -1378,19 +1439,8 @@ theorem link_e0_stable_m10 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_stable_m10_num, CertR10.e0_stable_m10_den]
-  push_cast
-  ring
+  exact link0 t k false true false true CertR10.e0_stable_m10_num CertR10.e0_stable_m10_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_stable_m10 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10) :
     0 < poly CertR10.e0_stable_m10_num t k ∧ 0 < poly CertR10.e0_stable_m10_den t k := by
@@ -1416,8 +1466,6 @@ theorem pos_e0_stable_m10 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e0_stable_m10 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_stable_m11 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10)
     (hden : poly CertR10.e0_stable_m11_den t k ≠ 0) :
     base t k false - (term (Wst t (k - 3) false) t k false 0 + term (Wst t (k - 3) false) t k false 1 + 0 + term (Wst t (k - 3) false) t k false 3) = poly CertR10.e0_stable_m11_num t k / poly CertR10.e0_stable_m11_den t k := by
@@ -1427,19 +1475,8 @@ theorem link_e0_stable_m11 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_stable_m11_num, CertR10.e0_stable_m11_den]
-  push_cast
-  ring
+  exact link0 t k true true false true CertR10.e0_stable_m11_num CertR10.e0_stable_m11_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_stable_m11 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10) :
     0 < poly CertR10.e0_stable_m11_num t k ∧ 0 < poly CertR10.e0_stable_m11_den t k := by
@@ -1465,8 +1502,6 @@ theorem pos_e0_stable_m11 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e0_stable_m11 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_stable_m12 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10)
     (hden : poly CertR10.e0_stable_m12_den t k ≠ 0) :
     base t k false - (0 + 0 + term (Wst t (k - 3) false) t k false 2 + term (Wst t (k - 3) false) t k false 3) = poly CertR10.e0_stable_m12_num t k / poly CertR10.e0_stable_m12_den t k := by
@@ -1476,19 +1511,8 @@ theorem link_e0_stable_m12 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_stable_m12_num, CertR10.e0_stable_m12_den]
-  push_cast
-  ring
+  exact link0 t k false false true true CertR10.e0_stable_m12_num CertR10.e0_stable_m12_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_stable_m12 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10) :
     0 < poly CertR10.e0_stable_m12_num t k ∧ 0 < poly CertR10.e0_stable_m12_den t k := by
@@ -1514,8 +1538,6 @@ theorem pos_e0_stable_m12 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e0_stable_m12 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_stable_m13 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10)
     (hden : poly CertR10.e0_stable_m13_den t k ≠ 0) :
     base t k false - (term (Wst t (k - 3) false) t k false 0 + 0 + term (Wst t (k - 3) false) t k false 2 + term (Wst t (k - 3) false) t k false 3) = poly CertR10.e0_stable_m13_num t k / poly CertR10.e0_stable_m13_den t k := by
@@ -1525,19 +1547,8 @@ theorem link_e0_stable_m13 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_stable_m13_num, CertR10.e0_stable_m13_den]
-  push_cast
-  ring
+  exact link0 t k true false true true CertR10.e0_stable_m13_num CertR10.e0_stable_m13_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_stable_m13 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10) :
     0 < poly CertR10.e0_stable_m13_num t k ∧ 0 < poly CertR10.e0_stable_m13_den t k := by
@@ -1563,8 +1574,6 @@ theorem pos_e0_stable_m13 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e0_stable_m13 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_stable_m14 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10)
     (hden : poly CertR10.e0_stable_m14_den t k ≠ 0) :
     base t k false - (0 + term (Wst t (k - 3) false) t k false 1 + term (Wst t (k - 3) false) t k false 2 + term (Wst t (k - 3) false) t k false 3) = poly CertR10.e0_stable_m14_num t k / poly CertR10.e0_stable_m14_den t k := by
@@ -1574,19 +1583,8 @@ theorem link_e0_stable_m14 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_stable_m14_num, CertR10.e0_stable_m14_den]
-  push_cast
-  ring
+  exact link0 t k false true true true CertR10.e0_stable_m14_num CertR10.e0_stable_m14_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_stable_m14 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10) :
     0 < poly CertR10.e0_stable_m14_num t k ∧ 0 < poly CertR10.e0_stable_m14_den t k := by
@@ -1612,8 +1610,6 @@ theorem pos_e0_stable_m14 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e0_stable_m14 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_stable_m15 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10)
     (hden : poly CertR10.e0_stable_m15_den t k ≠ 0) :
     base t k false - (term (Wst t (k - 3) false) t k false 0 + term (Wst t (k - 3) false) t k false 1 + term (Wst t (k - 3) false) t k false 2 + term (Wst t (k - 3) false) t k false 3) = poly CertR10.e0_stable_m15_num t k / poly CertR10.e0_stable_m15_den t k := by
@@ -1623,19 +1619,8 @@ theorem link_e0_stable_m15 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_stable_m15_num, CertR10.e0_stable_m15_den]
-  push_cast
-  ring
+  exact link0 t k true true true true CertR10.e0_stable_m15_num CertR10.e0_stable_m15_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_stable_m15 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 10) :
     0 < poly CertR10.e0_stable_m15_num t k ∧ 0 < poly CertR10.e0_stable_m15_den t k := by
@@ -1681,8 +1666,6 @@ theorem cert_pos_e0_stable (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   | false, true, true, true => exact pos_e0_stable_m14 t k ht hk0 hk1
   | true, true, true, true => exact pos_e0_stable_m15 t k ht hk0 hk1
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_stable_m00 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9)
     (hden : poly CertR10.e1_stable_m00_den t k ≠ 0) :
     base t k true - (0 + 0 + 0 + 0) = poly CertR10.e1_stable_m00_num t k / poly CertR10.e1_stable_m00_den t k := by
@@ -1692,19 +1675,8 @@ theorem link_e1_stable_m00 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_stable_m00_num, CertR10.e1_stable_m00_den]
-  push_cast
-  ring
+  exact link1 t k false false false false CertR10.e1_stable_m00_num CertR10.e1_stable_m00_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_stable_m00 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9) :
     0 < poly CertR10.e1_stable_m00_num t k ∧ 0 < poly CertR10.e1_stable_m00_den t k := by
@@ -1730,8 +1702,6 @@ theorem pos_e1_stable_m00 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e1_stable_m00 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_stable_m01 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9)
     (hden : poly CertR10.e1_stable_m01_den t k ≠ 0) :
     base t k true - (term (Wst t (k - 3) true) t k true 0 + 0 + 0 + 0) = poly CertR10.e1_stable_m01_num t k / poly CertR10.e1_stable_m01_den t k := by
@@ -1741,19 +1711,8 @@ theorem link_e1_stable_m01 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_stable_m01_num, CertR10.e1_stable_m01_den]
-  push_cast
-  ring
+  exact link1 t k true false false false CertR10.e1_stable_m01_num CertR10.e1_stable_m01_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_stable_m01 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9) :
     0 < poly CertR10.e1_stable_m01_num t k ∧ 0 < poly CertR10.e1_stable_m01_den t k := by
@@ -1779,8 +1738,6 @@ theorem pos_e1_stable_m01 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e1_stable_m01 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_stable_m02 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9)
     (hden : poly CertR10.e1_stable_m02_den t k ≠ 0) :
     base t k true - (0 + term (Wst t (k - 3) true) t k true 1 + 0 + 0) = poly CertR10.e1_stable_m02_num t k / poly CertR10.e1_stable_m02_den t k := by
@@ -1790,19 +1747,8 @@ theorem link_e1_stable_m02 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_stable_m02_num, CertR10.e1_stable_m02_den]
-  push_cast
-  ring
+  exact link1 t k false true false false CertR10.e1_stable_m02_num CertR10.e1_stable_m02_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_stable_m02 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9) :
     0 < poly CertR10.e1_stable_m02_num t k ∧ 0 < poly CertR10.e1_stable_m02_den t k := by
@@ -1828,8 +1774,6 @@ theorem pos_e1_stable_m02 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e1_stable_m02 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_stable_m03 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9)
     (hden : poly CertR10.e1_stable_m03_den t k ≠ 0) :
     base t k true - (term (Wst t (k - 3) true) t k true 0 + term (Wst t (k - 3) true) t k true 1 + 0 + 0) = poly CertR10.e1_stable_m03_num t k / poly CertR10.e1_stable_m03_den t k := by
@@ -1839,19 +1783,8 @@ theorem link_e1_stable_m03 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_stable_m03_num, CertR10.e1_stable_m03_den]
-  push_cast
-  ring
+  exact link1 t k true true false false CertR10.e1_stable_m03_num CertR10.e1_stable_m03_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_stable_m03 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9) :
     0 < poly CertR10.e1_stable_m03_num t k ∧ 0 < poly CertR10.e1_stable_m03_den t k := by
@@ -1877,8 +1810,6 @@ theorem pos_e1_stable_m03 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e1_stable_m03 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_stable_m04 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9)
     (hden : poly CertR10.e1_stable_m04_den t k ≠ 0) :
     base t k true - (0 + 0 + term (Wst t (k - 3) true) t k true 2 + 0) = poly CertR10.e1_stable_m04_num t k / poly CertR10.e1_stable_m04_den t k := by
@@ -1888,19 +1819,8 @@ theorem link_e1_stable_m04 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_stable_m04_num, CertR10.e1_stable_m04_den]
-  push_cast
-  ring
+  exact link1 t k false false true false CertR10.e1_stable_m04_num CertR10.e1_stable_m04_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_stable_m04 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9) :
     0 < poly CertR10.e1_stable_m04_num t k ∧ 0 < poly CertR10.e1_stable_m04_den t k := by
@@ -1926,8 +1846,6 @@ theorem pos_e1_stable_m04 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e1_stable_m04 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_stable_m05 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9)
     (hden : poly CertR10.e1_stable_m05_den t k ≠ 0) :
     base t k true - (term (Wst t (k - 3) true) t k true 0 + 0 + term (Wst t (k - 3) true) t k true 2 + 0) = poly CertR10.e1_stable_m05_num t k / poly CertR10.e1_stable_m05_den t k := by
@@ -1937,19 +1855,8 @@ theorem link_e1_stable_m05 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_stable_m05_num, CertR10.e1_stable_m05_den]
-  push_cast
-  ring
+  exact link1 t k true false true false CertR10.e1_stable_m05_num CertR10.e1_stable_m05_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_stable_m05 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9) :
     0 < poly CertR10.e1_stable_m05_num t k ∧ 0 < poly CertR10.e1_stable_m05_den t k := by
@@ -1975,8 +1882,6 @@ theorem pos_e1_stable_m05 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e1_stable_m05 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_stable_m06 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9)
     (hden : poly CertR10.e1_stable_m06_den t k ≠ 0) :
     base t k true - (0 + term (Wst t (k - 3) true) t k true 1 + term (Wst t (k - 3) true) t k true 2 + 0) = poly CertR10.e1_stable_m06_num t k / poly CertR10.e1_stable_m06_den t k := by
@@ -1986,19 +1891,8 @@ theorem link_e1_stable_m06 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_stable_m06_num, CertR10.e1_stable_m06_den]
-  push_cast
-  ring
+  exact link1 t k false true true false CertR10.e1_stable_m06_num CertR10.e1_stable_m06_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_stable_m06 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9) :
     0 < poly CertR10.e1_stable_m06_num t k ∧ 0 < poly CertR10.e1_stable_m06_den t k := by
@@ -2024,8 +1918,6 @@ theorem pos_e1_stable_m06 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e1_stable_m06 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_stable_m07 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9)
     (hden : poly CertR10.e1_stable_m07_den t k ≠ 0) :
     base t k true - (term (Wst t (k - 3) true) t k true 0 + term (Wst t (k - 3) true) t k true 1 + term (Wst t (k - 3) true) t k true 2 + 0) = poly CertR10.e1_stable_m07_num t k / poly CertR10.e1_stable_m07_den t k := by
@@ -2035,19 +1927,8 @@ theorem link_e1_stable_m07 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_stable_m07_num, CertR10.e1_stable_m07_den]
-  push_cast
-  ring
+  exact link1 t k true true true false CertR10.e1_stable_m07_num CertR10.e1_stable_m07_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_stable_m07 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9) :
     0 < poly CertR10.e1_stable_m07_num t k ∧ 0 < poly CertR10.e1_stable_m07_den t k := by
@@ -2073,8 +1954,6 @@ theorem pos_e1_stable_m07 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e1_stable_m07 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_stable_m08 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9)
     (hden : poly CertR10.e1_stable_m08_den t k ≠ 0) :
     base t k true - (0 + 0 + 0 + term (Wst t (k - 3) true) t k true 3) = poly CertR10.e1_stable_m08_num t k / poly CertR10.e1_stable_m08_den t k := by
@@ -2084,19 +1963,8 @@ theorem link_e1_stable_m08 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_stable_m08_num, CertR10.e1_stable_m08_den]
-  push_cast
-  ring
+  exact link1 t k false false false true CertR10.e1_stable_m08_num CertR10.e1_stable_m08_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_stable_m08 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9) :
     0 < poly CertR10.e1_stable_m08_num t k ∧ 0 < poly CertR10.e1_stable_m08_den t k := by
@@ -2122,8 +1990,6 @@ theorem pos_e1_stable_m08 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e1_stable_m08 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_stable_m09 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9)
     (hden : poly CertR10.e1_stable_m09_den t k ≠ 0) :
     base t k true - (term (Wst t (k - 3) true) t k true 0 + 0 + 0 + term (Wst t (k - 3) true) t k true 3) = poly CertR10.e1_stable_m09_num t k / poly CertR10.e1_stable_m09_den t k := by
@@ -2133,19 +1999,8 @@ theorem link_e1_stable_m09 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_stable_m09_num, CertR10.e1_stable_m09_den]
-  push_cast
-  ring
+  exact link1 t k true false false true CertR10.e1_stable_m09_num CertR10.e1_stable_m09_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_stable_m09 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9) :
     0 < poly CertR10.e1_stable_m09_num t k ∧ 0 < poly CertR10.e1_stable_m09_den t k := by
@@ -2171,8 +2026,6 @@ theorem pos_e1_stable_m09 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e1_stable_m09 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_stable_m10 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9)
     (hden : poly CertR10.e1_stable_m10_den t k ≠ 0) :
     base t k true - (0 + term (Wst t (k - 3) true) t k true 1 + 0 + term (Wst t (k - 3) true) t k true 3) = poly CertR10.e1_stable_m10_num t k / poly CertR10.e1_stable_m10_den t k := by
@@ -2182,19 +2035,8 @@ theorem link_e1_stable_m10 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_stable_m10_num, CertR10.e1_stable_m10_den]
-  push_cast
-  ring
+  exact link1 t k false true false true CertR10.e1_stable_m10_num CertR10.e1_stable_m10_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_stable_m10 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9) :
     0 < poly CertR10.e1_stable_m10_num t k ∧ 0 < poly CertR10.e1_stable_m10_den t k := by
@@ -2220,8 +2062,6 @@ theorem pos_e1_stable_m10 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e1_stable_m10 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_stable_m11 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9)
     (hden : poly CertR10.e1_stable_m11_den t k ≠ 0) :
     base t k true - (term (Wst t (k - 3) true) t k true 0 + term (Wst t (k - 3) true) t k true 1 + 0 + term (Wst t (k - 3) true) t k true 3) = poly CertR10.e1_stable_m11_num t k / poly CertR10.e1_stable_m11_den t k := by
@@ -2231,19 +2071,8 @@ theorem link_e1_stable_m11 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_stable_m11_num, CertR10.e1_stable_m11_den]
-  push_cast
-  ring
+  exact link1 t k true true false true CertR10.e1_stable_m11_num CertR10.e1_stable_m11_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_stable_m11 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9) :
     0 < poly CertR10.e1_stable_m11_num t k ∧ 0 < poly CertR10.e1_stable_m11_den t k := by
@@ -2269,8 +2098,6 @@ theorem pos_e1_stable_m11 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e1_stable_m11 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_stable_m12 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9)
     (hden : poly CertR10.e1_stable_m12_den t k ≠ 0) :
     base t k true - (0 + 0 + term (Wst t (k - 3) true) t k true 2 + term (Wst t (k - 3) true) t k true 3) = poly CertR10.e1_stable_m12_num t k / poly CertR10.e1_stable_m12_den t k := by
@@ -2280,19 +2107,8 @@ theorem link_e1_stable_m12 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_stable_m12_num, CertR10.e1_stable_m12_den]
-  push_cast
-  ring
+  exact link1 t k false false true true CertR10.e1_stable_m12_num CertR10.e1_stable_m12_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_stable_m12 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9) :
     0 < poly CertR10.e1_stable_m12_num t k ∧ 0 < poly CertR10.e1_stable_m12_den t k := by
@@ -2318,8 +2134,6 @@ theorem pos_e1_stable_m12 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e1_stable_m12 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_stable_m13 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9)
     (hden : poly CertR10.e1_stable_m13_den t k ≠ 0) :
     base t k true - (term (Wst t (k - 3) true) t k true 0 + 0 + term (Wst t (k - 3) true) t k true 2 + term (Wst t (k - 3) true) t k true 3) = poly CertR10.e1_stable_m13_num t k / poly CertR10.e1_stable_m13_den t k := by
@@ -2329,19 +2143,8 @@ theorem link_e1_stable_m13 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_stable_m13_num, CertR10.e1_stable_m13_den]
-  push_cast
-  ring
+  exact link1 t k true false true true CertR10.e1_stable_m13_num CertR10.e1_stable_m13_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_stable_m13 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9) :
     0 < poly CertR10.e1_stable_m13_num t k ∧ 0 < poly CertR10.e1_stable_m13_den t k := by
@@ -2367,8 +2170,6 @@ theorem pos_e1_stable_m13 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e1_stable_m13 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_stable_m14 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9)
     (hden : poly CertR10.e1_stable_m14_den t k ≠ 0) :
     base t k true - (0 + term (Wst t (k - 3) true) t k true 1 + term (Wst t (k - 3) true) t k true 2 + term (Wst t (k - 3) true) t k true 3) = poly CertR10.e1_stable_m14_num t k / poly CertR10.e1_stable_m14_den t k := by
@@ -2378,19 +2179,8 @@ theorem link_e1_stable_m14 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_stable_m14_num, CertR10.e1_stable_m14_den]
-  push_cast
-  ring
+  exact link1 t k false true true true CertR10.e1_stable_m14_num CertR10.e1_stable_m14_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_stable_m14 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9) :
     0 < poly CertR10.e1_stable_m14_num t k ∧ 0 < poly CertR10.e1_stable_m14_den t k := by
@@ -2416,8 +2206,6 @@ theorem pos_e1_stable_m14 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * 
   rw [link_e1_stable_m14 t k ht hk0 hk1 hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_stable_m15 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9)
     (hden : poly CertR10.e1_stable_m15_den t k ≠ 0) :
     base t k true - (term (Wst t (k - 3) true) t k true 0 + term (Wst t (k - 3) true) t k true 1 + term (Wst t (k - 3) true) t k true 2 + term (Wst t (k - 3) true) t k true 3) = poly CertR10.e1_stable_m15_num t k / poly CertR10.e1_stable_m15_den t k := by
@@ -2427,19 +2215,8 @@ theorem link_e1_stable_m15 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   have ha2 : aa t k true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t k true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t k true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t k true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t k true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t k true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t k true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_stable_m15_num, CertR10.e1_stable_m15_den]
-  push_cast
-  ring
+  exact link1 t k true true true true CertR10.e1_stable_m15_num CertR10.e1_stable_m15_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_stable_m15 (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 * k ≤ 3 * t + 9) :
     0 < poly CertR10.e1_stable_m15_num t k ∧ 0 < poly CertR10.e1_stable_m15_den t k := by
@@ -2485,8 +2262,6 @@ theorem cert_pos_e1_stable (t k : ℚ) (ht : 0 ≤ t) (hk0 : 4 ≤ k) (hk1 : 2 *
   | false, true, true, true => exact pos_e1_stable_m14 t k ht hk0 hk1
   | true, true, true, true => exact pos_e1_stable_m15 t k ht hk0 hk1
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_k3_m00 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e0_k3_m00_den t ≠ 0) :
     base t 3 false - (0 + 0 + 0 + 0) = uni CertR10.e0_k3_m00_num t / uni CertR10.e0_k3_m00_den t := by
@@ -2496,19 +2271,8 @@ theorem link_e0_k3_m00 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_k3_m00_num, CertR10.e0_k3_m00_den]
-  push_cast
-  ring
+  exact linkK30 t false false false false CertR10.e0_k3_m00_num CertR10.e0_k3_m00_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_k3_m00 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e0_k3_m00_num t ∧ 0 < uni CertR10.e0_k3_m00_den t := by
   rcases le_total t 3 with h3 | h3
@@ -2521,8 +2285,6 @@ theorem pos_e0_k3_m00 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 false) t 3 f
   rw [link_e0_k3_m00 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_k3_m01 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e0_k3_m01_den t ≠ 0) :
     base t 3 false - (term (Wst t 0 false) t 3 false 0 + 0 + 0 + 0) = uni CertR10.e0_k3_m01_num t / uni CertR10.e0_k3_m01_den t := by
@@ -2532,19 +2294,8 @@ theorem link_e0_k3_m01 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_k3_m01_num, CertR10.e0_k3_m01_den]
-  push_cast
-  ring
+  exact linkK30 t true false false false CertR10.e0_k3_m01_num CertR10.e0_k3_m01_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_k3_m01 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e0_k3_m01_num t ∧ 0 < uni CertR10.e0_k3_m01_den t := by
   rcases le_total t 3 with h3 | h3
@@ -2557,8 +2308,6 @@ theorem pos_e0_k3_m01 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 false) t 3 f
   rw [link_e0_k3_m01 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_k3_m02 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e0_k3_m02_den t ≠ 0) :
     base t 3 false - (0 + term (Wst t 0 false) t 3 false 1 + 0 + 0) = uni CertR10.e0_k3_m02_num t / uni CertR10.e0_k3_m02_den t := by
@@ -2568,19 +2317,8 @@ theorem link_e0_k3_m02 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_k3_m02_num, CertR10.e0_k3_m02_den]
-  push_cast
-  ring
+  exact linkK30 t false true false false CertR10.e0_k3_m02_num CertR10.e0_k3_m02_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_k3_m02 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e0_k3_m02_num t ∧ 0 < uni CertR10.e0_k3_m02_den t := by
   rcases le_total t 3 with h3 | h3
@@ -2593,8 +2331,6 @@ theorem pos_e0_k3_m02 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 false) t 3 f
   rw [link_e0_k3_m02 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_k3_m03 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e0_k3_m03_den t ≠ 0) :
     base t 3 false - (term (Wst t 0 false) t 3 false 0 + term (Wst t 0 false) t 3 false 1 + 0 + 0) = uni CertR10.e0_k3_m03_num t / uni CertR10.e0_k3_m03_den t := by
@@ -2604,19 +2340,8 @@ theorem link_e0_k3_m03 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_k3_m03_num, CertR10.e0_k3_m03_den]
-  push_cast
-  ring
+  exact linkK30 t true true false false CertR10.e0_k3_m03_num CertR10.e0_k3_m03_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_k3_m03 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e0_k3_m03_num t ∧ 0 < uni CertR10.e0_k3_m03_den t := by
   rcases le_total t 3 with h3 | h3
@@ -2629,8 +2354,6 @@ theorem pos_e0_k3_m03 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 false) t 3 f
   rw [link_e0_k3_m03 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_k3_m04 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e0_k3_m04_den t ≠ 0) :
     base t 3 false - (0 + 0 + term (Wst t 0 false) t 3 false 2 + 0) = uni CertR10.e0_k3_m04_num t / uni CertR10.e0_k3_m04_den t := by
@@ -2640,19 +2363,8 @@ theorem link_e0_k3_m04 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_k3_m04_num, CertR10.e0_k3_m04_den]
-  push_cast
-  ring
+  exact linkK30 t false false true false CertR10.e0_k3_m04_num CertR10.e0_k3_m04_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_k3_m04 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e0_k3_m04_num t ∧ 0 < uni CertR10.e0_k3_m04_den t := by
   rcases le_total t 3 with h3 | h3
@@ -2665,8 +2377,6 @@ theorem pos_e0_k3_m04 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 false) t 3 f
   rw [link_e0_k3_m04 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_k3_m05 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e0_k3_m05_den t ≠ 0) :
     base t 3 false - (term (Wst t 0 false) t 3 false 0 + 0 + term (Wst t 0 false) t 3 false 2 + 0) = uni CertR10.e0_k3_m05_num t / uni CertR10.e0_k3_m05_den t := by
@@ -2676,19 +2386,8 @@ theorem link_e0_k3_m05 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_k3_m05_num, CertR10.e0_k3_m05_den]
-  push_cast
-  ring
+  exact linkK30 t true false true false CertR10.e0_k3_m05_num CertR10.e0_k3_m05_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_k3_m05 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e0_k3_m05_num t ∧ 0 < uni CertR10.e0_k3_m05_den t := by
   rcases le_total t 3 with h3 | h3
@@ -2701,8 +2400,6 @@ theorem pos_e0_k3_m05 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 false) t 3 f
   rw [link_e0_k3_m05 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_k3_m06 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e0_k3_m06_den t ≠ 0) :
     base t 3 false - (0 + term (Wst t 0 false) t 3 false 1 + term (Wst t 0 false) t 3 false 2 + 0) = uni CertR10.e0_k3_m06_num t / uni CertR10.e0_k3_m06_den t := by
@@ -2712,19 +2409,8 @@ theorem link_e0_k3_m06 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_k3_m06_num, CertR10.e0_k3_m06_den]
-  push_cast
-  ring
+  exact linkK30 t false true true false CertR10.e0_k3_m06_num CertR10.e0_k3_m06_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_k3_m06 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e0_k3_m06_num t ∧ 0 < uni CertR10.e0_k3_m06_den t := by
   rcases le_total t 3 with h3 | h3
@@ -2737,8 +2423,6 @@ theorem pos_e0_k3_m06 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 false) t 3 f
   rw [link_e0_k3_m06 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_k3_m07 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e0_k3_m07_den t ≠ 0) :
     base t 3 false - (term (Wst t 0 false) t 3 false 0 + term (Wst t 0 false) t 3 false 1 + term (Wst t 0 false) t 3 false 2 + 0) = uni CertR10.e0_k3_m07_num t / uni CertR10.e0_k3_m07_den t := by
@@ -2748,19 +2432,8 @@ theorem link_e0_k3_m07 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_k3_m07_num, CertR10.e0_k3_m07_den]
-  push_cast
-  ring
+  exact linkK30 t true true true false CertR10.e0_k3_m07_num CertR10.e0_k3_m07_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_k3_m07 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e0_k3_m07_num t ∧ 0 < uni CertR10.e0_k3_m07_den t := by
   rcases le_total t 3 with h3 | h3
@@ -2773,8 +2446,6 @@ theorem pos_e0_k3_m07 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 false) t 3 f
   rw [link_e0_k3_m07 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_k3_m08 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e0_k3_m08_den t ≠ 0) :
     base t 3 false - (0 + 0 + 0 + term (Wst t 0 false) t 3 false 3) = uni CertR10.e0_k3_m08_num t / uni CertR10.e0_k3_m08_den t := by
@@ -2784,19 +2455,8 @@ theorem link_e0_k3_m08 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_k3_m08_num, CertR10.e0_k3_m08_den]
-  push_cast
-  ring
+  exact linkK30 t false false false true CertR10.e0_k3_m08_num CertR10.e0_k3_m08_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_k3_m08 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e0_k3_m08_num t ∧ 0 < uni CertR10.e0_k3_m08_den t := by
   rcases le_total t 3 with h3 | h3
@@ -2809,8 +2469,6 @@ theorem pos_e0_k3_m08 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 false) t 3 f
   rw [link_e0_k3_m08 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_k3_m09 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e0_k3_m09_den t ≠ 0) :
     base t 3 false - (term (Wst t 0 false) t 3 false 0 + 0 + 0 + term (Wst t 0 false) t 3 false 3) = uni CertR10.e0_k3_m09_num t / uni CertR10.e0_k3_m09_den t := by
@@ -2820,19 +2478,8 @@ theorem link_e0_k3_m09 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_k3_m09_num, CertR10.e0_k3_m09_den]
-  push_cast
-  ring
+  exact linkK30 t true false false true CertR10.e0_k3_m09_num CertR10.e0_k3_m09_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_k3_m09 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e0_k3_m09_num t ∧ 0 < uni CertR10.e0_k3_m09_den t := by
   rcases le_total t 3 with h3 | h3
@@ -2845,8 +2492,6 @@ theorem pos_e0_k3_m09 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 false) t 3 f
   rw [link_e0_k3_m09 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_k3_m10 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e0_k3_m10_den t ≠ 0) :
     base t 3 false - (0 + term (Wst t 0 false) t 3 false 1 + 0 + term (Wst t 0 false) t 3 false 3) = uni CertR10.e0_k3_m10_num t / uni CertR10.e0_k3_m10_den t := by
@@ -2856,19 +2501,8 @@ theorem link_e0_k3_m10 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_k3_m10_num, CertR10.e0_k3_m10_den]
-  push_cast
-  ring
+  exact linkK30 t false true false true CertR10.e0_k3_m10_num CertR10.e0_k3_m10_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_k3_m10 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e0_k3_m10_num t ∧ 0 < uni CertR10.e0_k3_m10_den t := by
   rcases le_total t 3 with h3 | h3
@@ -2881,8 +2515,6 @@ theorem pos_e0_k3_m10 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 false) t 3 f
   rw [link_e0_k3_m10 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_k3_m11 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e0_k3_m11_den t ≠ 0) :
     base t 3 false - (term (Wst t 0 false) t 3 false 0 + term (Wst t 0 false) t 3 false 1 + 0 + term (Wst t 0 false) t 3 false 3) = uni CertR10.e0_k3_m11_num t / uni CertR10.e0_k3_m11_den t := by
@@ -2892,19 +2524,8 @@ theorem link_e0_k3_m11 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_k3_m11_num, CertR10.e0_k3_m11_den]
-  push_cast
-  ring
+  exact linkK30 t true true false true CertR10.e0_k3_m11_num CertR10.e0_k3_m11_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_k3_m11 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e0_k3_m11_num t ∧ 0 < uni CertR10.e0_k3_m11_den t := by
   rcases le_total t 3 with h3 | h3
@@ -2917,8 +2538,6 @@ theorem pos_e0_k3_m11 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 false) t 3 f
   rw [link_e0_k3_m11 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_k3_m12 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e0_k3_m12_den t ≠ 0) :
     base t 3 false - (0 + 0 + term (Wst t 0 false) t 3 false 2 + term (Wst t 0 false) t 3 false 3) = uni CertR10.e0_k3_m12_num t / uni CertR10.e0_k3_m12_den t := by
@@ -2928,19 +2547,8 @@ theorem link_e0_k3_m12 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_k3_m12_num, CertR10.e0_k3_m12_den]
-  push_cast
-  ring
+  exact linkK30 t false false true true CertR10.e0_k3_m12_num CertR10.e0_k3_m12_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_k3_m12 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e0_k3_m12_num t ∧ 0 < uni CertR10.e0_k3_m12_den t := by
   rcases le_total t 3 with h3 | h3
@@ -2953,8 +2561,6 @@ theorem pos_e0_k3_m12 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 false) t 3 f
   rw [link_e0_k3_m12 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_k3_m13 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e0_k3_m13_den t ≠ 0) :
     base t 3 false - (term (Wst t 0 false) t 3 false 0 + 0 + term (Wst t 0 false) t 3 false 2 + term (Wst t 0 false) t 3 false 3) = uni CertR10.e0_k3_m13_num t / uni CertR10.e0_k3_m13_den t := by
@@ -2964,19 +2570,8 @@ theorem link_e0_k3_m13 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_k3_m13_num, CertR10.e0_k3_m13_den]
-  push_cast
-  ring
+  exact linkK30 t true false true true CertR10.e0_k3_m13_num CertR10.e0_k3_m13_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_k3_m13 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e0_k3_m13_num t ∧ 0 < uni CertR10.e0_k3_m13_den t := by
   rcases le_total t 3 with h3 | h3
@@ -2989,8 +2584,6 @@ theorem pos_e0_k3_m13 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 false) t 3 f
   rw [link_e0_k3_m13 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_k3_m14 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e0_k3_m14_den t ≠ 0) :
     base t 3 false - (0 + term (Wst t 0 false) t 3 false 1 + term (Wst t 0 false) t 3 false 2 + term (Wst t 0 false) t 3 false 3) = uni CertR10.e0_k3_m14_num t / uni CertR10.e0_k3_m14_den t := by
@@ -3000,19 +2593,8 @@ theorem link_e0_k3_m14 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_k3_m14_num, CertR10.e0_k3_m14_den]
-  push_cast
-  ring
+  exact linkK30 t false true true true CertR10.e0_k3_m14_num CertR10.e0_k3_m14_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_k3_m14 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e0_k3_m14_num t ∧ 0 < uni CertR10.e0_k3_m14_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3025,8 +2607,6 @@ theorem pos_e0_k3_m14 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 false) t 3 f
   rw [link_e0_k3_m14 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e0_k3_m15 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e0_k3_m15_den t ≠ 0) :
     base t 3 false - (term (Wst t 0 false) t 3 false 0 + term (Wst t 0 false) t 3 false 1 + term (Wst t 0 false) t 3 false 2 + term (Wst t 0 false) t 3 false 3) = uni CertR10.e0_k3_m15_num t / uni CertR10.e0_k3_m15_den t := by
@@ -3036,19 +2616,8 @@ theorem link_e0_k3_m15 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 false - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 false - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 false - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 false - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 false - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 false - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 false - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e0_k3_m15_num, CertR10.e0_k3_m15_den]
-  push_cast
-  ring
+  exact linkK30 t true true true true CertR10.e0_k3_m15_num CertR10.e0_k3_m15_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e0_k3_m15 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e0_k3_m15_num t ∧ 0 < uni CertR10.e0_k3_m15_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3081,8 +2650,6 @@ theorem cert_pos_e0_k3 (t : ℚ) (ht : 0 ≤ t)  (b₀ b₁ b₂ b₃ : Bool) :
   | false, true, true, true => exact pos_e0_k3_m14 t ht
   | true, true, true, true => exact pos_e0_k3_m15 t ht
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k3_m00 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k3_m00_den t ≠ 0) :
     base t 3 true - (0 + 0 + 0 + 0) = uni CertR10.e1_k3_m00_num t / uni CertR10.e1_k3_m00_den t := by
@@ -3092,19 +2659,8 @@ theorem link_e1_k3_m00 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k3_m00_num, CertR10.e1_k3_m00_den]
-  push_cast
-  ring
+  exact linkK31 t false false false false CertR10.e1_k3_m00_num CertR10.e1_k3_m00_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k3_m00 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k3_m00_num t ∧ 0 < uni CertR10.e1_k3_m00_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3117,8 +2673,6 @@ theorem pos_e1_k3_m00 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 true) t 3 tr
   rw [link_e1_k3_m00 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k3_m01 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k3_m01_den t ≠ 0) :
     base t 3 true - (term (Wst t 0 true) t 3 true 0 + 0 + 0 + 0) = uni CertR10.e1_k3_m01_num t / uni CertR10.e1_k3_m01_den t := by
@@ -3128,19 +2682,8 @@ theorem link_e1_k3_m01 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k3_m01_num, CertR10.e1_k3_m01_den]
-  push_cast
-  ring
+  exact linkK31 t true false false false CertR10.e1_k3_m01_num CertR10.e1_k3_m01_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k3_m01 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k3_m01_num t ∧ 0 < uni CertR10.e1_k3_m01_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3153,8 +2696,6 @@ theorem pos_e1_k3_m01 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 true) t 3 tr
   rw [link_e1_k3_m01 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k3_m02 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k3_m02_den t ≠ 0) :
     base t 3 true - (0 + term (Wst t 0 true) t 3 true 1 + 0 + 0) = uni CertR10.e1_k3_m02_num t / uni CertR10.e1_k3_m02_den t := by
@@ -3164,19 +2705,8 @@ theorem link_e1_k3_m02 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k3_m02_num, CertR10.e1_k3_m02_den]
-  push_cast
-  ring
+  exact linkK31 t false true false false CertR10.e1_k3_m02_num CertR10.e1_k3_m02_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k3_m02 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k3_m02_num t ∧ 0 < uni CertR10.e1_k3_m02_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3189,8 +2719,6 @@ theorem pos_e1_k3_m02 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 true) t 3 tr
   rw [link_e1_k3_m02 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k3_m03 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k3_m03_den t ≠ 0) :
     base t 3 true - (term (Wst t 0 true) t 3 true 0 + term (Wst t 0 true) t 3 true 1 + 0 + 0) = uni CertR10.e1_k3_m03_num t / uni CertR10.e1_k3_m03_den t := by
@@ -3200,19 +2728,8 @@ theorem link_e1_k3_m03 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k3_m03_num, CertR10.e1_k3_m03_den]
-  push_cast
-  ring
+  exact linkK31 t true true false false CertR10.e1_k3_m03_num CertR10.e1_k3_m03_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k3_m03 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k3_m03_num t ∧ 0 < uni CertR10.e1_k3_m03_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3225,8 +2742,6 @@ theorem pos_e1_k3_m03 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 true) t 3 tr
   rw [link_e1_k3_m03 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k3_m04 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k3_m04_den t ≠ 0) :
     base t 3 true - (0 + 0 + term (Wst t 0 true) t 3 true 2 + 0) = uni CertR10.e1_k3_m04_num t / uni CertR10.e1_k3_m04_den t := by
@@ -3236,19 +2751,8 @@ theorem link_e1_k3_m04 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k3_m04_num, CertR10.e1_k3_m04_den]
-  push_cast
-  ring
+  exact linkK31 t false false true false CertR10.e1_k3_m04_num CertR10.e1_k3_m04_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k3_m04 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k3_m04_num t ∧ 0 < uni CertR10.e1_k3_m04_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3261,8 +2765,6 @@ theorem pos_e1_k3_m04 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 true) t 3 tr
   rw [link_e1_k3_m04 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k3_m05 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k3_m05_den t ≠ 0) :
     base t 3 true - (term (Wst t 0 true) t 3 true 0 + 0 + term (Wst t 0 true) t 3 true 2 + 0) = uni CertR10.e1_k3_m05_num t / uni CertR10.e1_k3_m05_den t := by
@@ -3272,19 +2774,8 @@ theorem link_e1_k3_m05 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k3_m05_num, CertR10.e1_k3_m05_den]
-  push_cast
-  ring
+  exact linkK31 t true false true false CertR10.e1_k3_m05_num CertR10.e1_k3_m05_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k3_m05 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k3_m05_num t ∧ 0 < uni CertR10.e1_k3_m05_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3297,8 +2788,6 @@ theorem pos_e1_k3_m05 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 true) t 3 tr
   rw [link_e1_k3_m05 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k3_m06 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k3_m06_den t ≠ 0) :
     base t 3 true - (0 + term (Wst t 0 true) t 3 true 1 + term (Wst t 0 true) t 3 true 2 + 0) = uni CertR10.e1_k3_m06_num t / uni CertR10.e1_k3_m06_den t := by
@@ -3308,19 +2797,8 @@ theorem link_e1_k3_m06 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k3_m06_num, CertR10.e1_k3_m06_den]
-  push_cast
-  ring
+  exact linkK31 t false true true false CertR10.e1_k3_m06_num CertR10.e1_k3_m06_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k3_m06 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k3_m06_num t ∧ 0 < uni CertR10.e1_k3_m06_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3333,8 +2811,6 @@ theorem pos_e1_k3_m06 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 true) t 3 tr
   rw [link_e1_k3_m06 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k3_m07 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k3_m07_den t ≠ 0) :
     base t 3 true - (term (Wst t 0 true) t 3 true 0 + term (Wst t 0 true) t 3 true 1 + term (Wst t 0 true) t 3 true 2 + 0) = uni CertR10.e1_k3_m07_num t / uni CertR10.e1_k3_m07_den t := by
@@ -3344,19 +2820,8 @@ theorem link_e1_k3_m07 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k3_m07_num, CertR10.e1_k3_m07_den]
-  push_cast
-  ring
+  exact linkK31 t true true true false CertR10.e1_k3_m07_num CertR10.e1_k3_m07_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k3_m07 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k3_m07_num t ∧ 0 < uni CertR10.e1_k3_m07_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3369,8 +2834,6 @@ theorem pos_e1_k3_m07 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 true) t 3 tr
   rw [link_e1_k3_m07 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k3_m08 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k3_m08_den t ≠ 0) :
     base t 3 true - (0 + 0 + 0 + term (Wst t 0 true) t 3 true 3) = uni CertR10.e1_k3_m08_num t / uni CertR10.e1_k3_m08_den t := by
@@ -3380,19 +2843,8 @@ theorem link_e1_k3_m08 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k3_m08_num, CertR10.e1_k3_m08_den]
-  push_cast
-  ring
+  exact linkK31 t false false false true CertR10.e1_k3_m08_num CertR10.e1_k3_m08_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k3_m08 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k3_m08_num t ∧ 0 < uni CertR10.e1_k3_m08_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3405,8 +2857,6 @@ theorem pos_e1_k3_m08 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 true) t 3 tr
   rw [link_e1_k3_m08 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k3_m09 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k3_m09_den t ≠ 0) :
     base t 3 true - (term (Wst t 0 true) t 3 true 0 + 0 + 0 + term (Wst t 0 true) t 3 true 3) = uni CertR10.e1_k3_m09_num t / uni CertR10.e1_k3_m09_den t := by
@@ -3416,19 +2866,8 @@ theorem link_e1_k3_m09 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k3_m09_num, CertR10.e1_k3_m09_den]
-  push_cast
-  ring
+  exact linkK31 t true false false true CertR10.e1_k3_m09_num CertR10.e1_k3_m09_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k3_m09 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k3_m09_num t ∧ 0 < uni CertR10.e1_k3_m09_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3441,8 +2880,6 @@ theorem pos_e1_k3_m09 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 true) t 3 tr
   rw [link_e1_k3_m09 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k3_m10 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k3_m10_den t ≠ 0) :
     base t 3 true - (0 + term (Wst t 0 true) t 3 true 1 + 0 + term (Wst t 0 true) t 3 true 3) = uni CertR10.e1_k3_m10_num t / uni CertR10.e1_k3_m10_den t := by
@@ -3452,19 +2889,8 @@ theorem link_e1_k3_m10 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k3_m10_num, CertR10.e1_k3_m10_den]
-  push_cast
-  ring
+  exact linkK31 t false true false true CertR10.e1_k3_m10_num CertR10.e1_k3_m10_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k3_m10 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k3_m10_num t ∧ 0 < uni CertR10.e1_k3_m10_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3477,8 +2903,6 @@ theorem pos_e1_k3_m10 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 true) t 3 tr
   rw [link_e1_k3_m10 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k3_m11 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k3_m11_den t ≠ 0) :
     base t 3 true - (term (Wst t 0 true) t 3 true 0 + term (Wst t 0 true) t 3 true 1 + 0 + term (Wst t 0 true) t 3 true 3) = uni CertR10.e1_k3_m11_num t / uni CertR10.e1_k3_m11_den t := by
@@ -3488,19 +2912,8 @@ theorem link_e1_k3_m11 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k3_m11_num, CertR10.e1_k3_m11_den]
-  push_cast
-  ring
+  exact linkK31 t true true false true CertR10.e1_k3_m11_num CertR10.e1_k3_m11_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k3_m11 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k3_m11_num t ∧ 0 < uni CertR10.e1_k3_m11_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3513,8 +2926,6 @@ theorem pos_e1_k3_m11 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 true) t 3 tr
   rw [link_e1_k3_m11 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k3_m12 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k3_m12_den t ≠ 0) :
     base t 3 true - (0 + 0 + term (Wst t 0 true) t 3 true 2 + term (Wst t 0 true) t 3 true 3) = uni CertR10.e1_k3_m12_num t / uni CertR10.e1_k3_m12_den t := by
@@ -3524,19 +2935,8 @@ theorem link_e1_k3_m12 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k3_m12_num, CertR10.e1_k3_m12_den]
-  push_cast
-  ring
+  exact linkK31 t false false true true CertR10.e1_k3_m12_num CertR10.e1_k3_m12_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k3_m12 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k3_m12_num t ∧ 0 < uni CertR10.e1_k3_m12_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3549,8 +2949,6 @@ theorem pos_e1_k3_m12 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 true) t 3 tr
   rw [link_e1_k3_m12 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k3_m13 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k3_m13_den t ≠ 0) :
     base t 3 true - (term (Wst t 0 true) t 3 true 0 + 0 + term (Wst t 0 true) t 3 true 2 + term (Wst t 0 true) t 3 true 3) = uni CertR10.e1_k3_m13_num t / uni CertR10.e1_k3_m13_den t := by
@@ -3560,19 +2958,8 @@ theorem link_e1_k3_m13 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k3_m13_num, CertR10.e1_k3_m13_den]
-  push_cast
-  ring
+  exact linkK31 t true false true true CertR10.e1_k3_m13_num CertR10.e1_k3_m13_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k3_m13 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k3_m13_num t ∧ 0 < uni CertR10.e1_k3_m13_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3585,8 +2972,6 @@ theorem pos_e1_k3_m13 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 true) t 3 tr
   rw [link_e1_k3_m13 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k3_m14 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k3_m14_den t ≠ 0) :
     base t 3 true - (0 + term (Wst t 0 true) t 3 true 1 + term (Wst t 0 true) t 3 true 2 + term (Wst t 0 true) t 3 true 3) = uni CertR10.e1_k3_m14_num t / uni CertR10.e1_k3_m14_den t := by
@@ -3596,19 +2981,8 @@ theorem link_e1_k3_m14 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k3_m14_num, CertR10.e1_k3_m14_den]
-  push_cast
-  ring
+  exact linkK31 t false true true true CertR10.e1_k3_m14_num CertR10.e1_k3_m14_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k3_m14 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k3_m14_num t ∧ 0 < uni CertR10.e1_k3_m14_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3621,8 +2995,6 @@ theorem pos_e1_k3_m14 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wst t 0 true) t 3 tr
   rw [link_e1_k3_m14 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k3_m15 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k3_m15_den t ≠ 0) :
     base t 3 true - (term (Wst t 0 true) t 3 true 0 + term (Wst t 0 true) t 3 true 1 + term (Wst t 0 true) t 3 true 2 + term (Wst t 0 true) t 3 true 3) = uni CertR10.e1_k3_m15_num t / uni CertR10.e1_k3_m15_den t := by
@@ -3632,19 +3004,8 @@ theorem link_e1_k3_m15 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 3 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 3 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 3 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wst]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 3 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 3 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 3 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 3 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k3_m15_num, CertR10.e1_k3_m15_den]
-  push_cast
-  ring
+  exact linkK31 t true true true true CertR10.e1_k3_m15_num CertR10.e1_k3_m15_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k3_m15 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k3_m15_num t ∧ 0 < uni CertR10.e1_k3_m15_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3677,8 +3038,6 @@ theorem cert_pos_e1_k3 (t : ℚ) (ht : 0 ≤ t)  (b₀ b₁ b₂ b₃ : Bool) :
   | false, true, true, true => exact pos_e1_k3_m14 t ht
   | true, true, true, true => exact pos_e1_k3_m15 t ht
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k2_m00 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k2_m00_den t ≠ 0) :
     base t 2 true - (0 + 0 + 0 + 0) = uni CertR10.e1_k2_m00_num t / uni CertR10.e1_k2_m00_den t := by
@@ -3688,19 +3047,8 @@ theorem link_e1_k2_m00 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 2 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 2 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 2 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wk2]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 2 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 2 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 2 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 2 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k2_m00_num, CertR10.e1_k2_m00_den]
-  push_cast
-  ring
+  exact linkK21 t false false false false CertR10.e1_k2_m00_num CertR10.e1_k2_m00_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k2_m00 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k2_m00_num t ∧ 0 < uni CertR10.e1_k2_m00_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3713,8 +3061,6 @@ theorem pos_e1_k2_m00 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wk2 t) t 2 true fals
   rw [link_e1_k2_m00 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k2_m01 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k2_m01_den t ≠ 0) :
     base t 2 true - (term (Wk2 t) t 2 true 0 + 0 + 0 + 0) = uni CertR10.e1_k2_m01_num t / uni CertR10.e1_k2_m01_den t := by
@@ -3724,19 +3070,8 @@ theorem link_e1_k2_m01 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 2 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 2 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 2 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wk2]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 2 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 2 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 2 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 2 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k2_m01_num, CertR10.e1_k2_m01_den]
-  push_cast
-  ring
+  exact linkK21 t true false false false CertR10.e1_k2_m01_num CertR10.e1_k2_m01_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k2_m01 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k2_m01_num t ∧ 0 < uni CertR10.e1_k2_m01_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3749,8 +3084,6 @@ theorem pos_e1_k2_m01 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wk2 t) t 2 true true
   rw [link_e1_k2_m01 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k2_m02 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k2_m02_den t ≠ 0) :
     base t 2 true - (0 + term (Wk2 t) t 2 true 1 + 0 + 0) = uni CertR10.e1_k2_m02_num t / uni CertR10.e1_k2_m02_den t := by
@@ -3760,19 +3093,8 @@ theorem link_e1_k2_m02 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 2 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 2 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 2 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wk2]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 2 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 2 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 2 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 2 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k2_m02_num, CertR10.e1_k2_m02_den]
-  push_cast
-  ring
+  exact linkK21 t false true false false CertR10.e1_k2_m02_num CertR10.e1_k2_m02_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k2_m02 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k2_m02_num t ∧ 0 < uni CertR10.e1_k2_m02_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3785,8 +3107,6 @@ theorem pos_e1_k2_m02 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wk2 t) t 2 true fals
   rw [link_e1_k2_m02 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k2_m03 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k2_m03_den t ≠ 0) :
     base t 2 true - (term (Wk2 t) t 2 true 0 + term (Wk2 t) t 2 true 1 + 0 + 0) = uni CertR10.e1_k2_m03_num t / uni CertR10.e1_k2_m03_den t := by
@@ -3796,19 +3116,8 @@ theorem link_e1_k2_m03 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 2 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 2 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 2 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wk2]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 2 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 2 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 2 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 2 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k2_m03_num, CertR10.e1_k2_m03_den]
-  push_cast
-  ring
+  exact linkK21 t true true false false CertR10.e1_k2_m03_num CertR10.e1_k2_m03_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k2_m03 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k2_m03_num t ∧ 0 < uni CertR10.e1_k2_m03_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3821,8 +3130,6 @@ theorem pos_e1_k2_m03 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wk2 t) t 2 true true
   rw [link_e1_k2_m03 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k2_m04 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k2_m04_den t ≠ 0) :
     base t 2 true - (0 + 0 + term (Wk2 t) t 2 true 2 + 0) = uni CertR10.e1_k2_m04_num t / uni CertR10.e1_k2_m04_den t := by
@@ -3832,19 +3139,8 @@ theorem link_e1_k2_m04 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 2 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 2 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 2 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wk2]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 2 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 2 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 2 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 2 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k2_m04_num, CertR10.e1_k2_m04_den]
-  push_cast
-  ring
+  exact linkK21 t false false true false CertR10.e1_k2_m04_num CertR10.e1_k2_m04_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k2_m04 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k2_m04_num t ∧ 0 < uni CertR10.e1_k2_m04_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3857,8 +3153,6 @@ theorem pos_e1_k2_m04 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wk2 t) t 2 true fals
   rw [link_e1_k2_m04 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k2_m05 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k2_m05_den t ≠ 0) :
     base t 2 true - (term (Wk2 t) t 2 true 0 + 0 + term (Wk2 t) t 2 true 2 + 0) = uni CertR10.e1_k2_m05_num t / uni CertR10.e1_k2_m05_den t := by
@@ -3868,19 +3162,8 @@ theorem link_e1_k2_m05 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 2 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 2 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 2 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wk2]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 2 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 2 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 2 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 2 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k2_m05_num, CertR10.e1_k2_m05_den]
-  push_cast
-  ring
+  exact linkK21 t true false true false CertR10.e1_k2_m05_num CertR10.e1_k2_m05_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k2_m05 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k2_m05_num t ∧ 0 < uni CertR10.e1_k2_m05_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3893,8 +3176,6 @@ theorem pos_e1_k2_m05 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wk2 t) t 2 true true
   rw [link_e1_k2_m05 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k2_m06 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k2_m06_den t ≠ 0) :
     base t 2 true - (0 + term (Wk2 t) t 2 true 1 + term (Wk2 t) t 2 true 2 + 0) = uni CertR10.e1_k2_m06_num t / uni CertR10.e1_k2_m06_den t := by
@@ -3904,19 +3185,8 @@ theorem link_e1_k2_m06 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 2 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 2 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 2 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wk2]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 2 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 2 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 2 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 2 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k2_m06_num, CertR10.e1_k2_m06_den]
-  push_cast
-  ring
+  exact linkK21 t false true true false CertR10.e1_k2_m06_num CertR10.e1_k2_m06_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k2_m06 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k2_m06_num t ∧ 0 < uni CertR10.e1_k2_m06_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3929,8 +3199,6 @@ theorem pos_e1_k2_m06 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wk2 t) t 2 true fals
   rw [link_e1_k2_m06 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k2_m07 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k2_m07_den t ≠ 0) :
     base t 2 true - (term (Wk2 t) t 2 true 0 + term (Wk2 t) t 2 true 1 + term (Wk2 t) t 2 true 2 + 0) = uni CertR10.e1_k2_m07_num t / uni CertR10.e1_k2_m07_den t := by
@@ -3940,19 +3208,8 @@ theorem link_e1_k2_m07 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 2 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 2 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 2 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wk2]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 2 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 2 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 2 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 2 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k2_m07_num, CertR10.e1_k2_m07_den]
-  push_cast
-  ring
+  exact linkK21 t true true true false CertR10.e1_k2_m07_num CertR10.e1_k2_m07_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k2_m07 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k2_m07_num t ∧ 0 < uni CertR10.e1_k2_m07_den t := by
   rcases le_total t 3 with h3 | h3
@@ -3965,8 +3222,6 @@ theorem pos_e1_k2_m07 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wk2 t) t 2 true true
   rw [link_e1_k2_m07 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k2_m08 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k2_m08_den t ≠ 0) :
     base t 2 true - (0 + 0 + 0 + term (Wk2 t) t 2 true 3) = uni CertR10.e1_k2_m08_num t / uni CertR10.e1_k2_m08_den t := by
@@ -3976,19 +3231,8 @@ theorem link_e1_k2_m08 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 2 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 2 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 2 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wk2]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 2 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 2 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 2 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 2 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k2_m08_num, CertR10.e1_k2_m08_den]
-  push_cast
-  ring
+  exact linkK21 t false false false true CertR10.e1_k2_m08_num CertR10.e1_k2_m08_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k2_m08 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k2_m08_num t ∧ 0 < uni CertR10.e1_k2_m08_den t := by
   rcases le_total t 3 with h3 | h3
@@ -4001,8 +3245,6 @@ theorem pos_e1_k2_m08 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wk2 t) t 2 true fals
   rw [link_e1_k2_m08 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k2_m09 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k2_m09_den t ≠ 0) :
     base t 2 true - (term (Wk2 t) t 2 true 0 + 0 + 0 + term (Wk2 t) t 2 true 3) = uni CertR10.e1_k2_m09_num t / uni CertR10.e1_k2_m09_den t := by
@@ -4012,19 +3254,8 @@ theorem link_e1_k2_m09 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 2 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 2 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 2 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wk2]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 2 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 2 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 2 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 2 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k2_m09_num, CertR10.e1_k2_m09_den]
-  push_cast
-  ring
+  exact linkK21 t true false false true CertR10.e1_k2_m09_num CertR10.e1_k2_m09_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k2_m09 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k2_m09_num t ∧ 0 < uni CertR10.e1_k2_m09_den t := by
   rcases le_total t 3 with h3 | h3
@@ -4037,8 +3268,6 @@ theorem pos_e1_k2_m09 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wk2 t) t 2 true true
   rw [link_e1_k2_m09 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k2_m10 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k2_m10_den t ≠ 0) :
     base t 2 true - (0 + term (Wk2 t) t 2 true 1 + 0 + term (Wk2 t) t 2 true 3) = uni CertR10.e1_k2_m10_num t / uni CertR10.e1_k2_m10_den t := by
@@ -4048,19 +3277,8 @@ theorem link_e1_k2_m10 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 2 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 2 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 2 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wk2]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 2 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 2 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 2 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 2 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k2_m10_num, CertR10.e1_k2_m10_den]
-  push_cast
-  ring
+  exact linkK21 t false true false true CertR10.e1_k2_m10_num CertR10.e1_k2_m10_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k2_m10 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k2_m10_num t ∧ 0 < uni CertR10.e1_k2_m10_den t := by
   rcases le_total t 3 with h3 | h3
@@ -4073,8 +3291,6 @@ theorem pos_e1_k2_m10 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wk2 t) t 2 true fals
   rw [link_e1_k2_m10 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k2_m11 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k2_m11_den t ≠ 0) :
     base t 2 true - (term (Wk2 t) t 2 true 0 + term (Wk2 t) t 2 true 1 + 0 + term (Wk2 t) t 2 true 3) = uni CertR10.e1_k2_m11_num t / uni CertR10.e1_k2_m11_den t := by
@@ -4084,19 +3300,8 @@ theorem link_e1_k2_m11 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 2 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 2 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 2 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wk2]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 2 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 2 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 2 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 2 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k2_m11_num, CertR10.e1_k2_m11_den]
-  push_cast
-  ring
+  exact linkK21 t true true false true CertR10.e1_k2_m11_num CertR10.e1_k2_m11_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k2_m11 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k2_m11_num t ∧ 0 < uni CertR10.e1_k2_m11_den t := by
   rcases le_total t 3 with h3 | h3
@@ -4109,8 +3314,6 @@ theorem pos_e1_k2_m11 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wk2 t) t 2 true true
   rw [link_e1_k2_m11 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k2_m12 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k2_m12_den t ≠ 0) :
     base t 2 true - (0 + 0 + term (Wk2 t) t 2 true 2 + term (Wk2 t) t 2 true 3) = uni CertR10.e1_k2_m12_num t / uni CertR10.e1_k2_m12_den t := by
@@ -4120,19 +3323,8 @@ theorem link_e1_k2_m12 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 2 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 2 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 2 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wk2]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 2 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 2 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 2 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 2 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k2_m12_num, CertR10.e1_k2_m12_den]
-  push_cast
-  ring
+  exact linkK21 t false false true true CertR10.e1_k2_m12_num CertR10.e1_k2_m12_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k2_m12 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k2_m12_num t ∧ 0 < uni CertR10.e1_k2_m12_den t := by
   rcases le_total t 3 with h3 | h3
@@ -4145,8 +3337,6 @@ theorem pos_e1_k2_m12 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wk2 t) t 2 true fals
   rw [link_e1_k2_m12 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k2_m13 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k2_m13_den t ≠ 0) :
     base t 2 true - (term (Wk2 t) t 2 true 0 + 0 + term (Wk2 t) t 2 true 2 + term (Wk2 t) t 2 true 3) = uni CertR10.e1_k2_m13_num t / uni CertR10.e1_k2_m13_den t := by
@@ -4156,19 +3346,8 @@ theorem link_e1_k2_m13 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 2 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 2 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 2 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wk2]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 2 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 2 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 2 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 2 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k2_m13_num, CertR10.e1_k2_m13_den]
-  push_cast
-  ring
+  exact linkK21 t true false true true CertR10.e1_k2_m13_num CertR10.e1_k2_m13_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k2_m13 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k2_m13_num t ∧ 0 < uni CertR10.e1_k2_m13_den t := by
   rcases le_total t 3 with h3 | h3
@@ -4181,8 +3360,6 @@ theorem pos_e1_k2_m13 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wk2 t) t 2 true true
   rw [link_e1_k2_m13 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k2_m14 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k2_m14_den t ≠ 0) :
     base t 2 true - (0 + term (Wk2 t) t 2 true 1 + term (Wk2 t) t 2 true 2 + term (Wk2 t) t 2 true 3) = uni CertR10.e1_k2_m14_num t / uni CertR10.e1_k2_m14_den t := by
@@ -4192,19 +3369,8 @@ theorem link_e1_k2_m14 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 2 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 2 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 2 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wk2]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 2 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 2 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 2 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 2 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k2_m14_num, CertR10.e1_k2_m14_den]
-  push_cast
-  ring
+  exact linkK21 t false true true true CertR10.e1_k2_m14_num CertR10.e1_k2_m14_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k2_m14 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k2_m14_num t ∧ 0 < uni CertR10.e1_k2_m14_den t := by
   rcases le_total t 3 with h3 | h3
@@ -4217,8 +3383,6 @@ theorem pos_e1_k2_m14 (t : ℚ) (ht : 0 ≤ t) : 0 < exprB (Wk2 t) t 2 true fals
   rw [link_e1_k2_m14 t ht hc.2.ne']
   exact div_pos hc.1 hc.2
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
 theorem link_e1_k2_m15 (t : ℚ) (ht : 0 ≤ t) 
     (hden : uni CertR10.e1_k2_m15_den t ≠ 0) :
     base t 2 true - (term (Wk2 t) t 2 true 0 + term (Wk2 t) t 2 true 1 + term (Wk2 t) t 2 true 2 + term (Wk2 t) t 2 true 3) = uni CertR10.e1_k2_m15_num t / uni CertR10.e1_k2_m15_den t := by
@@ -4228,19 +3392,8 @@ theorem link_e1_k2_m15 (t : ℚ) (ht : 0 ≤ t)
   have ha2 : aa t 2 true - 2 ≠ 0 := by simp only [aa]; exact ne_of_gt (by linarith)
   have hb1 : bb t 2 true - 1 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
   have hb2 : bb t 2 true - 2 ≠ 0 := by simp only [bb]; exact ne_of_gt (by linarith)
-  rw [eq_div_iff hden]
-  simp only [base, term, NN, UU, LL, gg, mm, rho, Wk2]
-  generalize hY : D3 (3 * t + 3) = Y at hD ⊢
-  generalize hZ : Ntot t = Z at hN ⊢
-  generalize hA1 : aa t 2 true - 1 = A1 at ha1 ⊢
-  generalize hA2 : aa t 2 true - 2 = A2 at ha2 ⊢
-  generalize hB1 : bb t 2 true - 1 = B1 at hb1 ⊢
-  generalize hB2 : bb t 2 true - 2 = B2 at hb2 ⊢
-  field_simp
-  subst hY hZ hA1 hA2 hB1 hB2
-  simp only [aa, bb, F3, D3, Ntot, poly, uni, ev, CertR10.e1_k2_m15_num, CertR10.e1_k2_m15_den]
-  push_cast
-  ring
+  exact linkK21 t true true true true CertR10.e1_k2_m15_num CertR10.e1_k2_m15_den hN hD ha1 ha2 hb1 hb2 hden
+    (by decide +kernel)
 
 theorem cert_e1_k2_m15 (t : ℚ) (ht : 0 ≤ t) : 0 < uni CertR10.e1_k2_m15_num t ∧ 0 < uni CertR10.e1_k2_m15_den t := by
   rcases le_total t 3 with h3 | h3

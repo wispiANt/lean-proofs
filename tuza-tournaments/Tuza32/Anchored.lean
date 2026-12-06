@@ -7,8 +7,7 @@ public import Tuza32.Small
 /-!
 # Tuza's Problem 32 for tournaments: anchored (partition-respecting) averaging
 
-Paper sources: tuza32/tuza32-w10-opus-small/RESULT.md (n = 10, 11; read: tuza32-w11-sol-read/REVIEW.md)
-and the restricted averaging of Lemma D (tuza32-w5-opus-redesign/RESULT.md, tuza32-w6-sol-read/REVIEW.md).
+Paper: the cases n = 10, 11 and the restricted averaging of Lemma D.
 
 * `theoremP`: Theorem A, averaged only over relabelings `σ` with `col (σ v) = lab v` for all `v`
   (labels in class `k` go to vertices in class `k`). An anchor `x` is a one-vertex class; a side

@@ -7,9 +7,9 @@ public import Tuza32.MarginCert2
 /-!
 # Tuza 32: `P(n)` for every `n ≡ 2 (mod 12)`, `n ≥ 14`, given a design (Lemma D end to end)
 
-Paper: Lemma D (tuza32-w5-opus-redesign/RESULT.md; read tuza32-w6-sol-read/REVIEW.md), the family `F(n)`
-and the weak-duality certificate (tuza32-w6-opus-general/RESULT.md §1-2; tuza32-w7-sol-read/REVIEW.md),
-Lemma B and the type-count argument (tuza32-w11-opus-lower/RESULT.md §1-2; tuza32-w12-sol-read/REVIEW.md).
+Paper: Lemma D, the family `F(n)`
+and the weak-duality certificate,
+Lemma B and the type-count argument.
 
 `Design2 t` is the hypothesis: on the labels `Lbl (3t)` (anchor `x`, `u`, and `3t` dipoles of two
 `M`-pairs each), a family of `24t² - 2t` triangles avoiding `x`, pairwise sharing at most one label, each

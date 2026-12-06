@@ -25,8 +25,7 @@ On top of `Designs.lean` (lean4), `LemmaW.lean` (lean5) and `Check.lean` (lean3)
 * `master_hasGDD12`: a master `6^t` given as labelled triples, with `checkG 6 t 0` and the class
   check `parCheck`, gives `HasGDD12 t h` for every even `h ≤ 4c`.
 
-Paper: tuza32-w11-opus-lower/RESULT.md §4 (Lemma R) with tuza32-w12-sol-read/REVIEW.md;
-tuza32-w8-opus-gdd-route/RESULT.md §2E (hole trick) with tuza32-w9-sol-read/REVIEW.md.
+Paper: Lemma R, and the hole trick of the GDD route (§2E).
 -/
 
 namespace Tuza32.Designs

@@ -7,9 +7,7 @@ public import Tuza32.Anchored
 /-!
 # Tuza 32, Lemma D: the tournament side of the margin
 
-Paper: Lemma D (tuza32-w5-opus-redesign/RESULT.md, read in tuza32-w6-sol-read/REVIEW.md), the weak-duality
-certificate (tuza32-w6-opus-general/RESULT.md §2, tuza32-w7-sol-read/REVIEW.md) and Lemma B
-(tuza32-w11-opus-lower/RESULT.md §1, tuza32-w12-sol-read/REVIEW.md).
+Paper: Lemma D, the weak-duality certificate and Lemma B.
 
 For a vertex `x` with out-neighbourhood `O` (size `a`) and in-neighbourhood `I` (size `b`):
 * `TS i j`: the 3-sets with `i` vertices in `O`, `j` in `I` (and not `x`); `card_TS`: `C(a,i) C(b,j)`.

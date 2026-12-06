@@ -7,7 +7,7 @@ public import Tuza32.MarginCore
 /-!
 # Tuza 32, Lemma D for `n ≡ 2 (mod 12)`: labels, cluster states and their weights
 
-Labels of the dipole-anchored design (tuza32-w5-opus-redesign/RESULT.md, Lemma D) with `d` dipoles:
+Labels of the dipole-anchored design with `d` dipoles:
 `none` is the anchor `x`, `some none` is `u`, and `some (some (j, r, e))` is element `e` of pair `r`
 of dipole `j`. The matching `M` pairs `(j, r, false)` with `(j, r, true)`.
 

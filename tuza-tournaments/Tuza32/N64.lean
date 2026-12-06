@@ -9,7 +9,7 @@ public import Tuza32.FCheck
 
 Each design is a sorted list of triples (labels as in `DesignSpec`: x = 0 never occurs,
 u = 1, pairs {2+2i, 3+2i}); four `decide +kernel` checks give `Spec.FSpec n (blocks n w<n>)`.
-Sources (tuza32-w11-opus-lower): 64: n64.json.
+Sources: 64: n64.json.
 -/
 
 namespace Tuza32.Witness

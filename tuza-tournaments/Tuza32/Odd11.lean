@@ -7,8 +7,8 @@ public import Tuza32.Margin10
 /-!
 # Tuza 32: Lemma Z, balanced branch, `n ≡ 11 (mod 12)`, `n ≥ 59`
 
-Paper: Lemma Z (tuza32-w5-opus-redesign/RESULT.md; read tuza32-w6-sol-read/REVIEW.md), its balanced branch
-from `n = 59` (tuza32-w11-opus-lower/RESULT.md §5; read tuza32-w12-sol-read/REVIEW.md), lean21/REPORT.md item 2.
+Paper: Lemma Z, its balanced branch
+from `n = 59`.
 
 `n = 12t + 23 = 2μ + 1`, `μ = 6t + 11`, `t ≥ 3`. Let `x` be a regular vertex (score `μ`). For a vertex `z ≠ x`
 (reverse `T` so that `z → x`), `T - z` has order `12t + 22 ≡ 10 (mod 12)` and `x` has score `μ` there: `x` is a most

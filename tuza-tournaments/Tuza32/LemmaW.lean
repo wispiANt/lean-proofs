@@ -17,7 +17,7 @@ public import Tuza32.Designs
 * `lemmaW2`: the weight-2 variant (octahedron fillings), type `6^u h^1` for even `h ≤ 4u`.
 * Both are instances of `lemmaW_gen` (any weight `k` with a kernel-checked `Filling k`).
 
-Paper: tuza32-w8-opus-gdd-route/RESULT.md §2B–2D with the fixes of tuza32-w9-sol-read/REVIEW.md
+Paper: the GDD route, §2B–2D, with the fixes of its review
 (`I_0` is the XOR Latin square). Standard axioms only; the five `K_{4,4,4}` fillings (k444.json)
 and the three octahedron fillings are checked by `decide +kernel`.
 -/

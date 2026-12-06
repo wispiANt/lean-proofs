@@ -8,9 +8,9 @@ public import Tuza32.DesignSpec
 /-!
 # Tuza 32, Lemma D for `n ≡ 10 (mod 12)`: the states on the filled design `F(n)`
 
-Paper: Lemma D (tuza32-w5-opus-redesign/RESULT.md; read tuza32-w6-sol-read/REVIEW.md), the family `F(n)`
-and its weights (tuza32-w6-opus-general/RESULT.md §1-2, `symb.py`; tuza32-w7-sol-read/REVIEW.md), the type
-counts (tuza32-w11-opus-lower/RESULT.md §2; tuza32-w12-sol-read/REVIEW.md).
+Paper: Lemma D, the family `F(n)`
+and its weights, the type
+counts.
 
 The design is lean11's `FSpec n B` with `n = 12t + 22`: label `0` is the anchor `x`, label `1` is `u`, the
 labels `2..9` are the four pairs of the star (pair `i` is `{2+2i, 3+2i}`), and the labels `10..n-1` are the

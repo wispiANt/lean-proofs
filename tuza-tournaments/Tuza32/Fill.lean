@@ -10,7 +10,7 @@ public import Tuza32.N64
 /-!
 # The filled designs `F(n)` for every even `n` from the class start
 
-Paper: tuza32-w11-opus-lower/RESULT.md §2, §4 with tuza32-w12-sol-read/REVIEW.md. `FillTD.lean`
+Paper: the lower-bound write-up, §2 and §4. `FillTD.lean`
 glues the pieces into a triangle decomposition of `fGraph n`; here:
 
 * the u-condition of the union (from the fillers' u-condition; GDD triangles avoid `u`);

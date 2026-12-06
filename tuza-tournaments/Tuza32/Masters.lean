@@ -5,7 +5,7 @@ public import Tuza32.HoleR
 @[expose] public section
 
 /-!
-# The 15 Lemma R masters (tuza32-w11-opus-lower/masters.json), kernel-checked
+# The 15 Lemma R masters, kernel-checked
 
 Each master `M_t` is a 3-GDD of type `6^t` on `0, …, 6t−1` (groups `x / 6`) with `c` disjoint
 parallel classes (`c = 9` for `t = 4`, else 7). Entries are packed as

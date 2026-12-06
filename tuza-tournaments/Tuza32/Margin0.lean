@@ -10,10 +10,8 @@ public import Tuza32.MarginCert0E1
 /-!
 # Tuza 32: `P(n)` for every `n ≡ 0 (mod 12)`, `n ≥ 24`, given an `FSpec` design (Lemma D end to end)
 
-Paper: Lemma D (tuza32-w5-opus-redesign/RESULT.md; read tuza32-w6-sol-read/REVIEW.md), the family
-`F(n)` and the weak-duality certificate (tuza32-w6-opus-general/RESULT.md §1-2;
-tuza32-w7-sol-read/REVIEW.md), Lemma B and the type-count argument (tuza32-w11-opus-lower/RESULT.md
-§1-2; tuza32-w12-sol-read/REVIEW.md). Model: lean10's Margin2.lean (`n ≡ 2 (mod 12)`).
+Paper: Lemma D, the family
+`F(n)` and the weak-duality certificate, Lemma B and the type-count argument. Model: lean10's Margin2.lean (`n ≡ 2 (mod 12)`).
 
 The design hypothesis is lean11's `FSpec n B` (DesignSpec.lean) itself: a triangle decomposition of
 `K_n` minus the x-edges, the pairs and the cluster leave, with the u-condition and the class-`0` type

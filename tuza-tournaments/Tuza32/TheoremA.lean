@@ -8,7 +8,7 @@ public import Mathlib
 # Tuza's Problem 32 for tournaments: Theorem A (averaging over relabelings)
 
 Paper source: research/opg-minimum-number-of-transitive-subtournaments-of-order-3-in-a-tournament/
-tuza32/tuza32-w2-opus-proof/RESULT.md, "Theorem A".
+"Theorem A".
 
 Let `T` be a tournament on `Fin n` and let `B i` (`i : ι`) be vertex sets ("blocks") on the labels
 `Fin n` that pairwise share at most one vertex (so the cliques they span are edge-disjoint).

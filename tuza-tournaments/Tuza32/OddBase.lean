@@ -8,7 +8,7 @@ public import Tuza32.Designs
 /-!
 # Tuza 32, odd orders: Theorem A on triangle decompositions
 
-Paper: tuza32-w5-opus-redesign/RESULT.md (coverage table) and tuza32-w6-sol-read/REVIEW.md
+Paper: the coverage table of Lemma D and its review
 ("For the other odd classes ..."): with a Steiner triple system on the `n` labels, Theorem A and the
 score bound `t(T) ≥ t_min(n)` give `P(n)` for `n ≡ 1, 3 (mod 6)`.
 

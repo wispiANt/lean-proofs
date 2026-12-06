@@ -8,8 +8,7 @@ public import Tuza32.DesignSpec
 /-!
 # The even design schedule: `12^t s^1` for every `(t, s)` the even route uses
 
-Paper: tuza32-w11-opus-lower/RESULT.md §4 (schedule) with tuza32-w12-sol-read/REVIEW.md
-("Lemma R and the unbounded design schedule"). Only lean7's `hasGDD12_lemmaW` (Lemma W,
+Paper: Lemma R and the unbounded design schedule. Only lean7's `hasGDD12_lemmaW` (Lemma W,
 `u ≡ 3 mod 6`, `h ≤ 8u`), `hasGDD12_masters` (15 masters, Lemma R, `h ≤ 28`) and `holeTrick`
 are used; the `s = 0` family `12^t` comes from the same three (`h = 0`), so no separate Bose or
 STS inflation is needed.

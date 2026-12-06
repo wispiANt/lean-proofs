@@ -12,7 +12,7 @@ Labels are lean11's layout (DesignSpec.lean) on `Fin n`, `n = 4d + 8`: `0` the a
 label `u`, `2..7` the tripole (pair `p = (v-2)/2`), and `8 + 4j + 2r + e` element `e` of pair `r` of
 dipole `j < d`. A state is a tripole state `st` (which tripole pairs go to the out-side `O`), a set `Z`
 of dipoles sent wholly to `O`, and for every other dipole the pair `o j` sent to `O`
-(tuza32-w5-opus-redesign/RESULT.md, Lemma D; the minimum-cost states of w11 symb.weights for residue 8:
+(Lemma D; the minimum-cost states of symb.weights for residue 8:
 all three tripole pairs on `O`, or exactly two).
 
 `sum_tri`: for one design triangle `b`, the sum over `(Z, o)` (with `|Z| = K`) of `φ(#labels of b on O)`

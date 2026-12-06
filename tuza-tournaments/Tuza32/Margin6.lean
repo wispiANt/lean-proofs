@@ -8,9 +8,9 @@ public import Tuza32.MarginCert6
 /-!
 # Tuza 32: `P(n)` for every `n ≡ 6 (mod 12)`, `n ≥ 18`, given a dipole design (Lemma D)
 
-Paper: Lemma D (tuza32-w5-opus-redesign/RESULT.md; read tuza32-w6-sol-read/REVIEW.md), the family `F(n)`
-and the weak-duality certificate (tuza32-w6-opus-general/RESULT.md §1-2; tuza32-w7-sol-read/REVIEW.md),
-Lemma B and the type-count argument (tuza32-w11-opus-lower/RESULT.md §1-2; tuza32-w12-sol-read/REVIEW.md).
+Paper: Lemma D, the family `F(n)`
+and the weak-duality certificate,
+Lemma B and the type-count argument.
 
 For `n = 12t + 18` the filler of the special group is `D_18`, whose clusters are four dipoles, so the
 class has no star and no tripole (w11 §2: "for classes 2 and 6 there are no specials"). The labels are

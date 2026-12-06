@@ -8,9 +8,8 @@ public import Tuza32.DesignSpec
 /-!
 # Tuza 32, `n ≡ 4 (mod 12)`: states of the star/tripole layout and the state sums of a design
 
-Paper: Lemma D with special groups (tuza32-w5-opus-redesign/RESULT.md, read in tuza32-w6-sol-read/REVIEW.md),
-the type counts of `F(n)` (tuza32-w11-opus-lower/RESULT.md §2, symb.py / fam2.py; read in
-tuza32-w12-sol-read/REVIEW.md).
+Paper: Lemma D with special groups,
+the type counts of `F(n)`.
 
 Layout of lean11's `FSpec (12t+28) B` (DesignSpec.lean): vertex `0` is the anchor `x`, vertex `1` is `u`,
 the pairs `{2+2i, 3+2i}` with `i < 4` form the star and `4 ≤ i < 7` the tripole (the specials), and

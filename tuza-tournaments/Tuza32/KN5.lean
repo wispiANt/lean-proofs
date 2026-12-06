@@ -7,7 +7,7 @@ public import Tuza32.Masters
 /-!
 # `K_N − K_5` into triangles for every `N ≡ 5 (mod 6)`
 
-Paper: tuza32-w8-opus-gdd-route/RESULT.md (H) with tuza32-w9-sol-read/REVIEW.md ("five factors of
+Paper: the GDD route (H) ("five factors of
 `K_6` fill each 6-group against the same five hole points"). `N = 6u + 5`:
 * a 3-GDD `6^u` on the first `6u` points (`hasGDD6_sched`, every `u ≥ 3`: Lemma W2 with `h = 0`
   for `u ≡ 3 (mod 6)`, the 15 lean7 masters as `6^t` GDDs (`checkG 6 t 0`), and the hole trick

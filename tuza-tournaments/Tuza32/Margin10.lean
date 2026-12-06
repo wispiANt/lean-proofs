@@ -8,9 +8,9 @@ public import Tuza32.Margin2
 /-!
 # Tuza 32: `P(n)` for every `n ≡ 10 (mod 12)`, `n ≥ 22`, given the design `FSpec n B` (Lemma D end to end)
 
-Paper: Lemma D (tuza32-w5-opus-redesign/RESULT.md; read tuza32-w6-sol-read/REVIEW.md), the family `F(n)`
-and the weak-duality certificate (tuza32-w6-opus-general/RESULT.md §1-2; tuza32-w7-sol-read/REVIEW.md),
-Lemma B and the type-count argument (tuza32-w11-opus-lower/RESULT.md §1-2; tuza32-w12-sol-read/REVIEW.md).
+Paper: Lemma D, the family `F(n)`
+and the weak-duality certificate,
+Lemma B and the type-count argument.
 
 The design hypothesis is lean11's `FSpec n B` (DesignSpec.lean) as it stands; `Fill.fdesign` supplies it for
 every `n ≡ 10 (mod 12)` with `n ≥ 58`, and `fdesign_small` for `n = 22`.
