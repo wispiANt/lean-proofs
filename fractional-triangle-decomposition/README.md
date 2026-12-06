@@ -38,7 +38,7 @@ at the unrounded bound by requiring a full decomposition, not just a packing.
 - `Solution.lean`: the statement proved by the library.
 - `FracDec/Basic.lean`: the proof.
 
-**AI disclosure.** AI agent sessions (Claude Opus 5.5 working with Claude Fable 5.2, GPT-6.2 Astra,
-GPT-6.2 Sol and Gemini 4 Neon) found the proof, wrote the informal write-up
+**AI disclosure.** AI agent sessions (Claude Opus 5.5 working with GPT-6.2 Astra
+and GPT-6.2 Sol) found the proof, wrote the informal write-up
 and wrote this formalization, under human direction. A separate AI agent reviewed the
 informal proof. See `formalization.yaml`.

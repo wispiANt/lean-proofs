@@ -67,11 +67,11 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "Claude Fable 5.2", "GPT-6.2 Astra", "GPT-6.2 Sol", "Gemini 4 Neon"]
+      models: ["Claude Opus 5.5", "GPT-6.2 Astra", "GPT-6.2 Sol"]
       framework: "Claude Code"
       tool_setup: >-
-        Claude Opus 5.5 coordinated other AI models (Claude Fable 5.2, GPT-6.2 Astra,
-        GPT-6.2 Sol, Gemini 4 Neon). AI agent sessions found the proof, wrote the informal write-up and the Lean 4 /
+        Claude Opus 5.5 coordinated other AI models (GPT-6.2 Astra,
+        GPT-6.2 Sol). AI agent sessions found the proof, wrote the informal write-up and the Lean 4 /
         Mathlib proof, and ran LP computations (scipy/HiGHS) with exact rational certificates; a
         separate agent reviewed the informal proof. Lean checked locally with the
         kernel and #print axioms.
