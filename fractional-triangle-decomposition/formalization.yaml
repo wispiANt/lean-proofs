@@ -26,7 +26,7 @@ sources:
     relationship: other
     location: "informal-proof.md (in the submitted package)"
     note: >-
-      Companion informal write-up (informal-proof.md in this folder), reviewed by a separate AI reviewer. An AI literature search found no earlier proof of the fractional bound for every n or of Yuster's Conjecture 1; this entry makes no claim of publication priority.
+      Companion informal write-up (informal-proof.md in this folder), reviewed by a separate AI reviewer. Two independent AI literature searches (arXiv, Yuster's later papers, indexed citing works; not MathSciNet or zbMATH) found no earlier proof of the fractional bound for every n or of Yuster's Conjecture 1; this entry makes no claim of publication priority.
   - title: "Vector clique decompositions"
     authors:
       - "Raphael Yuster"
@@ -35,9 +35,10 @@ sources:
     location: "Proceedings of SODA 2019"
     relationship: background
     note: >-
-      Section 3.1 states Conjecture 1 and Table 1 checks the fractional bound at
-      n = 10, ..., 14. Theorem 1, part 2 (p. 4; tournament case in Section 2.5),
-      transfers the fractional limit to integral decompositions. Not formalized here.
+      Section 3.1 states Conjecture 1. Together, Lemma 3.1 and Table 1 give lower bounds of
+      12, 15, 18, 22 and 26 on the optimal fractional transitive weight at orders 10 through 14,
+      respectively. Theorem 1, part 2 (p. 4; tournament case sketched in Section 2.5), transfers
+      the fractional limit to integral decompositions. Not formalized here.
     author_endorsement: not-contacted
   - title: "The number of edge-disjoint transitive triples in a tournament"
     authors:

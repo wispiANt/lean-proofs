@@ -26,9 +26,9 @@ Summing the arc loads counts every triangle three times, so the total weight is
 C(n,2)/3. Thus the bound is equivalent to cyclic weight at most n/3.
 
 **Background.** Yuster asks for the integral asymptotic conclusion in Conjecture 1
-of *Vector clique decompositions* (Section 3.1). His Table 1 checks the fractional
-problem at n = 10, 11, 12, 13 and 14. The reported lower bounds on D*(T) are 12, 15,
-18, 22 and 26, respectively.
+of *Vector clique decompositions* (Section 3.1). Yuster's Table 1 reports the lowest optimal
+transitive weights found in its search. Together with Lemma 3.1, these give lower bounds of 12, 15,
+18, 22 and 26 for all tournaments of orders 10, 11, 12, 13 and 14, respectively.
 
 ## 2. Proof
 
@@ -125,7 +125,8 @@ the direction of LP duality the proof needs. `Solution.lean` uses it to prove
 - **Integral consequence.** Score transitive triangles by 1 and cyclic triangles by 0.
   The worst-case optimal fractional score, normalized by C(n,2)/3, is at least
   (n−3)/(n−1) and at most 1. Its limit is 1. Yuster's Theorem 1, part 2 (p. 4;
-  tournament case in Section 2.5), equates the integral and fractional limits.
+  tournament case in Section 2.5, proved there by a short sketch following the graph
+  case), equates the integral and fractional limits.
   On orders n ≡ 1 or 3 (mod 6), this yields full decompositions with o(n²) cyclic
   triangles and proves Conjecture 1. It does not give an integral n/3 bound.
 - **Relation to packing.** [Fractional TT3 packing](../fractional-tt3-packing/)

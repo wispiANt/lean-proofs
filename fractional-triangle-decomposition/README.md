@@ -9,8 +9,9 @@ cyclic. The triangles through each arc must have total weight exactly 1.
 
 **Where the question comes from.** Yuster, [*Vector clique decompositions*](https://arxiv.org/abs/1902.00682)
 (SODA 2019), asks in Conjecture 1 (Section 3.1) whether full triangle decompositions can be
-asymptotically all transitive. Table 1 checks the fractional case at n = 10, …, 14: the
-transitive weight is at least 12, 15, 18, 22 and 26, respectively.
+asymptotically all transitive. Yuster's Table 1 reports the lowest optimal transitive weights found in its
+search. Together with Lemma 3.1, these give lower bounds of 12, 15, 18, 22 and 26 for all tournaments of
+orders 10, 11, 12, 13 and 14, respectively.
 
 **Proof idea.** In the LP dual, arc weights can be negative, but each triple has weight
 at least 0 and each transitive triple at least 1. Remove a triple of minimum weight.
@@ -21,7 +22,7 @@ is proved directly by Hahn–Banach separation.
 
 **Consequence: Yuster's Conjecture 1.** The fractional transitive proportion is at least
 (n−3)/(n−1), which tends to 1. Yuster's Theorem 1, part 2 (p. 4; tournament case in
-Section 2.5; not formalized here) transfers this limit to integral decompositions.
+Section 2.5, proved there by a short sketch following the graph case; not formalized here) transfers this limit to integral decompositions.
 Every tournament on n ≡ 1 or 3 (mod 6) vertices therefore has a full triangle decomposition
 with only o(n²) cyclic triangles.
 We found no earlier proof of Conjecture 1 or of the fractional bound for every n, but novelty is not established: literature searches are not a guarantee, and this is not a claim of priority.
