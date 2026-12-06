@@ -26,11 +26,10 @@ sources:
     relationship: other
     location: "informal-proof.md (in the submitted package)"
     note: >-
-      Companion informal write-up (informal-proof.md in this folder), reviewed by a
-      separate AI reviewer. This entry makes no claim of publication priority.
+      Companion informal write-up (informal-proof.md in this folder), reviewed by a separate AI reviewer. An AI literature search found no earlier proof of the fractional bound for every n or of Yuster's Conjecture 1; this entry makes no claim of publication priority.
   - title: "Vector clique decompositions"
     authors:
-      - "R. Yuster"
+      - "Raphael Yuster"
     id: "arXiv:1902.00682"
     type: paper
     location: "Proceedings of SODA 2019"
@@ -40,9 +39,9 @@ sources:
       n = 10, ..., 14. Theorem 1, part 2 (p. 4; tournament case in Section 2.5),
       transfers the fractional limit to integral decompositions. Not formalized here.
     author_endorsement: not-contacted
-  - title: "The number of edge-disjoint transitive subtournaments of order 3 in a tournament"
+  - title: "The number of edge-disjoint transitive triples in a tournament"
     authors:
-      - "R. Yuster"
+      - "Raphael Yuster"
     id: "arXiv:math/0304180"
     type: paper
     location: "Discrete Mathematics 287 (2004) 187-191"
@@ -68,17 +67,24 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["GPT-6.2 Astra", "Claude Opus 5.5", "GPT-6.2 Sol"]
+      models: ["Claude Opus 5.5", "Claude Fable 5.2", "GPT-6.2 Astra", "GPT-6.2 Sol", "Gemini 4 Neon"]
       framework: "Claude Code"
       tool_setup: >-
-        AI agent sessions found the proof, wrote the informal write-up and the Lean 4 /
-        Mathlib proof, and ran LP computations (scipy/HiGHS) with exact certificates;
-        a separate agent reviewed the informal proof.
+        Claude Opus 5.5 coordinated other AI models (Claude Fable 5.2, GPT-6.2 Astra,
+        GPT-6.2 Sol, Gemini 4 Neon). AI agent sessions found the proof, wrote the informal write-up and the Lean 4 /
+        Mathlib proof, and ran LP computations (scipy/HiGHS) with exact rational certificates; a
+        separate agent reviewed the informal proof. Lean checked locally with the
+        kernel and #print axioms.
+      cost:
+        wall_time: "about 3 hours of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; local Lean checks on a desktop machine"
       prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
   notes: >-
     The author (wispiANt) directed AI agent sessions; the agents produced the proof, the
-    write-up and the formalization. Correctness rests on the Lean kernel check and
-    Comparator; the informal proof was reviewed by a separate AI agent.
+    write-up and the formalization. Human review: none. Correctness rests on the
+    Lean kernel check and Comparator; the informal proof was reviewed only by AI agents.
 
 fidelity:
   divergences: >-
@@ -92,9 +98,11 @@ review:
   status: "agent-reviewed"
   reviewers:
     - "AI reviewer (informal proof)"
+    - "AI reviewer (statement audit)"
   notes: >-
-    A separate AI agent reviewed the fractional bound and its application of Yuster's
-    transfer theorem. The transfer is not part of the Lean statement.
+    An AI agent audited the Lean statement. A separate AI agent reviewed the fractional
+    bound and its application of Yuster's transfer theorem; the transfer is not part of
+    the Lean statement. No human mathematical review.
 
 alignment:
   namespace: "FracDec"

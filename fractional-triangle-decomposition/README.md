@@ -24,9 +24,10 @@ is proved directly by Hahn–Banach separation.
 Section 2.5; not formalized here) transfers this limit to integral decompositions.
 Every tournament on n ≡ 1 or 3 (mod 6) vertices therefore has a full triangle decomposition
 with only o(n²) cyclic triangles.
+We found no earlier proof of Conjecture 1 or of the fractional bound for every n, but novelty is not established: literature searches are not a guarantee, and this is not a claim of priority.
 
 **Sharpness and relation to packing.** For 3 | n, split the vertices into three equal
-parts and orient arcs between parts cyclically, as in Yuster's three-part construction.
+parts and orient arcs between parts cyclically, as in Yuster (2004, Section 4).
 Each transitive triple uses an internal arc, and there are only n(n−3)/6 such arcs.
 The regular 5-vertex tournament has optimal transitive weight D* = 5/3, so the bound
 cannot be rounded up in general. This strengthens [fractional-tt3-packing](../fractional-tt3-packing/)
@@ -37,6 +38,7 @@ at the unrounded bound by requiring a full decomposition, not just a packing.
 - `Solution.lean`: the statement proved by the library.
 - `FracDec/Basic.lean`: the proof.
 
-**AI disclosure.** AI agent sessions found the proof, wrote the informal write-up
+**AI disclosure.** AI agent sessions (Claude Opus 5.5 working with Claude Fable 5.2, GPT-6.2 Astra,
+GPT-6.2 Sol and Gemini 4 Neon) found the proof, wrote the informal write-up
 and wrote this formalization, under human direction. A separate AI agent reviewed the
 informal proof. See `formalization.yaml`.

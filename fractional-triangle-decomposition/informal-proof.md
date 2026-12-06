@@ -78,7 +78,8 @@ residue classes. ∎
 ## 3. Verification
 
 **AI review.** A separate AI reviewer checked the duality, minimum-triple argument,
-base cases and transfer to Conjecture 1. An exact LP census of all isomorphism
+base cases and transfer to Conjecture 1. No human mathematical review was performed.
+An exact LP census of all isomorphism
 classes at n = 3 through 9 agreed with the bound and the five-vertex exception.
 The Lean formalization (Section 4) is the check of record for the fractional bound.
 
@@ -136,5 +137,4 @@ the direction of LP duality the proof needs. `Solution.lean` uses it to prove
 ## References
 
 - R. Yuster, *Vector clique decompositions*, SODA 2019. https://arxiv.org/abs/1902.00682
-- R. Yuster, *The number of edge-disjoint transitive subtournaments of order 3 in a
-  tournament*, Discrete Math. 287 (2004) 187–191. https://arxiv.org/abs/math/0304180
+- R. Yuster, *The number of edge-disjoint transitive triples in a tournament*, Discrete Math. 287 (2004) 187–191. https://arxiv.org/abs/math/0304180
