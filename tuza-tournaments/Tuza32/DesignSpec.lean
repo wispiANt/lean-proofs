@@ -26,7 +26,7 @@ group `S` is the labels `2 .. s+1`, followed by `t` groups of 12 labels (three d
 
 **u-condition.** A triangle of `B` through `u` has its other two vertices in different clusters.
 
-**Type of a triangle** (fam2's key, with a special vertex named by its global pair index):
+**Type of a triangle** (with a special vertex named by its global pair index):
 `(special pair indices, contains u?, multiplicities of the dipoles it meets)`, all multisets.
 `table r` lists, for the class `r = n % 12`, every type with count `a + b·t + c·t²`
 (`t = tOf n`, `s = schS r`, `n = 12t + s + 2`); `want n k` evaluates it. `FSpec n B` says that

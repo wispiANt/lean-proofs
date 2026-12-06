@@ -365,7 +365,7 @@ def ucCheck (n : Nat) (ts : List Triangle) : Bool :=
     (tr.1 = 1 → cid n tr.2.1 ≠ cid n tr.2.2) ∧ (tr.2.1 = 1 → cid n tr.1 ≠ cid n tr.2.2) ∧
     (tr.2.2 = 1 → cid n tr.1 ≠ cid n tr.2.1)
 
-/-- **Explicit designs.** The three list checks give `FSpec`. -/
+/-- **Explicit designs.** The four list checks give `FSpec`. -/
 theorem fspec_of_checks {n : Nat} {ts : List Triangle} (h1 : checkF n ts = true)
     (h2 : sortedCheck n ts = true) (h3 : ucCheck n ts = true) (h4 : countCheck n ts = true) :
     FSpec n (blocks n ts) := by

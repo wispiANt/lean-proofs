@@ -138,6 +138,7 @@ labels 2..n−1 take a 3-GDD of type 12^t s^1. Fill each 12-group together with 
 D_14 (three dipoles), and the s-group S together with u by a filler D_{s+2} (D_18, D_20, D_22, D_24, D_28) that
 contains the special clusters required by that class. Cross-group edges lie in the GDD, every edge inside a group or from u to it lies in its filler
 or its leave, and every u-triangle lies in a filler, so F(n) is a Lemma D design.
+When s = 0, D₂ is empty and contributes no triangles.
 
 **Type counts are forced.** Every GDD triangle meets three groups, and each S-label lies in 6t GDD triangles. So the
 number of design triangles of each *type* (special pairs met, whether u is met, the multiset of dipoles met) is a
@@ -146,8 +147,9 @@ class and parity e = a mod 2. Lemma B bounds κ, and the certificate covers ever
 
 **The GDDs, with no appeal to existence theorems.**
 - *Bose core.* Bose's Steiner triple system on Z_u × Z_3 (u odd) without its vertical blocks is a 3-GDD of type 3^u.
-- *Lemma P.* For u ≡ 3 (mod 6), 0 < 2d < u, 3 ∤ d and c ∈ {0, 1, 2}, the sets P_{d,c} = {T(x,d,a) : x ≡ c (mod 3)} are pairwise disjoint
-  parallel classes of the core, at least u of them.
+- *Lemma P.* For u ≡ 3 (mod 6), 0 < 2d < u, 3 ∤ d, and c ∈ {0,1,2}, set T(x,d,a) = {(x−d,a), (x+d,a), (x,a+1)} and
+  P_{d,c} = {T(x,d,a) : x ∈ ℤ_u, x ≡ c (mod 3), a ∈ ℤ₃}. The P_{d,c} are disjoint parallel classes of the core, at
+  least u in all.
 - *Lemma W.* For u ≡ 3 (mod 6) and every even h ≤ 8u there is a 3-GDD of type 12^u h^1: inflate the core by 4, replace
   each core triangle by a decomposition of K_{4,4,4} into 16 − 4j triangles and 2j perfect matchings (j = 0..4; I_0 is
   the XOR Latin square), join the q-th matchings along a released parallel class into a perfect matching of all 12u
@@ -181,14 +183,17 @@ The remaining orders are 12, 36, 48 (class 0), 16, 28, 40, 52 (class 4), 20, 32,
 and the odd orders 23, 35, 47. In the special classes t = 1, 2 cannot carry a design of the
 F(n) shape with the fixed filler; at 20 and 28 the filler is used as the design, but with the finite certificate.
 
-- **Even orders.** One explicit design: triangles avoiding x and the matching, plus the triangles {x, 2i, 2i+1}.
+- **Even orders.** Use triangles that avoid x and do not use matching edges, plus one triangle through x on each
+  matching edge. Every matching edge lies within one side. At 12 and 16 the matching can vary with the score, and x
+  has label n−1.
   At 12 and 16 use score-specific block lists and an anchor in the most cyclic triangles. At the other finite
   even orders use a fixed list and a most balanced anchor. For each feasible score use one side assignment, except
   at the minimum scores of 34 and 40, where two assignments are combined with weights 1 and 3. Apply the loss
-  certificate to the four profiles avoiding x; the two same-side anchored profiles contribute their full weight. In
-  a weighted case scale the target by the sum of the weights. The bound is an integer weak-duality certificate:
-  with weights w_j of the six block profiles, integers s, λ with s·w_j ≤ λ·N_j for the four profiles avoiding x and
-  a cap C on v·Σ y_j, v·s·(target) + λ·C < v·s·Σ_j w_j, so the packing exceeds target = g(n) − 1.
+  certificate to the four profiles avoiding x; the two same-side anchored profiles contribute their full weight. Let
+  W be the sum of the assignment weights (1 for a single assignment, 4 for a 1:3 combination) and w_j the resulting
+  weighted block count for profile j. With v, s > 0, s·w_j ≤ λ·N_j for the four profiles avoiding x, and
+  v·Σ_j y_j ≤ C, check v·s·W·(g(n)−1) + λ·C < v·s·Σ_j w_j. Thus at least one assignment gives a packing of size at
+  least g(n).
 - **Odd orders 23, 35, 47.** Let r be the number of vertices of score μ. If r is below a cutoff (17, 23, 29 at n = 23, 35, 47), the K_5
   route with t ≥ t_min(n) + (n − r)/2 suffices. Otherwise take x of score μ in the most cyclic triangles among those
   r. The design on all n labels has the matching triangles at x, triangles through the last label z on edges of the
@@ -201,7 +206,9 @@ F(n) shape with the fixed filler; at 20 and 28 the filler is used as the design,
 Lean verifies these exact computations without native code: the four-vertex case uses `decide`; separate verified
 checks and `decide +kernel` certify the explicit designs, profiles, type counts and margins. They cover:
 - the 2⁶ orientations at n = 4;
-- block lists of every explicit design: edge-disjointness (a bit-mask scan), profiles and type counts; the GDDs, the
+- block lists for the following explicit designs, using checks suited to each construction: bit-mask scans for some
+  lists, direct incidence and matching checks for the multipartite fillings, and profile or type-count checks where
+  used: the GDDs, the
   15 masters and their parallel classes, the fillers D_14..D_28, the designs at 26, 30, 42, 64, the K_{4,4,4} and
   octahedron fillings, K_11 − K_5 and K_17 − K_5;
 - the per-class tables of type counts that F(n) produces from its pieces;
