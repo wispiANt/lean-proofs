@@ -27,11 +27,11 @@ sources:
   - title: "Covering versus packing of transitive triangles in tournaments"
     type: original-proof
     relationship: other
-    location: "Tuza32/ (the Lean modules of this package)"
+    location: "informal-proof.md (in the submitted package)"
     note: >-
-      The informal proof was reviewed twice by separate AI reviewers. An AI literature search
-      found no earlier proof of the bound for tournaments of every order; this entry makes no
-      claim of publication priority.
+      Companion informal write-up (informal-proof.md in this folder). The paper argument was reviewed
+      by separate AI reviewers. Independent AI literature searches found no earlier proof of the exact
+      bound for tournaments of every order; this entry makes no claim of publication priority.
   - title: "Unsolved Combinatorial Problems, Part I"
     authors:
       - "Zsolt Tuza"
@@ -62,6 +62,18 @@ sources:
     location: "Proceedings of SODA 2019"
     relationship: background
     note: "Improves the large-n packing bound; again only for sufficiently large n."
+    author_endorsement: not-contacted
+  - title: "Packing and covering a given directed graph in a directed graph"
+    authors:
+      - "Raphael Yuster"
+    id: "doi:10.1137/22M1534134"
+    type: paper
+    location: "SIAM Journal on Discrete Mathematics 38 (2024) 43-54; arXiv:2312.01901"
+    relationship: background
+    note: >-
+      Theorem 1.7 and Corollary 1.10, specialised to the transitive triangle, give the fractional
+      bound tau_TT <= 2 nu*_TT and the asymptotic bound tau_TT <= 2 nu_TT + o(n^2). The exact
+      bound for every tournament is the formalized theorem.
     author_endorsement: not-contacted
   - title: "A generalization of Tuza's conjecture"
     authors:
@@ -134,12 +146,12 @@ review:
 alignment:
   namespace: "Tuza32"
   statements:
-    - source: "Tuza, BRICS LS-01-1, Problem 32 (the case of tournaments)"
+    - source: "Original proof (informal-proof.md): tau_TT(T) <= 2 nu_TT(T) for every tournament T"
       lean: "Tuza32.tuza_tournaments"
       module: "Challenge"
-      status: "partial"
+      status: "complete"
       note: >-
-        Proves tau_TT(T) <= 2 nu_TT(T) for every tournament T. Problem 32 asks for every oriented
-        graph; that case is open.
+        This is the tournament case of Tuza's Problem 32 (BRICS LS-01-1). Problem 32 asks for every
+        oriented graph; that case is open and not claimed here.
 
 acknowledgements: "Mathlib; Lean 4."

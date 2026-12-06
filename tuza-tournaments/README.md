@@ -11,7 +11,10 @@ The packing bounds of Kabiya and Yuster (2008) and Yuster (2019) imply τ_TT ≤
 sufficiently large tournaments: twice the packing size exceeds the size of the balanced-cut
 cover. The general hypergraph bounds of Aharoni and Zerbib (2020) imply τ_TT ≤ (66/23)ν_TT
 and τ_TT ≤ 2ν*_TT for oriented graphs, with strict inequality in the fractional bound if a
-transitive triangle exists. We found no earlier proof at every order, but novelty is not
+transitive triangle exists. Specialised to transitive triangles, Yuster's results on packing and covering a
+given digraph ([SIAM J. Discrete Math. 2024](https://arxiv.org/abs/2312.01901)) give the fractional bound
+τ_TT ≤ 2ν*_TT and the asymptotic bound τ_TT ≤ 2ν_TT + o(n²). The exact bound for every tournament is what is
+proved here. We found no earlier proof at every order, but novelty is not
 established: literature searches are not a guarantee, and this is not a claim of priority.
 
 **Proof idea.** Keeping only the arcs inside the two halves of a balanced bipartition gives a cover
@@ -33,6 +36,7 @@ in every tournament on n ≥ 4 vertices.
 **Files.**
 - `Challenge.lean`: the statement (`Tuza32.tuza_tournaments`).
 - `Solution.lean`: the statement proved by the library.
+- `informal-proof.md`: the paper proof, following the route of the Lean proof.
 - `Tuza32/`: the proof (89 modules). `Assembly.lean` splits the orders by class; `Cover.lean`
   gives the cover and the step from packings to τ ≤ 2ν.
 
