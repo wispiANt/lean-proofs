@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Fractional triangle decompositions of tournaments"
+  description: >-
+    Every tournament on n >= 3 vertices has a fractional triangle decomposition
+    with transitive weight at least n(n-3)/6, or equivalently cyclic weight at most
+    n/3. The proof removes a minimum-weight triple in the dual linear program.
+    In Lean the needed direction of LP duality is proved by Hahn-Banach separation.
+    Yuster's Theorem 1 transfers the fractional limit to integral decompositions,
+    proving his Conjecture 1 (not formalized here). The proof was found and formalized with AI assistance.
+  authors:
+    - "wispiANt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "wispiANt"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C70", "05C35"]
+
+sources:
+  - title: "Fractional triangle decomposition bound in tournaments"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal write-up (informal-proof.md in this folder), reviewed by a
+      separate AI reviewer. This entry makes no claim of publication priority.
+  - title: "Vector clique decompositions"
+    authors:
+      - "R. Yuster"
+    id: "arXiv:1902.00682"
+    type: paper
+    location: "Proceedings of SODA 2019"
+    relationship: background
+    note: >-
+      Section 3.1 states Conjecture 1 and Table 1 checks the fractional bound at
+      n = 10, ..., 14. Theorem 1, part 2 (p. 4; tournament case in Section 2.5),
+      transfers the fractional limit to integral decompositions. Not formalized here.
+    author_endorsement: not-contacted
+  - title: "The number of edge-disjoint transitive subtournaments of order 3 in a tournament"
+    authors:
+      - "R. Yuster"
+    id: "arXiv:math/0304180"
+    type: paper
+    location: "Discrete Mathematics 287 (2004) 187-191"
+    relationship: background
+    note: >-
+      Section 4 gives the cyclic three-part construction, which attains the
+      fractional decomposition bound when 3 divides n.
+    author_endorsement: not-contacted
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: for every n >= 3 and every tournament on Fin n, there is a fractional
+    triangle decomposition of transitive weight at least n(n-3)/6
+    (FracDec.fractional_decomposition). Not formalized: the matching construction
+    for multiples of three, the regular five-vertex exception to rounding up, and
+    the transfer to integral decompositions (Yuster's Conjecture 1).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.2 Astra", "Claude Opus 5.5", "GPT-6.2 Sol"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agent sessions found the proof, wrote the informal write-up and the Lean 4 /
+        Mathlib proof, and ran LP computations (scipy/HiGHS) with exact certificates;
+        a separate agent reviewed the informal proof.
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  notes: >-
+    The author (wispiANt) directed AI agent sessions; the agents produced the proof, the
+    write-up and the formalization. Correctness rests on the Lean kernel check and
+    Comparator; the informal proof was reviewed by a separate AI agent.
+
+fidelity:
+  divergences: >-
+    The Challenge states existence of a fractional decomposition with the unrounded
+    bound, not the integral limit. Tournaments are relations on Fin n; triangles are
+    three-element vertex sets, and every distinct pair represents its unique arc.
+    Unlike fractional-tt3-packing, this statement requires load exactly 1 on every
+    arc and permits weight on cyclic triangles.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (informal proof)"
+  notes: >-
+    A separate AI agent reviewed the fractional bound and its application of Yuster's
+    transfer theorem. The transfer is not part of the Lean statement.
+
+alignment:
+  namespace: "FracDec"
+  statements:
+    - source: "Original proof (informal-proof.md, Theorem in Section 1): lower bound for fractional transitive weight"
+      lean: "FracDec.fractional_decomposition"
+      module: "Challenge"
+      status: "complete"
+      note: >-
+        Proves D*(T) >= n(n-3)/6 for every tournament T on n >= 3 vertices.
+        The matching construction when 3 divides n and the integral limit are not formalized.
+
+acknowledgements: "Mathlib; Lean 4."
