@@ -27,16 +27,12 @@ symmetries are recovered from it.
 ## Prior formalizations
 
 - [`znssong/Frucht`](https://github.com/znssong/Frucht/tree/19fbfac2128ebff7fd0adb7891cc82644f177cb5) ([Apache-2.0](https://github.com/znssong/Frucht/blob/main/LICENSE)):
-  Shuhao Song formalizes realization of every group, finite or infinite, by a simple graph,
-  with no finiteness, connectedness or degree condition, derived from choice or from
-  foundation; not cubic.
-- [`formal-papers`, `Digraph/Frucht.lean`](https://github.com/google-deepmind/formal-papers/blob/c28811be418dce558b225fd513bc3756df808472/PaperLib/Combinatorics/Digraph/Frucht.lean#L815-L841)
+  Shuhao Song proves realization of every group, finite or infinite, by a simple graph from choice or, alternatively, from foundation. The statement imposes no finiteness, connectedness, or degree condition on the graph.
+- [`formal-papers`, `Digraph/Frucht.lean`](https://github.com/google-deepmind/formal-papers/blob/c28811be418dce558b225fd513bc3756df808472/PaperLib/Combinatorics/Digraph/Frucht.lean#L815-L878)
   ([Apache-2.0](https://github.com/google-deepmind/formal-papers/blob/main/LICENSE)):
-  every finite group is realized by a finite connected simple graph, and separately by a
-  finite strongly connected loopless digraph; no cubicity assertion.
+  Every finite group is realized by a finite connected simple graph and, by converting that graph, by a finite strongly connected loopless digraph. Both witnesses can have arbitrarily many vertices; neither result asserts cubicity.
 - [`formal-papers`, `SimpleGraph/Frucht.lean`](https://github.com/google-deepmind/formal-papers/blob/c28811be418dce558b225fd513bc3756df808472/PaperLib/Combinatorics/SimpleGraph/Frucht.lean#L824-L851) (Apache-2.0):
-  de Groot–Sabidussi for every group and finite Frucht by a finite simple graph, neither
-  connected nor cubic.
+  Proves de Groot–Sabidussi for arbitrary groups and finite Frucht with a finite simple graph; both statements require a nonempty edge set but neither asserts connectedness or cubicity.
 - [Atlas Lean, `Frucht.lean`](https://github.com/facebookresearch/atlas-lean/blob/14482d542faebfb4463cf0940728a804abdf67fb/MathlibExt/Combinatorics/SimpleGraph/Frucht.lean#L605-L621) ([license](https://github.com/facebookresearch/atlas-lean/blob/14482d542faebfb4463cf0940728a804abdf67fb/LICENSE): Apache-2.0
   text with a separate ML-use notice): ordinary finite simple graph realization, without a
   connectedness or cubicity conclusion. [`math-proof/lemma`](https://github.com/math-proof/lemma/blob/80cf912b584bae3295fbaf048e5da0a7931cab96/Lemma/Finset/SimpleGraph/Frucht.lean#L36-L57) credits and
@@ -46,7 +42,7 @@ symmetries are recovered from it.
   undirected graph.
 - [`formal-papers-2014`, `SpecialGraphs.lean` (arXiv:1409.4163)](https://github.com/google-deepmind/formal-papers-2014/blob/4a734ab6b32d9fc5351b262f9f455f990c89465a/arxiv/1409.4163/Papers/arxiv_1409_4163/SpecialGraphs.lean#L492-L615)
   ([Apache-2.0](https://github.com/google-deepmind/formal-papers-2014/blob/main/LICENSE)):
-  this formalization of Johan Kok’s arXiv:1409.4163 proves connectedness, cubicity and trivial
+  this formalization of Johan Kok’s arXiv:1409.4163 (source paper CC BY 3.0, per the Lean file header) proves connectedness, cubicity and trivial
   automorphism group for the same 12-vertex graph as Frucht’s Figure 1, under a relabeling; it
   does not treat arbitrary finite groups.
 
@@ -54,7 +50,7 @@ No Lean code was copied from these developments. The
 [August 2026 Mathlib-fork proposal](https://github.com/SnirBroshi/mathlib4/issues/108) and the
 [Tau Ceti roadmap](https://github.com/TauCetiProject/TauCetiRoadmap/blob/5aa9b9fd9eb5049fe4b25a9578d2946718c51a97/TauCetiRoadmap/GraphSymmetryAndCayleyGraphs/Suggested.lean#L594-L601) state the cubic target without connectedness but do
 not prove it; Tau Ceti’s [status file](https://github.com/TauCetiProject/TauCetiRoadmap/blob/5aa9b9fd9eb5049fe4b25a9578d2946718c51a97/TauCetiRoadmap/GraphSymmetryAndCayleyGraphs/STATUS.md#L1-L30) marks the layer untouched as of
-its December 4 snapshot. We found no earlier formal proof of the full connected cubic
+its December 4 snapshot. Tau Ceti’s Apache-2.0 roadmap also [sketches cubic gadgets that encode arc color and direction](https://github.com/TauCetiProject/TauCetiRoadmap/blob/5aa9b9fd9eb5049fe4b25a9578d2946718c51a97/TauCetiRoadmap/GraphSymmetryAndCayleyGraphs/README.md#L816-L831). We found no earlier formal proof of the full connected cubic
 statement in our December 7 search; this is a disclosure, not a claim of priority.
 
 ## Build and check

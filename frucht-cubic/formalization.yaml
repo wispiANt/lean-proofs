@@ -62,16 +62,16 @@ sources:
 related_formalizations:
   - id: "https://github.com/znssong/Frucht/tree/19fbfac2128ebff7fd0adb7891cc82644f177cb5"
     relationship: independent
-    note: "Apache-2.0; realization of every group, finite or infinite, by a simple graph with no finiteness, connectedness or degree condition; not cubic. No code copied."
+    note: "Apache-2.0; Shuhao Song proves realization of every group, finite or infinite, by a simple graph from choice or, alternatively, from foundation. The statement imposes no finiteness, connectedness, or degree condition on the graph. No code copied."
   - id: "https://github.com/google-deepmind/formal-papers/blob/c28811be418dce558b225fd513bc3756df808472/PaperLib/Combinatorics/Digraph/Frucht.lean"
     relationship: independent
-    note: "Apache-2.0; every finite group realized by a finite connected simple graph, and separately by a finite strongly connected loopless digraph; not cubic. No code copied."
+    note: "Apache-2.0; Every finite group is realized by a finite connected simple graph and, by converting that graph, by a finite strongly connected loopless digraph. Both witnesses can have arbitrarily many vertices; neither result asserts cubicity. No code copied."
   - id: "https://github.com/google-deepmind/formal-papers/blob/c28811be418dce558b225fd513bc3756df808472/PaperLib/Combinatorics/SimpleGraph/Frucht.lean"
     relationship: independent
-    note: "Apache-2.0; de Groot-Sabidussi for every group and finite Frucht by a finite simple graph, neither connected nor cubic. No code copied."
+    note: "Apache-2.0; Proves de Groot-Sabidussi for arbitrary groups and finite Frucht with a finite simple graph; both statements require a nonempty edge set but neither asserts connectedness or cubicity. No code copied."
   - id: "https://github.com/facebookresearch/atlas-lean/blob/14482d542faebfb4463cf0940728a804abdf67fb/MathlibExt/Combinatorics/SimpleGraph/Frucht.lean"
     relationship: independent
-    note: "Apache-2.0 text with a separate ML-use notice; finite group realized by a simple graph on Fin n, neither connected nor cubic. No code copied."
+    note: "Apache-2.0 text with a separate ML-use notice; finite group realized by a simple graph on Fin n, with no connectedness or cubicity conclusion. No code copied."
   - id: "https://github.com/the-omega-institute/trureturing/blob/131bffa85f7409708215064b652bafc68b95fcdb/D5/S3/FiniteGroups/CayleyDigraph/Subdivision.lean"
     relationship: independent
     note: "Apache-2.0; realization by a finite strongly connected subdivided Cayley digraph, not a cubic undirected graph. No code copied."
@@ -118,8 +118,10 @@ fidelity:
     The constructed graph is relabeled onto Fin n, and the conclusion uses a
     multiplicative equivalence from the full graph automorphism group.
     Connectedness is explicit, and Frucht's vertex-count bound is not formalized.
-    The proof uses the 1949 small witnesses and an independent bridge-marker
-    construction for larger groups.
+    For groups of orders one and two, Lean uses Frucht's Figures 1–2 and follows
+    the short-cycle-type arguments of Theorems 2.3–2.4. For groups of order at
+    least three, Lean gives a different proof of the existence conclusion of
+    Theorem 4.1 using rings of ports and bridge-attached markers.
 
 review:
   status: "agent-reviewed"
