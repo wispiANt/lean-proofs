@@ -16,7 +16,7 @@ project:
     formalization of a known proof, not a new mathematical result.
   authors:
     - "wispiANt"
-  license: "Apache-2.0 AND CC-BY-4.0 AND MIT"
+  license: "Apache-2.0"
   responsible_maintainers:
     - "wispiANt"
 
@@ -85,7 +85,7 @@ related_formalizations:
     note: "The follow-up's Lean review package (new code CC BY 4.0, credited Anonymous; adapted erdos361 code MIT), conditional on Lev's bound; reused and completed here."
   - id: "https://github.com/matejasevick/erdos361/tree/27f45e7f84894993c1471e952608319aebc53eee"
     relationship: builds-on
-    note: "Matijasevick's Lean development (MIT); its good-core, Roth-split and centre-covering modules are reused."
+    note: "Matijasevick's Lean development (MIT); the extremal-function definitions and the good-core, Roth-split and centre-covering code are reused via the Zenodo supplement."
   - id: "https://github.com/PrincipiaMathOrg/math-solutions/tree/main/erdos361"
     relationship: builds-on
     note: "Principia Math's erdos361 development (Apache-2.0, July–August 2026), from which the erdos361 good-core and covering modules derive."
@@ -131,21 +131,22 @@ automation:
 
 fidelity:
   divergences: >-
-    F(M, n) is the largest size of a finite set A ⊆ {1, …, M} such that the only
-    subset of A summing to n is the empty one; for n ≥ 1 this is the paper's
-    condition that no subset of distinct elements sums to n. The limit is stated
-    with real division along the filter of natural numbers n ≡ 6 (mod 12), with
-    M = ⌊2n/3⌋.
+    F(M, n) is the maximum size of a finite set A ⊆ {1, …, M} for which every
+    subset of A summing to n is empty. Equivalently, no nonempty subset sums to
+    n. This agrees with the paper on its domain n ≥ 1. The limit uses real
+    division with M = ⌊2n/3⌋ along n ≡ 6 (mod 12).
 
 review:
   status: "agent-reviewed"
   reviewers:
     - "AI reviewer (Lev and Kneser proof)"
     - "AI reviewer (statement audit)"
+    - "AI reviewer (Lean read, two independent reads)"
   notes: >-
     A separate AI agent checked the proof of the Lev and Kneser steps, and
-    another audited the Lean statement against Problem 9.1. No human mathematical
-    review.
+    another audited the Lean statement against Problem 9.1. Two further agents
+    independently read the final Lean package and its attribution. No human
+    mathematical review.
 
 alignment:
   namespace: "EStarQuarterLimit"

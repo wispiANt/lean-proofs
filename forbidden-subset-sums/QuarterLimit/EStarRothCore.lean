@@ -2,7 +2,7 @@ module
 
 /- Adapted from matejasevick/erdos361, commit 27f45e7f84894993c1471e952608319aebc53eee.
 Copyright (c) 2026 Mateo Matijasevick. MIT License; see UPSTREAM_LICENSE.txt.
-This copy is compiled independently against the host Lean 4.33.0-rc1 cache. -/
+Ported to Lean 4.35.0-rc2. -/
 public import QuarterLimit.UpstreamGoodCore
 
 @[expose] public section

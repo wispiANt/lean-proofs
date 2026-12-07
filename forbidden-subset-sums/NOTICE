@@ -5,13 +5,20 @@ The EStar*.lean, Upstream*.lean, and LevResidue.lean files under
 QuarterLimit/ derive from the review ZIP for the Zenodo v0.1.1 follow-up
 (https://doi.org/10.5281/zenodo.24368074; archive SHA-256
 b8b25b3d6131af9501d7276851963058c32a8a9c2a974cfd1688b11e0390c11b).
-Challenge.lean also reproduces its extremal-function definitions. The
+Challenge.lean reproduces the extremal-function definitions from
+QuarterLimit/EStarQuarterLimit.lean, via the Zenodo supplement. These
+definitions also appear in Erdos361/Statement.lean at the pinned Matijasevick
+commit; that file is byte-identical to Principia Math's earlier
+Erdos361/Statement.lean. The upstream MIT and Apache-2.0 notices apply to the
+reused material. The
 paper credits 宋敏、宋瑷成、宋奥菲、范钧睿、胡安、涂源. The supplement’s
 original notice credits Anonymous, 2026, under Creative Commons
 Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/).
 See SUPPLEMENT_LICENSE.txt for that notice (reproduced verbatim; its path
-reference to code/UPSTREAM_LICENSE.txt corresponds to UPSTREAM_LICENSE.txt here). The copy here reorganizes the modules and
-updates imports and proofs for Lean 4.35.0-rc2.
+reference to code/UPSTREAM_LICENSE.txt corresponds to UPSTREAM_LICENSE.txt
+here). This port reorganizes the modules and updates module declarations,
+imports and attribution comments for Lean 4.35.0-rc2; the reused proof bodies
+are unchanged.
 
 QuarterLimit/UpstreamGoodCore.lean, QuarterLimit/UpstreamDenseCovering.lean,
 and QuarterLimit/EStarRothCore.lean contain adaptations of MIT-licensed code
@@ -20,8 +27,7 @@ from Mateo Matijasevick’s erdos361 repository at commit
 (https://github.com/matejasevick/erdos361/tree/27f45e7f84894993c1471e952608319aebc53eee).
 Copyright (c) 2026 matejasevick. See UPSTREAM_LICENSE.txt for the original MIT
 notice and the files for their individual notices. The corresponding erdos361
-modules (GoodCore, Covering) match earlier code by Eric Hou, Anton Shakov,
-Christian Kudeba and the Principia Harness in Principia Math's erdos361
+modules (GoodCore, Covering) match earlier code in Principia Math's erdos361
 development, released under the Apache License 2.0
 (https://github.com/PrincipiaMathOrg/math-solutions/tree/main/erdos361).
 
@@ -31,8 +37,9 @@ formalizes the sumset-growth bound of Vsevolod F. Lev (1996,
 https://doi.org/10.1006/jnth.1996.0065). Solution.lean discharges the
 finite Kneser input and applies the follow-up’s existing limit argument.
 
-The remaining new files (Challenge.lean, Solution.lean, QuarterLimit.lean,
-QuarterLimit/Kneser.lean, QuarterLimit/LevLean.lean and the documentation) are
-released under the Apache License 2.0; see LICENSE.
+New contributions in Challenge.lean, Solution.lean, QuarterLimit.lean,
+QuarterLimit/Kneser.lean, QuarterLimit/LevLean.lean and the documentation are
+licensed under the Apache License 2.0; see LICENSE at the repository root.
+Reused material retains the notices and license terms identified above.
 
 Lean and Mathlib are external dependencies; neither is redistributed here.
