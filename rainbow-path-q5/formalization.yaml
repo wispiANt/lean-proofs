@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Five-edge rainbow paths in the five-dimensional cube"
+  description: >-
+    Every subgraph of the five-dimensional cube with a proper edge colouring
+    and no rainbow path of five edges has at most 64 edges. A full-degree
+    vertex forces at least 20 missing edges by a count across distance layers.
+    The upper bound is formalized in Lean; the informal proof includes a
+    construction attaining it. The proof was found and formalized with AI
+    assistance.
+  authors:
+    - "wispiANt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "wispiANt"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C35"]
+
+sources:
+  - title: "Five-edge rainbow paths in the five-dimensional cube"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal proof. A separate AI reviewer checked the mathematical
+      argument. Two independent AI literature searches (arXiv, works citing
+      Crawford, King and Spiro via Semantic Scholar and OpenAlex, GitHub and web
+      search; not MathSciNet or zbMATH) found no earlier proof of the
+      dimension-five case; this is not a claim of priority.
+  - title: "Rainbow Erdős–Sós Conjectures"
+    authors: ["Crawford", "King", "Spiro"]
+    id: "arXiv:2502.00135"
+    type: paper
+    location: "https://arxiv.org/abs/2502.00135"
+    relationship: background
+    note: >-
+      Conjecture 2 predicts the star bound for every tree. The theorem addresses
+      the five-edge path in dimension five.
+    author_endorsement: not-contacted
+  - title: "On a Rainbow Extremal Number in the Hypercube"
+    authors: ["Adeogun", "Hawranick", "Ju", "Zhan"]
+    type: slides
+    location: "https://www.ias.edu/sites/default/files/Adeogun_Hawranick_Ju_Zhan.pdf#page=24"
+    relationship: background
+    note: >-
+      IAS/PCMI 2025 slides, PDF pages 24–25, state the path conjecture and report
+      the cases of dimension three and four as verified.
+    author_endorsement: not-contacted
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: the upper bound of 64 edges in the five-dimensional cube. The
+    proof includes the stronger bound of 60 when a vertex has degree five. Not
+    formalized: the construction attaining 64 or other dimensions or path
+    lengths. The sorry counts describe the solution, not the deliberate
+    placeholder in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Astra", "GPT-6.2 Sol"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.5 coordinated other AI models (GPT-6.2 Astra,
+        GPT-6.2 Sol). AI agent sessions found the proof, wrote the informal write-up and the Lean 4 /
+        Mathlib proof, and ran finite graph computations to check the local path obstructions and pair bounds; a
+        separate agent reviewed the informal proof. Lean checked locally with the
+        kernel and #print axioms.
+      cost:
+        wall_time: "about 2.5 hours"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; local Lean checks on a desktop machine"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author (wispiANt) directed AI agent sessions; the agents produced the proof, the
+    write-up and the formalization. Human review: none. Correctness rests on the
+    Lean kernel check and Comparator; the informal proof was reviewed only by AI agents.
+
+fidelity:
+  divergences: >-
+    A subgraph is represented by its finite set of edges, with the smaller
+    endpoint first and omitted vertices treated as isolates. The colour function
+    is defined only on that edge set and may take values in any type. A path of
+    five edges is represented by six distinct vertices, and its five consecutive
+    edges must have distinct colours.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (informal proof)"
+    - "AI reviewer (statement audit)"
+    - "AI reviewer (Lean read)"
+  notes: >-
+    A separate AI agent reviewed the informal proof. AI agents audited the Lean
+    statement against Conjecture 2 of Crawford, King and Spiro and read the Lean
+    proof independently. No human mathematical review.
+
+alignment:
+  namespace: "RainbowQ5"
+  statements:
+    - source: "Original proof (informal-proof.md, opening theorem): at most 64 edges in a properly coloured subgraph of the five-dimensional cube with no rainbow five-edge path"
+      lean: "RainbowQ5.edge_bound"
+      module: "Challenge"
+      status: "complete"
+      note: "Proves the upper bound of 64, settling the five-edge path case of Conjecture 2 of Crawford, King and Spiro in dimension five. Sharpness is not formalized."
+
+acknowledgements: "Mathlib; Lean 4."
