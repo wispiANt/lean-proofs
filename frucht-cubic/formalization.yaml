@@ -24,17 +24,22 @@ sources:
     authors: ["R. Frucht"]
     id: "doi:10.4153/CJM-1949-033-6"
     type: paper
-    location: "Canad. J. Math. 1 (1949), 365–378; §2, Figures 1–2 for orders one and two"
-    relationship: formalizes
+    location: "Canad. J. Math. 1(4) (1949), 365–378; Theorems 2.3, 2.4 and 4.1 (including §3 for cyclic groups)"
+    relationship: independently-proves
     note: >-
-      Formalizes the cubic realization theorem, with connectedness explicit.
-      For order at least three, the Lean proof uses a different construction
-      from the paper's general construction.
+      For groups of orders one and two, Lean uses Frucht's Figures 1–2 and follows
+      the short-cycle-type arguments of Theorems 2.3–2.4. For groups of order at
+      least three, Lean gives a different proof of the existence conclusion of
+      Theorem 4.1, using rings of ports and bridge-attached markers. Connectedness
+      is explicit, and Frucht's vertex-count bound is not formalized. Akpanya and
+      Goertzen (arXiv:2307.12681, §4) report a gap in the paper's general
+      construction for three or more generators; the Lean proof does not use that
+      construction.
     author_endorsement: not-contacted
   - title: "Graph Theory"
     authors: ["F. Harary"]
     type: book
-    id: "https://djvu.online/file/lPZA2KxVv3wQd"
+    id: "https://www.routledge.com/Graph-Theory/Harary/p/book/9780201410334"
     location: "§14, Lemma 14.10(a), Figure 14.5 and Theorem 14.10, pp. 168–170"
     relationship: background
     note: >-
@@ -57,13 +62,22 @@ sources:
 related_formalizations:
   - id: "https://github.com/znssong/Frucht/tree/19fbfac2128ebff7fd0adb7891cc82644f177cb5"
     relationship: independent
-    note: "Apache-2.0; ordinary Frucht realization, not cubic. No code copied."
+    note: "Apache-2.0; realization of every group, finite or infinite, by a simple graph with no finiteness, connectedness or degree condition; not cubic. No code copied."
   - id: "https://github.com/google-deepmind/formal-papers/blob/c28811be418dce558b225fd513bc3756df808472/PaperLib/Combinatorics/Digraph/Frucht.lean"
     relationship: independent
-    note: "Apache-2.0; finite connected simple graph realization, not cubic. No code copied."
+    note: "Apache-2.0; every finite group realized by a finite connected simple graph, and separately by a finite strongly connected loopless digraph; not cubic. No code copied."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/c28811be418dce558b225fd513bc3756df808472/PaperLib/Combinatorics/SimpleGraph/Frucht.lean"
+    relationship: independent
+    note: "Apache-2.0; de Groot-Sabidussi for every group and finite Frucht by a finite simple graph, neither connected nor cubic. No code copied."
+  - id: "https://github.com/facebookresearch/atlas-lean/blob/14482d542faebfb4463cf0940728a804abdf67fb/MathlibExt/Combinatorics/SimpleGraph/Frucht.lean"
+    relationship: independent
+    note: "Apache-2.0 text with a separate ML-use notice; finite group realized by a simple graph on Fin n, neither connected nor cubic. No code copied."
+  - id: "https://github.com/the-omega-institute/trureturing/blob/131bffa85f7409708215064b652bafc68b95fcdb/D5/S3/FiniteGroups/CayleyDigraph/Subdivision.lean"
+    relationship: independent
+    note: "Apache-2.0; realization by a finite strongly connected subdivided Cayley digraph, not a cubic undirected graph. No code copied."
   - id: "https://github.com/google-deepmind/formal-papers-2014/blob/4a734ab6b32d9fc5351b262f9f455f990c89465a/arxiv/1409.4163/Papers/arxiv_1409_4163/SpecialGraphs.lean"
     relationship: independent
-    note: "Apache-2.0; connected cubic realization of the trivial group only. No code copied."
+    note: "Apache-2.0; formalization of arXiv:1409.4163 proving connectedness, cubicity and trivial automorphism group for Frucht's 12-vertex graph (relabeled); not arbitrary finite groups. No code copied."
 
 status:
   scope: >-
@@ -83,9 +97,10 @@ automation:
         Claude Opus 5.5 coordinated and reviewed the work of GPT-6.2 Sol.
         AI agent sessions developed the cubic construction, wrote the informal
         outline and the Lean 4 / Mathlib proof, and used Python to check the
-        small graph witnesses; a separate agent read the Lean proof. The
-        package passed Comparator with Lean, NanoDa and con-ron and was checked
-        with #print axioms on a Slurm node (job 698; 91 seconds).
+        small graph witnesses; a separate agent read the Lean proof. Before the
+        challenge module was renamed, the package passed Comparator with Lean,
+        NanoDa and con-ron, and its axioms were checked with #print axioms on a
+        Slurm node (job 698; 91 seconds).
       cost:
         wall_time: "about 2 hours of agent sessions"
         spend_usd: "subscription-based"
@@ -102,8 +117,9 @@ fidelity:
     The input group may live in any universe and requires only a Finite instance.
     The constructed graph is relabeled onto Fin n, and the conclusion uses a
     multiplicative equivalence from the full graph automorphism group.
-    Connectedness is explicit. The proof uses the 1949 small witnesses and an
-    independent bridge-marker construction for larger groups.
+    Connectedness is explicit, and Frucht's vertex-count bound is not formalized.
+    The proof uses the 1949 small witnesses and an independent bridge-marker
+    construction for larger groups.
 
 review:
   status: "agent-reviewed"
