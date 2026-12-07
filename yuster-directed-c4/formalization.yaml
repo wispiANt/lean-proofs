@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "A counterexample to Yuster's directed 4-cycle conjecture"
+  name: "A counterexample to the k = 4 case of Yuster's directed cycle conjecture"
   description: >-
     There is a finite loopless digraph D in which the minimum number of arcs meeting
     every directed 4-cycle exceeds twice the maximum number of pairwise arc-disjoint
@@ -21,7 +21,7 @@ classification:
   msc2020: ["05C20", "05C38", "05C70"]
 
 sources:
-  - title: "A counterexample to Yuster's directed 4-cycle conjecture"
+  - title: "A counterexample to the k = 4 case of Yuster's directed cycle conjecture"
     type: original-proof
     relationship: other
     location: "informal-proof.md (in the submitted package)"

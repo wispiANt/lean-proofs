@@ -1,4 +1,4 @@
-# A counterexample to Yuster’s directed 4-cycle conjecture
+# A counterexample to the k = 4 case of Yuster’s directed cycle conjecture
 
 R. Yuster’s Conjecture 1.5 in [*Packing and covering a given directed graph in a directed graph*](https://arxiv.org/abs/2312.01901) (SIAM Journal on Discrete Mathematics 38, 2024) predicts that for fixed $k\ge3$ and every sufficiently large digraph $D$, the minimum size of an arc cover of the directed $k$-cycles is at most $k/2$ times their maximum arc-disjoint packing size. We disprove the case $k=4$. We found no earlier disproof of this case; we make no claim of priority.
 

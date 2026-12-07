@@ -1,4 +1,4 @@
-# A counterexample to Yuster’s directed 4-cycle conjecture
+# A counterexample to the k = 4 case of Yuster’s directed cycle conjecture
 
 **Theorem.** There is a finite loopless digraph $D$ with $\tau_4(D)>2\nu_4(D)$. Here $\tau_4$ is the fewest arcs that meet every directed 4-cycle, and $\nu_4$ is the most pairwise arc-disjoint directed 4-cycles. Each cycle has four distinct vertices. Opposite arcs are allowed; parallel arcs in the same direction are not.
 
