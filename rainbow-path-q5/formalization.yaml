@@ -40,8 +40,8 @@ sources:
     note: >-
       Conjecture 2 predicts the star bound for every tree. Proposition 1(2)
       supplies the matching lower bound of 64 via four coordinate matchings
-      (§3.2). Theorem 2 gives the three- and four-edge path cases in dimensions
-      three and four, respectively, not the five-edge upper bound in dimension five.
+      (§3.2). Theorem 2 determines the three- and four-edge path cases in every
+      dimension, but not the five-edge path.
     author_endorsement: not-contacted
   - title: "On a Rainbow Extremal Number in the Hypercube"
     authors: ["Adeogun", "Hawranick", "Ju", "Zhan"]

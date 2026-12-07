@@ -4,7 +4,7 @@
 
 A proper edge colouring gives distinct colours to edges sharing a vertex; the palette need not be finite or fixed in advance. A path has distinct vertices and is rainbow if all its edges have distinct colours.
 
-This is the five-edge path case in dimension five of Conjecture 2 of Crawford, King and Spiro, [*Rainbow Erdős–Sós Conjectures*](https://arxiv.org/abs/2502.00135). Their conjecture predicts that a $k$-edge tree has the same relative rainbow extremal number in $Q_n$ as the $k$-edge star. Adeogun, Hawranick, Ju and Zhan, [*On a Rainbow Extremal Number in the Hypercube*](https://www.ias.edu/sites/default/files/Adeogun_Hawranick_Ju_Zhan.pdf#page=24) (IAS/PCMI, July 2025, pp. 24–25), state the path formula $\operatorname{ex}^*(Q_n,P_{n+1})=(n-1)2^{n-1}$, where $P_{n+1}$ has $n+1$ vertices, and report it verified for $n=3,4$. We found no earlier proof of the 64-edge upper bound in dimension five; this is not a claim of priority.
+This is the five-edge path case in dimension five of Conjecture 2 of Crawford, King and Spiro, [*Rainbow Erdős–Sós Conjectures*](https://arxiv.org/abs/2502.00135). Their conjecture predicts that a $k$-edge tree has the same relative rainbow extremal number in $Q_n$ as the $k$-edge star. Adeogun, Hawranick, Ju and Zhan, [*On a Rainbow Extremal Number in the Hypercube*](https://www.ias.edu/sites/default/files/Adeogun_Hawranick_Ju_Zhan.pdf#page=24) (IAS/PCMI, July 2025, pp. 24–25), state the path conjecture $\operatorname{ex}^*(Q_n,P_{n+1})=(n-1)2^{n-1}$, where $P_{n+1}$ has $n+1$ vertices, and report it verified for $n=3,4$. We found no earlier proof of the 64-edge upper bound in dimension five; this is not a claim of priority.
 
 ## The full-degree case
 
