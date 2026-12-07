@@ -261,7 +261,7 @@ theorem common_card_le {u v : V} (h : G.Adj u v) :
   rw [card_neighborFinset_eq_degree] at h₃ h₄
   omega
 
-/-- Lemma 2: edge bounds according to the number of triangles on the edge. -/
+/-- Edge bounds according to the number of triangles on the edge. See 'Extending a colouring across one vertex' in `informal-proof.md`. -/
 theorem edge_bound {u v : V} (h : G.Adj u v) (hdeg : DegreeLE G 6) :
     let a := (common G u v).card
     q G u v ≤ (if a ≤ 3 then 4 * a else if a = 4 then 12 else 10) ∧
@@ -303,7 +303,7 @@ theorem q_le_twelve {u v : V} (h : G.Adj u v) (hdeg : DegreeLE G 6) : q G u v �
   have hq := (edge_bound h hdeg).1
   split_ifs at hq <;> omega
 
-/-- Corollary 3, first part: a vertex of degree at most five is good. -/
+/-- A vertex of degree at most five is good. See 'The possible neighbourhoods of a bad vertex' in `informal-proof.md`. -/
 theorem good_of_degree_le_five {u : V} (hdeg : DegreeLE G 6) (hu : G.degree u ≤ 5) : Good G u := by
   intro S hS hSn
   obtain ⟨e,he⟩ := hSn

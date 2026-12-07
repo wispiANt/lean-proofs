@@ -95,8 +95,8 @@ def Good (G : SimpleGraph V) (u : V) : Prop :=
 def PartialColouring (G : SimpleGraph V) (A : Finset G.edgeSet) (c : G.edgeSet → Fin 21) : Prop :=
   ∀ e ∈ A, ∀ f ∈ A, Sees G e f → c e ≠ c f
 
-/-- Lemma 1. Greedily extend a colouring of the vertex deletion, without changing
-any of its colours. The hardest remaining set is handled one edge at a time. -/
+/-- Greedily extend a colouring of the vertex deletion, without changing
+any of its colours. The hardest remaining set is handled one edge at a time. See 'Extending a colouring across one vertex' in `informal-proof.md`. -/
 theorem extend_at_good {u : V} (hg : Good G u) (c₀ : G.edgeSet → Fin 21)
     (hc₀ : PartialColouring G (univ \ star G u) c₀) :
     ∃ c, DColouring G c ∧ ∀ e ∉ star G u, c e = c₀ e := by

@@ -18,9 +18,8 @@ def partite (n t : ℕ) : SimpleGraph (Fin n) where
 
 instance (n t : ℕ) : DecidableRel (partite n t).Adj := fun _ _ => inferInstanceAs (Decidable (_ ≠ _))
 
-/-- A different palette for each unordered pair of parts, and one colour per
-cyclic shift between those parts. The formula gives the rows of Lemma 8
-(up to reordering the pairs of parts). -/
+/-- For the two graphs checked below, use a separate palette for each pair of
+parts and one colour per cyclic shift. The formula reduces colour indices modulo 21. -/
 def shiftColour {n : ℕ} (t : ℕ) (a b : Fin n) : Fin 21 :=
   let x := min a.val b.val
   let y := max a.val b.val
@@ -67,10 +66,10 @@ private theorem colour_by_check {n t : ℕ} (hc : ∀ a b c d : Fin n, checkPair
   obtain ⟨hne, hx⟩ := (sees_edge hab hcd).mp hs
   exact hc a b c d hab hcd (fun h => hne (Sym2.eq_iff.mpr h)) hx
 
-/-- Lemma 8, the colouring of `K₂,₂,₂,₂`. -/
+/-- The colouring of `K₂,₂,₂,₂`. See 'Colouring the remaining graphs' in `informal-proof.md`. -/
 theorem colour2222 : DColouring (partite 8 2) partiteColour := colour_by_check checked_two
 
-/-- Lemma 8, the colouring of `K₃,₃,₃`. -/
+/-- The colouring of `K₃,₃,₃`. See 'Colouring the remaining graphs' in `informal-proof.md`. -/
 theorem colour333 : DColouring (partite 9 3) partiteColour := colour_by_check checked_three
 
 end Diamond6

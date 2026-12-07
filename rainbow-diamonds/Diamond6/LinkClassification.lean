@@ -58,9 +58,8 @@ private theorem maskLink_packMask (L : Link) (hs : ∀ i j, L i j = L j i)
     | exact (h rfl).elim
     | (norm_num [linkBit, min_def, max_def, packMask, testBit_pack, mod_pack_zero] <;> first | rfl | exact hs _ _)
 
-/-- Lemmas 4 and 6 together: the ceiling test eliminates all but the four
-links, which in particular have degrees three and four. This checks all
-labelled links, including the links excluded by the hand proof of Lemma 4. -/
+/-- Among six-vertex links with at least five vertices of degree three or four,
+the ceiling test leaves only the four types in 'The possible neighbourhoods of a bad vertex' in `informal-proof.md`. This checks all labelled links. -/
 theorem classifyLink (checkMasks : MaskTableChecked) (L : Link) (hs : ∀ i j, L i j = L j i)
     (hd : ∀ i, L i i = false) (he : eligible L) (hb : ceilingTest L) :
     ∃ (k : Fin 4) (p : Fin 6 → Fin 6), ReLabels L k p := by

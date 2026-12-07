@@ -4,7 +4,7 @@
 
 **Source.** This proves the degree-six case of Conjecture 1.4 in R. Wang, [*Proper edge coloring with rainbow diamonds*](https://arxiv.org/abs/2606.06831v2), arXiv:2606.06831v2. Wang proves the cases of maximum degree at most five with the degree-dependent bound. We found no earlier proof of the degree-six case; this is not a claim of priority.
 
-**Proof idea.** Use Wang's counting and greedy extension argument (Lemmas 3.1–3.2) after deleting a vertex. If the test fails everywhere, every vertex has degree six. Counting shared neighbours outside each neighbourhood leaves only four types of neighbourhood. Applying the same constraints at adjacent vertices leaves two possible connected graphs, complete multipartite graphs that can be coloured with 9 and 12 colours. See [the informal proof](informal-proof.md).
+**Proof idea.** Use Wang's counting and greedy extension argument (Lemma 3.1, the colour count before Lemma 3.2, and Lemma 3.2) after deleting a vertex. If the test fails everywhere, every vertex has degree six. Counting shared neighbours outside each neighbourhood leaves only four types of neighbourhood. Applying the same constraints at adjacent vertices leaves two possible connected graphs, complete multipartite graphs that can be coloured with 9 and 12 colours. See [the informal proof](informal-proof.md).
 
 **Files.**
 - `Challenge.lean`: the statement, `Diamond6.rainbow_diamond_degree_six`.

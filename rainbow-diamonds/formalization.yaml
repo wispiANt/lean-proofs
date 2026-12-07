@@ -40,8 +40,10 @@ sources:
     location: "https://arxiv.org/abs/2606.06831v2"
     relationship: background
     note: >-
-      Conjecture 1.4 supplies the statement at maximum degree six. Lemmas 3.1–3.2
-      give the counting and greedy extension argument, and the proof of Theorem
+      Conjecture 1.4 supplies the statement at maximum degree six. Lemma 3.1
+      preserves conflicts between surviving edges under vertex deletion, the
+      paragraph before Lemma 3.2 bounds the number of available colours, and
+      Lemma 3.2 gives the greedy extension criterion. The proof of Theorem
       1.6 supplies the common-neighbour counting idea. Theorem 1.5 proves the
       smaller-degree cases, not the degree-six case.
     author_endorsement: not-contacted
@@ -104,10 +106,10 @@ review:
 alignment:
   namespace: "Diamond6"
   statements:
-    - source: "Original proof (informal-proof.md, opening theorem); R. Wang, Conjecture 1.4 at maximum degree six"
+    - source: "Original proof (informal-proof.md, opening theorem): 21-colour upper bound for graphs of maximum degree at most six"
       lean: "Diamond6.rainbow_diamond_degree_six"
       module: "Challenge"
       status: "complete"
-      note: "Formalizes the upper bound of 21 colours, not its sharpness."
+      note: "Proves the 21-colour upper bound for maximum degree at most six, settling the degree-six case of Wang's Conjecture 1.4. Sharpness is not formalized."
 
 acknowledgements: "Mathlib; Lean 4."

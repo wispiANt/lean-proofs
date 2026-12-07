@@ -433,9 +433,9 @@ private def convert_uniform {k : Fin 4} {r t : ℕ} (C : ClosedCopy (RootLink.un
     obtain ⟨j,hj⟩ := C.closed (f.symm i) x hx
     exact ⟨f j,by change C.vertex (f.symm (f j)) = x; simpa using hj⟩
 
-/-- Lemma 7 in component form: an everywhere-bad graph has a closed induced
-multipartite copy through any prescribed root. Connectedness is not needed
-for this form; it is used only to say the copy exhausts a component. -/
+/-- If every vertex fails the extension test and a vertex is given, there is a
+closed induced copy of `K₂,₂,₂,₂` or `K₃,₃,₃`. See 'Using the neighbouring
+vertices' in `informal-proof.md`. -/
 theorem closed_copy_of_bad (checkMasks : MaskTableChecked) (hd : DegreeLE G 6) (hb : ∀ u, ¬Good G u) (u : V) :
     Nonempty (ClosedCopy (partite 8 2) G) ∨ Nonempty (ClosedCopy (partite 9 3) G) := by
   have hr (x : V) := (bad_subset hd (hb x)).1

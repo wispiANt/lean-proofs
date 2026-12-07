@@ -77,7 +77,7 @@ theorem outside_card (i : Fin 6) : (R.outside i).card + linkDegree R.table i + 1
   rw [hs] at he
   omega
 
-/-- The common-neighbour and outside-conflict decomposition (Lemma 5).
+/-- The common-neighbour and outside-conflict decomposition. See 'The possible neighbourhoods of a bad vertex' in `informal-proof.md`.
 Use increasing indices for the pairs entirely in the link, and put the link
 endpoint first for a pair with one endpoint outside. -/
 theorem link_count (i : Fin 6) :
@@ -257,7 +257,7 @@ theorem normalized_of_bad (checkMasks : MaskTableChecked) (hdeg : DegreeLE G 6) 
 private theorem model_degrees : ∀ (k : Fin 4) (i : Fin 6),
     linkDegree (modelLink k) i = 3 ∨ linkDegree (modelLink k) i = 4 := by decide +kernel
 
-/-- Lemma 4: each edge on a bad root lies in three or four triangles. -/
+/-- Each edge on a bad root lies in three or four triangles. See 'The possible neighbourhoods of a bad vertex' in `informal-proof.md`. -/
 theorem triangles_of_bad (checkMasks : MaskTableChecked) (hdeg : DegreeLE G 6) (hb : ¬Good G u) {v : V} (h : G.Adj u v) :
     (common G u v).card = 3 ∨ (common G u v).card = 4 := by
   obtain ⟨k,R,he⟩ := normalized_of_bad checkMasks hdeg hb
