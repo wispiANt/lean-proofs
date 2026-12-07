@@ -1,0 +1,159 @@
+version: "v0.4"
+
+project:
+  name: "Forbidden subset sums: the quarter limit on n ≡ 6 (mod 12)"
+  description: >-
+    Let F(M, n) be the largest size of a set A ⊆ {1, …, M} with no subset of
+    distinct elements summing to n. Along n ≡ 6 (mod 12), F(⌊2n/3⌋, n)/n tends
+    to 1/4. This answers Problem 9.1 of Mateo Matijasevick for q = 4 and c = 2/3,
+    where arXiv:2611.17205v1 gave the bounds 1/4 and 5/18. The proof formalized
+    here is that of a November 2026 follow-up by Song, Song, Song, Fan, Hu and Tu,
+    which uses Lev's sumset-growth theorem. Its Lean supplement proves the limit
+    assuming Lev's bound as a hypothesis; this package proves that bound in Lean,
+    through finite Kneser, and states the limit as one Lean theorem with no
+    hypotheses. Guillabert and Camelo independently published an unconditional
+    Lean proof of the matching bounds on 7 December 2026. This is an AI-assisted
+    formalization of a known proof, not a new mathematical result.
+  authors:
+    - "wispiANt"
+  license: "Apache-2.0 AND CC-BY-4.0 AND MIT"
+  responsible_maintainers:
+    - "wispiANt"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B75", "11P70", "05D05"]
+
+sources:
+  - title: "禁用子集和逆定理的线性范围改进及指定同余类极限"
+    authors: ["宋敏", "宋瑷成", "宋奥菲", "范钧睿", "胡安", "涂源"]
+    id: "doi:10.5281/zenodo.24368074"
+    type: preprint
+    location: "https://doi.org/10.5281/zenodo.24368074"
+    relationship: formalizes
+    note: >-
+      Named version 0.1.1 (19 November 2026), with unchanged mathematics from
+      the anonymous v0.1.0 (18 November 2026, doi:10.5281/zenodo.24342987).
+      Theorem 1.2 proves the limit, using an inverse range improved from 2^(q−2)
+      to q−1 via Lev's repeated-sumset growth bound. The record's review package
+      carries a conditional Lean formalization (first published at
+      github.com/songminlhy/goldbach-lean, commit 3b00c48, credited to Anonymous
+      under CC BY 4.0, with adapted erdos361 code under MIT) that proves the limit
+      assuming Lev's bound as the hypothesis LevGrowthInput; it is reused here.
+    author_endorsement: not-contacted
+  - title: "Forbidden subset sums in a linear range: an inverse theorem and the Erdős–Graham irregularity problem"
+    authors: ["Mateo Matijasevick"]
+    id: "arXiv:2611.17205v1"
+    type: preprint
+    location: "https://arxiv.org/abs/2611.17205v1"
+    relationship: background
+    note: >-
+      Version 1 (12 November 2026). Problem 9.1 asks about the limit; at q = 4
+      and c = 2/3 it gives the bounds 1/4 and 5/18. Lean code from the author's
+      erdos361 repository (MIT) is reused for the good-core (greedy independent
+      set and Roth) split and the centre-covering lemma.
+    author_endorsement: not-contacted
+  - title: "Structure theorem for multiple addition and the Frobenius problem"
+    authors: ["Vsevolod F. Lev"]
+    id: "doi:10.1006/jnth.1996.0065"
+    type: paper
+    location: "https://doi.org/10.1006/jnth.1996.0065"
+    relationship: background
+    note: >-
+      Theorem 1 (J. Number Theory 58 (1996) 79–88) bounds |jB| − |(j−1)B| below
+      by min{L, j(|B|−2)+1} for j ≥ 2 and finite B ⊆ [0, L] with 0, L ∈ B and
+      gcd 1. The package proves Theorem 1 in this form (the follow-up's Lemma 2.1,
+      the Lean proposition LevGrowthInput); the addendum's extension to
+      different summand sets (65 (1997) 96–100, doi:10.1006/jnth.1997.2128) is
+      not formalized.
+    author_endorsement: not-contacted
+  - title: "A short proof of Kneser's addition theorem for abelian groups"
+    authors: ["Matt DeVos"]
+    id: "arXiv:1303.3539"
+    type: preprint
+    location: "https://arxiv.org/abs/1303.3539"
+    relationship: background
+    note: >-
+      Published in Combinatorial and Additive Number Theory (Springer Proc. Math.
+      Stat. 101, 2014), 39–41, doi:10.1007/978-1-4939-1601-6_3. The finite Kneser
+      theorem is formalized following this proof.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.24368074"
+    relationship: builds-on
+    note: "The follow-up's Lean review package (new code CC BY 4.0, credited Anonymous; adapted erdos361 code MIT), conditional on Lev's bound; reused and completed here."
+  - id: "https://github.com/matejasevick/erdos361/tree/27f45e7f84894993c1471e952608319aebc53eee"
+    relationship: builds-on
+    note: "Matijasevick's Lean development (MIT); its good-core, Roth-split and centre-covering modules are reused."
+  - id: "https://github.com/PrincipiaMathOrg/math-solutions/tree/main/erdos361"
+    relationship: builds-on
+    note: "Principia Math's erdos361 development (Apache-2.0, July–August 2026), from which the erdos361 good-core and covering modules derive."
+  - id: "https://github.com/max-otc/crx-erdos-361"
+    relationship: independent
+    note: "Guillabert and Camelo (note dated 6 December 2026, public 7 December 2026) prove Lev's 1996 Theorem 1, Kneser's theorem and the matching bounds F(⌊2n/3⌋, n) ≤ (1/4 + ε)n and ≥ n/4 − 6 in Lean 4.31.0, unconditionally; the limit itself is stated in their prose. Developed independently of this package."
+  - id: "https://github.com/YaelDillies/misc-yd/blob/f2f1d413b681dfd7a0f0e8481aee3ab7e0bae7ba/MiscYD/AddCombi/Kneser/Kneser.lean"
+    relationship: other
+    note: "Mantas Bakšys and Yaël Dillies formalized Kneser's addition theorem in Lean earlier (Apache-2.0); not used here."
+
+status:
+  scope: >-
+    Formalized, with no additional hypotheses: F(⌊2n/3⌋, n)/n → 1/4 along
+    n ≡ 6 (mod 12), together with Lev's Theorem 1 in the follow-up's form and
+    the finite Kneser theorem it needs. Not formalized: other residue classes or values of q. The sorry counts
+    describe the solution, not the deliberate placeholder in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.5 coordinated GPT-6.2 Sol. AI agent sessions wrote the Lean 4
+        / Mathlib proofs of the Lev and finite Kneser steps, joined them to the
+        reused Lean code, ported the project to the current toolchain and wrote
+        the informal write-up; separate agents reviewed the Lev proof and the
+        Lean statement. Lean checked locally with the kernel and #print axioms.
+      cost:
+        wall_time: "about 12 hours of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; local Lean checks on a desktop machine"
+      prompting_notes: "Session prompts directing the formalization of a known proof."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author (wispiANt) directed AI agent sessions; the agents produced the new
+    Lean proofs and the write-up. The quarter-limit argument follows the cited
+    preprint and uses the cited classical results. Human
+    review: none. Correctness rests on the Lean kernel check and Comparator.
+
+fidelity:
+  divergences: >-
+    F(M, n) is the largest size of a finite set A ⊆ {1, …, M} such that the only
+    subset of A summing to n is the empty one; for n ≥ 1 this is the paper's
+    condition that no subset of distinct elements sums to n. The limit is stated
+    with real division along the filter of natural numbers n ≡ 6 (mod 12), with
+    M = ⌊2n/3⌋.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (Lev and Kneser proof)"
+    - "AI reviewer (statement audit)"
+  notes: >-
+    A separate AI agent checked the proof of the Lev and Kneser steps, and
+    another audited the Lean statement against Problem 9.1. No human mathematical
+    review.
+
+alignment:
+  namespace: "EStarQuarterLimit"
+  statements:
+    - source: "Song, Song, Song, Fan, Hu and Tu (doi:10.5281/zenodo.24368074): the limit 1/4 on n ≡ 6 (mod 12)"
+      lean: "EStarQuarterLimit.quarter_limit_filter"
+      module: "Challenge"
+      status: "complete"
+      note: "Answers Problem 9.1 for q = 4 and c = 2/3 only. The Lean proof of the limit has no LevGrowthInput hypothesis."
+
+acknowledgements: "Mathlib; Lean 4; Song, Song, Song, Fan, Hu and Tu for the mathematical follow-up; the Anonymous 2026 Lean supplement (CC BY 4.0); Mateo Matijasevick's erdos361 Lean development (MIT); Principia Math's erdos361 development (Apache-2.0). See NOTICE."

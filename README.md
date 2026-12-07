@@ -10,6 +10,7 @@ layout. A proof is added here only once it is complete and checked.
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
+| [forbidden-subset-sums](forbidden-subset-sums/) | Along n ≡ 6 (mod 12), F(⌊2n/3⌋, n)/n → 1/4 (Matijasevick’s Problem 9.1, q = 4): an unconditional formalization of the proof by Song et al. | Pending submission |
 | [fractional-triangle-decomposition](fractional-triangle-decomposition/) | Every n-vertex tournament (n ≥ 3) has a full fractional triangle decomposition of transitive weight at least n(n−3)/6; hence Yuster's Conjecture 1 | [PALOMAR-2026-12-06-000069](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000069&version=1) |
 | [fractional-tt3-packing](fractional-tt3-packing/) | Every n-vertex tournament has a fractional packing of transitive triples of weight at least ⌈n(n−3)/6⌉; hence n²/6 − o(n²) arc-disjoint transitive triples | [PALOMAR-2026-12-05-000016](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000016&version=3) |
 | [rainbow-diamonds](rainbow-diamonds/) | Every finite simple graph of maximum degree at most six has a proper 21-colour edge colouring in which every diamond (K4 minus an edge) is rainbow (Wang’s Conjecture 1.4 at degree six) | [PALOMAR-2026-12-07-000038](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000038&version=1) |
