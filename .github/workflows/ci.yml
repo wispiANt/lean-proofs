@@ -23,15 +23,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Check Lean source requirements (every folder)
         run: python3 scripts/check-lean-sources.py
       - id: find
-        name: One Lake project per folder
-        run: echo "folders=$(ls -d */lakefile.toml | xargs -n1 dirname | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+        name: Proof folders changed by this push (all of them if a checking script changed or the base is unknown)
+        env:
+          BASE: ${{ github.event_name == 'push' && github.event.before || github.event.pull_request.base.sha }}
+        run: scripts/changed-folders.sh "$BASE" >> "$GITHUB_OUTPUT"
 
   proof:
     name: ${{ matrix.folder }}
     needs: list
+    if: needs.list.outputs.folders != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy:
