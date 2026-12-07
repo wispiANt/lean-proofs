@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Frucht's cubic realization theorem"
+  description: >-
+    Every finite group is isomorphic to the full automorphism group of a
+    finite connected 3-regular simple graph. Orders one and two use the small
+    witnesses from Frucht's 1949 paper. For larger groups, rings of ports and
+    paths with rigid bridge-attached markers encode a colored Cayley digraph.
+    The proof was formalized with AI assistance.
+  authors:
+    - "wispiANt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "wispiANt"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C25", "05C75"]
+
+sources:
+  - title: "Graphs of degree three with a given abstract group"
+    authors: ["R. Frucht"]
+    id: "doi:10.4153/CJM-1949-033-6"
+    type: paper
+    location: "Canad. J. Math. 1 (1949), 365–378; §2, Figures 1–2 for orders one and two"
+    relationship: formalizes
+    note: >-
+      Formalizes the cubic realization theorem, with connectedness explicit.
+      For order at least three, the Lean proof uses a different construction
+      from the paper's general construction.
+    author_endorsement: not-contacted
+  - title: "Graph Theory"
+    authors: ["F. Harary"]
+    type: book
+    id: "https://djvu.online/file/lPZA2KxVv3wQd"
+    location: "§14, Lemma 14.10(a), Figure 14.5 and Theorem 14.10, pp. 168–170"
+    relationship: background
+    note: >-
+      Textbook cross-check: gives the colored Cayley reduction for ordinary
+      realization and states the cubic strengthening. The Lean proof does not
+      use the textbook's literal gadgets.
+    author_endorsement: not-contacted
+  - title: "Algebraic Graph Theory"
+    authors: ["C. Godsil", "G. Royle"]
+    type: book
+    id: "doi:10.1007/978-1-4613-0163-9"
+    location: "§3.7, Lemmas 3.7.1–3.7.2, p. 48"
+    relationship: background
+    note: >-
+      Cross-checks the regular action in the Cayley step. The book uses right
+      translations; the formalization uses left translations and adds color
+      and direction recovery to identify the full automorphism group.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/znssong/Frucht/tree/19fbfac2128ebff7fd0adb7891cc82644f177cb5"
+    relationship: independent
+    note: "Apache-2.0; ordinary Frucht realization, not cubic. No code copied."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/c28811be418dce558b225fd513bc3756df808472/PaperLib/Combinatorics/Digraph/Frucht.lean"
+    relationship: independent
+    note: "Apache-2.0; finite connected simple graph realization, not cubic. No code copied."
+  - id: "https://github.com/google-deepmind/formal-papers-2014/blob/4a734ab6b32d9fc5351b262f9f455f990c89465a/arxiv/1409.4163/Papers/arxiv_1409_4163/SpecialGraphs.lean"
+    relationship: independent
+    note: "Apache-2.0; connected cubic realization of the trivial group only. No code copied."
+
+status:
+  scope: >-
+    Formalized: finite connected simple graph realization with degree exactly
+    three at every vertex and with the full automorphism group multiplicatively
+    isomorphic to the given group. No upper bound on the vertex count is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.5 coordinated and reviewed the work of GPT-6.2 Sol.
+        AI agent sessions developed the cubic construction, wrote the informal
+        outline and the Lean 4 / Mathlib proof, and used Python to check the
+        small graph witnesses; a separate agent read the Lean proof. The
+        package passed Comparator with Lean, NanoDa and con-ron and was checked
+        with #print axioms on a Slurm node (job 698; 91 seconds).
+      cost:
+        wall_time: "about 2 hours of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; Lean checks on a Slurm node"
+      prompting_notes: "Session prompts directing a formalization of a known theorem."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author (wispiANt) directed AI agent sessions; the agents produced the proof, the
+    write-up and the formalization. Human review: none. Correctness rests on the
+    Lean kernel check and Comparator; the Lean proof and statement were reviewed only by AI agents.
+
+fidelity:
+  divergences: >-
+    The input group may live in any universe and requires only a Finite instance.
+    The constructed graph is relabeled onto Fin n, and the conclusion uses a
+    multiplicative equivalence from the full graph automorphism group.
+    Connectedness is explicit. The proof uses the 1949 small witnesses and an
+    independent bridge-marker construction for larger groups.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (statement audit and Lean proof read)"
+  notes: >-
+    A non-author agent read the source proof and checked the statement and its
+    independence from the challenge stub. No human mathematical review.
+
+alignment:
+  statements:
+    - source: "Frucht (1949), cubic group realization"
+      lean: "frucht_cubic"
+      module: "Challenge"
+      status: "complete"
+      note: "The declaration is in the root namespace; Solution proves the same statement."
+
+acknowledgements: "Mathlib; Lean 4."
