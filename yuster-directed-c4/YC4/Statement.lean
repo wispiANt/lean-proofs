@@ -9,9 +9,10 @@ public import Mathlib.Order.Lattice.Nat
 
 @[expose] public section
 
-/-! Yuster's Conjecture 1.5 at `k = 4` (R. Yuster, *Packing and covering a given directed graph
-in a directed graph*, arXiv 2312.01901): every digraph `D` satisfies `τ₄(D) ≤ 2 ν₄(D)`.
-Digraphs are loopless; 2-cycles are allowed; parallel arcs cannot occur (`Adj` is a relation).
+/-! At `k = 4`, Yuster's Conjecture 1.5 (R. Yuster, *Packing and covering a given directed graph
+in a directed graph*, arXiv 2312.01901) asserts `τ₄(D) ≤ 2 ν₄(D)` for all sufficiently large orders.
+`Statement` uses the equivalent all-orders formulation by isolated-vertex padding. It assumes no
+loops, allows opposite arcs, and represents adjacency by a relation, so parallel arcs cannot occur.
 `Solution.lean` proves `¬ YusterC4.Statement`. -/
 
 namespace YusterC4
@@ -36,7 +37,8 @@ def IsCover (D : Digraph V) (S : Finset (V × V)) : Prop :=
 def IsPacking [DecidableEq V] (D : Digraph V) (P : Finset (Finset (V × V))) : Prop :=
   (∀ C ∈ P, ∃ a b c d, IsC4 D a b c d ∧ C = c4Arcs a b c d) ∧ (P : Set (Finset (V × V))).PairwiseDisjoint id
 
-/-- `τ₄`: the fewest arcs meeting every directed 4-cycle (`univ` is always a cover). -/
+/-- `τ₄`: the minimum size of a set meeting every directed 4-cycle. On a finite vertex type, the
+set of all ordered pairs is a cover. -/
 noncomputable def tau4 (D : Digraph V) : ℕ := sInf {k | ∃ S, IsCover D S ∧ S.card = k}
 
 /-- `ν₄`: the most pairwise arc-disjoint directed 4-cycles. -/

@@ -95,13 +95,14 @@ review:
 alignment:
   namespace: "YusterC4"
   statements:
-    - source: "Original proof (informal-proof.md, Theorem): a counterexample to Yuster's Conjecture 1.5 at k = 4"
+    - source: "Original proof (informal-proof.md, opening theorem, disproof consequence): there exists a finite loopless digraph D with tau_4(D) > 2 nu_4(D)"
       lean: "YusterC4.disproof"
       module: "Challenge"
       status: "complete"
       note: >-
         Proves that not all finite loopless digraphs satisfy tau_4(D) <= 2 nu_4(D).
         The solution constructs the witness and proves the strict inequality by bounding
-        the size of every packing from above and every cover from below.
+        the size of every packing from above and every cover from below. The explicit rounded cover margin in the informal
+        theorem is not stated in Lean.
 
 acknowledgements: "Mathlib; Lean 4."
