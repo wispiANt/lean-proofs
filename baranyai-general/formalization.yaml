@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Baranyai's theorem with prescribed class sizes"
+  description: >-
+    Baranyai's theorem in its general form: for any class sizes a_1, ..., a_t summing to
+    C(n, k), the k-subsets of an n-set split into classes of those sizes in which every
+    vertex has degree floor(k a_i / n) or ceil(k a_i / n). When k divides n this gives the
+    factorization of the complete k-uniform hypergraph into perfect matchings. The proof adds
+    one vertex at a time and uses an integer rounding of a real matrix at each step. The
+    rounding lemma is adapted from Traverso's Apache-2.0 formalization of the k | n case.
+    The formalization was written with AI assistance.
+  authors:
+    - "wispiANt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "wispiANt"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C65", "05C70", "05B40"]
+
+sources:
+  - title: "On the factorization of the complete uniform hypergraph"
+    authors:
+      - "Zsolt Baranyai"
+    type: paper
+    location: >-
+      Infinite and Finite Sets (Proc. Colloq. Keszthely, 1973), Colloq. Math. Soc. Janos
+      Bolyai 10, North-Holland, 1975, pp. 91-108
+    relationship: formalizes
+    note: >-
+      The original theorem, including the version with prescribed class sizes and
+      almost-regular classes.
+    author_endorsement: not-contacted
+  - title: "Uniform hypergraphs"
+    authors:
+      - "A. E. Brouwer"
+      - "A. Schrijver"
+    type: paper
+    location: "CWI, https://ir.cwi.nl/pub/10105/10105D.pdf"
+    relationship: formalizes
+    note: >-
+      Section 3.3, Theorem 4 (printed p. 56) with multiplicity s = 1 is the statement
+      formalized here. The proof follows their Theorem 11 (Section 3.6), run with vertices
+      added instead of removed.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "PALOMAR-2026-11-06-000003"
+    relationship: adapts
+    note: >-
+      Juan Pablo Traverso Gianini, github.com/jtraverso/baranyai-theorem @0ff6d6f (with the
+      max-flow file of github.com/jtraverso/dross-fractional-triangle-decomposition @7720b7b):
+      the k | n case and the matrix rounding lemma. Baranyai/Rounding.lean is his rounding
+      lemma and its max-flow dependencies, assembled into one file and ported to Lean
+      v4.35.0-rc2 under Apache-2.0 (the repository root LICENSE); his copyright header is kept.
+  - id: "https://github.com/jpbald93/baranyai/tree/1ab21623da9572cb10a8630a086c010b9e554269"
+    relationship: independent
+    note: >-
+      Bald @1ab2162: states the general form as a proposition without proving it, and
+      proves the k | n case with equal sizes n/k. Nothing reused.
+  - id: "https://github.com/facebookresearch/atlas-lean"
+    relationship: independent
+    note: >-
+      Meta ATLAS (MathlibExt/Combinatorics/Baranyai.lean): the k | n perfect-matching case,
+      proved via Hall's theorem. Nothing reused.
+
+status:
+  scope: >-
+    Formalized: for all n, k, t and every a : Fin t -> N with sum a = C(n, k), a labelling
+    of the k-subsets of Fin n by Fin t with class sizes a i in which every vertex has degree
+    (k * a i) / n or (k * a i + n - 1) / n in class i (Baranyai.baranyai). Classes may be
+    empty. Not formalized: Brouwer and Schrijver's general multiplicity s and mixed layer
+    sizes (their Theorem 11).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.5 coordinated GPT-6.2 Sol. AI agent sessions planned the proof, wrote the informal outline and the Lean 4 /
+        Mathlib proof, ported the rounding lemma, and ran a brute-force search of small cases (Python) as a
+        sanity check; separate agents reviewed the statement and the Lean proof. Lean checked with the
+        kernel, #print axioms and Comparator (Lean, NanoDa, con-ron).
+      cost:
+        wall_time: "about 2 hours of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; local Lean checks on a desktop machine"
+      prompting_notes: "Session prompts directing a formalization of a known theorem."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author (wispiANt) directed AI agent sessions; the agents produced the proof, the
+    write-up and the formalization. Human review: none. Correctness rests on the
+    Lean kernel check and Comparator; the informal proof was reviewed only by AI agents.
+
+fidelity:
+  divergences: >-
+    Vertices are Fin n and edges are the elements of powersetCard k of Fin n; a labelling is
+    a function from that subtype to Fin t, so every edge gets exactly one class. Floor and
+    ceiling are natural-number divisions (k * a i) / n and (k * a i + n - 1) / n, which agree
+    with the real floor and ceiling whenever a vertex exists (n > 0).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (statement audit)"
+    - "AI reviewer (Lean proof)"
+  notes: >-
+    An AI agent checked the Lean statement against Brouwer-Schrijver Theorem 4 and checked in
+    Lean that it implies the k | n parallel-class case. A separate AI agent read and rebuilt
+    the Lean proof. No human mathematical review.
+
+alignment:
+  namespace: "Baranyai"
+  statements:
+    - source: "Brouwer-Schrijver, Uniform hypergraphs, Section 3.3 Theorem 4 with s = 1 (Baranyai 1975)"
+      lean: "Baranyai.baranyai"
+      module: "Challenge"
+      status: "complete"
+      note: >-
+        Prescribed class sizes, each class almost regular. The k | n factorization into
+        perfect matchings is the case a i = n / k.
+
+acknowledgements: "Juan Pablo Traverso Gianini (matrix rounding lemma, Apache-2.0); Mathlib; Lean 4."
