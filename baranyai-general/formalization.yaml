@@ -4,10 +4,11 @@ version: "v0.4"
 project:
   name: "Baranyai's theorem with prescribed class sizes"
   description: >-
-    Baranyai's theorem in its general form: for any class sizes a_1, ..., a_t summing to
-    C(n, k), the k-subsets of an n-set split into classes of those sizes in which every
-    vertex has degree floor(k a_i / n) or ceil(k a_i / n). When k divides n this gives the
-    factorization of the complete k-uniform hypergraph into perfect matchings. The proof adds
+    Baranyai's theorem in its prescribed-class-size form: for any class sizes a_1, ..., a_t
+    summing to C(n, k), the k-subsets of an n-set split into classes of those sizes in which,
+    for n > 0, every vertex has degree floor(k a_i / n) or ceil(k a_i / n). For 0 < k and
+    0 < n with k dividing n, taking all class sizes equal to n/k gives a factorization into
+    perfect matchings. The proof adds
     one vertex at a time and uses an integer rounding of a real matrix at each step. The
     rounding lemma is adapted from Traverso's Apache-2.0 formalization of the k | n case.
     The formalization was written with AI assistance.
@@ -27,8 +28,8 @@ sources:
       - "Zsolt Baranyai"
     type: paper
     location: >-
-      Infinite and Finite Sets (Proc. Colloq. Keszthely, 1973), Colloq. Math. Soc. Janos
-      Bolyai 10, North-Holland, 1975, pp. 91-108
+      Infinite and Finite Sets, vol. I (Proc. Colloq. Keszthely, 1973), Colloq. Math. Soc.
+      Janos Bolyai 10, North-Holland, 1975, pp. 91-108
     relationship: formalizes
     note: >-
       The original theorem, including the version with prescribed class sizes and
@@ -39,7 +40,10 @@ sources:
       - "A. E. Brouwer"
       - "A. Schrijver"
     type: paper
-    location: "CWI, https://ir.cwi.nl/pub/10105/10105D.pdf"
+    location: >-
+      In A. Schrijver (ed.), Packing and Covering in Combinatorics, Mathematical Centre
+      Tracts 106, Mathematisch Centrum, Amsterdam, 1979, pp. 39-73;
+      https://ir.cwi.nl/pub/10105/10105D.pdf
     relationship: formalizes
     note: >-
       Section 3.3, Theorem 4 (printed p. 56) with multiplicity s = 1 is the statement
@@ -56,6 +60,17 @@ related_formalizations:
       the k | n case and the matrix rounding lemma. Baranyai/Rounding.lean is his rounding
       lemma and its max-flow dependencies, assembled into one file and ported to Lean
       v4.35.0-rc2 under Apache-2.0 (the repository root LICENSE); his copyright header is kept.
+  - id: "PALOMAR-2026-10-15-000008"
+    relationship: adapts
+    note: >-
+      Traverso, jtraverso/dross-fractional-triangle-decomposition @7720b7b:
+      LeanPool/MaxFlowMinCut.lean (finite max-flow/min-cut), parts of which are in
+      Baranyai/Rounding.lean. Apache-2.0.
+  - id: "PALOMAR-2026-12-03-000039"
+    relationship: independent
+    note: >-
+      Mira Leung proves the divisible perfect-matching case and a padded bounded-degree
+      partition, not the prescribed-size theorem. No code reused.
   - id: "https://github.com/jpbald93/baranyai/tree/1ab21623da9572cb10a8630a086c010b9e554269"
     relationship: independent
     note: >-
@@ -124,7 +139,8 @@ alignment:
       module: "Challenge"
       status: "complete"
       note: >-
-        Prescribed class sizes, each class almost regular. The k | n factorization into
-        perfect matchings is the case a i = n / k.
+        Prescribed class sizes, each class almost regular when n > 0. For 0 < k and
+        0 < n with k dividing n, the factorization into perfect matchings is the case
+        a i = n / k.
 
 acknowledgements: "Juan Pablo Traverso Gianini (matrix rounding lemma, Apache-2.0); Mathlib; Lean 4."

@@ -8,11 +8,13 @@ public import Mathlib
 # Baranyai's theorem with prescribed class sizes
 
 Baranyai (1975): for any sizes `a₁, …, a_t` with `a₁ + ⋯ + a_t = C(n, k)`, the `k`-subsets of an
-`n`-set can be split into classes of sizes `a₁, …, a_t` so that in each class every vertex lies
-in either `⌊k aᵢ / n⌋` or `⌈k aᵢ / n⌉` of its sets. This is Theorem 4 of A. E. Brouwer and
-A. Schrijver, *Uniform hypergraphs* (CWI, https://ir.cwi.nl/pub/10105/10105D.pdf, printed p. 56)
-with multiplicity `s = 1`. When `k ∣ n`, taking every `aᵢ = n / k` gives the classical case:
-the complete `k`-uniform hypergraph splits into perfect matchings (parallel classes).
+`n`-set can be split into classes of sizes `a₁, …, a_t` so that, for `n > 0`, in each class every
+vertex lies in either `⌊k aᵢ / n⌋` or `⌈k aᵢ / n⌉` of its sets (for `n = 0` there is no degree
+condition). This is Theorem 4 of A. E. Brouwer and
+A. Schrijver, *Uniform hypergraphs*, in A. Schrijver (ed.), *Packing and Covering in Combinatorics*,
+Mathematical Centre Tracts 106, Mathematisch Centrum, Amsterdam, 1979, pp. 39–73
+(https://ir.cwi.nl/pub/10105/10105D.pdf, printed p. 56), with multiplicity `s = 1`. For `0 < k`
+and `0 < n` with `k ∣ n`, taking every `aᵢ = n / k` gives a factorization into perfect matchings.
 
 Encoding. The vertex set is `Fin n`; the edges are the `k`-subsets (`powersetCard k`). A
 labelling `label` assigns each edge one class in `Fin t`; class `i` is the fibre `parts i`.

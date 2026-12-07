@@ -2,7 +2,8 @@
 Copyright (c) 2026 Juan Pablo Traverso Gianini. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Juan Pablo Traverso Gianini
-Modified 2026-12-07: three files assembled into one and ported to Lean v4.35.0-rc2
+Modified 2026-12-07 by wispiANt: three files assembled into one (unused parts of MaxFlowMinCut removed,
+namespace Contrib.MaxFlowMinCut renamed Baranyai.MaxFlowMinCut) and ported to Lean v4.35.0-rc2
 -/
 module
 
@@ -13,9 +14,14 @@ public import Mathlib
 
 One file assembled from three Apache-2.0 files by Juan Pablo Traverso Gianini:
 - LeanPool/MaxFlowMinCut.lean of github.com/jtraverso/dross-fractional-triangle-decomposition
-  @7720b7b591e606d5a56f1d935d8be650dcbf6c6f (only the parts the rounding lemma uses);
+  @7720b7b591e606d5a56f1d935d8be650dcbf6c6f (Palomar PALOMAR-2026-10-15-000008), with the
+  real-valued maximum-flow existence and max-flow/min-cut results omitted. That file credits
+  Traverso Gianini's Contrib/MaxFlowMinCut.lean in jtraverso/erdos-81-chordal-clique-partitions
+  @b3423f3e8c8db7c2d1b279673293ef3079faf903, under
+  preprints/PAPER_III/05_formalization/lean_v1.4_freeze/;
 - BaranyaiLib/IntegralFlow.lean and BaranyaiLib/Rounding.lean of
-  github.com/jtraverso/baranyai-theorem @0ff6d6f4005b0b68114e0b99e6d342742918b629.
+  github.com/jtraverso/baranyai-theorem @0ff6d6f4005b0b68114e0b99e6d342742918b629. The integral
+  maximum-flow argument is Ford–Fulkerson with unit augmentations.
 The license text is the repository root LICENSE (Apache-2.0).
 -/
 

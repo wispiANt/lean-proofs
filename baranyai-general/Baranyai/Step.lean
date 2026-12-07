@@ -5,9 +5,8 @@ public import Mathlib
 /-!
 # Baranyai (general class sizes): the stage invariant and the inductive step
 
-Stage `m` (vertices `0, …, m-1` placed) is a multiplicity table `M j S` : how many members of
-class `j` currently hold the partial set `S`. (This is the blueprint's cell form with the cells
-of one class that hold the same set merged; see NOTES.md.)
+At stage `m` (vertices `0, …, m-1` placed), `M j S` counts the members of class `j` holding the
+partial set `S`. See Section 2 of informal-proof.md.
 
 The rounding lemma is taken as the hypothesis `hround`, the statement of
 `Baranyai.rounding_fintype` (jtraverso/baranyai-theorem @0ff6d6f, BaranyaiLib/Rounding.lean:243).
