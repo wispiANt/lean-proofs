@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Tuza.weighted_cover_le"],
+  "definition_names": ["Tuza.WeightedBound", "Tuza.Digraph.IsTriangle", "Tuza.Digraph.Covers", "Tuza.Digraph.incidence", "Tuza.Digraph.Feasible", "Tuza.Digraph.IsMaximum"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

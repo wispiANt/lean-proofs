@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Weighted directed-triangle covering: the 7/4 bound"
+  description: >-
+    In every finite loopless digraph with nonnegative real arc weights, the minimum
+    weight of a cyclic-triangle cover is at most 7/4 times the maximum fractional
+    cyclic-triangle packing with those weights as capacities. Parallel and opposite
+    arcs are allowed, and both optima are attained. The proof uses a finite mixture
+    of bipartition roundings and an exact affine bound on their deletion probabilities.
+    The proof was found and formalized with AI assistance.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C70", "90C05"]
+
+sources:
+  - title: "Weighted directed-triangle covering: the 7/4 bound"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal proof of the weighted bound, including the exact
+      77-strategy mixture and its affine certificate. We found no earlier bound
+      below 9/5; this is not a claim of priority.
+  - title: "Packing and covering directed triangles asymptotically"
+    authors: ["Cooper", "Grzesik", "Kabela", "Král'"]
+    id: "arXiv:1909.07120"
+    type: paper
+    location: "European Journal of Combinatorics 101 (2022) 103462"
+    relationship: background
+    note: >-
+      Theorem 2 proves 9/5 for arc-weighted directed multigraphs. The proof reuses
+      Lemma 4's bipartition and three-threshold idea and the tight-triangle
+      accounting from the proof of Theorem 2. It uses an order within the two
+      sides for the middle band and a different mixture of thresholds.
+    author_endorsement: not-contacted
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: the weighted 7/4 bound for finite loopless directed multigraphs,
+    with both optima attained. Not formalized: the smaller constant near 1.7488
+    or a bound in terms of integral packing. The sorry counts describe the
+    solution and its proof library, not the deliberate placeholder in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "Claude Fable 5.2", "GPT-6.2 Astra", "GPT-6.2 Sol", "Gemini 4 Neon"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.5 coordinated other AI models (Claude Fable 5.2, GPT-6.2 Astra,
+        GPT-6.2 Sol, Gemini 4 Neon). AI agent sessions found the proof and the exact
+        strategy mixture, wrote the Lean 4 / Mathlib proof, and ran exact arithmetic
+        checks. Lean checks include #print axioms and Comparator replay with Lean,
+        NanoDa and con-ron, run through Slurm.
+      cost:
+        wall_time: "about 2 days of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; Lean checks on desktop machines through a Slurm queue"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author (wispiANt) directed AI agent sessions; the agents produced the proof and
+    the formalization. Human mathematical review: none. The Lean kernel check and
+    Comparator are the checks of record.
+
+fidelity:
+  divergences: >-
+    Each cyclic triangle is represented by its arc set with a cyclic order as an
+    existential witness, so rotations are not counted separately. The statement
+    witnesses both optima rather than naming their values. Lean uses cover
+    coordinates scaled by 177, and fixes a vertex order on one side of the cut and
+    its reverse on the other, giving the middle band's required deletion probability
+    by averaging over the four endpoint colour pairs.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (rounding and accounting, independent exact check)"
+    - "Two AI reviewers (literature and relation to the published proof)"
+    - "AI reviewer (Lean statement, proof and independent rebuild)"
+  notes: >-
+    A separate AI reviewer checked the mathematical argument and independently
+    recomputed the numerical bound for the earlier mixture. Two AI reviewers
+    checked its relation to the published rounding and searched for prior bounds.
+    A non-author AI reviewer checked the Lean statement and proof of the 7/4
+    bound and independently rebuilt the package. No human mathematical review.
+
+alignment:
+  namespace: "Tuza"
+  statements:
+    - source: "Original proof (informal-proof.md, opening theorem): weighted cover at most 7/4 of the fractional packing optimum"
+      lean: "Tuza.weighted_cover_le"
+      module: "Challenge"
+      status: "complete"
+
+acknowledgements: "Mathlib; Lean 4."
