@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A counterexample to Yuster's directed 4-cycle conjecture"
+  description: >-
+    There is a finite loopless digraph D in which the minimum number of arcs meeting
+    every directed 4-cycle exceeds twice the maximum number of pairwise arc-disjoint
+    directed 4-cycles. This disproves the k = 4 case of Yuster's Conjecture 1.5.
+    The original proof constructs a finite-field digraph and bounds its packing and
+    covering numbers in opposite directions. The proof was found and formalized with
+    AI assistance.
+  authors:
+    - "wispiANt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "wispiANt"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C38", "05C70"]
+
+sources:
+  - title: "A counterexample to Yuster's directed 4-cycle conjecture"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal write-up (informal-proof.md in this folder), reviewed by a
+      separate AI reviewer. We found no earlier disproof of this case; this entry makes
+      no claim of publication priority.
+  - title: "Packing and covering a given directed graph in a directed graph"
+    authors:
+      - "R. Yuster"
+    id: "doi:10.1137/22m1534134"
+    type: paper
+    location: "SIAM Journal on Discrete Mathematics 38(1) (2024), 43–54; https://arxiv.org/abs/2312.01901"
+    relationship: background
+    note: "Conjecture 1.5 states the inequality; the counterexample is proved here."
+    author_endorsement: not-contacted
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: the negation of the universal directed 4-cycle packing and covering
+    inequality for finite loopless digraphs, including the construction and both bounds
+    used to refute it. Not formalized separately: adding isolated vertices preserves the
+    two optima and extends the counterexample to every greater order.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Astra", "GPT-6.2 Sol"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.5 coordinated other AI models (GPT-6.2 Astra, GPT-6.2 Sol).
+        AI agent sessions found the proof, wrote the informal write-up and the Lean 4 /
+        Mathlib proof, and ran finite numerical checks; a
+        separate agent reviewed the informal proof. Lean checked locally with the
+        kernel and #print axioms.
+      cost:
+        wall_time: "about 14 hours of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; local Lean checks on a desktop machine"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author (wispiANt) directed AI agent sessions; the agents produced the proof, the
+    write-up and the formalization. Human review: none recorded. Correctness rests on the
+    Lean kernel check and Comparator; the informal proof was reviewed only by AI agents.
+
+fidelity:
+  divergences: >-
+    Yuster states the inequality for all sufficiently large orders. The Lean statement
+    refutes the universal inequality over finite loopless digraphs; the informal proof
+    explains why isolated vertices give counterexamples at every larger order. Digraphs
+    are adjacency relations, so opposite arcs are allowed but parallel arcs cannot occur.
+    The cover definition allows ordered pairs that are not arcs; deleting such pairs from
+    a cover never loses a hit, so the minimum is unchanged. Cycles in a packing are
+    represented by their arc sets, identifying rotations.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (informal proof)"
+    - "AI reviewer (statement and proof audit)"
+  notes: >-
+    Separate AI reviews checked the informal proof, the formal statement and the
+    relationship between the witness and the proof. No human mathematical review is recorded.
+
+alignment:
+  namespace: "YusterC4"
+  statements:
+    - source: "Original proof (informal-proof.md, Theorem): a counterexample to Yuster's Conjecture 1.5 at k = 4"
+      lean: "YusterC4.disproof"
+      module: "Challenge"
+      status: "complete"
+      note: >-
+        Proves that not all finite loopless digraphs satisfy tau_4(D) <= 2 nu_4(D).
+        The solution constructs the witness and proves the strict inequality by bounding
+        the size of every packing from above and every cover from below.
+
+acknowledgements: "Mathlib; Lean 4."
