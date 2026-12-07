@@ -26,11 +26,11 @@ sources:
     relationship: other
     location: "informal-proof.md (in the submitted package)"
     note: >-
-      Companion informal proof. A separate AI reviewer checked the mathematical
+      Companion informal proof of the upper bound. A separate AI reviewer checked the mathematical
       argument. Two independent AI literature searches (arXiv, works citing
       Crawford, King and Spiro via Semantic Scholar and OpenAlex, GitHub and web
-      search; not MathSciNet or zbMATH) found no earlier proof of the
-      dimension-five case; this is not a claim of priority.
+      search; not MathSciNet or zbMATH) found no earlier proof of the 64-edge
+      upper bound in dimension five; this is not a claim of priority.
   - title: "Rainbow Erdős–Sós Conjectures"
     authors: ["Crawford", "King", "Spiro"]
     id: "arXiv:2502.00135"
@@ -38,8 +38,10 @@ sources:
     location: "https://arxiv.org/abs/2502.00135"
     relationship: background
     note: >-
-      Conjecture 2 predicts the star bound for every tree. The theorem addresses
-      the five-edge path in dimension five.
+      Conjecture 2 predicts the star bound for every tree. Proposition 1(2)
+      supplies the matching lower bound of 64 via four coordinate matchings
+      (§3.2). Theorem 2 gives the three- and four-edge path cases in dimensions
+      three and four, respectively, not the five-edge upper bound in dimension five.
     author_endorsement: not-contacted
   - title: "On a Rainbow Extremal Number in the Hypercube"
     authors: ["Adeogun", "Hawranick", "Ju", "Zhan"]

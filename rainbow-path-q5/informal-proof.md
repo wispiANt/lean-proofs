@@ -4,7 +4,7 @@
 
 A proper edge colouring gives distinct colours to edges sharing a vertex; the palette need not be finite or fixed in advance. A path has distinct vertices and is rainbow if all its edges have distinct colours.
 
-This is the five-edge path case in dimension five of Conjecture 2 of Crawford, King and Spiro, [*Rainbow Erdős–Sós Conjectures*](https://arxiv.org/abs/2502.00135). Their conjecture predicts that a $k$-edge tree has the same relative rainbow extremal number in $Q_n$ as the $k$-edge star. Adeogun, Hawranick, Ju and Zhan, [*On a Rainbow Extremal Number in the Hypercube*](https://www.ias.edu/sites/default/files/Adeogun_Hawranick_Ju_Zhan.pdf#page=24) (IAS/PCMI, July 2025, pp. 24–25), state the path formula $\operatorname{ex}^*(Q_n,P_{n+1})=(n-1)2^{n-1}$, where $P_{n+1}$ has $n+1$ vertices, and report it verified for $n=3,4$. We found no earlier proof of the dimension-five case; this is not a claim of priority.
+This is the five-edge path case in dimension five of Conjecture 2 of Crawford, King and Spiro, [*Rainbow Erdős–Sós Conjectures*](https://arxiv.org/abs/2502.00135). Their conjecture predicts that a $k$-edge tree has the same relative rainbow extremal number in $Q_n$ as the $k$-edge star. Adeogun, Hawranick, Ju and Zhan, [*On a Rainbow Extremal Number in the Hypercube*](https://www.ias.edu/sites/default/files/Adeogun_Hawranick_Ju_Zhan.pdf#page=24) (IAS/PCMI, July 2025, pp. 24–25), state the path formula $\operatorname{ex}^*(Q_n,P_{n+1})=(n-1)2^{n-1}$, where $P_{n+1}$ has $n+1$ vertices, and report it verified for $n=3,4$. We found no earlier proof of the 64-edge upper bound in dimension five; this is not a claim of priority.
 
 ## The full-degree case
 
@@ -44,4 +44,4 @@ The ten triples are incident with 50 distinct cube edges, since no cube edge joi
 
 ## The general bound and sharpness
 
-If no vertex has degree five, then every degree is at most four, so the degree sum gives $|E(H)|\le32\cdot4/2=64$. Conversely, keep the edges in any four coordinate directions and assign each direction its own colour. Each direction contributes 16 edges, and the colouring is proper because a vertex meets at most one edge in a given direction. There are only four colours, so there is no rainbow five-edge path. This attains 64.
+If no vertex has degree five, then every degree is at most four, so the degree sum gives $|E(H)|\le32\cdot4/2=64$. The matching lower bound is the four-coordinate case of Crawford, King and Spiro's Proposition 1(2), using the coordinate matchings described in §3.2. Conversely, keep the edges in any four coordinate directions and assign each direction its own colour. Each direction contributes 16 edges, and the colouring is proper because a vertex meets at most one edge in a given direction. There are only four colours, so there is no rainbow five-edge path. This attains 64.
