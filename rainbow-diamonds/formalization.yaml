@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Rainbow diamonds at maximum degree six"
+  description: >-
+    Every finite simple graph of maximum degree at most six admits a proper edge
+    colouring from a palette of 21 colours in which every diamond is rainbow.
+    Diamonds are copies of K4 minus an edge and need not be induced. This proves
+    the degree-six case of Conjecture 1.4 of R. Wang. The proof classifies the
+    neighbourhoods of vertices at which a greedy extension test fails, then
+    colours the two complete multipartite graphs that can remain. This package
+    contains the full Lean proof and its informal counterpart. The proof was
+    found and formalized with AI assistance.
+  authors:
+    - "wispiANt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "wispiANt"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15"]
+
+sources:
+  - title: "Rainbow diamonds at maximum degree six"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal proof. A separate AI reviewer checked the mathematical
+      argument. Two independent AI literature searches (arXiv, works citing Wang's
+      paper, zbMATH and web search; not MathSciNet) found no earlier proof of the
+      degree-six case; this is not a claim of priority.
+  - title: "Proper edge coloring with rainbow diamonds"
+    authors:
+      - "R. Wang"
+    id: "arXiv:2606.06831v2"
+    type: paper
+    location: "https://arxiv.org/abs/2606.06831v2"
+    relationship: background
+    note: >-
+      Conjecture 1.4 supplies the statement at maximum degree six. Lemmas 3.1–3.2
+      give the counting and greedy extension argument, and the proof of Theorem
+      1.6 supplies the common-neighbour counting idea. Theorem 1.5 proves the
+      smaller-degree cases, not the degree-six case.
+    author_endorsement: not-contacted
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: the existence of a proper 21-colour edge colouring with rainbow
+    diamonds for every finite simple graph of maximum degree at most six. Not
+    formalized: the sharpness example, the degree-dependent bounds at degrees
+    below six, or any case above degree six. The sorry counts describe the
+    solution and its proof library, not the deliberate placeholder in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Astra", "GPT-6.2 Sol"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.5 coordinated other AI models (GPT-6.2 Astra,
+        GPT-6.2 Sol). AI agent sessions found the proof, wrote the informal write-up and the Lean 4 /
+        Mathlib proof, and ran finite graph computations to check the link classification and colourings; a
+        separate agent reviewed the informal proof. Lean checked locally with the
+        kernel and #print axioms.
+      cost:
+        wall_time: "about 4 hours of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; local Lean checks on a desktop machine"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author (wispiANt) directed AI agent sessions; the agents produced the proof, the
+    write-up and the formalization. Human review: none. Correctness rests on the
+    Lean kernel check and Comparator; the informal proof was reviewed only by AI agents.
+
+fidelity:
+  divergences: >-
+    The formalization uses a fixed palette of 21 colours for graphs of maximum
+    degree at most six, not the degree-dependent bound of Conjecture 1.4. A diamond
+    is specified by its five edges, with no non-adjacency condition on the omitted
+    pair. Fintype and decidability instances represent the finite vertex type and
+    its graph; these impose no extra mathematical hypothesis on finite simple graphs.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (informal proof)"
+    - "AI reviewer (statement audit)"
+    - "AI reviewer (Lean read)"
+  notes: >-
+    A separate AI agent reviewed the informal proof. An AI agent audited the Lean
+    statement against Wang's conjecture and checked that the proof has that type.
+    A further AI agent read the Lean statement and proof independently.
+    No human mathematical review.
+
+alignment:
+  namespace: "Diamond6"
+  statements:
+    - source: "Original proof (informal-proof.md, opening theorem); R. Wang, Conjecture 1.4 at maximum degree six"
+      lean: "Diamond6.rainbow_diamond_degree_six"
+      module: "Challenge"
+      status: "complete"
+      note: "Formalizes the upper bound of 21 colours, not its sharpness."
+
+acknowledgements: "Mathlib; Lean 4."
