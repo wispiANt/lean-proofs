@@ -26,7 +26,8 @@ sources:
     note: >-
       Companion informal proof of the weighted bound, including the exact
       77-strategy mixture and its affine certificate. We found no earlier bound
-      below 9/5; this is not a claim of priority.
+      below 9/5 for this inequality over all nonnegatively arc-weighted directed
+      multigraphs (search as of 2026-12-07); this is not a claim of priority.
   - title: "Packing and covering directed triangles asymptotically"
     authors: ["Cooper", "Grzesik", "Kabela", "Král'"]
     id: "arXiv:1909.07120"
@@ -45,8 +46,8 @@ related_formalizations: []
 status:
   scope: >-
     Formalized: the weighted 7/4 bound for finite loopless directed multigraphs,
-    with both optima attained. Not formalized: the smaller constant near 1.7488
-    or a bound in terms of integral packing. The sorry counts describe the
+    with both optima attained. Not formalized: a bound in terms of integral
+    packing. The sorry counts describe the
     solution and its proof library, not the deliberate placeholder in Challenge.
   sorry_count: 0
   sorry_in_definitions: 0
