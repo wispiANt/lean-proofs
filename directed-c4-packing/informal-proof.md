@@ -10,7 +10,7 @@ All digraphs are finite, with no loops, parallel arcs or anti-parallel arcs. $C_
 
 > "Is it true that any regular tournament with n vertices has (1-o(1))n^2/8 arc-disjoint cycles of length 4?"
 
-It is posed as a question, not a conjecture.
+On the research page it is posed as a question; the abstract of Yuster's 2014 seminar talk "On some packing problems in tournaments" states it as a conjecture ("asymptotically 100% coverage is always possible").
 
 **Results.** We prove the asymptotic version of the Brualdi–Shen conjecture, uniformly in the aspect ratio, with the exact fractional value (Theorem 1), and we answer Yuster's question affirmatively (Theorem 2). Both rest on one idea: pair directed 2-paths with reversed endpoints, and round the resulting fractional packing. The exact (integral) Brualdi–Shen conjecture remains open, including the square case (Section 5).
 
@@ -23,7 +23,7 @@ Let $D$ be an Eulerian orientation of $K_{r,c}$ with sides $R$ ("rows", $|R|=r$)
 (b) If $r\le c$, then $\nu_4(D)\ge \frac{rc}{4}\bigl(1-\sqrt{2r/c}\bigr)$.
 (c) $\nu_4(D)\ge(1-o(1))\,rc/4$, where $o(1)\to0$ as $\min(r,c)\to\infty$, uniformly in the ratio $c/r$.
 
-**Lemma 1 (balance).** For distinct rows $u,v$, the number of columns $x$ with $u\to x\to v$ equals the number of columns $y$ with $v\to y\to u$.
+**Lemma 1 (balance; Yuster [Y05, proof of Lemma 2.1]).** For distinct rows $u,v$, the number of columns $x$ with $u\to x\to v$ equals the number of columns $y$ with $v\to y\to u$.
 
 *Proof.* $u\to x\to v$ iff $A_{ux}=1$ and $A_{vx}=0$. So the first number is $\sum_x A_{ux}(1-A_{vx})=c/2-\langle A_u,A_v\rangle$, which is symmetric in $u,v$. $\square$
 
@@ -41,7 +41,7 @@ Fix $\{u,v\}$. For each column $x$, let $I_x$ and $J_x$ indicate that the chosen
 $$\operatorname{Var}D_{uv}\le\sum_x\Pr[I_x+J_x=1]\le \frac{2c}{r},\qquad \mathbb E|D_{uv}|\le\sqrt{\operatorname{Var}D_{uv}}\le\sqrt{2c/r}.$$
 Hence the expected number of unmatched arcs is at most $2\binom r2\sqrt{2c/r}\le r^2\sqrt{2c/r}=rc\sqrt{2r/c}$. Some choice of the $\sigma_x$ does at least as well as the expectation. $\square$
 
-**Transfer theorem** [Y12, Theorem 2.1], citing [NY]: *"For any given family $\mathcal S$ of digraphs, if $G$ is an $n$-vertex digraph then $\nu^*_{\mathcal S}(G)-\nu_{\mathcal S}(G)=o(n^2)$."* Here $\nu_{\mathcal S}$ and $\nu^*_{\mathcal S}$ are the integral and fractional packing numbers by copies of members of $\mathcal S$ (with the fractional packing defined as above), and digraphs have no anti-parallel arcs, the convention of [Y12]. Our digraphs are oriented graphs, and we use $\mathcal S=\{C_4\}$. The $o(n^2)$ is a function $g(n)$ of $n$ alone (for fixed $\mathcal S$), uniform over all $n$-vertex digraphs.
+**Transfer theorem** (Nutov and Yuster [NY, Theorem 1.2], restated as [Y13, Theorem 2.1]): *"For any given family $\mathcal S$ of digraphs, if $G$ is an $n$-vertex digraph then $\nu^*_{\mathcal S}(G)-\nu_{\mathcal S}(G)=o(n^2)$."* Here $\nu_{\mathcal S}$ and $\nu^*_{\mathcal S}$ are the integral and fractional packing numbers by copies of members of $\mathcal S$ (with the fractional packing defined as above), and digraphs have no anti-parallel arcs, the convention of [Y13]. Our digraphs are oriented graphs, and we use $\mathcal S=\{C_4\}$. The $o(n^2)$ is a function $g(n)$ of $n$ alone (for fixed $\mathcal S$), uniform over all $n$-vertex digraphs.
 
 *Proof of (c).* By symmetry of the two sides, assume $r\le c$. Suppose (c) fails. Then there are $\varepsilon>0$ and Eulerian orientations $D_k$ of $K_{r_k,c_k}$ with $r_k\le c_k$, $r_k\to\infty$ and $\nu_4(D_k)<(1-\varepsilon)r_kc_k/4$. Pass to a subsequence along which either $c_k/r_k\le K$ for a constant $K$, or $c_k/r_k\to\infty$.
 - *Bounded ratio.* $D_k$ has $N_k=r_k+c_k\le(1+K)r_k$ vertices, so $N_k^2\le(1+K)^2r_kc_k$. By (a) and the transfer theorem, $\nu_4(D_k)\ge r_kc_k/4-g(N_k)$, and $g(N_k)\le (g(N_k)/N_k^2)(1+K)^2 r_kc_k=o(r_kc_k)$ since $N_k\to\infty$.
@@ -77,7 +77,7 @@ $$\frac{nd^2-nd}{2}\cdot\frac1{2d}=\frac{n(d-1)}4=\frac{n(n-3)}8.\qquad\square$$
 
 ## 4. The transfer theorem
 
-The transfer theorem is due to Nutov and Yuster [NY]. We cite it in the form stated, with attribution to [NY], as Theorem 2.1 of [Y12], quoted in Section 2. Its hypotheses are only that $G$ is a finite digraph without anti-parallel arcs and $\mathcal S$ is a fixed family; both Eulerian orientations of $K_{r,c}$ and tournaments are such digraphs, and we take $\mathcal S=\{C_4\}$. The error term depends only on the number of vertices. That is why Theorem 1(c) needs Theorem 1(b) for unbalanced sides: there $o((r+c)^2)$ need not be $o(rc)$.
+The transfer theorem is due to Nutov and Yuster [NY]. We cite [NY, Theorem 1.2] in the form restated, with attribution to [NY], as Theorem 2.1 of [Y13], quoted in Section 2. Its hypotheses are only that $G$ is a finite digraph without anti-parallel arcs and $\mathcal S$ is a fixed family; both Eulerian orientations of $K_{r,c}$ and tournaments are such digraphs, and we take $\mathcal S=\{C_4\}$. The error term depends only on the number of vertices. That is why Theorem 1(c) needs Theorem 1(b) for unbalanced sides: there $o((r+c)^2)$ need not be $o(rc)$.
 
 ## 5. Remark: the square case and Del Valle Vega (2015)
 
@@ -89,7 +89,7 @@ This inference fails. Take $n=3$, $X$ = columns 1–3, $Z$ = columns 4–6, and 
 $$M=\begin{pmatrix}0&1&1&1&0&0\\0&1&1&1&0&0\\0&1&0&0&1&1\\1&0&1&0&0&1\\1&0&0&1&1&0\\1&0&0&0&1&1\end{pmatrix}.$$
 Every line sum is 3. The columns are distinct, so the maximum column multiplicity is $k=1$ and any two columns are at Hamming distance $\ge 2=2k$, which is the conclusion of Lemma 2.1. $F$ is Eulerian, and every arc of $F$ lies in a triangle $x\to u\to z\to x$. But rows 1 and 2 each have their only $X$-zero in column 1 and their only $Z$-one in column 4. So the only triangle through the arc col 1 $\to$ row 1 is $\{\text{col }1,\text{row }1,\text{col }4\}$, and likewise for row 2; both need the single arc col 4 $\to$ col 1. Hence $F$ has no triangle decomposition.
 
-The conclusion of Lemma 2.1 does not suffice for this step: it permits the split above, where the required triangle decomposition does not exist. For a fixed split, decomposing both $F$ and the mirror graph into triangles is equivalent to a lateral edge colouring: a triangle colours its 1-entry by the column of its 0-entry, and conversely the colour of each 1-entry recovers the triangle. Del Valle Vega's argument therefore does not establish the square case of the Brualdi–Shen conjecture, which we regard as **unproved**. We do not claim it is false. For this $M$ another split works, and $M$ itself decomposes into nine $C_4$'s. In our computations, some split gave the required colouring in every case tested: all matrices for $n\le3$ up to row, column and transpose symmetry, and random samples at $n=4$ (300 matrices) and $n=5$ (20 matrices).
+The conclusion of Lemma 2.1 does not suffice for this step: it permits the split above, where the required triangle decomposition does not exist. For a fixed split, decomposing both $F$ and the mirror graph into triangles is equivalent to a lateral edge colouring: a triangle colours its 1-entry by the column of its 0-entry, and conversely the colour of each 1-entry recovers the triangle. Del Valle Vega's argument therefore does not establish the square case of the Brualdi–Shen conjecture, which we regard as **unproved**. We do not claim it is false. Bagga and Beineke [BB, Theorem 20] state the square case as established, citing Del Valle Vega. The example above shows that the cited proof does not establish it. We found no independent proof of the square case in the sources checked; this is not a counterexample to the square-case statement. For this $M$ another split works, and $M$ itself decomposes into nine $C_4$'s. In our computations, some split gave the required colouring in every case tested: all matrices for $n\le3$ up to row, column and transpose symmetry, and random samples at $n=4$ (300 matrices) and $n=5$ (20 matrices).
 
 If the square theorem were established, it would give Theorem 1(a): clone each row $c$ times and each column $r$ times, decompose the resulting square orientation, and project each cycle with weight $1/(rc)$, adding weights when projections coincide. This projection yields a fractional packing, not an arc-disjoint packing of the original orientation, so it would not give Theorem 1(b) or (c).
 
@@ -99,10 +99,11 @@ Does every Eulerian orientation of $K_{r,c}$ decompose into directed 4-cycles, i
 
 ## 7. References
 
+- [BB] J. Bagga, L. W. Beineke, A survey of bipartite tournaments, *Commun. Comb. Optim.* (published online 2025). doi:10.22049/cco.2025.30326.2415
 - [BS] R. A. Brualdi, J. Shen, Disjoint cycles in Eulerian digraphs and the diameter of interchange graphs, *J. Combin. Theory Ser. B* 85 (2002) 189–196. doi:10.1006/jctb.2001.2094
 - [DVV] R. Del Valle Vega, On the balanced case of the Brualdi–Shen conjecture on 4-cycle decompositions of Eulerian bipartite tournaments, *Electron. J. Graph Theory Appl.* 3(2) (2015) 191–196. doi:10.5614/ejgta.2015.3.2.7
 - [NY] Z. Nutov, R. Yuster, Packing directed cycles efficiently, *Discrete Appl. Math.* 155 (2007) 82–91. doi:10.1016/j.dam.2006.04.033
-- [W] D. W. Walkup, Minimal interchanges of (0,1)-matrices and disjoint circuits in a graph, *Canad. J. Math.* 17 (1965) 831–838.
+- [W] D. W. Walkup, Minimal interchanges of (0,1)-matrices and disjoint circuits in a graph, *Canad. J. Math.* 17 (1965) 831–838. doi:10.4153/CJM-1965-081-0
 - [Y05] R. Yuster, Packing 4-cycles in Eulerian and bipartite Eulerian tournaments with an application to distances in interchange graphs, *Ann. Comb.* 9 (2005) 117–124. doi:10.1007/s00026-005-0244-0; arXiv:math/0310411
-- [Y12] R. Yuster, Packing triangles in regular tournaments, *J. Graph Theory* 74 (2013) 58–66 (online 2012). doi:10.1002/jgt.21691
+- [Y13] R. Yuster, Packing triangles in regular tournaments, *J. Graph Theory* 74(1) (2013) 58–66 (first published online 2012). doi:10.1002/jgt.21691
 - [YQ] R. Yuster, research page, "Packing regular tournaments with small cycles", https://math.haifa.ac.il/raphy/research.html; archived 2013-10-19 at https://web.archive.org/web/20131019181700/http://research.haifa.ac.il/~raphy/research.html

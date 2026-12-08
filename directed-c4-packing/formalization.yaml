@@ -5,11 +5,11 @@ project:
   name: "Packing directed 4-cycles in Eulerian bipartite tournaments and regular tournaments"
   description: >-
     Every Eulerian orientation of K_{r,c} has fractional directed-4-cycle packing number exactly
-    rc/4, and, for r <= c, at least (rc/4)(1 - sqrt(2r/c)) arc-disjoint directed 4-cycles. Every
+    rc/4 (an upper bound for every orientation, Eulerian or not), and, for r <= c, at least (rc/4)(1 - sqrt(2r/c)) arc-disjoint directed 4-cycles. Every
     regular tournament on n vertices has a fractional directed-4-cycle packing of total weight at
     least n(n-3)/8. These four statements are formalized. By the Nutov-Yuster transfer theorem (not
     formalized), they give (1 - o(1))rc/4 arc-disjoint directed 4-cycles in every Eulerian
-    orientation of K_{r,c}, uniformly in the aspect ratio (the asymptotic Brualdi-Shen conjecture),
+    orientation of K_{r,c} as min(r, c) tends to infinity, uniformly in the aspect ratio (the asymptotic Brualdi-Shen conjecture),
     and (1 - o(1))n^2/8 in every regular tournament (answering a question of Yuster). The proofs
     pair directed 2-paths with reversed endpoints. The proof was found and formalized with AI
     assistance.
@@ -30,8 +30,10 @@ sources:
     location: "informal-proof.md (in the submitted package)"
     note: >-
       Companion informal write-up (informal-proof.md in this folder), reviewed by a separate AI
-      reviewer. An AI literature search found no earlier proof of either asymptotic result; this
-      entry makes no claim of publication priority.
+      reviewer. A literature search as of 2026-12-07 found no earlier proof of either stated
+      asymptotic directed 4-cycle packing bound: uniform over Eulerian complete-bipartite
+      orientations as the smaller part tends to infinity, and over regular tournaments as the order
+      tends to infinity. This is not a claim of priority.
   - title: "Disjoint cycles in Eulerian digraphs and the diameter of interchange graphs"
     authors:
       - "Richard A. Brualdi"
@@ -51,7 +53,7 @@ sources:
     relationship: background
     note: >-
       Proves packings of about 58.6% of the arcs in Eulerian orientations of K_{m,n} and notes that
-      even an asymptotic version of the Brualdi-Shen conjecture was not known.
+      even an asymptotic version of the Brualdi-Shen conjecture was not known. The proof of Lemma 2.1 already observes the equality of the two directed 2-path counts between vertices in one part; the companion proof uses this equality to construct the fractional packing.
     author_endorsement: not-contacted
   - title: "Packing regular tournaments with small cycles (research page)"
     authors:
@@ -66,7 +68,7 @@ sources:
       - "Raphael Yuster"
     id: "doi:10.1002/jgt.21691"
     type: paper
-    location: "Journal of Graph Theory 74 (2013) 58-66"
+    location: "Journal of Graph Theory 74(1) (2013) 58-66; first published online 2012"
     relationship: background
     note: >-
       Theorem 2.1 states the Nutov-Yuster transfer theorem (fractional and integral packing numbers
@@ -81,19 +83,36 @@ sources:
     type: paper
     location: "Discrete Applied Mathematics 155(2) (2007) 82-91"
     relationship: background
-    note: "Source of the transfer theorem. Not formalized here."
+    note: "Theorem 1.2 is the original transfer theorem for a fixed family of oriented graphs. Not formalized here."
     author_endorsement: not-contacted
   - title: "On the balanced case of the Brualdi-Shen conjecture on 4-cycle decompositions of Eulerian bipartite tournaments"
     authors:
-      - "Raul Del Valle Vega"
+      - "Rafael Del Valle Vega"
     id: "doi:10.5614/ejgta.2015.3.2.7"
     type: paper
     location: "Electronic Journal of Graph Theory and Applications 3(2) (2015) 191-196"
     relationship: background
     note: >-
-      Claims the square case K_{2n,2n}. A step in the proof of Theorem 5.1 fails (counterexample in
-      informal-proof.md, Section 5), so the argument does not establish the square case, which we
-      regard as unproved. We do not claim it is false.
+      Del Valle Vega (2015) claims the square case, and Bagga and Beineke (2025, Theorem 20) report it as established on that basis. The cited proof has a gap (see informal-proof.md, Section 5). We found no independent proof of the square case; we do not claim it is false.
+    author_endorsement: not-contacted
+  - title: "A survey of bipartite tournaments"
+    authors:
+      - "Jay Bagga"
+      - "Lowell W. Beineke"
+    id: "doi:10.22049/cco.2025.30326.2415"
+    type: paper
+    location: "Communications in Combinatorics and Optimization (published online 2025-07-17); Theorem 20"
+    relationship: background
+    note: "Reports the square case as established, citing Del Valle Vega; gives no independent proof."
+    author_endorsement: not-contacted
+  - title: "Minimal interchanges of (0,1)-matrices and disjoint circuits in a graph"
+    authors:
+      - "David W. Walkup"
+    id: "doi:10.4153/CJM-1965-081-0"
+    type: paper
+    location: "Canadian Journal of Mathematics 17 (1965) 831-838"
+    relationship: background
+    note: "Theorem 1 gives the interchange-distance formula used only in the informal corollary."
     author_endorsement: not-contacted
 
 related_formalizations: []
@@ -139,7 +158,13 @@ fidelity:
     cycle has several indices (two in the bipartite case, four in a tournament); loads count every
     index, so packings on indices and on cycles have the same loads and totals. The integral
     packing is a finite set of indices with load at most 1 on every arc, which forbids using a
-    cycle twice. The upper bound rc/4 is stated without the Eulerian hypothesis.
+    cycle twice. The upper bound rc/4 is stated without the Eulerian hypothesis. The Lean
+    bipartite statements also allow empty sides, where the bounds are zero; the regular-tournament
+    bound also covers n = 0 and n = 1, where the empty packing suffices. The informal fractional
+    proofs select matchings of reversed 2-paths; the Lean proofs instead average their weights over
+    reverse-path partners. The informal integral proof samples uniform bijections independently in
+    each column; Lean averages over independent uniform cyclic shifts of fixed column bijections,
+    which give the same single-path probabilities.
 
 review:
   status: "agent-reviewed"
@@ -158,7 +183,7 @@ alignment:
       lean: "FracC4.Bipartite.fractional_c4_eulerian"
       module: "Challenge"
       status: "complete"
-    - source: "Original proof (informal-proof.md, Theorem 1(a)): upper bound rc/4"
+    - source: "Theorem 1(a) (informal-proof.md): elementary arc-count upper bound rc/4 for all orientations of K_{r,c}"
       lean: "FracC4.Bipartite.fractional_c4_eulerian_le"
       module: "Challenge"
       status: "complete"

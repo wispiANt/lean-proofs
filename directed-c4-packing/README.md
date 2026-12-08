@@ -1,6 +1,6 @@
 # Packing directed 4-cycles in Eulerian bipartite tournaments and regular tournaments
 
-**Formally proved (Lean 4 / Mathlib, `Challenge.lean`).**
+**Formally proved in Lean 4 / Mathlib (statements in `Challenge.lean`, proofs in `Solution.lean` and `FracC4/`).**
 - Every Eulerian orientation of K_{r,c} has a fractional packing of directed 4-cycles of total
   weight exactly rc/4 (`FracC4.Bipartite.fractional_c4_eulerian`), and no fractional packing of
   any orientation of K_{r,c} exceeds rc/4 (`FracC4.Bipartite.fractional_c4_eulerian_le`).
@@ -11,17 +11,16 @@
 
 **Proved informally only (`informal-proof.md`).** Two asymptotic consequences, by the Nutov–Yuster
 transfer theorem (integral and fractional packing numbers differ by o(n²)), cited in the form of
-Yuster, *Packing triangles in regular tournaments*, J. Graph Theory (2012), Theorem 2.1:
-- Every Eulerian orientation of K_{r,c} has (1 − o(1))rc/4 arc-disjoint directed 4-cycles, uniformly
-  in the ratio c/r: the asymptotic Brualdi–Shen conjecture. Yuster (2005) wrote that even this
+Yuster, *Packing triangles in regular tournaments*, J. Graph Theory 74(1) (2013), 58–66 (first published
+online in 2012), Theorem 2.1:
+- Every Eulerian orientation of K_{r,c} has (1 − o(1))rc/4 arc-disjoint directed 4-cycles as min(r, c) → ∞,
+  uniformly in the aspect ratio: the asymptotic Brualdi–Shen conjecture. Yuster (2005) wrote that even this
   asymptotic version was not known.
 - Every regular tournament on n vertices has (1 − o(1))n²/8 arc-disjoint directed 4-cycles. This
   answers yes to the question Yuster posed on his research page (archived 2013).
 
-**The square case.** Del Valle Vega (2015) claims an exact 4-cycle decomposition of every Eulerian
-orientation of K_{2n,2n}. A step of his proof fails (counterexample in `informal-proof.md`,
-Section 5), so his argument does not establish the square case, which we regard as unproved. We do
-not claim it is false. The exact Brualdi–Shen conjecture remains open.
+**The square case.** Del Valle Vega (2015) claims the square case, and Bagga and Beineke (2025, Theorem 20) report it as established on that basis. The cited proof has a gap (counterexample to the step in `informal-proof.md`,
+Section 5). We found no independent proof of the square case; we do not claim it is false. The exact Brualdi–Shen conjecture remains open.
 
 **Files.**
 - `Challenge.lean`: the four statements.

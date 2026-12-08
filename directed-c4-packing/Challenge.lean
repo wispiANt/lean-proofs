@@ -5,13 +5,14 @@ public import Mathlib
 @[expose] public section
 
 /-!
-# Fractional packings of directed 4-cycles
+# Packings of directed 4-cycles
 
-Two exact fractional results on packing directed 4-cycles (`C₄`):
+Fractional and integral results on packing directed 4-cycles (`C₄`):
 
 * **Eulerian orientations of `K_{r,c}`.** Every Eulerian orientation of the complete bipartite
   graph `K_{r,c}` has fractional `C₄`-packing number exactly `r c / 4` (the fractional form of the
-  Brualdi–Shen conjecture).
+  Brualdi–Shen conjecture). If `r ≤ c`, there is also an arc-disjoint `C₄`-packing with at least
+  `(r c / 4) (1 - √(2r/c))` cycles.
 * **Regular tournaments.** Every regular tournament on `n` vertices has a fractional
   `C₄`-packing of total weight at least `n (n - 3) / 8`.
 
@@ -33,8 +34,8 @@ namespace Bipartite
 variable {r c : ℕ}
 
 /-- `A u x = true` means the arc goes from row `u` to column `x`; otherwise from `x` to `u`.
-The orientation is Eulerian (in-degree = out-degree at every vertex) iff every row has exactly
-`c / 2` out-arcs and every column exactly `r / 2` in-arcs. -/
+The orientation is Eulerian (in-degree = out-degree at every vertex) iff twice the number of
+out-arcs at each row equals `c` and twice the number of in-arcs at each column equals `r`. -/
 def IsEulerian (A : Fin r → Fin c → Bool) : Prop :=
   (∀ u, 2 * (Finset.univ.filter (fun x => A u x = true)).card = c) ∧
     ∀ x, 2 * (Finset.univ.filter (fun u => A u x = true)).card = r
@@ -103,7 +104,8 @@ def IsRegularTournament (adj : Fin n → Fin n → Prop) [DecidableRel adj] : Pr
   (∀ u, ¬ adj u u) ∧ (∀ u v, u ≠ v → (adj u v ↔ ¬ adj v u)) ∧
     ∀ u, 2 * (Finset.univ.filter (adj u)).card + 1 = n
 
-/-- The tuple `(a, b, c, d)` is the directed 4-cycle `a → b → c → d → a` on four distinct
+/-- The four cyclic arcs of `(a, b, c, d)` exist and opposite vertices differ. For loopless `adj`,
+adjacent vertices also differ, so the tuple represents a directed 4-cycle on four distinct
 vertices. -/
 def IsC4 (adj : Fin n → Fin n → Prop) (t : Fin n × Fin n × Fin n × Fin n) : Prop :=
   adj t.1 t.2.1 ∧ adj t.2.1 t.2.2.1 ∧ adj t.2.2.1 t.2.2.2 ∧ adj t.2.2.2 t.1 ∧
@@ -115,8 +117,8 @@ def arcInd (t : Fin n × Fin n × Fin n × Fin n) (p : Fin n × Fin n) : ℝ :=
   (if p = (t.1, t.2.1) then 1 else 0) + (if p = (t.2.1, t.2.2.1) then 1 else 0) +
     (if p = (t.2.2.1, t.2.2.2) then 1 else 0) + (if p = (t.2.2.2, t.1) then 1 else 0)
 
-/-- A fractional `C₄`-packing: nonnegative weights, zero off directed 4-cycles, load at most `1`
-on every arc. -/
+/-- For loopless `adj`, a fractional `C₄`-packing: nonnegative weights, zero off directed
+4-cycles, load at most `1` on every arc. -/
 def IsFracPacking (adj : Fin n → Fin n → Prop) (w : Fin n × Fin n × Fin n × Fin n → ℝ) :
     Prop :=
   (∀ t, 0 ≤ w t) ∧ (∀ t, ¬ IsC4 adj t → w t = 0) ∧
