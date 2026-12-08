@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FracC4.Bipartite.fractional_c4_eulerian",
+    "FracC4.Bipartite.fractional_c4_eulerian_le",
+    "FracC4.Bipartite.c4_packing_eulerian",
+    "FracC4.Tournament.fractional_c4_regular_tournament"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

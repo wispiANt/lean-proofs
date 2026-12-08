@@ -1,0 +1,177 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Packing directed 4-cycles in Eulerian bipartite tournaments and regular tournaments"
+  description: >-
+    Every Eulerian orientation of K_{r,c} has fractional directed-4-cycle packing number exactly
+    rc/4, and, for r <= c, at least (rc/4)(1 - sqrt(2r/c)) arc-disjoint directed 4-cycles. Every
+    regular tournament on n vertices has a fractional directed-4-cycle packing of total weight at
+    least n(n-3)/8. These four statements are formalized. By the Nutov-Yuster transfer theorem (not
+    formalized), they give (1 - o(1))rc/4 arc-disjoint directed 4-cycles in every Eulerian
+    orientation of K_{r,c}, uniformly in the aspect ratio (the asymptotic Brualdi-Shen conjecture),
+    and (1 - o(1))n^2/8 in every regular tournament (answering a question of Yuster). The proofs
+    pair directed 2-paths with reversed endpoints. The proof was found and formalized with AI
+    assistance.
+  authors:
+    - "wispiANt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "wispiANt"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C70", "05C38"]
+
+sources:
+  - title: "Packing directed 4-cycles in bipartite Eulerian tournaments and regular tournaments"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal write-up (informal-proof.md in this folder), reviewed by a separate AI
+      reviewer. An AI literature search found no earlier proof of either asymptotic result; this
+      entry makes no claim of publication priority.
+  - title: "Disjoint cycles in Eulerian digraphs and the diameter of interchange graphs"
+    authors:
+      - "Richard A. Brualdi"
+      - "Jian Shen"
+    id: "doi:10.1006/jctb.2001.2094"
+    type: paper
+    location: "Journal of Combinatorial Theory, Series B 85 (2002) 189-196"
+    relationship: background
+    note: "States the conjecture that every Eulerian orientation of K_{r,c} decomposes into directed 4-cycles; it remains open."
+    author_endorsement: not-contacted
+  - title: "Packing 4-cycles in Eulerian and bipartite Eulerian tournaments with an application to distances in interchange graphs"
+    authors:
+      - "Raphael Yuster"
+    id: "arXiv:math/0310411"
+    type: paper
+    location: "Annals of Combinatorics 9 (2005) 117-124; doi:10.1007/s00026-005-0244-0"
+    relationship: background
+    note: >-
+      Proves packings of about 58.6% of the arcs in Eulerian orientations of K_{m,n} and notes that
+      even an asymptotic version of the Brualdi-Shen conjecture was not known.
+    author_endorsement: not-contacted
+  - title: "Packing regular tournaments with small cycles (research page)"
+    authors:
+      - "Raphael Yuster"
+    type: other
+    location: "https://web.archive.org/web/20131019181700/http://research.haifa.ac.il/~raphy/research.html"
+    relationship: background
+    note: "Asks whether every regular tournament on n vertices has (1-o(1))n^2/8 arc-disjoint 4-cycles."
+    author_endorsement: not-contacted
+  - title: "Packing triangles in regular tournaments"
+    authors:
+      - "Raphael Yuster"
+    id: "doi:10.1002/jgt.21691"
+    type: paper
+    location: "Journal of Graph Theory 74 (2013) 58-66"
+    relationship: background
+    note: >-
+      Theorem 2.1 states the Nutov-Yuster transfer theorem (fractional and integral packing numbers
+      of a fixed family in n-vertex digraphs differ by o(n^2)), used for the asymptotic results.
+      Not formalized here.
+    author_endorsement: not-contacted
+  - title: "Packing directed cycles efficiently"
+    authors:
+      - "Zeev Nutov"
+      - "Raphael Yuster"
+    id: "doi:10.1016/j.dam.2006.04.033"
+    type: paper
+    location: "Discrete Applied Mathematics 155(2) (2007) 82-91"
+    relationship: background
+    note: "Source of the transfer theorem. Not formalized here."
+    author_endorsement: not-contacted
+  - title: "On the balanced case of the Brualdi-Shen conjecture on 4-cycle decompositions of Eulerian bipartite tournaments"
+    authors:
+      - "Raul Del Valle Vega"
+    id: "doi:10.5614/ejgta.2015.3.2.7"
+    type: paper
+    location: "Electronic Journal of Graph Theory and Applications 3(2) (2015) 191-196"
+    relationship: background
+    note: >-
+      Claims the square case K_{2n,2n}. A step in the proof of Theorem 5.1 fails (counterexample in
+      informal-proof.md, Section 5), so the argument does not establish the square case, which we
+      regard as unproved. We do not claim it is false.
+    author_endorsement: not-contacted
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: the exact fractional value rc/4 for Eulerian orientations of K_{r,c}
+    (FracC4.Bipartite.fractional_c4_eulerian and fractional_c4_eulerian_le), the integral bound
+    (rc/4)(1 - sqrt(2r/c)) for r <= c (FracC4.Bipartite.c4_packing_eulerian), and the fractional
+    lower bound n(n-3)/8 for regular tournaments (FracC4.Tournament.fractional_c4_regular_tournament).
+    Not formalized: the Nutov-Yuster transfer theorem and the two asymptotic results it gives,
+    the interchange-distance corollary, and the Del Valle Vega counterexample.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.5 coordinated GPT-6.2 Sol. AI agent sessions found the proofs, wrote the
+        informal write-up and the Lean 4 / Mathlib proof, and ran small exact computations as
+        checks; separate agents reviewed the informal proof and the faithfulness of the Lean
+        statements. Lean checked locally with the kernel, NanoDa and con-ron (lake comparator)
+        and #print axioms.
+      cost:
+        wall_time: "under one day of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; local Lean checks on a desktop machine"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author (wispiANt) directed AI agent sessions; the agents produced the proofs, the
+    write-up and the formalization. Human review: none. Correctness rests on the Lean kernel
+    check and Comparator; the informal proof was reviewed only by AI agents.
+
+fidelity:
+  divergences: >-
+    Orientations of K_{r,c} are Bool matrices on Fin r x Fin c, tournaments are relations on
+    Fin n. A directed 4-cycle is indexed by an ordered vertex 4-tuple read along the cycle, so a
+    cycle has several indices (two in the bipartite case, four in a tournament); loads count every
+    index, so packings on indices and on cycles have the same loads and totals. The integral
+    packing is a finite set of indices with load at most 1 on every arc, which forbids using a
+    cycle twice. The upper bound rc/4 is stated without the Eulerian hypothesis.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (informal proof)"
+    - "AI reviewer (statement audit)"
+  notes: >-
+    Separate AI agents read the informal proof and audited the faithfulness of the Lean
+    statements (twice: the fractional statements, then the integral statement). No human
+    mathematical review.
+
+alignment:
+  namespace: "FracC4"
+  statements:
+    - source: "Original proof (informal-proof.md, Theorem 1(a)): fractional packing number of an Eulerian orientation of K_{r,c}, lower bound"
+      lean: "FracC4.Bipartite.fractional_c4_eulerian"
+      module: "Challenge"
+      status: "complete"
+    - source: "Original proof (informal-proof.md, Theorem 1(a)): upper bound rc/4"
+      lean: "FracC4.Bipartite.fractional_c4_eulerian_le"
+      module: "Challenge"
+      status: "complete"
+    - source: "Original proof (informal-proof.md, Theorem 1(b)): integral packings when r <= c"
+      lean: "FracC4.Bipartite.c4_packing_eulerian"
+      module: "Challenge"
+      status: "complete"
+    - source: "Original proof (informal-proof.md, Theorem 2(a)): regular tournaments"
+      lean: "FracC4.Tournament.fractional_c4_regular_tournament"
+      module: "Challenge"
+      status: "complete"
+      note: >-
+        A lower bound, not an exact value: the Paley tournament on 7 vertices has fractional
+        packing number 21/4 > 7*4/8.
+
+acknowledgements: "Mathlib; Lean 4."
