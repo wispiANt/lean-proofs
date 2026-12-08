@@ -13,21 +13,18 @@ most 1.
   attaining it (`FracTT4.nu4Star_ge_exact`, `FracTT4.nu4Star_exact_attained`, `FracTT4.f_exact`);
 - the eight-vertex local lemma behind the main bound (`FracTT4.local8`).
 
-**What is informal.** The transfer to integral packings is not formalized. By Kabiya and Yuster,
-Corollary 2.3 (from the Nutov–Yuster theorem), integral and fractional TT4 packings differ by o(n²). So every
-n-vertex tournament has (3/56)n² − o(n²) arc-disjoint TT4s. This improves the lower bound 113/3000 of Kabiya
+**What is informal.** For each tournament, the integral and fractional TT4 packing numbers differ by o(n²) by Kabiya–Yuster, Corollary 2.2, a specialization of Nutov–Yuster, Theorem 1.2. Corollary 2.3 gives the corresponding comparison of the minima. Thus every n-vertex tournament has at least (3/56)n² − o(n²) arc-disjoint TT4s. The transfer is not formalized. This improves the lower bound 113/3000 of Kabiya
 and Yuster (*Packing transitive triples in a tournament*, Annals of Combinatorics 12 (2008), Proposition 4.3)
-to 3/56 ≈ 0.0536. The upper bound 1/14 (a blow-up of the 7-vertex quadratic-residue tournament) is unchanged.
+to 3/56 ≈ 0.0536. The upper bound 1/14 is unchanged. Yuster (2004, §4) gives the blow-up of the unique TT4-free seven-vertex tournament (the quadratic-residue tournament). Kabiya–Yuster (2008, §4.1) observe that it also bounds fractional packings. We formalize that construction as the upper-bound half of the exact result.
 We conjecture that 1/14 is the answer (Conjecture F4 in `informal-proof.md`).
 
 **Proof idea.** Take an optimal fractional TT4 cover (LP duality), delete a seven-set of minimum inside
-weight, and induct. Each deleted vertex pair is paid for by an eight-vertex local lemma: every remaining
-vertex has link weight at least 3/4 into the deleted set. The local lemma, and a charged form of it used for
+weight, and induct. The eight-vertex local lemma gives at least 3/4 in link weight from each remaining vertex
+into the deleted set. The local lemma, and a charged form of it used for
 the exact values, are proved by exact rational LP certificates for all 58,368 marked eight-vertex cases,
 checked in the Lean kernel.
 
-We found no earlier proof of the 3/56 bound or of the exact values for n = 9 and 11 ≤ n ≤ 16, but novelty is
-not established: literature searches are not a guarantee, and this is not a claim of priority.
+As of 2026-12-08, our search found no earlier proof of an asymptotic arc-disjoint TT4 packing lower bound of at least 3/56, or of the exact minimum fractional TT4 packing number for n = 9 or 11 ≤ n ≤ 16. Novelty is not established; this is not a claim of priority.
 
 This is the TT4 member of the same family as `fractional-tt3-packing` (transitive triples).
 

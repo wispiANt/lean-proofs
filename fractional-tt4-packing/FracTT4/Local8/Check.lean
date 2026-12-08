@@ -5,7 +5,8 @@ module
 /-!
 # The eight-vertex local lemma: computable checkers (core Lean only)
 
-Evaluated by `decide +kernel` in the data files, which import only this module (no Mathlib).
+`decide +kernel` evaluates these checkers in the data modules. The local certificate shards import
+this module directly; the extension tables reach it via `FracTT4.Local8.Reps`. Neither imports Mathlib.
 List folds are defined straight from `List.rec` and branching uses `bif`, so the kernel reduces
 them by iota steps without `brecOn` or `Decidable` bookkeeping. Soundness is in `FracTT4.Local8.Basic`.
 -/

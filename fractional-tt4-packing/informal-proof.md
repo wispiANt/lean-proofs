@@ -14,8 +14,7 @@ f(n) = C(n,2) − t₇(n) exactly for every n ≤ 16. Both results are formalize
 deletes a seven-set of minimum cover weight and uses an eight-vertex local lemma, checked by exact rational
 LP certificates for every marked eight-vertex tournament.
 
-By the Nutov–Yuster theorem, in the form of Kabiya and Yuster's Corollary 2.3, integral and fractional
-TT4 packings differ by o(n²). So every n-vertex tournament has (3/56)n² − o(n²) arc-disjoint TT4s. This
+For each tournament, the integral and fractional TT4 packing numbers differ by o(n²) by Kabiya–Yuster, Corollary 2.2, a specialization of Nutov–Yuster, Theorem 1.2. Corollary 2.3 gives the corresponding comparison of the minima. Thus every n-vertex tournament has at least (3/56)n² − o(n²) arc-disjoint TT4s. This
 improves the lower bound 113/3000 of Kabiya and Yuster (2008, Proposition 4.3) to 3/56. The upper bound
 1/14 (Yuster 2004; Kabiya–Yuster, Section 4.1) is unchanged. The transfer is not formalized.
 
@@ -49,7 +48,7 @@ of the quadratic-residue tournament QR₇.
 **Corollary (asymptotic; informal).** c₄ ≥ 3/56.
 
 *Proof of the corollary.* g(n) = n²/14 − O(n), so Theorem 1 gives f(n) ≥ (3/56)n² − O(n). Kabiya and
-Yuster, Corollary 2.3 (from Nutov and Yuster, Theorem 1.2), gives ν₄(n) ≥ ν₄*(n) − o(n²) for the fixed
+Yuster, Corollary 2.3 (from Nutov and Yuster, Theorem 1.2), gives ν₄(n) ≥ f(n) − o(n²) for the fixed
 family {TT4} in n-vertex orientations; a tournament is an orientation, so it applies verbatim. Hence
 ν₄(n) ≥ (3/56)n² − o(n²). ∎
 
@@ -103,6 +102,8 @@ values.
 
 ## 3. Proof of Theorem 2
 
+Yuster (2004, §4) gives the blow-up of the unique TT4-free seven-vertex tournament (the quadratic-residue tournament). Kabiya–Yuster (2008, §4.1) observe that it also bounds fractional packings. We formalize that construction as the upper-bound half of the exact result.
+
 **Upper bound.** Let B be the balanced blow-up of QR₇: parts by residue mod 7, the QR₇ orientation between
 parts, any orientation inside parts. QR₇ contains no TT4, so every TT4 of B has two vertices in one part
 and therefore an arc inside a part. Weight 1 on the g(n) arcs inside parts is a cover, so ν₄*(B) ≤ g(n).
@@ -115,15 +116,16 @@ way, with exact duals for all 58,368 marked cases. With r = n − 7 ≤ 9 and y(
 
 so f(n) ≥ f(n − 7) + (n − 7) for 8 ≤ n ≤ 16, and f(n) ≥ g(n) by induction. ∎
 
-The two endpoints determine L exactly: L(α) = min(1, 3/4 + 9α/4). Copying the eight-vertex extremal
-cover gives covers on which every minimum-inside seven-set pays only min(r, (3r + 9)/4) < r for r ≥ 10.
-So the minimum-inside rule cannot prove f(n) = g(n) beyond n = 16.
+For α ≥ 0, the two lower bounds and the feasible pairs (y(v, S), y(S)) = (1, 0) and (3/4, 9/4) give
+L(α) = min(1, 3/4 + 9α/4). Summing this uniform local bound with α = 1/r gives rL(1/r) = min(r, (3r + 9)/4),
+which falls short of r for r ≥ 10. So this one-step payment estimate alone does not give the exact
+recurrence when n > 16.
 
 ## 4. Conjecture F4 and data
 
 **Conjecture F4.** For every n, f(n) = C(n,2) − t₇(n). It would give c₄ = 1/14.
 
-Its integral analogue is immediate: every 8-tournament contains a TT4, so the arcs not hit by an integral
+Its integral analogue is immediate: every 8-tournament contains a TT4 (Reid–Parker 1970; cf. Erdős–Moser), so the arcs not hit by an integral
 TT4 cover form a K₈-free graph, and Turán's theorem gives τ₄(T) ≥ C(n,2) − t₇(n). Conjecture F4 says the
 fractional cover τ₄* never drops below this bound.
 
@@ -132,20 +134,23 @@ fractional cover τ₄* never drops below this bound.
 | f(n) = g(n) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 9 | 11 |
 
 Supporting data (exact LP values, HiGHS with rational certificates):
-- An exhaustive census of all 198,940 isomorphism classes for n = 4, …, 9. The minimizer is unique for
+- An exhaustive census of all 198,944 isomorphism classes for n = 4, …, 9. The minimizer is unique for
   n = 8, 9 (QR₇ with one or two doubled vertices).
-- Known before: f(n) = g(n) for n ≤ 8 (every 8-tournament has a TT4; QR₇ has none) and f(10) = 3
+- Known before: f(n) = g(n) for n ≤ 8 (every 8-tournament has a TT4 and QR₇ is the unique 7-tournament with none; Reid–Parker 1970) and f(10) = 3
   (Kabiya–Yuster, by computer). Theorem 2 adds n = 9 and 11 ≤ n ≤ 16.
-- Equal-part blow-ups of every tournament on h ≤ 9 vertices: the best cover density is 1/14, attained only
+- Equal-part blow-ups of every tournament on h ≤ 9 vertices: the best cover density is 1/14, attained
   by QR₇.
-- Averaging any finite value f(r), as in Kabiya–Yuster, gives at most (r − 7)/(14(r − 1)) < 1/14, so
-  averaging alone cannot reach the conjecture.
+- For fixed r ≥ 2, subset averaging (Kabiya–Yuster, Lemma 2.4) gives the lower bound f(r)/(r(r − 1)) on
+  c₄. This is at most g(r)/(r(r − 1)) < 1/14, so no single finite value reaches the conjectured constant by
+  averaging.
 
 ## 5. Formalization (Lean 4 / Mathlib)
 
 `Challenge.lean` states, in namespace `FracTT4`:
 - `nu4Star_ge`: ν₄*(T) ≥ (3/4)(C(n,2) − t₇(n)), for every n and T (Theorem 1);
-- `nu4Star_ge_exact`, `nu4Star_exact_attained`, `f_exact`: Theorem 2 for n ≤ 16;
+- `nu4Star_ge_exact`, `nu4Star_exact_attained`, `f_exact`: Theorem 2 for n ≤ 16. The public statements
+  give the lower bound, an attaining tournament, and the exact minimum for n ≤ 16. The solution constructs
+  the attaining tournament as a balanced QR₇ blow-up; its shape is not part of the public statement;
 - `local8`: the local lemma of Section 2.2, over real covers.
 
 ν₄*(T) is defined as a supremum over packings and f(n) as an infimum over tournaments; the library proves
@@ -156,25 +161,28 @@ of the 456 representatives, and the 2 × 58,368 dual certificates are checked by
 soundness (weak duality) is proved by hand. No `native_decide` is used. The axioms are propext,
 Classical.choice and Quot.sound.
 
-Not formalized: the transfer to integral packings (Kabiya–Yuster Corollary 2.3) and hence the asymptotic
+Not formalized: the transfer to integral packings (Kabiya–Yuster Corollaries 2.2–2.3) and hence the asymptotic
 corollary c₄ ≥ 3/56; the census and blow-up data of Section 4.
 
 ## 6. Remarks on novelty
 
-Forward citations of Kabiya–Yuster (OpenAlex, OpenCitations, Semantic Scholar) and of Yuster (2004), a web
-search and the 2018 thesis of Naia dos Santos (*Large structures in dense directed graphs*) show no
-improvement of 113/3000 and no exact values of f(n) beyond n = 10. We found no earlier proof of c₄ ≥ 3/56 or
-of f(n) = g(n) for n = 9 or 11 ≤ n ≤ 16. Literature searches are not a guarantee, and this note makes no claim of
-priority. Google Scholar could not be queried.
+We checked forward citations of Kabiya–Yuster and of Yuster (2004) (OpenAlex, OpenCitations, Semantic
+Scholar), arXiv, a web search, Lean/Isabelle/Coq searches, the openai/math index and the Palomar registry.
+The 2018 thesis of Naia dos Santos cites Kabiya–Yuster only for vertex-disjoint tilings and has no TT4
+packing content. As of 2026-12-08, our search found no earlier proof of an asymptotic arc-disjoint TT4 packing lower bound of at least 3/56, or of the exact minimum fractional TT4 packing number for n = 9 or 11 ≤ n ≤ 16. Novelty is not established; this is not a claim of priority. Google Scholar could not be queried.
 
 ## References
 
 - M. Kabiya, R. Yuster, Packing transitive triples in a tournament, Annals of Combinatorics 12 (2008)
   291–306. https://math.haifa.ac.il/raphy/papers/tt3.pdf (Section 4.1, Proposition 4.3: the TT4 bounds;
   Corollaries 2.2–2.3: the integral–fractional transfer).
-- R. Yuster, The number of edge-disjoint transitive triples in a tournament, Discrete Math. 287 (2004)
-  187–191. https://arxiv.org/abs/math/0304180 (concluding remarks: the QR₇ blow-up).
+- R. Yuster, The number of edge-disjoint transitive triples in a tournament, Discrete Math. 287(1–3) (2004)
+  187–191. doi:10.1016/j.disc.2004.07.005; author preprint https://arxiv.org/abs/math/0304180 (§4: the QR₇
+  blow-up).
+- K. B. Reid, E. T. Parker, Disproof of a conjecture of Erdős and Moser on tournaments, J. Combin. Theory 9
+  (1970) 225–238. https://doi.org/10.1016/S0021-9800(70)80061-8
 - Z. Nutov, R. Yuster, Packing directed cycles efficiently, Discrete Applied Mathematics 155(2) (2007)
   82–91 (Theorem 1.2).
 - T. Naia dos Santos, Large structures in dense directed graphs, PhD thesis, University of Birmingham, 2018.
-- P. Turán, On an extremal problem in graph theory (1941).
+- P. Turán, Egy gráfelméleti szélsőértékfeladatról [On an extremal problem in graph theory], Matematikai és
+  Fizikai Lapok 48 (1941) 436–452. https://real-j.mtak.hu/7297/

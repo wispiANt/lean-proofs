@@ -83,8 +83,8 @@ def turan7 (n : ℕ) : ℕ :=
 
 /-! ## The eight-vertex local lemma `L(0) ≥ 3/4` -/
 
-/-- `y` is a fractional TT4 cover: nonnegative arc weights with total at least `1` on the arc
-set of every TT4 copy. (Only the values on arcs of `T` matter.) -/
+/-- `y` is a fractional TT4 cover: all ordered-pair weights are nonnegative, and the arcs of every
+TT4 copy have total weight at least `1`. Non-arc entries can be set to zero and do not enter any sum. -/
 def IsCover (T : Tournament n) (y : Fin n × Fin n → ℝ) : Prop :=
   (∀ e, 0 ≤ y e) ∧ ∀ Q ∈ tt4 T, 1 ≤ ∑ e ∈ arcsIn T Q, y e
 

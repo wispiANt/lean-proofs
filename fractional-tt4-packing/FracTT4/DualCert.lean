@@ -21,16 +21,11 @@ rows, and for every pair `{i,j}` the combined row coefficient is at most the obj
 coefficient `[j = 7]`. Weak duality turns it into the bound. `DualOK` is decidable (finite sums
 of rationals over `Fin 8`).
 
-How the certificates plug in (`FracTT4.Local8`). The data is the 58,368 marked cases `(T₇, N)`:
-`T₇` one of the 456 isomorphism-class representatives of 7-tournaments on `{0,…,6}`, `N` the
-out-neighbourhood of `7`, each with a rational dual `(μ, ν)` (checked exactly by
-`FracTT4.Local8.Check.check`). Coverage of every labeled 7-tournament by the representatives is
-certified by one-vertex extension (for each class representative on `k` vertices and each
-out-neighbourhood of a new vertex: the index of its class on `k+1` vertices and a relabeling;
-about 2,000 checks for `k ≤ 6`). `decide +kernel` checks the fixed finite certificate rows and class-extension/relabeling
-witnesses on list-based data, not the real-valued `Local8` or a search for multipliers; `local8_of_dual` then needs relabeling invariance of the LP and weak duality, proved by
-hand. The hypothesis of `local8_of_dual` ranges over all Boolean matrices, so it is not meant
-to be decided by brute force. -/
+How the certificates plug in (`FracTT4.Local8`). `FracTT4.L8.check` checks a scaled rational
+dual using exact natural-number arithmetic for each of the 58,368 representative/mask pairs. The
+4,054 one-vertex extension entries store child masks and relabelings with their inverses.
+`decide +kernel` checks the certificate and extension tables. The closed proof uses `good_of_check`
+and relabeling; `local8_of_dual` is a separate sufficient-condition theorem. -/
 
 /-- `a` is a tournament on `Fin 8` given as a Boolean matrix. -/
 def IsTourB (a : Fin 8 → Fin 8 → Bool) : Prop :=

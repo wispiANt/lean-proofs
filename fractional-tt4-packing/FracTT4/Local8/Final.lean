@@ -8,12 +8,11 @@ public import FracTT4.Local8.Cov
 /-!
 # The eight-vertex local lemma `L(0) ≥ 3/4`, closed
 
-`FracTT4.L8.local8` and `FracTT4.L8.local8_of_dual` have exactly the statements of
-`FracTT4.local8` and `FracTT4.local8_of_dual` in `Challenge.lean`.
+`FracTT4.L8.local8` has the same statement as `FracTT4.local8` in `Challenge.lean`.
 
 Route: relabel the mark to `7` (`local8_of_good7`); relabel the seven other vertices onto a census
 representative by the extension tables (`cov7`); pick the certificate of that case (`allCerts`,
-57 kernel-checked shards); weak duality (`good_of_check`, `weakDual`).
+114 kernel-checked shards); weak duality (`good_of_check`, `weakDual`).
 -/
 
 namespace FracTT4.L8
@@ -48,7 +47,7 @@ theorem rcast_ite (p : Prop) [Decidable p] (a b : ℚ) :
     ((if p then a else b : ℚ) : ℝ) = if p then (a : ℝ) else (b : ℝ) := by
   split_ifs <;> rfl
 
-/-- **Bridge** (statement of `FracTT4.local8_of_dual`). -/
+/-- A rational dual for every Boolean tournament marked at `7` suffices to prove `Local8`. -/
 theorem local8_of_dual
     (cert : (Fin 8 → Fin 8 → Bool) → (Finset (Fin 8) → ℚ) × (Fin 8 → ℚ))
     (h : ∀ a, IsTourB a → DualOK a (cert a).1 (cert a).2) : Local8 := by
