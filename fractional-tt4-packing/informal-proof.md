@@ -47,9 +47,8 @@ of the quadratic-residue tournament QR₇.
 
 **Corollary (asymptotic; informal).** c₄ ≥ 3/56.
 
-*Proof of the corollary.* g(n) = n²/14 − O(n), so Theorem 1 gives f(n) ≥ (3/56)n² − O(n). Kabiya and
-Yuster, Corollary 2.3 (from Nutov and Yuster, Theorem 1.2), gives ν₄(n) ≥ f(n) − o(n²) for the fixed
-family {TT4} in n-vertex orientations; a tournament is an orientation, so it applies verbatim. Hence
+*Proof of the corollary.* g(n) = n²/14 − O(n), so Theorem 1 gives f(n) ≥ (3/56)n² − O(n). Kabiya–Yuster,
+Corollary 2.3, compares the minima over n-vertex tournaments and gives ν₄(n) ≥ f(n) − o(n²). Hence
 ν₄(n) ≥ (3/56)n² − o(n²). ∎
 
 **Bound comparison.**
@@ -125,7 +124,7 @@ recurrence when n > 16.
 
 **Conjecture F4.** For every n, f(n) = C(n,2) − t₇(n). It would give c₄ = 1/14.
 
-Its integral analogue is immediate: every 8-tournament contains a TT4 (Reid–Parker 1970; cf. Erdős–Moser), so the arcs not hit by an integral
+Its integral analogue is immediate: every 8-tournament contains a TT4 (by Stearns's bound; see also Reid–Parker 1970), so the arcs not hit by an integral
 TT4 cover form a K₈-free graph, and Turán's theorem gives τ₄(T) ≥ C(n,2) − t₇(n). Conjecture F4 says the
 fractional cover τ₄* never drops below this bound.
 
@@ -133,16 +132,18 @@ fractional cover τ₄* never drops below this bound.
 |---|---|---|---|---|---|---|---|---|---|
 | f(n) = g(n) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 9 | 11 |
 
-Supporting data (exact LP values, HiGHS with rational certificates):
-- An exhaustive census of all 198,944 isomorphism classes for n = 4, …, 9. The minimizer is unique for
-  n = 8, 9 (QR₇ with one or two doubled vertices).
-- Known before: f(n) = g(n) for n ≤ 8 (every 8-tournament has a TT4 and QR₇ is the unique 7-tournament with none; Reid–Parker 1970) and f(10) = 3
+Supporting computations (HiGHS; rational certificates for the reported census minimizers):
+- The numerical scan of all 198,944 isomorphism classes on 4 through 9 vertices found one minimizer up to
+  isomorphism for each of n = 8 and n = 9 (QR₇ with one or two doubled vertices); their values were
+  certified exactly.
+- Known before: f(n) = g(n) for n ≤ 8 (Stearns's bound gives a TT4 in every 8-tournament; Reid–Parker 1970 show that QR₇ is the unique TT4-free 7-tournament up to isomorphism) and f(10) = 3
   (Kabiya–Yuster, by computer). Theorem 2 adds n = 9 and 11 ≤ n ≤ 16.
-- Equal-part blow-ups of every tournament on h ≤ 9 vertices: the best cover density is 1/14, attained
-  by QR₇.
-- For fixed r ≥ 2, subset averaging (Kabiya–Yuster, Lemma 2.4) gives the lower bound f(r)/(r(r − 1)) on
-  c₄. This is at most g(r)/(r(r − 1)) < 1/14, so no single finite value reaches the conjectured constant by
-  averaging.
+- For equal-part blow-ups of base tournaments on at most nine vertices, we numerically tested covers with
+  one common weight within each part and one between each pair of parts. The smallest coefficient of n²
+  found in this model was 1/14, given by the QR₇ construction.
+- For every fixed r ≥ 2, c₄ ≥ f(r)/(r(r − 1)): by subset averaging (Kabiya–Yuster, Lemma 2.4) for r ≥ 5,
+  and trivially since f(r) = 0 for 2 ≤ r ≤ 4. This coefficient is at most g(r)/(r(r − 1)) < 1/14, so no
+  single finite value reaches the conjectured constant by averaging.
 
 ## 5. Formalization (Lean 4 / Mathlib)
 
@@ -179,6 +180,8 @@ packing content. As of 2026-12-08, our search found no earlier proof of an asymp
 - R. Yuster, The number of edge-disjoint transitive triples in a tournament, Discrete Math. 287(1–3) (2004)
   187–191. doi:10.1016/j.disc.2004.07.005; author preprint https://arxiv.org/abs/math/0304180 (§4: the QR₇
   blow-up).
+- R. Stearns, The Voting Problem, American Mathematical Monthly 66(9) (1959) 761–763.
+  https://doi.org/10.1080/00029890.1959.11989405
 - K. B. Reid, E. T. Parker, Disproof of a conjecture of Erdős and Moser on tournaments, J. Combin. Theory 9
   (1970) 225–238. https://doi.org/10.1016/S0021-9800(70)80061-8
 - Z. Nutov, R. Yuster, Packing directed cycles efficiently, Discrete Applied Mathematics 155(2) (2007)

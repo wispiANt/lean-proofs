@@ -66,7 +66,16 @@ sources:
     type: paper
     location: "Journal of Combinatorial Theory 9 (1970) 225-238"
     relationship: background
-    note: "Every 8-vertex tournament contains a TT4, and the quadratic-residue tournament is the unique 7-vertex tournament with none; reproved here as FracTT4.Exact.exists_TT4."
+    note: "Reid and Parker use Stearns's bound that every 8-vertex tournament contains a TT4, and prove that the quadratic-residue tournament is the unique TT4-free 7-vertex tournament up to isomorphism. The eight-vertex existence claim is reproved here as FracTT4.Exact.exists_TT4."
+    author_endorsement: not-contacted
+  - title: "The Voting Problem"
+    authors:
+      - "Richard Stearns"
+    id: "doi:10.1080/00029890.1959.11989405"
+    type: paper
+    location: "American Mathematical Monthly 66(9) (1959) 761-763"
+    relationship: background
+    note: "The bound giving a TT4 in every 8-vertex tournament."
     author_endorsement: not-contacted
   - title: "Packing directed cycles efficiently"
     authors:

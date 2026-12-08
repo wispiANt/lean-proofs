@@ -47,7 +47,8 @@ theorem rcast_ite (p : Prop) [Decidable p] (a b : ℚ) :
     ((if p then a else b : ℚ) : ℝ) = if p then (a : ℝ) else (b : ℝ) := by
   split_ifs <;> rfl
 
-/-- A rational dual for every Boolean tournament marked at `7` suffices to prove `Local8`. -/
+/-- A feasible rational dual of value at least `3/4` for every Boolean tournament marked at `7`
+suffices to prove `Local8`. -/
 theorem local8_of_dual
     (cert : (Fin 8 → Fin 8 → Bool) → (Finset (Fin 8) → ℚ) × (Fin 8 → ℚ))
     (h : ∀ a, IsTourB a → DualOK a (cert a).1 (cert a).2) : Local8 := by
