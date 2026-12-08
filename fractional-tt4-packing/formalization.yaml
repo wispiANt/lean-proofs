@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Fractional packings of transitive 4-tournaments"
+  description: >-
+    Every tournament on n vertices has a fractional packing of transitive 4-tournaments (TT4)
+    of total weight at least (3/4)(C(n,2) - t_7(n)), where t_7(n) is the Turan number of the
+    balanced complete 7-partite graph; for n <= 16 the minimum over n-vertex tournaments is exactly
+    C(n,2) - t_7(n), attained by a blow-up of the quadratic-residue tournament on 7 vertices. By the
+    Nutov-Yuster theorem as used in Kabiya and Yuster (Annals of Combinatorics, 2008, Corollary 2.3;
+    not formalized), every tournament then has (3/56)n^2 - o(n^2) arc-disjoint TT4s, improving the
+    lower bound 113/3000 of Kabiya and Yuster. The proof deletes a seven-set of minimum fractional
+    cover weight and uses an eight-vertex local lemma, proved by exact rational LP certificates for all
+    58,368 marked eight-vertex cases, checked in the Lean kernel; LP duality is proved by Hahn-Banach
+    separation. The proof was found and formalized with AI assistance.
+  authors:
+    - "wispiANt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "wispiANt"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C70", "05C35"]
+
+sources:
+  - title: "Fractional TT4-packing lower bound in tournaments"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal write-up (informal-proof.md in this folder), reviewed by a separate AI
+      reviewer. AI literature searches (forward citations of Kabiya-Yuster 2008 and Yuster 2004, the
+      2018 thesis of Naia dos Santos) found no earlier lower bound above 113/3000 and no exact values
+      of the minimum fractional TT4-packing number for n = 9 or 11 <= n <= 16; this entry makes no
+      claim of publication priority.
+  - title: "Packing transitive triples in a tournament"
+    authors:
+      - "Mohamad Kabiya"
+      - "Raphael Yuster"
+    id: "doi:10.1007/s00026-008-0352-3"
+    type: paper
+    location: "Annals of Combinatorics 12(3) (2008) 291-306; https://math.haifa.ac.il/raphy/papers/tt3.pdf"
+    relationship: background
+    note: >-
+      Section 4.1 and Proposition 4.3 give the earlier TT4 bounds 113/3000 <= c_4 <= 1/14 and the
+      value 3 at n = 10. Corollary 2.3 (from Nutov-Yuster, Theorem 1.2) transfers fractional TT4 bounds to
+      integral ones up to o(n^2); used informally for c_4 >= 3/56, not formalized.
+    author_endorsement: not-contacted
+  - title: "The number of edge-disjoint transitive triples in a tournament"
+    authors:
+      - "Raphael Yuster"
+    id: "arXiv:math/0304180"
+    type: paper
+    location: "Discrete Mathematics 287 (2004) 187-191"
+    relationship: background
+    note: "Concluding remarks: the blow-up of the quadratic-residue tournament on 7 vertices, the upper-bound construction formalized here for n <= 16."
+    author_endorsement: not-contacted
+  - title: "Packing directed cycles efficiently"
+    authors:
+      - "Zeev Nutov"
+      - "Raphael Yuster"
+    id: "doi:10.1016/j.dam.2006.04.033"
+    type: paper
+    location: "Discrete Applied Mathematics 155(2) (2007) 82-91"
+    relationship: background
+    note: >-
+      Theorem 1.2 (integral and fractional packing numbers of a fixed family in n-vertex oriented
+      graphs differ by o(n^2)), applied as in Kabiya-Yuster, Corollaries 2.2-2.3, transfers the
+      fractional bound to (3/56)n^2 - o(n^2) arc-disjoint TT4s. Not formalized here.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "PALOMAR-2026-12-05-000016"
+    relationship: adapts
+    note: >-
+      Same family (fractional transitive-triple packing in tournaments, by the same author); this
+      package follows its definitions and layout.
+
+status:
+  scope: >-
+    Formalized: for every n and every tournament on Fin n, nu_4*(T) >= (3/4)(C(n,2) - t_7(n))
+    (FracTT4.nu4Star_ge); for n <= 16, nu_4*(T) >= C(n,2) - t_7(n) for every T, some T attains it, and
+    f(n) = C(n,2) - t_7(n) (FracTT4.nu4Star_ge_exact, FracTT4.nu4Star_exact_attained, FracTT4.f_exact);
+    the eight-vertex local lemma (FracTT4.local8). nu_4*(T) is defined as a supremum over fractional
+    packings and f(n) as an infimum over tournaments. Not formalized: the Nutov-Yuster transfer to
+    integral packings and hence the asymptotic bound c_4 >= 3/56; the census data; the conjecture
+    f(n) = C(n,2) - t_7(n) for all n, which remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.5 coordinated GPT-6.2 Sol. AI agent sessions found the proof, wrote the informal
+        write-up and the Lean 4 / Mathlib proof, and computed the LP certificates (scipy/HiGHS, then
+        exact rational checks). A separate agent reviewed the informal proof and another audited the
+        Lean statement. Lean checked locally with the kernel, #print axioms and lake comparator
+        (Lean kernel, NanoDa and con-ron).
+      cost:
+        wall_time: "about 1 day of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; LP computations and Lean checks on local desktop machines"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author (wispiANt) directed AI agent sessions; the agents produced the proof, the
+    write-up and the formalization. Human review: none. Correctness rests on the
+    Lean kernel check and Comparator; the informal proof was reviewed only by AI agents.
+
+fidelity:
+  divergences: >-
+    Kabiya and Yuster (Section 4.1) bound the TT4 packing constant asymptotically. The Challenge
+    states the finite fractional bound (3/4)(C(n,2) - t_7(n)) for every n and the exact values for
+    n <= 16; the asymptotic constant needs the Nutov-Yuster transfer, which is not formalized.
+    Tournaments are structures on Fin n with an irreflexive relation and one arc per pair; a TT4 copy
+    is indexed by its vertex set. The local lemma is stated over real covers, as the proof uses it.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (informal proof)"
+    - "AI reviewer (statement audit)"
+  notes: >-
+    An AI agent audited the Lean statement (faithful, with fixes that are applied). The informal
+    proof and its certificates were re-checked by a separate AI agent with its own code. No human
+    mathematical review.
+
+alignment:
+  namespace: "FracTT4"
+  statements:
+    - source: "Original proof (informal-proof.md, Theorem 1): main bound"
+      lean: "FracTT4.nu4Star_ge"
+      module: "Challenge"
+      status: "complete"
+      note: "Gives c_4 >= 3/56 with the informal transfer (Kabiya-Yuster, Corollary 2.3)."
+    - source: "Original proof (informal-proof.md, Theorem 2): exact values for n <= 16"
+      lean: "FracTT4.f_exact"
+      module: "Challenge"
+      status: "complete"
+      note: "With FracTT4.nu4Star_ge_exact (lower bound) and FracTT4.nu4Star_exact_attained (QR7 blow-up)."
+    - source: "Original proof (informal-proof.md, Section 2.2): local lemma L(0) >= 3/4"
+      lean: "FracTT4.local8"
+      module: "Challenge"
+      status: "complete"
+
+acknowledgements: "Mathlib; Lean 4."

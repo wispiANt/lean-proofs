@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FracTT4.nu4Star_ge",
+    "FracTT4.nu4Star_ge_exact",
+    "FracTT4.nu4Star_exact_attained",
+    "FracTT4.f_exact",
+    "FracTT4.local8"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
