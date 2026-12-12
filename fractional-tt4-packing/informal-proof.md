@@ -137,7 +137,7 @@ Supporting computations (HiGHS; rational certificates for the reported census mi
   isomorphism for each of n = 8 and n = 9 (QR₇ with one or two doubled vertices); their values were
   certified exactly.
 - Known before: f(n) = g(n) for n ≤ 8 (Stearns's bound gives a TT4 in every 8-tournament; Reid–Parker 1970 show that QR₇ is the unique TT4-free 7-tournament up to isomorphism) and f(10) = 3
-  (Kabiya–Yuster, by computer). Theorem 2 adds n = 9 and 11 ≤ n ≤ 16.
+  (Kabiya–Yuster, by computer). Theorem 2 also covers n = 9 and 11 ≤ n ≤ 16.
 - For equal-part blow-ups of base tournaments on at most nine vertices, we numerically tested covers with
   one common weight within each part and one between each pair of parts. The smallest coefficient of n²
   found in this model was 1/14, given by the QR₇ construction.

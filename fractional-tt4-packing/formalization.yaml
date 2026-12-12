@@ -34,7 +34,7 @@ sources:
       reviewer. The submission establishes: the lower bound nu_4*(T) >= (3/4)(C(n,2) - t_7(n)) for
       every tournament T on n vertices (Theorem 1); the lower bound nu_4*(T) >= C(n,2) - t_7(n) for
       n <= 16, which with the published QR7 blow-up gives the exact minimum f(n) = C(n,2) - t_7(n) for
-      n <= 16, new for n = 9 and 11 <= n <= 16 (Theorem 2; n <= 8 and n = 10 were known); the
+      n <= 16 (Theorem 2; the values for n <= 8 and n = 10 were already known); the
       eight-vertex local lemma L(0) >= 3/4; and, informally via the transfer theorem, c_4 >= 3/56. As of 2026-12-08, our search found no earlier proof of an asymptotic arc-disjoint TT4 packing lower bound of at least 3/56, or of the exact minimum fractional TT4 packing number for n = 9 or 11 <= n <= 16. Novelty is not established; this is not a claim of priority. Indexes checked: forward
       citations of Kabiya-Yuster 2008 and Yuster 2004 (OpenAlex, OpenCitations, Semantic Scholar),
       arXiv, web search, Lean/Isabelle/Coq searches, the openai/math index and the Palomar registry.
@@ -165,17 +165,17 @@ review:
 alignment:
   namespace: "FracTT4"
   statements:
-    - source: "Original proof (informal-proof.md, Theorem 1): main bound"
+    - source: "Companion write-up (informal-proof.md, Theorem 1): main bound"
       lean: "FracTT4.nu4Star_ge"
       module: "Challenge"
       status: "complete"
       note: "Gives c_4 >= 3/56 with the informal transfer (Kabiya-Yuster, Corollary 2.3)."
-    - source: "Original proof (informal-proof.md, Theorem 2): exact values for n <= 16"
+    - source: "Companion write-up (informal-proof.md, Theorem 2): exact values for n <= 16"
       lean: "FracTT4.f_exact"
       module: "Challenge"
       status: "complete"
       note: "With FracTT4.nu4Star_ge_exact (lower bound) and FracTT4.nu4Star_exact_attained (some tournament attains it; the solution constructs a balanced QR7 blow-up, whose shape is not part of the public statement)."
-    - source: "Original proof (informal-proof.md, Section 2.2): local lemma L(0) >= 3/4"
+    - source: "Companion write-up (informal-proof.md, Section 2.2): local lemma L(0) >= 3/4"
       lean: "FracTT4.local8"
       module: "Challenge"
       status: "complete"
