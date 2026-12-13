@@ -23,7 +23,7 @@ An open question, or a named case of one, answered here. For Yuster’s Conjectu
 
 ## Partial progress and related results
 
-New bounds, special cases and extensions; the main question stays open. Some give asymptotic answers through transfer theorems not formalized here.
+New bounds, special cases and extensions. Some also give asymptotic results using theorems not formalized here.
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
