@@ -10,7 +10,7 @@ layout. A proof is added here only once it is complete and checked.
 
 ## Open questions settled
 
-A conjecture, or a named case of one, proved or disproved here.
+An open question, or a named case of one, answered here. For Yuster’s Conjecture 1, Lean proves the fractional bound; the conjecture follows by a published transfer theorem not formalized here.
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
@@ -21,9 +21,9 @@ A conjecture, or a named case of one, proved or disproved here.
 | [tuza-tournaments](tuza-tournaments/) | In every tournament, the transitive triangles can be covered by at most twice as many arcs as the largest arc-disjoint packing has triangles (Tuza’s Problem 32, tournament case) | [PALOMAR-2026-12-07-000011](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000011&version=1) |
 | [yuster-directed-c4](yuster-directed-c4/) | There is a finite loopless digraph in which the fewest arcs meeting every directed 4-cycle exceed twice the most arc-disjoint directed 4-cycles: a counterexample to Yuster’s Conjecture 1.5 at k = 4 | [PALOMAR-2026-12-08-000012](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000012&version=1) |
 
-## Partial progress on open questions
+## Partial progress and related results
 
-New bounds or special cases; the question itself stays open.
+New bounds, special cases and extensions; the main question stays open. Some give asymptotic answers through transfer theorems not formalized here.
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ New bounds or special cases; the question itself stays open.
 
 ## Formalizations of known theorems
 
-Published results, formalized here; the mathematics is not new.
+Previously established results, formalized here, sometimes with a different proof (see each folder).
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
