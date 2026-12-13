@@ -1,0 +1,299 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sarvate–Zhang embedding bounds and exact minima"
+  description: >-
+    Bounds and exact minima for embedding group-divisible triple systems into
+    balanced triple systems of the same index, allowing repeated blocks.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B05"]
+
+sources:
+  - title: "An Open Problem in Embedding"
+    authors: ["Dinesh G. Sarvate", "Li Zhang"]
+    id: "doi:10.61091/jcmcc121-05"
+    type: paper
+    location: "§6 and Table 1"
+    relationship: background
+    note: >-
+      Journal of Combinatorial Mathematics and Combinatorial Computing 121
+      (2024), 53–57. §6 and Table 1 pose the problem and state the two guesses;
+      the paper does not prove the exact formula.
+  - title: "Sarvate–Zhang embedding bounds and exact minima (companion write-up)"
+    authors: ["wispiANt"]
+    type: other
+    location: "informal-proof.md, §§1–8"
+    relationship: formalizes
+    note: >-
+      Companion for the package's results; its informal arguments cover the
+      named cases, while the full counting-attainment proof is in Lean. No
+      claim of publication priority.
+  - title: "Small Embeddings of Partial Steiner Triple Systems"
+    authors: ["Daniel Horsley"]
+    id: "doi:10.1002/jcd.21359"
+    type: paper
+    location: "§1, Lemmas 5 and 20, Theorem 2"
+    relationship: background
+    note: >-
+      Journal of Combinatorial Designs 22(8) (2014), 343–365. Theorem 2 gives
+      attainment at (m−1)n+2 at index one for m ≡ 1 (mod 6), m ≥ 19, or
+      m ≡ 3 (mod 6), m ≥ 21. Together with the edge and edge-colouring bounds
+      this gives the exact index-one value for n ≤ m in those ranges. Repeating
+      the leave fill gives the same upper bound at higher index and refutes the
+      corresponding guesses there. For n = 5, when the two- and four-point tests
+      both fail, the companion's lower bound makes that upper bound exact as
+      well. This does not give the general higher-index minimum or the
+      small-side attainments m+1 and m+7. Horsley's general theorem is not
+      formalized here.
+  - title: "A proof of Lindner's conjecture on embeddings of partial Steiner triple systems"
+    authors: ["Darryn Bryant", "Daniel Horsley"]
+    id: "doi:10.1002/jcd.20189"
+    type: paper
+    location: "Theorem 7.5"
+    relationship: formalizes
+    note: >-
+      Journal of Combinatorial Designs 17(1) (2009), 63–89. Theorem 7.5 in
+      BryantHorsley/Main.lean; used as a dependency, not a Comparator target.
+      The small-order branch uses formal finite certificates.
+  - title: "Embedding Partial Steiner Triple Systems"
+    authors: ["L. D. Andersen", "A. J. W. Hilton", "E. Mendelsohn"]
+    id: "doi:10.1112/plms/s3-41.3.557"
+    type: paper
+    location: "Lemma 4 (in the Bryant–Horsley Theorem 6.9 formulation)"
+    relationship: formalizes
+    note: >-
+      Proceedings of the London Mathematical Society (3) 41(3) (1980), 557–576.
+      Lemma 4 in the Bryant–Horsley Theorem 6.9 formulation, with an adapted
+      proof (BryantHorsley/AHM.lean); also the earlier source for
+      path-switching. Not the full 1980 paper.
+  - title: "Embeddings of partial Steiner triple systems"
+    authors: ["Darryn Bryant"]
+    id: "doi:10.1016/j.jcta.2004.01.004"
+    type: paper
+    location: "The result cited as Bryant–Horsley Lemma 6.10"
+    relationship: formalizes
+    note: >-
+      Journal of Combinatorial Theory, Series A 106(1) (2004), 77–108. The
+      auxiliary result cited as Bryant–Horsley Lemma 6.10
+      (BryantHorsley/L610.lean), not Bryant's entire embedding theorem.
+  - title: "On a problem in combinations"
+    authors: ["T. P. Kirkman"]
+    id: "Cambridge and Dublin Mathematical Journal 2 (1847), 191–204"
+    type: paper
+    location: "Steiner triple system existence criterion"
+    relationship: formalizes
+    note: >-
+      Classical existence criterion v ≡ 1, 3 (mod 6), used through the adapted
+      Traverso code (SarvateZhang/Vendor/Construction.lean,
+      SarvateZhang/Inputs.lean).
+  - title: "Embeddings of Steiner triple systems"
+    authors: ["Jean Doyen", "Richard M. Wilson"]
+    id: "doi:10.1016/0012-365X(73)90139-8"
+    type: paper
+    location: "Main theorem (complete-subsystem embedding)"
+    relationship: adapts
+    note: >-
+      Discrete Mathematics 5(3) (1973), 229–239. The development constructs the
+      cases it needs directly (including doubling; BryantHorsley/DoyenWilson.lean),
+      not a separate Comparator claim for the full equivalence.
+  - title: "Nonisomorphic Steiner triple systems"
+    authors: ["Richard M. Wilson"]
+    id: "doi:10.1007/BF01215371"
+    type: paper
+    location: "Lemma 4"
+    relationship: adapts
+    note: >-
+      Mathematische Zeitschrift 135(4) (1974), 303–313. Reused Fano-subsystem
+      construction from Lemma 4 via the Traverso code; not a formalization of
+      Wilson's counting theorems.
+  - title: "On certain distributions of integers in pairs with given differences"
+    authors: ["Th. Skolem"]
+    id: "doi:10.7146/math.scand.a-10490"
+    type: paper
+    location: "Skolem sequences, n ≡ 0, 1 (mod 4)"
+    relationship: adapts
+    note: >-
+      Mathematica Scandinavica 5 (1957), 57–68. Ordinary Skolem sequences in
+      residues 0 and 1; Lean checks explicit families (SarvateZhang/Skolem.lean).
+  - title: "Verification of a Conjecture of Th. Skolem"
+    authors: ["Edward S. O'Keefe"]
+    id: "doi:10.7146/math.scand.a-10624"
+    type: paper
+    location: "Hooked Skolem sequences, n ≡ 2, 3 (mod 4)"
+    relationship: adapts
+    note: >-
+      Mathematica Scandinavica 9 (1961), 80–82. Hooked sequences in residues 2
+      and 3; Lean checks explicit families (SarvateZhang/Skolem.lean).
+  - title: "A conjecture on small embeddings of partial Steiner triple systems"
+    authors: ["Darryn Bryant"]
+    id: "doi:10.1002/jcd.10017"
+    type: paper
+    location: "Necessary edge-colouring condition (Horsley 2014, Lemma 5)"
+    relationship: background
+    note: >-
+      Journal of Combinatorial Designs 10(5) (2002), 313–321. Source credited by
+      Horsley for the necessary edge-colouring condition.
+  - title: "A new class of group divisible designs with block size three"
+    authors: ["Charles J. Colbourn", "Dean G. Hoffman", "Rolf Rees"]
+    id: "doi:10.1016/0097-3165(92)90099-G"
+    type: paper
+    location: "Characterization of 3-GDDs of type g^t w^1"
+    relationship: background
+    note: >-
+      Journal of Combinatorial Theory, Series A 59(1) (1992), 73–89. The
+      write-up uses specializations and Lean proves the needed instances, not
+      the full characterization.
+  - title: "Tripelsysteme mit Untersystemen"
+    authors: ["Gerhard Stern"]
+    id: "doi:10.1007/BF01222747"
+    type: paper
+    location: "Incomplete triple systems with one hole"
+    relationship: background
+    note: >-
+      Archiv der Mathematik 33 (1979), 204–208. Known existence of incomplete
+      triple systems; the package uses direct constructions of particular
+      layers.
+  - title: "A class of group divisible designs with block size three and index λ"
+    authors: ["J. Wang", "L. Yin"]
+    id: "https://ajc.maths.uq.edu.au/pdf/46/ajc_v46_p051.pdf"
+    type: paper
+    location: "Theorem 1.4"
+    relationship: background
+    note: >-
+      Australasian Journal of Combinatorics 46 (2010), 51–66. Theorem 1.4 states
+      Stern's single-hole case and the main result extends the 1992 theorem to
+      general index. The package uses direct constructions of particular layers.
+  - title: "Small embeddings for partial triple systems of odd index"
+    authors: ["Darryn Bryant", "Geoffrey Martin"]
+    id: "doi:10.1016/j.jcta.2011.09.008"
+    type: paper
+    location: "Main theorem"
+    relationship: background
+    note: >-
+      Journal of Combinatorial Theory, Series A 119(2) (2012), 283–309. General
+      odd-index embeddings at orders at least twice the input order plus one;
+      not the smaller-order minima determined here.
+
+related_formalizations:
+  - id: "PALOMAR-2026-10-22-000017"
+    relationship: adapts
+    note: >-
+      Traverso, Counting Steiner triple systems (version 2): Wilson (1974) and Linial–Luria
+      (2013). Adapts the STS definitions, existence construction and finite
+      certificate support from the pinned revision
+      https://github.com/jtraverso/counting-steiner-triple-systems/commit/52fda83038df7442c576e17edffba591db703cb8,
+      under Apache-2.0. No counting or embedding theorem is ported as a
+      compared result.
+  - id: "PALOMAR-2026-10-28-000003"
+    relationship: other
+    note: >-
+      Traverso, Kirkman's theorem on Steiner triple systems: separately
+      formalized STS existence via Bose and Skolem; same existence statement as
+      the vendored dependency, but this package does not reuse that project.
+
+status:
+  scope: >-
+    The exact minimum for all inputs in the Sarvate–Zhang open class, together
+    with the eleven bounds and special cases in §1 of informal-proof.md. The
+    twelve compared statements concern the class left by Sarvate and Zhang;
+    Bryant–Horsley Theorem 7.5 is a formalized dependency.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.5 coordinated GPT-6.2 Sol. AI agent sessions found the proof
+        and wrote the Lean 4 / Mathlib formalization. Lean checks the results
+        with the kernel and #print axioms; Comparator checks statement fidelity
+        and replays the proofs.
+      cost:
+        wall_time: "Not recorded"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; Lean checks run separately"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author (wispiANt) directed AI agent sessions; the agents produced the
+    proof and the formalization. No human mathematical review is claimed.
+
+fidelity:
+  divergences: >-
+    Blocks are multisets of three-element finsets, and embeddings are
+    injections preserving multiplicity. IsMinimum includes both attainment
+    and minimality. The full formula agrees with §1 of informal-proof.md. The
+    twelve compared statements concern the class left by Sarvate and Zhang;
+    no claim is made for simple targets at higher index or for the cases
+    outside that class.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["AI reviewer (Lean statements and proof comments)", "AI reviewer (literature)"]
+  notes: >-
+    The Lean statements and their correspondence with the companion write-up
+    were reviewed. This agent review is separate from kernel checking; no human
+    mathematical review is claimed.
+
+alignment:
+  namespace: "SarvateZhang"
+  statements:
+    - source: "Companion §3 (bound)"
+      lean: "SarvateZhang.universal_upper_bound"
+      module: "Challenge"
+      status: "complete"
+    - source: "Sarvate–Zhang §6 (guess m*n+1 being disproved); Companion §1"
+      lean: "SarvateZhang.minimum_lt_mn_add_one"
+      module: "Challenge"
+      status: "complete"
+    - source: "Sarvate–Zhang §6 (guess m*n+3 being disproved); Companion §1"
+      lean: "SarvateZhang.minimum_lt_mn_add_three"
+      module: "Challenge"
+      status: "complete"
+    - source: "Companion §§2, 5 (three groups, index one)"
+      lean: "SarvateZhang.index_one_three_groups"
+      module: "Challenge"
+      status: "complete"
+    - source: "Companion §§2–4 (index one, m ≡ 1 mod 6)"
+      lean: "SarvateZhang.index_one_groups_mod_one"
+      module: "Challenge"
+      status: "complete"
+    - source: "Companion §§2–3, 6 (index one, m ≡ 3 mod 6)"
+      lean: "SarvateZhang.index_one_groups_mod_three"
+      module: "Challenge"
+      status: "complete"
+    - source: "Companion §§2, 4 (three groups, higher index)"
+      lean: "SarvateZhang.higher_index_three_groups"
+      module: "Challenge"
+      status: "complete"
+    - source: "Companion §§2–5 (five points per group)"
+      lean: "SarvateZhang.five_points_per_group"
+      module: "Challenge"
+      status: "complete"
+    - source: "Companion §§2, 4 (two-point test)"
+      lean: "SarvateZhang.minimum_eq_two_iff"
+      module: "Challenge"
+      status: "complete"
+    - source: "Companion §§2, 4 (four-point test)"
+      lean: "SarvateZhang.minimum_eq_four_iff"
+      module: "Challenge"
+      status: "complete"
+    - source: "Companion §§2, 7 (thirteen groups, index five)"
+      lean: "SarvateZhang.thirteen_groups_index_five"
+      module: "Challenge"
+      status: "complete"
+    - source: "Companion §1 (full formula), proved in Solution.lean:61–64"
+      lean: "SarvateZhang.exact_minimum"
+      module: "Challenge"
+      status: "complete"
+
+acknowledgements: "Mathlib; Lean 4; Traverso’s Steiner triple systems library (see SarvateZhang/Vendor/NOTICE)."

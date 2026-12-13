@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SarvateZhang.universal_upper_bound",
+    "SarvateZhang.minimum_lt_mn_add_one",
+    "SarvateZhang.minimum_lt_mn_add_three",
+    "SarvateZhang.index_one_three_groups",
+    "SarvateZhang.index_one_groups_mod_one",
+    "SarvateZhang.index_one_groups_mod_three",
+    "SarvateZhang.higher_index_three_groups",
+    "SarvateZhang.five_points_per_group",
+    "SarvateZhang.minimum_eq_two_iff",
+    "SarvateZhang.minimum_eq_four_iff",
+    "SarvateZhang.thirteen_groups_index_five",
+    "SarvateZhang.exact_minimum"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
