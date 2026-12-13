@@ -1,0 +1,282 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Alspach's cycle decomposition problem"
+  description: >-
+    For n odd, K_n decomposes into cycles of lengths m_1, ..., m_t if and only if
+    3 <= m_i <= n and the lengths sum to n(n-1)/2; for n even, K_n minus a perfect
+    matching does if and only if 3 <= m_i <= n and the lengths sum to n(n-2)/2. This is
+    the theorem of Bryant, Horsley and Pettersson (2014). The Lean follows their proof:
+    a joint induction on n, Bryant and Horsley's reduction to ancestor lists, and
+    three cases by the number of Hamilton cycles. Small cases are kernel-checked
+    certificates. The formalization was written with AI assistance.
+  authors:
+    - "wispiANt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "wispiANt"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C70", "05C38", "05C45"]
+
+sources:
+  - title: "Cycle decompositions V: Complete graphs into cycles of arbitrary lengths"
+    authors: ["D. Bryant", "D. Horsley", "W. Pettersson"]
+    id: "doi:10.1112/plms/pdt051"
+    type: paper
+    location: >-
+      Proc. London Math. Soc. 108(5) (2014), 1153-1192; Theorem 1.1 (Theorem 1 of the full
+      version, arXiv:1204.3709, whose numbering the Lean comments use)
+    relationship: formalizes
+    note: >-
+      The main source. The Lean follows the proof of Theorem 1 and its Sections 3-7. V's
+      Lemma 2 uses Balister's reported computer verification for n <= 14; the Lean does not
+      rely on it: it certifies all admissible lists through order 9 and all ancestor lists at
+      orders 10-14, using the reduction for the latter. Misprinted recipes and missing cases
+      (in Lemmas 53, 68, 70 and 84 and Tables 9, 16 and 26) are repaired by computer-found
+      certificates or by adapting other constructions from the paper, and one row that V
+      covers with Dean's general theorem is replaced by a computer-found row; Lemma 28 is
+      certified at every order rather than by circulant splits. Details in informal-proof.md,
+      section 8.
+    author_endorsement: not-contacted
+  - title: "An asymptotic solution to the cycle decomposition problem for complete graphs"
+    authors: ["D. Bryant", "D. Horsley"]
+    id: "doi:10.1016/j.jcta.2010.03.015"
+    type: paper
+    location: >-
+      J. Combin. Theory Ser. A 117(8) (2010), 1258-1284; Sections 2-4, Lemmas 2.1-2.16 and
+      3.1-3.4, Theorem 4.1 (ancestor-list reduction, not the asymptotic theorem)
+    relationship: adapts
+    note: >-
+      The reduction to ancestor lists (V Theorem 3) and its switching lemmas, with V's
+      U-local forms. Changes: the induction uses the measure (number of entries, sum of
+      squares); n = 9 is certified directly because case (6) of Theorem 4.1 fails there;
+      Lemma 2.16 takes e <= n + 1 instead of appealing to Balister for n <= 8; the path form
+      of Lemma 2.3 carries extra side conditions met at every call site. The paper treats both
+      parities; the Lean makes the even 1-factor explicit in its versions of the switch and the
+      length trades, or encodes it as triangles through a new vertex.
+    author_endorsement: not-contacted
+  - title: "Decompositions of complete graphs into long cycles"
+    authors: ["D. Bryant", "D. Horsley"]
+    id: "doi:10.1112/blms/bdp069"
+    type: paper
+    location: "Bull. London Math. Soc. 41(5) (2009), 927-934; Lemmas 1.2, 2.1, 3.2-3.4, Theorem 3.1"
+    relationship: formalizes
+    note: "The (alpha, beta)-switch (V Lemma 24) and the length-trading lemma used by the reduction, for both parities."
+    author_endorsement: not-contacted
+  - title: "Hamiltonian cycles and uniquely edge colourable graphs"
+    authors: ["A. G. Thomason"]
+    id: "doi:10.1016/S0167-5060(08)70511-9"
+    type: paper
+    location: "Ann. Discrete Math. 3 (1978), 259-268; Section 2, Theorem 2.1"
+    relationship: formalizes
+    note: >-
+      For a 4-regular multigraph on at least three vertices, the number of Hamilton pairs in
+      which two specified edges lie in the same cycle is even. Long Lemma 3.4 uses the
+      resulting second-decomposition theorem; the Lean checks the two-vertex case separately.
+    author_endorsement: not-contacted
+  - title: "Hamiltonian decomposition of Cayley graphs of degree 4"
+    authors: ["J.-C. Bermond", "O. Favaron", "M. Maheo"]
+    id: "doi:10.1016/0095-8956(89)90040-3"
+    type: paper
+    location: "J. Combin. Theory Ser. B 46(2) (1989), 142-153; Lemmas 1 and 2 and the main theorem, cyclic case"
+    relationship: adapts
+    note: >-
+      Only circulants (V Theorem 87) are formalized, by the paper's column-insertion
+      induction, with small bases checked by computer.
+    author_endorsement: not-contacted
+  - title: "On Hamilton cycle decomposition of 6-regular circulant graphs"
+    authors: ["M. Dean"]
+    id: "doi:10.1007/s00373-006-0657-0"
+    type: paper
+    location: "Graphs Combin. 22(3) (2006), 331-340; Lemma 3.1 and Main Theorem (V Theorem 89)"
+    relationship: adapts
+    note: >-
+      The Lean proves V Theorem 89 with a unit difference when the other two differences
+      have gcd at most 2 with n (DeanV.dean_le2). This covers the triples in V Lemmas 90 and
+      91 and V's table rows except one, the Case D3 row at n = 81, which is replaced (see
+      informal-proof.md, section 8). Gcd 1 removes a Hamilton cycle and uses
+      Bermond-Favaron-Maheo; gcd 2 uses a two-row construction without Dean's W-path lemma.
+      Dean's Lemma 3.1 is also formalized; the general theorem is not.
+    author_endorsement: not-contacted
+  - title: "Decompositions of complete graphs into triangles and Hamilton cycles"
+    authors: ["D. Bryant", "B. Maenhaut"]
+    id: "doi:10.1002/jcd.10063"
+    type: paper
+    location: "J. Combin. Des. 12(3) (2004), 221-232; Lemmas 3.1-3.7, 4.2-4.8, Theorems 4.1, 4.2 for h >= 1"
+    relationship: adapts
+    note: >-
+      Sections 3-4 for at least one Hamilton cycle. One Hamilton cycle at even
+      n = 0, 16, 18 (mod 24) uses the formalization's own trade construction; the torus
+      C_s x C_3 with 3 | s by an explicit colouring.
+    author_endorsement: not-contacted
+  - title: "Two-dimensional balanced sampling plans excluding contiguous units"
+    authors: ["D. Bryant", "Y. Chang", "C. A. Rodger", "R. Wei"]
+    id: "doi:10.1081/STA-120006078"
+    type: paper
+    location: "Comm. Statist. Theory Methods 31(8) (2002), 1441-1455; Lemma 4.1"
+    relationship: formalizes
+    note: "The triangle family behind Bryant-Maenhaut Lemma 4.2."
+    author_endorsement: not-contacted
+  - title: "Hamilton cycle rich two-factorizations of complete graphs"
+    authors: ["D. Bryant"]
+    id: "doi:10.1002/jcd.20005"
+    type: paper
+    location: "J. Combin. Des. 12(2) (2004), 147-155; Lemma 2.3"
+    relationship: formalizes
+    note: "The decomposition of the circulant <{1,2}>_n into one Hamilton cycle and given shorter cycles (V Lemma 8)."
+    author_endorsement: not-contacted
+  - title: "Quadratic leaves of maximal partial triple systems"
+    authors: ["C. J. Colbourn", "A. Rosa"]
+    id: "doi:10.1007/BF01788106"
+    type: paper
+    location: "Graphs Combin. 2 (1986), 317-337; Lemma 0"
+    relationship: formalizes
+    note: "Triangles and one Hamilton cycle for n = 3 (mod 6), as Bryant-Maenhaut use it."
+    author_endorsement: not-contacted
+  - title: "Langford sequences: perfect and hooked"
+    authors: ["J. E. Simpson"]
+    id: "doi:10.1016/0012-365X(83)90008-0"
+    type: paper
+    location: "Discrete Math. 44(1) (1983), 97-104; Theorem 1"
+    relationship: adapts
+    note: >-
+      Simpson's construction of perfect sequences of defect d >= 4 and order m divisible by 4
+      with m >= 2d - 1 (perfect_four). The other needed perfect, hooked and extended
+      sequences use kernel-checked bases, joined to such a block when needed.
+    author_endorsement: not-contacted
+  - title: "On partitions of {1,...,2m+1}\\{k} into differences d,...,d+m-1: extended Langford sequences of large defect"
+    authors: ["V. Linek", "S. Mor"]
+    id: "doi:10.1002/jcd.20001"
+    type: paper
+    location: "J. Combin. Des. 12(6) (2004), 421-442; Theorem 7.1"
+    relationship: independently-proves
+    note: >-
+      Only the needed instances: the Lean reproves the defect-7 and defect-8 orders and holes
+      used in V, with computer-found extended bases and perfect Simpson blocks. Linek-Mor also
+      concatenate sequences, but use a different construction, varying an extension and, in
+      one branch, joining hooks; their general theorem is not formalized.
+    author_endorsement: not-contacted
+  - title: "Die Theorie der regulären Graphs"
+    authors: ["J. Petersen"]
+    id: "doi:10.1007/BF02392606"
+    type: paper
+    location: "Acta Math. 15 (1891), 193-220; Sections 9-10 (p. 200)"
+    relationship: independently-proves
+    note: >-
+      The 4-regular case of Petersen's 2-factorization theorem, used in V Lemma 44, is
+      reproved using Hall's theorem.
+    author_endorsement: not-contacted
+  - title: "On the Alspach Conjecture"
+    authors: ["P. N. Balister"]
+    id: "doi:10.1017/S0963548301004539"
+    type: paper
+    location: "Combin. Probab. Comput. 10(2) (2001), 95-125"
+    relationship: background
+    note: >-
+      V's Lemma 2 uses Balister's reported computer verification for n <= 14. The
+      formalization does not use it; it certifies the needed lists itself.
+    author_endorsement: not-contacted
+  - title: "Research problems"
+    contributors:
+      - name: "B. Alspach"
+        role: "problem-proposer (Problem 3)"
+    id: "doi:10.1016/S0012-365X(81)80029-5"
+    type: paper
+    location: "Discrete Math. 36(3) (1981), 333-334; Problem 3, p. 333"
+    relationship: background
+    note: "The problem as posed, by B. Alspach."
+    author_endorsement: not-contacted
+  - title: "Proof outline for this formalization"
+    id: "informal-proof.md"
+    type: other
+    relationship: other
+    note: >-
+      Written for this package by AI agents: the route the Lean follows, the module for
+      each step, and the main departures from the printed proofs. Not an independent publication.
+    author_endorsement: n/a
+
+status:
+  scope: >-
+    Formalized: both parities of Theorem 1.1 of Bryant-Horsley-Pettersson as fixed-parity
+    iff statements on Fin n (Alspach.alspach_odd, Alspach.alspach_even), necessity and
+    sufficiency. Dean's general 6-regular theorem is not proved unconditionally: the
+    unconditional proof requires a unit difference and gcd at most 2 for the other two
+    differences with n. The Bermond-Favaron-Maheo theorem is formalized for cyclic groups,
+    not arbitrary finite abelian groups.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.5 coordinated and reviewed the work of GPT-6.2 Sol. AI agent sessions
+        mapped the proof and its imported papers, wrote the Lean 4 / Mathlib proof and this
+        write-up, parsed the paper's tables and searched for certificates with Python, and
+        read each finished part in a separate session. Lean was checked with the kernel,
+        #print axioms and Comparator (Lean, NanoDa, con-ron) on Linux compute nodes; Comparator took
+        about 80 minutes with a peak of about 13 GB.
+      cost:
+        wall_time: "about five days of agent sessions (2026-12-07 to 2026-12-12)"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; Lean builds and certificate searches on Linux compute nodes (up to 16 cores, 16 GB)"
+      prompting_notes: "Session prompts directing a formalization of a known theorem."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author (wispiANt) directed AI agent sessions; the agents produced the proof, the
+    write-up and the formalization. Human review: none. Correctness rests on the Lean
+    kernel check and Comparator; the Lean proof and statement were reviewed only by AI agents.
+
+fidelity:
+  divergences: >-
+    Parity is a hypothesis of each theorem, rather than a conclusion of one unrestricted
+    statement; the paper's extra facts (no cycle decomposition of K_n at positive even n,
+    no perfect matching at odd n) are elementary and not stated. Vertices are Fin n. A
+    cycle is a duplicate-free vertex list of length at least 3 whose edges join consecutive
+    entries and the last to the first; a decomposition counts every edge of the graph
+    exactly once over all cycles. The cycle lengths must equal the given list in order,
+    which loses nothing since the list is arbitrary. In the even case the perfect matching
+    is existential, and n = 0 is allowed (empty matching, empty list).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (statement audit, GPT-6.2 Sol)"
+    - "AI reviewer (statement audit and clean rebuild, Claude Opus 5.5)"
+    - "AI reviewers (source reads of each proof part, by an agent other than its author)"
+  notes: >-
+    Separate agents checked the statements against the paper's Theorem 1 and read each
+    proof part against its source; most reads were source reads, backed by independent
+    rebuilds. No human mathematical review.
+
+alignment:
+  namespace: "Alspach"
+  statements:
+    - source: "Bryant-Horsley-Pettersson (2014), Theorem 1.1, n odd"
+      lean: "Alspach.alspach_odd"
+      module: "Challenge"
+      status: "complete"
+      note: "K_n into cycles of lengths m_1, ..., m_t; Solution proves the same statement."
+    - source: "Bryant-Horsley-Pettersson (2014), Theorem 1.1, n even"
+      lean: "Alspach.alspach_even"
+      module: "Challenge"
+      status: "complete"
+      note: "K_n minus a perfect matching into cycles of lengths m_1, ..., m_t; Solution proves the same statement."
+
+related_formalizations:
+  - id: "https://aliuyar.dev/papers/math/lean4-landmark-compendium.pdf#page=4"
+    relationship: independent
+    note: >-
+      Separate, partial Lean 4 formalization: odd-order long-cycle special case and V
+      Theorem 3; not a proof of either full parity case.
+  - id: "https://github.com/google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/AlspachConjecture.lean)"
+    relationship: other
+    note: "Statement only, not a proof; not read or used."
+
+acknowledgements: "Mathlib; Lean 4."

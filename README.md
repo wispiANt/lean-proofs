@@ -10,6 +10,7 @@ layout. A proof is added here only once it is complete and checked.
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
+| [alspach-cycle-decomposition](alspach-cycle-decomposition/) | For n odd, K_n decomposes into cycles of any lengths m₁, …, m_t with 3 ≤ mᵢ ≤ n summing to n(n − 1)/2; for n even, K_n minus a perfect matching does so for lengths summing to n(n − 2)/2 (Alspach’s problem, proved by Bryant, Horsley and Pettersson) | Pending submission |
 | [baranyai-general](baranyai-general/) | Baranyai’s theorem with prescribed class sizes: for any sizes summing to C(n, k), the k-subsets of an n-set split into classes of those sizes in which, for n > 0, every vertex has degree ⌊k aᵢ/n⌋ or ⌈k aᵢ/n⌉ | [PALOMAR-2026-12-08-000034](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000034&version=1) |
 | [directed-c4-packing](directed-c4-packing/) | Every Eulerian orientation of K_{r,c} has fractional directed-4-cycle packing number rc/4 and, for r ≤ c, at least (rc/4)(1 − √(2r/c)) arc-disjoint directed 4-cycles; every regular tournament on n vertices has a fractional directed-4-cycle packing of weight at least n(n − 3)/8 | [PALOMAR-2026-12-09-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000043&version=1) |
 | [forbidden-subset-sums](forbidden-subset-sums/) | Along n ≡ 6 (mod 12), F(⌊2n/3⌋, n)/n → 1/4 (Matijasevick’s Problem 9.1, q = 4): an unconditional formalization of the proof by Song et al. | [PALOMAR-2026-12-07-000061](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000061&version=1) |

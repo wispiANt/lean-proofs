@@ -1,0 +1,102 @@
+module
+
+public import Alspach.Sof7L72b
+
+@[expose] public section
+
+/-! SOF S7 coverage trees (generated), continued: see Sof7L70.lean. -/
+
+namespace Alspach.JFW.Sof7
+
+open Alspach.JFW Alspach.JFW.SofM Alspach.JFW.SofG Alspach.JFW.SofGlue
+open Alspach.JFW.Sof3 (Small sum_eq_counts length_eq_counts rep HasDecomp hasDecomp_of)
+
+set_option maxHeartbeats 1000000 in
+/-- **V Lemma 73.** For `n ≥ 8` and `M` a list of 3s, 4s and 5s with `ΣM = 6n`, there is `J_n → M, n∗`.
+(V states `n ≥ 7`; its proof, and Lemma 72, start at 8.) -/
+theorem lemma73 (n : ℕ) : 8 ≤ n → ∀ M : List ℕ, Small M → M.sum + n = 7 * n →
+    HasStarP .s7 n n M := by
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+  intro hn M hM hs
+  by_cases h17 : n ≤ 17
+  · exact lemma72 hn h17 le_rfl hM hs
+  have hc := sum_eq_counts hM
+  by_cases h1 : 12 ≤ M.count 4
+  · exact stepStar (a := 0) (b := 12) (c := 0) ih q7_8_444444444444_l8s_dec q7_8_444444444444_l8s_side (by decide +kernel) (by omega)
+      (by norm_num) hM (by omega) (by omega) (by omega) (by omega)
+  · by_cases h2 : 14 ≤ M.count 3
+    · exact stepStar (a := 14) (b := 0) (c := 0) ih q7_7_33333333333333_l7s_dec q7_7_33333333333333_l7s_side (by decide +kernel) (by first | omega | (rcases (show M.count 4 = 0 ∨ M.count 4 = 1 ∨ M.count 4 = 2 ∨ M.count 4 = 3 ∨ M.count 4 = 4 ∨ M.count 4 = 5 ∨ M.count 4 = 6 ∨ M.count 4 = 7 ∨ M.count 4 = 8 ∨ M.count 4 = 9 ∨ M.count 4 = 10 ∨ M.count 4 = 11 by omega) with hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 <;> omega))
+        (by norm_num) hM (by first | omega | (rcases (show M.count 4 = 0 ∨ M.count 4 = 1 ∨ M.count 4 = 2 ∨ M.count 4 = 3 ∨ M.count 4 = 4 ∨ M.count 4 = 5 ∨ M.count 4 = 6 ∨ M.count 4 = 7 ∨ M.count 4 = 8 ∨ M.count 4 = 9 ∨ M.count 4 = 10 ∨ M.count 4 = 11 by omega) with hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 <;> omega)) (by first | omega | (rcases (show M.count 4 = 0 ∨ M.count 4 = 1 ∨ M.count 4 = 2 ∨ M.count 4 = 3 ∨ M.count 4 = 4 ∨ M.count 4 = 5 ∨ M.count 4 = 6 ∨ M.count 4 = 7 ∨ M.count 4 = 8 ∨ M.count 4 = 9 ∨ M.count 4 = 10 ∨ M.count 4 = 11 by omega) with hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 <;> omega)) (by first | omega | (rcases (show M.count 4 = 0 ∨ M.count 4 = 1 ∨ M.count 4 = 2 ∨ M.count 4 = 3 ∨ M.count 4 = 4 ∨ M.count 4 = 5 ∨ M.count 4 = 6 ∨ M.count 4 = 7 ∨ M.count 4 = 8 ∨ M.count 4 = 9 ∨ M.count 4 = 10 ∨ M.count 4 = 11 by omega) with hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 <;> omega)) (by first | omega | (rcases (show M.count 4 = 0 ∨ M.count 4 = 1 ∨ M.count 4 = 2 ∨ M.count 4 = 3 ∨ M.count 4 = 4 ∨ M.count 4 = 5 ∨ M.count 4 = 6 ∨ M.count 4 = 7 ∨ M.count 4 = 8 ∨ M.count 4 = 9 ∨ M.count 4 = 10 ∨ M.count 4 = 11 by omega) with hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 <;> omega))
+    · by_cases h3 : 3 ≤ M.count 4
+      · by_cases h4 : 6 ≤ M.count 5
+        · exact stepStar (a := 0) (b := 3) (c := 6) ih q7_7_444555555_l7s_dec q7_7_444555555_l7s_side (by decide +kernel) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 ∨ M.count 3 = 3 ∨ M.count 3 = 4 ∨ M.count 3 = 5 ∨ M.count 3 = 6 ∨ M.count 3 = 7 ∨ M.count 3 = 8 ∨ M.count 3 = 9 ∨ M.count 3 = 10 ∨ M.count 3 = 11 ∨ M.count 3 = 12 ∨ M.count 3 = 13 by omega) with hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 <;> rcases (show M.count 4 = 3 ∨ M.count 4 = 4 ∨ M.count 4 = 5 ∨ M.count 4 = 6 ∨ M.count 4 = 7 ∨ M.count 4 = 8 ∨ M.count 4 = 9 ∨ M.count 4 = 10 ∨ M.count 4 = 11 by omega) with hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 <;> omega))
+            (by norm_num) hM (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 ∨ M.count 3 = 3 ∨ M.count 3 = 4 ∨ M.count 3 = 5 ∨ M.count 3 = 6 ∨ M.count 3 = 7 ∨ M.count 3 = 8 ∨ M.count 3 = 9 ∨ M.count 3 = 10 ∨ M.count 3 = 11 ∨ M.count 3 = 12 ∨ M.count 3 = 13 by omega) with hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 <;> rcases (show M.count 4 = 3 ∨ M.count 4 = 4 ∨ M.count 4 = 5 ∨ M.count 4 = 6 ∨ M.count 4 = 7 ∨ M.count 4 = 8 ∨ M.count 4 = 9 ∨ M.count 4 = 10 ∨ M.count 4 = 11 by omega) with hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 ∨ M.count 3 = 3 ∨ M.count 3 = 4 ∨ M.count 3 = 5 ∨ M.count 3 = 6 ∨ M.count 3 = 7 ∨ M.count 3 = 8 ∨ M.count 3 = 9 ∨ M.count 3 = 10 ∨ M.count 3 = 11 ∨ M.count 3 = 12 ∨ M.count 3 = 13 by omega) with hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 <;> rcases (show M.count 4 = 3 ∨ M.count 4 = 4 ∨ M.count 4 = 5 ∨ M.count 4 = 6 ∨ M.count 4 = 7 ∨ M.count 4 = 8 ∨ M.count 4 = 9 ∨ M.count 4 = 10 ∨ M.count 4 = 11 by omega) with hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 ∨ M.count 3 = 3 ∨ M.count 3 = 4 ∨ M.count 3 = 5 ∨ M.count 3 = 6 ∨ M.count 3 = 7 ∨ M.count 3 = 8 ∨ M.count 3 = 9 ∨ M.count 3 = 10 ∨ M.count 3 = 11 ∨ M.count 3 = 12 ∨ M.count 3 = 13 by omega) with hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 <;> rcases (show M.count 4 = 3 ∨ M.count 4 = 4 ∨ M.count 4 = 5 ∨ M.count 4 = 6 ∨ M.count 4 = 7 ∨ M.count 4 = 8 ∨ M.count 4 = 9 ∨ M.count 4 = 10 ∨ M.count 4 = 11 by omega) with hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 ∨ M.count 3 = 3 ∨ M.count 3 = 4 ∨ M.count 3 = 5 ∨ M.count 3 = 6 ∨ M.count 3 = 7 ∨ M.count 3 = 8 ∨ M.count 3 = 9 ∨ M.count 3 = 10 ∨ M.count 3 = 11 ∨ M.count 3 = 12 ∨ M.count 3 = 13 by omega) with hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 <;> rcases (show M.count 4 = 3 ∨ M.count 4 = 4 ∨ M.count 4 = 5 ∨ M.count 4 = 6 ∨ M.count 4 = 7 ∨ M.count 4 = 8 ∨ M.count 4 = 9 ∨ M.count 4 = 10 ∨ M.count 4 = 11 by omega) with hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 <;> omega))
+        · exact stepStar (a := 6) (b := 6) (c := 0) ih q7_7_333333444444_l7s_dec q7_7_333333444444_l7s_side (by decide +kernel) (by first | omega | (rcases (show M.count 4 = 3 ∨ M.count 4 = 4 ∨ M.count 4 = 5 ∨ M.count 4 = 6 ∨ M.count 4 = 7 ∨ M.count 4 = 8 ∨ M.count 4 = 9 ∨ M.count 4 = 10 ∨ M.count 4 = 11 by omega) with hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 <;> rcases (show M.count 5 = 0 ∨ M.count 5 = 1 ∨ M.count 5 = 2 ∨ M.count 5 = 3 ∨ M.count 5 = 4 ∨ M.count 5 = 5 by omega) with hp2 | hp2 | hp2 | hp2 | hp2 | hp2 <;> omega))
+            (by norm_num) hM (by first | omega | (rcases (show M.count 4 = 3 ∨ M.count 4 = 4 ∨ M.count 4 = 5 ∨ M.count 4 = 6 ∨ M.count 4 = 7 ∨ M.count 4 = 8 ∨ M.count 4 = 9 ∨ M.count 4 = 10 ∨ M.count 4 = 11 by omega) with hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 <;> rcases (show M.count 5 = 0 ∨ M.count 5 = 1 ∨ M.count 5 = 2 ∨ M.count 5 = 3 ∨ M.count 5 = 4 ∨ M.count 5 = 5 by omega) with hp2 | hp2 | hp2 | hp2 | hp2 | hp2 <;> omega)) (by first | omega | (rcases (show M.count 4 = 3 ∨ M.count 4 = 4 ∨ M.count 4 = 5 ∨ M.count 4 = 6 ∨ M.count 4 = 7 ∨ M.count 4 = 8 ∨ M.count 4 = 9 ∨ M.count 4 = 10 ∨ M.count 4 = 11 by omega) with hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 <;> rcases (show M.count 5 = 0 ∨ M.count 5 = 1 ∨ M.count 5 = 2 ∨ M.count 5 = 3 ∨ M.count 5 = 4 ∨ M.count 5 = 5 by omega) with hp2 | hp2 | hp2 | hp2 | hp2 | hp2 <;> omega)) (by first | omega | (rcases (show M.count 4 = 3 ∨ M.count 4 = 4 ∨ M.count 4 = 5 ∨ M.count 4 = 6 ∨ M.count 4 = 7 ∨ M.count 4 = 8 ∨ M.count 4 = 9 ∨ M.count 4 = 10 ∨ M.count 4 = 11 by omega) with hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 <;> rcases (show M.count 5 = 0 ∨ M.count 5 = 1 ∨ M.count 5 = 2 ∨ M.count 5 = 3 ∨ M.count 5 = 4 ∨ M.count 5 = 5 by omega) with hp2 | hp2 | hp2 | hp2 | hp2 | hp2 <;> omega)) (by first | omega | (rcases (show M.count 4 = 3 ∨ M.count 4 = 4 ∨ M.count 4 = 5 ∨ M.count 4 = 6 ∨ M.count 4 = 7 ∨ M.count 4 = 8 ∨ M.count 4 = 9 ∨ M.count 4 = 10 ∨ M.count 4 = 11 by omega) with hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 <;> rcases (show M.count 5 = 0 ∨ M.count 5 = 1 ∨ M.count 5 = 2 ∨ M.count 5 = 3 ∨ M.count 5 = 4 ∨ M.count 5 = 5 by omega) with hp2 | hp2 | hp2 | hp2 | hp2 | hp2 <;> omega))
+      · exact stepStar (a := 0) (b := 0) (c := 12) ih q7_10_555555555555_l10s_dec q7_10_555555555555_l10s_side (by decide +kernel) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 ∨ M.count 3 = 3 ∨ M.count 3 = 4 ∨ M.count 3 = 5 ∨ M.count 3 = 6 ∨ M.count 3 = 7 ∨ M.count 3 = 8 ∨ M.count 3 = 9 ∨ M.count 3 = 10 ∨ M.count 3 = 11 ∨ M.count 3 = 12 ∨ M.count 3 = 13 by omega) with hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 <;> rcases (show M.count 4 = 0 ∨ M.count 4 = 1 ∨ M.count 4 = 2 by omega) with hp1 | hp1 | hp1 <;> omega))
+          (by norm_num) hM (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 ∨ M.count 3 = 3 ∨ M.count 3 = 4 ∨ M.count 3 = 5 ∨ M.count 3 = 6 ∨ M.count 3 = 7 ∨ M.count 3 = 8 ∨ M.count 3 = 9 ∨ M.count 3 = 10 ∨ M.count 3 = 11 ∨ M.count 3 = 12 ∨ M.count 3 = 13 by omega) with hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 <;> rcases (show M.count 4 = 0 ∨ M.count 4 = 1 ∨ M.count 4 = 2 by omega) with hp1 | hp1 | hp1 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 ∨ M.count 3 = 3 ∨ M.count 3 = 4 ∨ M.count 3 = 5 ∨ M.count 3 = 6 ∨ M.count 3 = 7 ∨ M.count 3 = 8 ∨ M.count 3 = 9 ∨ M.count 3 = 10 ∨ M.count 3 = 11 ∨ M.count 3 = 12 ∨ M.count 3 = 13 by omega) with hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 <;> rcases (show M.count 4 = 0 ∨ M.count 4 = 1 ∨ M.count 4 = 2 by omega) with hp1 | hp1 | hp1 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 ∨ M.count 3 = 3 ∨ M.count 3 = 4 ∨ M.count 3 = 5 ∨ M.count 3 = 6 ∨ M.count 3 = 7 ∨ M.count 3 = 8 ∨ M.count 3 = 9 ∨ M.count 3 = 10 ∨ M.count 3 = 11 ∨ M.count 3 = 12 ∨ M.count 3 = 13 by omega) with hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 <;> rcases (show M.count 4 = 0 ∨ M.count 4 = 1 ∨ M.count 4 = 2 by omega) with hp1 | hp1 | hp1 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 ∨ M.count 3 = 3 ∨ M.count 3 = 4 ∨ M.count 3 = 5 ∨ M.count 3 = 6 ∨ M.count 3 = 7 ∨ M.count 3 = 8 ∨ M.count 3 = 9 ∨ M.count 3 = 10 ∨ M.count 3 = 11 ∨ M.count 3 = 12 ∨ M.count 3 = 13 by omega) with hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 <;> rcases (show M.count 4 = 0 ∨ M.count 4 = 1 ∨ M.count 4 = 2 by omega) with hp1 | hp1 | hp1 <;> omega))
+
+set_option maxHeartbeats 1000000 in
+/-- V Lemma 74 for `k ≥ 8`, with the `k`-cycle avoiding `{0, …, 6}` (the proof's induction
+hypothesis). V prints the `k = n - 4` row as `J⁺4 → 5⁸, 2⁺`; the graph is `J⁺6` (`40 + 3 = 7·6 + 1`). -/
+theorem lemma74_avoid (n : ℕ) : ∀ k, 8 ≤ k → k ≤ n → ∀ M : List ℕ, Small M →
+    M.sum + k = 7 * n → HasAvoidP .s7 n k M := by
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+  intro k hk hkn M hM hs
+  by_cases h17 : k ≤ 17
+  · exact (lemma72 hk h17 hkn hM hs).avoid hkn
+  by_cases hkn' : k = n
+  · subst hkn'; exact (lemma73 k hk M hM hs).avoid le_rfl
+  have hc := sum_eq_counts hM
+  have hk1 : k + 1 ≤ n := by omega
+  by_cases h1 : 1 ≤ M.count 4
+  · by_cases h2 : 1 ≤ M.count 3
+    · exact stepAvoidA ih j1_1_1_0_base (by norm_num) (by omega) (by omega) hM (by omega)
+        (by omega) (by omega) (by omega)
+    · by_cases h3 : k + 2 ≤ n
+      · by_cases h4 : 2 ≤ M.count 5
+        · exact stepAvoidA ih j2_0_1_2_base (by norm_num) (by omega) (by omega) hM (by omega)
+            (by omega) (by omega) (by omega)
+        · by_cases h5 : 1 ≤ M.count 5
+          · exact stepAvoidA ih j3_0_4_1_base (by norm_num) (by omega) (by omega) hM (by omega)
+              (by omega) (by omega) (by omega)
+          · by_cases h6 : k + 3 ≤ n
+            · exact stepAvoidA ih j4_0_7_0_base (by norm_num) (by omega) (by omega) hM (by omega)
+                (by omega) (by omega) (by omega)
+            · exact stepAvoidB (a := 0) (b := 8) (c := 0) lemma73 q7_5_44444444_l3_dec q7_5_44444444_l3_side (by decide +kernel)
+                (by omega) (by omega) hM (by omega) (by omega) (by omega) (by omega)
+      · by_cases h4 : 8 ≤ M.count 4
+        · exact stepAvoidB (a := 0) (b := 8) (c := 1) lemma73 q7_6_444444445_l5_dec q7_6_444444445_l5_side (by decide +kernel)
+            (by omega) (by omega) hM (by omega) (by omega) (by omega) (by omega)
+        · exact stepAvoidB (a := 0) (b := 1) (c := 9) lemma73 q7_8_4555555555_l7_dec q7_8_4555555555_l7_side (by decide +kernel)
+            (by first | omega | (rcases (show M.count 4 = 1 ∨ M.count 4 = 2 ∨ M.count 4 = 3 ∨ M.count 4 = 4 ∨ M.count 4 = 5 ∨ M.count 4 = 6 ∨ M.count 4 = 7 by omega) with hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 <;> omega)) (by first | omega | (rcases (show M.count 4 = 1 ∨ M.count 4 = 2 ∨ M.count 4 = 3 ∨ M.count 4 = 4 ∨ M.count 4 = 5 ∨ M.count 4 = 6 ∨ M.count 4 = 7 by omega) with hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 <;> omega)) hM (by first | omega | (rcases (show M.count 4 = 1 ∨ M.count 4 = 2 ∨ M.count 4 = 3 ∨ M.count 4 = 4 ∨ M.count 4 = 5 ∨ M.count 4 = 6 ∨ M.count 4 = 7 by omega) with hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 <;> omega)) (by first | omega | (rcases (show M.count 4 = 1 ∨ M.count 4 = 2 ∨ M.count 4 = 3 ∨ M.count 4 = 4 ∨ M.count 4 = 5 ∨ M.count 4 = 6 ∨ M.count 4 = 7 by omega) with hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 <;> omega)) (by first | omega | (rcases (show M.count 4 = 1 ∨ M.count 4 = 2 ∨ M.count 4 = 3 ∨ M.count 4 = 4 ∨ M.count 4 = 5 ∨ M.count 4 = 6 ∨ M.count 4 = 7 by omega) with hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 <;> omega)) (by first | omega | (rcases (show M.count 4 = 1 ∨ M.count 4 = 2 ∨ M.count 4 = 3 ∨ M.count 4 = 4 ∨ M.count 4 = 5 ∨ M.count 4 = 6 ∨ M.count 4 = 7 by omega) with hp1 | hp1 | hp1 | hp1 | hp1 | hp1 | hp1 <;> omega))
+  · by_cases h2 : k + 2 ≤ n
+    · by_cases h3 : 3 ≤ M.count 3
+      · by_cases h4 : 1 ≤ M.count 5
+        · exact stepAvoidA ih j2_3_0_1_base (by norm_num) (by omega) (by omega) hM (by omega)
+            (by omega) (by omega) (by omega)
+        · by_cases h5 : k + 4 ≤ n
+          · exact stepAvoidA ih j6_14_0_0_base (by norm_num) (by omega) (by omega) hM (by omega)
+              (by omega) (by omega) (by omega)
+          · exact stepAvoidB (a := 11) (b := 0) (c := 0) lemma73 q7_5_33333333333_l2_dec q7_5_33333333333_l2_side (by decide +kernel)
+              (by first | omega | (rcases (show n = k + 2 ∨ n = k + 3 by omega) with hp3 | hp3 <;> omega)) (by first | omega | (rcases (show n = k + 2 ∨ n = k + 3 by omega) with hp3 | hp3 <;> omega)) hM (by first | omega | (rcases (show n = k + 2 ∨ n = k + 3 by omega) with hp3 | hp3 <;> omega)) (by first | omega | (rcases (show n = k + 2 ∨ n = k + 3 by omega) with hp3 | hp3 <;> omega)) (by first | omega | (rcases (show n = k + 2 ∨ n = k + 3 by omega) with hp3 | hp3 <;> omega)) (by first | omega | (rcases (show n = k + 2 ∨ n = k + 3 by omega) with hp3 | hp3 <;> omega))
+      · by_cases h4 : k + 3 ≤ n
+        · by_cases h5 : k + 4 ≤ n
+          · by_cases h6 : k + 5 ≤ n
+            · exact stepAvoidA ih j5_0_0_7_base (by norm_num) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega)) hM (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega))
+                (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega))
+            · exact stepAvoidB (a := 0) (b := 0) (c := 8) lemma73 q7_6_55555555_l2_dec q7_6_55555555_l2_side (by decide +kernel)
+                (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega)) hM (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega))
+          · exact stepAvoidB (a := 0) (b := 0) (c := 9) lemma73 q7_7_555555555_l4_dec q7_7_555555555_l4_side (by decide +kernel)
+              (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega)) hM (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega))
+        · exact stepAvoidB (a := 0) (b := 0) (c := 10) lemma73 q7_8_5555555555_l6_dec q7_8_5555555555_l6_side (by decide +kernel)
+            (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega)) hM (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 by omega) with hp0 | hp0 | hp0 <;> omega))
+    · by_cases h3 : 7 ≤ M.count 3
+      · exact stepAvoidB (a := 7) (b := 0) (c := 2) lemma73 q7_5_333333355_l4_dec q7_5_333333355_l4_side (by decide +kernel)
+          (by omega) (by omega) hM (by omega) (by omega) (by omega) (by omega)
+      · exact stepAvoidB (a := 0) (b := 0) (c := 11) lemma73 q7_9_55555555555_l8_dec q7_9_55555555555_l8_side (by decide +kernel)
+          (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 ∨ M.count 3 = 3 ∨ M.count 3 = 4 ∨ M.count 3 = 5 ∨ M.count 3 = 6 by omega) with hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 ∨ M.count 3 = 3 ∨ M.count 3 = 4 ∨ M.count 3 = 5 ∨ M.count 3 = 6 by omega) with hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 <;> omega)) hM (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 ∨ M.count 3 = 3 ∨ M.count 3 = 4 ∨ M.count 3 = 5 ∨ M.count 3 = 6 by omega) with hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 ∨ M.count 3 = 3 ∨ M.count 3 = 4 ∨ M.count 3 = 5 ∨ M.count 3 = 6 by omega) with hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 ∨ M.count 3 = 3 ∨ M.count 3 = 4 ∨ M.count 3 = 5 ∨ M.count 3 = 6 by omega) with hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 <;> omega)) (by first | omega | (rcases (show M.count 3 = 0 ∨ M.count 3 = 1 ∨ M.count 3 = 2 ∨ M.count 3 = 3 ∨ M.count 3 = 4 ∨ M.count 3 = 5 ∨ M.count 3 = 6 by omega) with hp0 | hp0 | hp0 | hp0 | hp0 | hp0 | hp0 <;> omega))
+
+end Alspach.JFW.Sof7
