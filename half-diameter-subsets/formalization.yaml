@@ -1,0 +1,170 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Half-diameter subsets and Dumitrescu–Lángi Conjecture 21"
+  description: >-
+    Conjecture 21 of Dumitrescu and Lángi (n/6 − O(1)) is false. For every n at least
+    two there is a set of n points in the plane of diameter 1 in which every subset
+    avoiding the distances in (1/2,1] has at most ceil((n+1)/7) points; so g(n) is at
+    most floor(n/7) + 1. With the paper's own lower bound n/7 (Theorem 16, not formalized
+    here), g(n) = ceil(n/7) when 7 does not divide n, and g(n) is n/7 or n/7 + 1 otherwise.
+    Bezdek and Henderschedt's Theorem 3 (discs of radius 1/4) gives the same lower bound
+    ceil(n/7), and Bateman and Erdős (1951) give g(7) = 2; for k >= 2 these bounds leave g(7k)
+    undetermined (k or k + 1). The construction, a regular (6k−1)-gon with k points clustered
+    at its centre, is an elementary variant of known examples: at n = 6 it is the paper's
+    pentagon with a centre point, and at n = 7k − 1 (k >= 2) Example 2 of Bezdek and
+    Henderschedt, for discs of radius 1/4, already has the same rim and the same number of
+    central points; we prove the half-diameter bound directly and then thin to arbitrary n. A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package.
+    GPT-6.3 Astra agents found the proof and wrote the Lean formalization; Claude Opus 5.5
+    agents checked it and wrote the documents.
+  authors:
+    - "wispiANt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "wispiANt"
+
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["52C10"]
+
+sources:
+  - title: "Half-diameter subsets: Conjecture 21 of Dumitrescu–Lángi is false"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal write-up (informal-proof.md in this folder). The construction is an
+      elementary variant of known examples: at n = 6 it is the pentagon with a centre point of
+      Dumitrescu–Lángi and of Bezdek–Henderschedt, and at n = 7k − 1 (k >= 2) Example 2 of
+      Bezdek–Henderschedt (listed below) already has the same odd rim and number of central
+      points; we prove the half-diameter bound directly and then thin to arbitrary n. An AI
+      literature search (arXiv, Crossref, OpenAlex, Semantic Scholar, MathOverflow, GitHub,
+      formal-conjectures, openai/math and the Palomar registry, December 2026) found no
+      earlier counterexample; this is not a claim of priority.
+  - title: "Avoiding Distances"
+    authors: ["Adrian Dumitrescu", "Zsolt Lángi"]
+    id: "arXiv:2610.24803v2"
+    type: article
+    location: "23 November 2026, https://arxiv.org/abs/2610.24803v2"
+    relationship: background
+    note: >-
+      States Conjecture 21 (Conjecture 22 in v1), refuted here. Theorem 16 proves the lower
+      bound n/7, which is not formalized here and together with this result gives the exact
+      value when 7 does not divide n.
+    author_endorsement: not-contacted
+  - title: "Shrinking the Jung radius: Maximizing partial coverage of finite point sets"
+    authors: ["András Bezdek", "Owen Henderschedt"]
+    id: "arXiv:2407.03553v2"
+    type: article
+    location: "1 December 2025, https://arxiv.org/abs/2407.03553v2, Theorem 3 and Example 2 (Section 3)"
+    relationship: background
+    note: >-
+      Theorem 3: a disc of radius 1/4 always covers ceil(n/7) points of an n-point set of
+      diameter at most 1 when 7 does not divide n (n/7 or n/7 + 1 when it does). Such a disc
+      has diameter 1/2, so this also gives g(n) >= ceil(n/7), independently of the paper's
+      Theorem 16. Their Example 2 is a small central cluster plus points spread evenly on a
+      circle of radius 1/2; at n = 7k − 1 (k >= 2) it has 6k − 1 rim points and k central
+      points, the same counts as the construction here, for which we prove the half-diameter bound
+      directly.
+    author_endorsement: not-contacted
+  - title: "Geometrical extrema suggested by a lemma of Besicovitch"
+    authors: ["Paul Bateman", "Paul Erdős"]
+    id: "doi:10.1080/00029890.1951.11999682"
+    type: article
+    location: "The American Mathematical Monthly 58(5) (1951), 306–314"
+    relationship: background
+    note: >-
+      Shows that no 7 points in the plane have all their distances in (1/2, 1] (as restated by
+      Bezdek and Henderschedt, Section 3), so g(7) = 2 together with the upper bound here.
+    author_endorsement: not-contacted
+  - title: "Exact values in a fractional Jung problem"
+    authors: ["Yitzchak Shmalo"]
+    id: "doi:10.5281/zenodo.24614847"
+    type: paper
+    location: "Zenodo (2026), Theorem 1"
+    relationship: background
+    note: >-
+      Theorem 1 settles the related disc problem, N_7k(1/4) = k for k >= 2. An upper bound for
+      points in a disc does not by itself bound the size of every half-diameter subset, so for
+      k >= 2 the bounds here leave g(7k) in {k, k + 1}.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: the construction for 7k−1 points, its thinning to every n, the bound
+    g(n) <= ceil((n+1)/7) for n >= 2, and the refutation of every eventual lower bound
+    n/6 − C. Challenge.lean holds the four statements as intentional stubs.
+    Not formalized: the lower bound g(n) >= n/7 (Theorem 16 of the paper; Bezdek–Henderschedt
+    Theorem 3), the value g(7) = 2 (Bateman–Erdős), and the exact value for n = 7k, k >= 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package. A GPT-6.3 Astra scouting agent found the conjecture and
+        proposed the route (an odd polygon with a weighted centre). GPT-6.3 Astra agents supplied
+        the construction, the target bound and the thinning argument, and wrote the Lean 4 /
+        Mathlib proof. A Claude Opus 5.5 agent reviewed the Lean statement against the paper,
+        rebuilt the proof, recomputed the configuration for small cases and checked the
+        literature. A further Claude Opus 5.5 agent wrote the informal write-up and this
+        package's documents. Claude Opus 5.5 ported the package to this template,
+        double-checked it (build, axioms, Comparator, prior work) and revised the documents. Lean checked with lake build,
+        #print axioms and Comparator (Lean kernel, NanoDa and con-ron).
+      cost:
+        wall_time: "under 1 day of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; Lean builds on local machines"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package. GPT-6.3 Astra agents produced the proof and the Lean
+    formalization; Claude Opus 5.5 agents wrote the informal write-up. Human review: none. Correctness rests on the
+    Lean kernel check and Comparator; the informal proof was reviewed only by AI agents.
+
+fidelity:
+  divergences: >-
+    The Euclidean plane is represented by the complex numbers with their usual distance.
+    g(n) is the minimum over n-point sets of diameter 1 of the largest subset avoiding the
+    distances in (1/2,1], the unit-diameter setting of the paper's Theorem 16. The paper's
+    definition of g(n,D) takes the minimum over all n-point sets; that minimum is at most this
+    g(n), so the disproof also refutes the conjecture for it. The disproof negates the
+    eventual lower bound n/6 − C, which every reading of n/6 − O(1) implies.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (Claude Opus 5.5, whole-proof Lean read, different model from the Lean author)"
+    - "AI reviewer (GPT-6.3 Astra, literature and claims read A)"
+    - "AI reviewer (GPT-6.3 Astra, literature and claims read B)"
+  notes: >-
+    GPT-6.3 Astra agents wrote the Lean proof. A further Claude Opus 5.5 session read the
+    whole Lean proof against the paper and the informal proof (statements, trust, every step,
+    docstrings) and found it faithful; an earlier Opus check recomputed the configuration for
+    k = 1..8 at 50-digit precision. Two GPT-6.3 Astra literature reads checked the sources,
+    quoted statements, bibliography and prior work; their corrections are applied in this
+    version. No human review; the Lean kernel check and Comparator are the checks of record.
+
+alignment:
+  namespace: "DL21"
+  statements:
+    - source: "Dumitrescu and Lángi, Avoiding Distances (arXiv:2610.24803v2), Conjecture 21"
+      lean: "DL21.disproof"
+      module: "Challenge"
+      status: "complete"
+      note: "Refutes every eventual lower bound n/6 − C, hence the conjecture g(n) = n/6 − O(1)."
+    - source: "Original proof (informal-proof.md, Theorem): upper bound for g(n)"
+      lean: "DL21.upper_bound"
+      module: "Challenge"
+      status: "complete"
+      note: >-
+        g(n) <= ceil((n+1)/7) for n >= 2. With Theorem 16 of the paper or Bezdek–Henderschedt
+        Theorem 3 (neither formalized), g(n) = ceil(n/7) when 7 does not divide n.
+
+acknowledgements: "Mathlib; Lean 4."

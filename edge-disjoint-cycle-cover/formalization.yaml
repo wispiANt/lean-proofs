@@ -1,0 +1,188 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Counterexamples to the Lo-Patel-Yildiz conjecture on edge-disjoint cycle covers of digraphs"
+  description: >-
+    Lo, Patel and Yildiz conjectured (Forum Math. Sigma 13 (2025) e79, Conjecture 9.2;
+    arXiv:2309.11677) that for every k >= 2, every digraph on n vertices with minimum
+    semi-degree at least n/k can be covered by k - 1 edge-disjoint cycles. This package proves
+    the conjecture false. The counterexamples are elementary: the statement has no connectivity
+    hypothesis. For every k >= 3 and n >= 11, a vertex with arcs from one complete digraph and
+    to another, with no arc back, lies on no cycle, so no family of edge-disjoint cycles of any
+    size covers the vertices. A 12-vertex strongly connected example (k = 3), with vertex
+    connectivity one, shows that strong connectivity alone does not repair the statement; an
+    elementary extension (informal-proof.md, Section 3; not formalized) gives vertex
+    connectivity t for every t. Cycles have at least two vertices, as in the paper; under the
+    convention of Kouider and Lonc's theorem for graphs, where a single vertex counts as a
+    cycle, the family refutes only k = 3. A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package. GPT-6.3 Astra agents found
+    the counterexample and wrote the first Lean proof; Claude Opus 5.5 agents generalized and
+    packaged it.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C38", "05C70"]
+
+sources:
+  - title: "Counterexamples to Lo-Patel-Yildiz Conjecture 9.2"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal write-up, written for this package and reviewed by AI agents. An AI
+      literature and prior-work search (forward citations of the source paper in OpenAlex and
+      Semantic Scholar, a web search, MathOverflow, GitHub, formal-conjectures, openai/math and
+      the Palomar registry, as of December 2026) found no earlier counterexample, proof or
+      formalization; this is not a claim of priority.
+  - title: "Cycle Partitions in Dense Regular Digraphs and Oriented Graphs"
+    authors: ["Allan Lo", "Viresh Patel", "Mehmet Akif Yıldız"]
+    id: "doi:10.1017/fms.2025.28"
+    type: paper
+    location: "Forum of Mathematics, Sigma 13 (2025), e79, pp. 1-31, Section 9.2, Conjecture 9.2, p. 30; arXiv:2309.11677v3, Section 9.2, p. 30"
+    relationship: background
+    note: >-
+      States Conjecture 9.2; the wording is the same in arXiv v1 to v3 and in the journal
+      version. Section 2 defines a directed cycle as a path v1...vk plus the arc vk v1, which the
+      Lean definition follows. For each fixed k >= 2, Theorem 1.3 (with alpha = 1/k) covers
+      every d-regular digraph on sufficiently many vertices with d >= n/k by at most
+      n/(d + 1) < k vertex-disjoint cycles; the counterexamples here are not regular.
+    author_endorsement: not-contacted
+  - title: "P3-factors and covering cycles in graphs of minimum degree n/3"
+    authors: ["Hikoe Enomoto", "Atsushi Kaneko", "Zsolt Tuza"]
+    id: "Combinatorics (Eger, 1987), Colloquia Mathematica Societatis János Bolyai, North-Holland (1988), pp. 213-220"
+    type: paper
+    relationship: background
+    note: "The undirected conjecture of which Conjecture 9.2 is the digraph analogue; proves the case k = 3."
+  - title: "Covering vertices by cycles"
+    authors: ["Mekkia Kouider"]
+    id: "doi:10.1002/jgt.3190180802"
+    type: paper
+    location: "J. Graph Theory 18 (1994), 757-776"
+    relationship: background
+    note: "Proves the Enomoto-Kaneko-Tuza conjecture for 2-connected graphs."
+  - title: "Covering cycles and k-term degree sums"
+    authors: ["Mekkia Kouider", "Zbigniew Lonc"]
+    id: "doi:10.1007/BF01261324"
+    type: paper
+    location: "Combinatorica 16 (1996), 407-412"
+    relationship: background
+    note: >-
+      Settles the Enomoto-Kaneko-Tuza conjecture: the vertex set is covered by k - 1 cycles,
+      edges or vertices. This convention, where a single vertex or edge counts as a cycle, is
+      the one under which the family of this package refutes only k = 3 (see fidelity).
+  - title: "Une condition suffisante d'existence d'un circuit hamiltonien"
+    authors: ["Alain Ghouila-Houri"]
+    id: "C. R. Acad. Sci. Paris 251 (1960), 495-497"
+    type: paper
+    relationship: background
+    note: "Gives the case k = 2 of Conjecture 9.2 (not formalized here)."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: the negation of Conjecture 9.2 (LPY.not_conjecture92), counterexamples for every
+    k >= 3 and every n >= 11 (LPY.counterexample_family), and a strongly connected counterexample
+    on 12 vertices for k = 3 (LPY.strongly_connected_counterexample). In each, no family of
+    edge-disjoint cycles of any size covers the vertices. Not formalized: the case k = 2, the
+    degenerate-cycle convention, and the higher-connectivity examples of informal-proof.md,
+    Section 3. The
+    sorry counts exclude the deliberate placeholders in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "LPY.not_conjecture92"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LPY.counterexample_family"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LPY.strongly_connected_counterexample"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package. GPT-6.3 Astra agents found the counterexample and wrote
+        the first Lean 4 proof. Claude Opus 5.5 agents reviewed it (statement fidelity, an
+        independent exhaustive cycle check in Python), then generalized it to every k >= 3, added
+        the strong-connectivity proof, and wrote the package. Claude Opus 5.5 ported the package
+        to the Palomar template and double-checked it: the Lean definitions against the paper, the build, #print axioms
+        and Comparator (Lean kernel, NanoDa and con-ron).
+      cost:
+        wall_time: "under one day of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; Lean builds on local machines"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package. The agents produced the counterexamples, the write-up and
+    the formalization. Human review: none. The
+    Lean kernel check and Comparator are the checks of record; the informal proof was reviewed
+    only by AI agents.
+
+fidelity:
+  divergences: >-
+    Vertices are Fin n. A digraph is a loopless Bool relation, so it has at most one arc per
+    ordered pair and digons are allowed, as in the paper. A cycle is the list of its arcs in
+    cyclic order with distinct tails; without loops it has at least two vertices, following the
+    paper's definition of a directed cycle (Section 2). A family of cycles covers when every
+    vertex is the tail of one of its arcs, and is edge-disjoint when no ordered pair occurs
+    twice. "Minimum semi-degree at least n/k" is n <= k * semiDegree G v for every v.
+    "Covered by k - 1 cycles" is read as at most k - 1; the counterexamples admit no cover by
+    any number of cycles, so the reading does not matter. Kouider and Lonc's theorem for
+    graphs, which the conjecture generalizes, covers with k - 1 "cycles, edges or vertices".
+    Under that convention, where a single vertex counts as a cycle, the family is covered by 3
+    cycles (a Hamilton cycle of each complete digraph and the extra vertex), so it refutes only k = 3 there; that
+    variant, and the 12-vertex example under it, are not formalized.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (Claude Opus 5.5, whole-package Lean read against the paper and the informal proof)"
+    - "AI reviewer (GPT-6.3 Astra, literature and claims read A)"
+    - "AI reviewer (GPT-6.3 Astra, literature and claims read B)"
+  notes: >-
+    A Claude Opus 5.5 read of the whole Lean proof checked the definitions and statements
+    against the paper, the trust surface, every proof step against informal-proof.md and the
+    docstrings; verdict: ready. It is cross-model for the GPT-6.3 Astra Lean (the 12-vertex
+    counterexample), but not for the parts Opus agents wrote (the family for every k >= 3 and
+    the strong-connectivity proof), which Lean and Comparator check. Two GPT-6.3 Astra
+    literature reads checked the sources, quoted statements, bibliography and prior work; their
+    corrections are applied in this version. No human review; the Lean kernel check and
+    Comparator are the checks of record.
+
+alignment:
+  namespace: "LPY"
+  statements:
+    - source: "Lo-Patel-Yildiz, Forum Math. Sigma 13 (2025) e79, Conjecture 9.2 (arXiv:2309.11677v3, Conjecture 9.2), negated"
+      lean: "LPY.not_conjecture92"
+      module: "Challenge"
+      status: "complete"
+      note: "Proved as LPY.not_conjecture92_proof in LPY/Example.lean."
+    - source: "Original proof (informal-proof.md, Section 1): every k >= 3 and n >= 11"
+      lean: "LPY.counterexample_family"
+      module: "Challenge"
+      status: "complete"
+      note: "Proved as LPY.counterexample_family_proof in LPY/Family.lean."
+    - source: "Original proof (informal-proof.md, Section 2): strongly connected example"
+      lean: "LPY.strongly_connected_counterexample"
+      module: "Challenge"
+      status: "complete"
+      note: "Proved as LPY.strongly_connected_counterexample_proof in LPY/Example.lean."
+
+acknowledgements: "Mathlib; Lean 4."

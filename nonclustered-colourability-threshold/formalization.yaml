@@ -1,0 +1,174 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "(A4) does not give an Omega(p_H) lower bound for 2-colourability of nonclustered 3-uniform hypergraphs"
+  description: >-
+    There is a sequence of finite, nonempty, simple 3-uniform hypergraphs H with v(H) -> infinity
+    that is nonclustered (Delta_1 = O(e/v), Delta_2 = o(p_H e/v), p_H = (v/e)^(1/2)) and
+    satisfies assumption (A4) with r = 2, together with probabilities p = o(p_H) at which the
+    induced random subhypergraph H_p is not 2-colourable with probability tending to 1. So
+    Omega(p_H) is not a lower bound on the threshold for 2-colourability of this sequence. This
+    is a negative answer, for s = 3 and r = 2, to Problem 2.12 of Friedgut, Kuperwasser, Samotij
+    and Schacht (Forum Math. Sigma 14 (2026) e32), which asks the question for s >= 3 (s = 3 in
+    arXiv:2207.13982v1); the s = 3 example answers both versions. Each hypergraph is a disjoint
+    union of blocks: a chain of 5-vertex tiles that is not 2-colourable but becomes colourable
+    when any vertex is deleted, plus a Latin-square triple system that makes the sequence
+    nonclustered. The obstructions grow with the hypergraph, while (A4) controls only sets of
+    bounded size. This example addresses neither the strengthened (polynomial-saving) version
+    the authors suggest nor a vertex-transitive version. A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package. GPT-6.3 Astra
+    agents found the construction and wrote the Lean formalization; Claude Opus 5.5 agents
+    reviewed it and wrote the informal proof.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C65", "05C80", "05C15"]
+
+sources:
+  - title: "Counterexample to Problem 2.12 for s = 3, r = 2"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal proof, written for this package. The construction is elementary and
+      the answer may be folklore. An AI literature and prior-work search (works citing the
+      source paper on OpenAlex and Semantic Scholar, arXiv, MathOverflow, GitHub,
+      formal-conjectures, openai/math and the Palomar registry, as of December 2026) found no
+      earlier answer to or formalization of Problem 2.12; this is not a claim of priority.
+  - title: "Sharp thresholds for Ramsey properties"
+    authors: ["Ehud Friedgut", "Eden Kuperwasser", "Wojciech Samotij", "Mathias Schacht"]
+    id: "doi:10.1017/fms.2026.10178"
+    type: paper
+    location: "Forum of Mathematics, Sigma 14 (2026), e32, pp. 1-57, Problem 2.12 (p. 9), Definition 2.2, assumption (A4) and equation (1); arXiv:2207.13982v1"
+    relationship: background
+    note: >-
+      Supplies Problem 2.12, nonclusteredness (Definition 2.2) and assumption (A4) (equation
+      (1)). In arXiv:2207.13982v1 the ending reads "on the threshold for every non-clustered
+      sequence of s-uniform hypergraphs, provided that s = 3?" The journal adds "for
+      r-colourability" and allows s >= 3. The example with s = 3 and r = 2 answers both. The paper's main theorem (Theorem 2.1) also assumes vertex-transitivity
+      (A1), which Problem 2.12 does not. The example is consistent with the paper's Theorem 1.17
+      (2-choosability for p <= c v^(-1/(s-1)) when Delta_2 = O(1)), since p = 2/t is far above
+      v^(-1/2). The authors suggest a strengthened nonclustered condition with a polynomial
+      saving, and the journal version says that it is not unlikely that the methods of
+      subsection 7.4 and of [17, 18] extend to prove the statement under it; that version is
+      not addressed here.
+    author_endorsement: not-contacted
+  - title: "A Short Proof of the Random Ramsey Theorem"
+    authors: ["Rajko Nenadov", "Angelika Steger"]
+    id: "doi:10.1017/S0963548314000832"
+    type: paper
+    location: "Combinatorics, Probability and Computing 25 (2016), 130-144, Lemma 3.1, p. 135"
+    relationship: background
+    note: "Named by the source paper as a motivation for Problem 2.12."
+  - title: "An algorithmic framework for obtaining lower bounds for random Ramsey problems"
+    authors: ["Rajko Nenadov", "Yury Person", "Nemanja Škorić", "Angelika Steger"]
+    id: "doi:10.1016/j.jctb.2016.12.007"
+    type: paper
+    location: "Journal of Combinatorial Theory, Series B 124 (2017), 1-38, Meta-Theorem"
+    relationship: background
+    note: "Named by the source paper as a motivation for Problem 2.12."
+  - title: "The List-Ramsey threshold for families of graphs"
+    authors: ["Eden Kuperwasser", "Wojciech Samotij"]
+    id: "doi:10.1017/S0963548324000245"
+    type: paper
+    location: "Combinatorics, Probability and Computing 33 (2024), 829-851"
+    relationship: background
+    note: >-
+      Reference [17] of the journal version, named with [18] as methods that it is not unlikely
+      extend to the strengthened nonclustered condition; not addressed here.
+  - title: "On the Kohayakawa-Kreuter conjecture"
+    authors: ["Eden Kuperwasser", "Wojciech Samotij", "Yuval Wigderson"]
+    id: "doi:10.1017/S0305004125000143"
+    type: paper
+    location: "Mathematical Proceedings of the Cambridge Philosophical Society 178 (2025), 293-320"
+    relationship: background
+    note: "See the previous entry."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: for s = 3 and r = 2, a sequence of finite, nonempty, simple 3-uniform
+    hypergraphs with v(H) -> infinity that is nonclustered and satisfies (A4), and probabilities
+    p = o(p_H) in [0, 1] with P(H_p not 2-colourable) -> 1 (Friedgut212.counterexample). Not
+    formalized: other values of s and r, a vertex-transitive example, and the strengthened
+    polynomial-saving version of the problem. The sorry counts describe the
+    solution and its proof library, not the deliberate placeholder in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Friedgut212.counterexample"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package. GPT-6.3 Astra agents found the construction and wrote the
+        Lean 4 / Mathlib proof. A Claude Opus 5.5 agent reviewed the statement against the
+        journal text and the proof, split the formalization into Challenge and Solution and
+        wrote the informal proof. Claude Opus 5.5 ported the package to the Palomar template,
+        checked the Lean definitions against the source paper, ran the build, the axiom check and
+        Comparator (with NanoDa and con-ron), checked the literature and edited this package's
+        documents.
+      cost:
+        wall_time: "about 1 day of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; Lean builds on local machines"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package. GPT-6.3 Astra agents produced the construction and the Lean
+    formalization; Claude Opus 5.5 agents reviewed them and wrote the informal proof. Human
+    review: none. The Lean kernel check and Comparator
+    are the checks of record.
+
+fidelity:
+  divergences: >-
+    Only s = 3 and r = 2 are formalized; one example at s = 3 answers the question as asked for
+    s >= 3. Hypergraphs are injective edge maps from a finite type to 3-element vertex sets,
+    with at least one edge. H_p is the subhypergraph induced by the kept vertices. Probabilities
+    are exact sums over vertex retention masks with product Bernoulli weights. 2-choosability
+    from two colours uses 2-element lists of Bool, so it is 2-colourability. Delta_2 is the
+    maximum codegree over ordered pairs of distinct vertices, which equals the paper's maximum
+    over 2-sets. (A4) is required for every k >= 0 (the paper takes k >= 1), an equivalent
+    condition since the empty induced hypergraph is 2-choosable. No threshold is defined: the statement gives the direct failure (some p = o(p_H)
+    with H_p whp not 2-colourable), which contradicts the 0-statement of any threshold that is
+    Omega(p_H). The witness is not vertex-transitive; Problem 2.12 does not assume symmetry (A1).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (Claude Opus 5.5, whole-package read: statement, full Lean proof, documents)"
+    - "AI reviewer (GPT-6.3 Astra, literature and claims read A)"
+    - "AI reviewer (GPT-6.3 Astra, literature and claims read B)"
+  notes: >-
+    A separate Claude Opus 5.5 session read the whole package (statement against the journal
+    and arXiv text, the full Lean proof, the documents); verdict: ready. The Lean proof is by
+    GPT-6.3 Astra agents, so this read is cross-model. Two GPT-6.3 Astra literature reads
+    checked the sources, quoted statements, bibliography and prior work; their corrections are
+    applied in this version. No human review; the Lean kernel check and Comparator are the
+    checks of record.
+
+alignment:
+  namespace: "Friedgut212"
+  statements:
+    - source: "Friedgut-Kuperwasser-Samotij-Schacht, Forum Math. Sigma 14 (2026) e32, Problem 2.12 (arXiv:2207.13982v1, same problem with s = 3): negative answer for s = 3, r = 2"
+      lean: "Friedgut212.counterexample"
+      module: "Challenge"
+      status: "complete"
+      note: >-
+        Negative answer for s = 3, r = 2 with a non-vertex-transitive family. Proved as
+        Friedgut212.counterexample_proof in Friedgut212/Basic.lean. The strengthened
+        polynomial-saving version suggested by the authors is outside the scope of this proof.
+
+acknowledgements: "Mathlib; Lean 4."

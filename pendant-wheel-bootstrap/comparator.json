@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PendantWheel.pendant_wheel_bounds",
+    "PendantWheel.cycle_upper",
+    "PendantWheel.pendant_wheel_log",
+    "PendantWheel.theorem14_wheel",
+    "PendantWheel.conjecture_7_9_false",
+    "PendantWheel.question_8_6"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

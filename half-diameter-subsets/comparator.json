@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["DL21.construction", "DL21.all_sizes", "DL21.upper_bound", "DL21.disproof"],
+  "definition_names": ["DL21.best", "DL21.g", "DL21.Cap"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
