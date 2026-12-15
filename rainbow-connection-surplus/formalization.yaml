@@ -1,0 +1,209 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Rainbow connection number at most 2 above half the order plus a constant"
+  description: >-
+    Every finite simple graph on n vertices in which each pair of distinct nonadjacent
+    vertices has degree sum at least n + 1024 has a red/blue colouring of its edges in which
+    every nonadjacent pair is joined by a path of two edges of different colours, which for
+    nonempty G means rc(G) <= 2 by Remark 1.2 of Barat, Boyadzhiyska and Freschi (arXiv:2609.11437). In
+    particular minimum degree at least n/2 + 512 suffices, which proves their Conjecture 6.1
+    with C = 512 and answers the first question of Hahn's Problem 4.1 (arXiv:2411.10046)
+    and Gimbel's conjecture (ITI Series 2024-687) affirmatively. The case of minimum degree
+    n/2 and the paper's Question 6.3 (degree sum n, no surplus) remain open. The proof
+    represents each vertex by its neighbourhood vector and its complement; nonadjacent pairs
+    with few common neighbours then have nearly complementary rows. Over the scales
+    K = 2^10, 2^20, 2^40, ..., a random-coordinate cut is recentred near sparse sets of
+    centres with a harmonic random radius, bounding the weight of cuts separating two
+    rows in terms of their distance while making each cut constant around each centre. At
+    each scale K the resulting cut has at most K^9 ordered same-side nonedges with at most
+    K^2 common neighbours. Their endpoints are balanced and have at most K^6 near vertices.
+    Edges are coloured by whether they cross the cut. For each such nonedge at that scale,
+    one edge of each two-edge witness path is selected using the risk bound at the larger
+    scale K^8. Marked edges are flipped independently; a union bound over finite rational
+    weights finishes. AI: GPT-6.3 Astra and Claude Opus 5.5.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C40", "05D40"]
+
+sources:
+  - title: "Rainbow connection number at most 2 above half the order plus a constant"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal proof, written for this package; each step names the Lean
+      declarations that prove it. Its section 8 states what the result says about Conjecture
+      6.1 and what remains open (minimum degree n/2, Question 6.3, the best constant), and its
+      section 9 credits earlier work: the log-surplus bounds of Caro, Lev, Roditty, Tuza and
+      Yuster (Theorem 1.5) and of Gimbel, the Ore-type Theorem 1.9 of the source paper, and
+      the observation behind its Lemma 5.4, which the proof applies at all scales. An AI
+      literature and prior-work search (arXiv, the authors' listings, Crossref, OpenAlex
+      citations of the source paper, GitHub, formal-conjectures, openai/math and the Palomar
+      registry, as of December 2026; Semantic Scholar not reachable) found no earlier proof,
+      disproof or formalization of Conjecture 6.1 or of any constant surplus; this is not a
+      claim of priority.
+  - title: "Rainbow connecting 2-colorings of super-Dirac graphs"
+    authors: ["János Barát", "Simona Boyadzhiyska", "Andrea Freschi"]
+    id: "arXiv:2609.11437"
+    type: preprint
+    location: "arXiv:2609.11437v1 (10 Sep 2026), Remark 1.2 (p. 2), Conjecture 6.1 and Question 6.3 (p. 11)"
+    relationship: background
+    note: >-
+      States Conjecture 6.1: there is a universal constant C > 0 such that delta(G) >=
+      v(G)/2 + C implies rc(G) <= 2. Remark 1.2: rc(G) <= 2 if and only if some 2-edge-
+      colouring joins every nonadjacent pair by a path of two edges of opposite colours, the
+      form TwoRainbow formalizes. The paper notes (p. 3) that it is not known whether any
+      constant works, proves an Ore-type result with extra structure (Theorem 1.9), and asks
+      Question 6.3 (degree sum n, no surplus), which this package does not address.
+    author_endorsement: not-contacted
+  - title: "On rainbow connection"
+    authors: ["Yair Caro", "Arie Lev", "Yehuda Roditty", "Zsolt Tuza", "Raphael Yuster"]
+    id: "doi:10.37236/781"
+    type: paper
+    location: "Electron. J. Combin. 15 (2008), #R57, Theorem 1.5 and Problem 4.3"
+    relationship: background
+    note: >-
+      Proves that minimum degree n/2 + log n gives rc(G) = 2 for non-complete G (Theorem 1.5)
+      and asks for the minimum-degree threshold for rc(G) = 2 (Problem 4.3), which this
+      package does not determine.
+  - title: "Open problems of the 32nd Workshop on Cycles and Colourings"
+    authors: ["János Barát", "Stijn Cambie", "Geňa Hahn", "Davide Mattiolo", "Alfréd Onderko", "Ingo Schiermeyer", "Zsolt Tuza"]
+    id: "arXiv:2411.10046"
+    type: preprint
+    location: "Problem 4.1 (G. Hahn), p. 7"
+    relationship: background
+    note: >-
+      Asks whether some constant c >= 0 makes delta(G) >= n/2 + c force rc(G) = 2 for
+      non-complete G, and in particular whether c = 0 does. The package answers the first
+      question with c = 512; the case c = 0 remains open.
+  - title: "A conjecture on rainbow connectivity"
+    authors: ["John Gimbel"]
+    id: "https://iti.mff.cuni.cz/series/2024/687.pdf"
+    type: technical report
+    location: "ITI Series 2024-687, Charles University"
+    relationship: background
+    note: >-
+      Conjectures that a constant surplus over n/2 suffices for a rainbow-connecting
+      2-colouring and proves a logarithmic surplus (n/2 + log2 n - 1, as recorded in Hahn's
+      problem).
+  - title: "Hardness and algorithms for rainbow connection"
+    authors: ["Sourav Chakraborty", "Eldar Fischer", "Arie Matsliah", "Raphael Yuster"]
+    id: "doi:10.1007/s10878-009-9250-9"
+    type: paper
+    location: "J. Comb. Optim. 21 (2011), 330-347"
+    relationship: background
+    note: "Context: deciding rc(G) = 2 is NP-complete, as recalled in the source paper."
+  - title: "Rainbow connections of graphs: a survey"
+    authors: ["Xueliang Li", "Yongtang Shi", "Yuefang Sun"]
+    id: "doi:10.1007/s00373-012-1243-2"
+    type: paper
+    location: "Graphs Combin. 29 (2013), 1-38"
+    relationship: background
+    note: "Survey of rainbow connection; cited by the source paper among the sources of its Question 1.1."
+
+status:
+  scope: >-
+    Formalized: the Ore-type theorem (degree sum at least n + 1024 on distinct nonadjacent
+    pairs implies TwoRainbow), the minimum-degree theorem (minimum degree at least n/2 + 512,
+    compared in Q), and Conjecture 6.1 with a natural-number constant (512) for graphs with at
+    least two vertices. For nonempty G, TwoRainbow is the two-edge-path form of rc(G) <= 2 from the source
+    paper's Remark 1.2; rc itself is not defined. Not formalized: the source paper's other
+    results and Question 6.3. The sorry counts describe the solution and its proof library,
+    not the deliberate placeholders in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Rainbow.conjecture_6_1"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Rainbow.minimum_degree_surplus_512"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Rainbow.ore_surplus_1024"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI: GPT-6.3 Astra and Claude Opus 5.5, with Lean 4 / Mathlib. Checks: the Lean
+        build, the axiom check and Comparator (Lean kernel, NanoDa and con-ron).
+      cost:
+        wall_time: "not recorded"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; Lean builds on local machines"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    AI: GPT-6.3 Astra and Claude Opus 5.5. Human mathematical review: none. The Lean kernel
+    check and Comparator are the checks of record.
+
+fidelity:
+  divergences: >-
+    TwoRainbow G asks for a colouring c : Sym2 V -> Bool of unordered pairs such that every
+    pair of distinct nonadjacent vertices x, y has a common neighbour w with c s(x,w) !=
+    c s(y,w). Only the values on edges matter, so this is a 2-edge-colouring, and for
+    nonempty G it is the source paper's Remark 1.2 form of rc(G) <= 2 (adjacent pairs use
+    their own edge; a nonempty graph with TwoRainbow is connected). On the empty vertex type
+    TwoRainbow holds vacuously; Mathlib does not call that graph connected, and the package
+    assigns it no rc value. The package does not define rc. In conjecture_6_1 the natural
+    number C is chosen before the vertex type and the graph. Any positive real C for
+    Conjecture 6.1 can be rounded up to a natural one; conversely the existential permits
+    C = 0, and any natural witness C gives the paper's statement with the positive constant
+    C + 1. The proof supplies C = 512. Graphs with fewer than two vertices are excluded; for
+    them the hypothesis fails for every positive C, since Mathlib's minimum degree is 0
+    there. v(G)/2 + C <= delta(G) is compared in Q, so n/2 is exact for odd n. The minimum
+    degree is Mathlib's SimpleGraph.minDegree. The Ore-type and minimum-degree theorems are
+    stated for every finite simple graph.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (Claude Opus 5.5, whole-package read: statements, full Lean proof, documents)"
+    - "AI reviewer (GPT-6.3 Astra, literature and claims read A)"
+    - "AI reviewer (GPT-6.3 Astra, literature and claims read B)"
+    - "AI reviewer (GPT-6.3 Astra, literature and claims re-read)"
+  notes: >-
+    Reads: a Claude Opus 5.5 whole-package Lean read (the Lean statements against Remark 1.2
+    and Conjecture 6.1 of the source paper, every module of the Lean proof, the documents;
+    verdict: ready after two docstring corrections); two GPT-6.3 Astra literature reads (the
+    sources, quoted statements, open questions and prior work) and a GPT-6.3 Astra re-read.
+    Their corrections are applied in this version. No human review; the Lean kernel check and
+    Comparator are the checks of record.
+
+alignment:
+  namespace: "Rainbow"
+  statements:
+    - source: "Barat-Boyadzhiyska-Freschi, arXiv:2609.11437v1, Conjecture 6.1 (p. 11): there exists a universal constant C > 0 such that delta(G) >= v(G)/2 + C implies rc(G) <= 2"
+      lean: "Rainbow.conjecture_6_1"
+      module: "Challenge"
+      status: "complete"
+      note: "With C = 512 (a natural number), for graphs with at least two vertices, rc(G) <= 2 read as TwoRainbow (Remark 1.2). Proved in Solution.lean from minimum_degree_surplus_512."
+    - source: "Original proof (informal-proof.md): minimum degree at least n/2 + 512 implies rc(G) <= 2"
+      lean: "Rainbow.minimum_degree_surplus_512"
+      module: "Challenge"
+      status: "complete"
+      note: "Proved in Solution.lean from ore_surplus_1024 and Rainbow.of_min_degree (Rainbow/Graph.lean)."
+    - source: "Original proof (informal-proof.md): degree sum at least n + 1024 on distinct nonadjacent pairs implies TwoRainbow G, equivalently rc(G) <= 2 for nonempty G"
+      lean: "Rainbow.ore_surplus_1024"
+      module: "Challenge"
+      status: "complete"
+      note: "Proved in Solution.lean from Rainbow.good_cut (Rainbow/Cut.lean) and Rainbow.from_good (Rainbow/Safety.lean)."
+
+acknowledgements: "Mathlib; Lean 4."
