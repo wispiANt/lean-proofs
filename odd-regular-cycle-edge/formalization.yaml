@@ -23,8 +23,8 @@ classification:
 
 sources:
   - title: "Odd regular graphs decompose into at most n - 1 two-regular subgraphs and edges"
-    type: original-proof
-    relationship: formalizes
+    type: other
+    relationship: other
     location: "informal-proof.md (in the submitted package)"
     note: >-
       Companion informal proof, written for this package. Its section 6 credits earlier
