@@ -1,0 +1,169 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Conjecture 7.1 on fusible numbers (Erickson-Nivasch-Xu)"
+  description: >-
+    A complete Lean proof of Conjecture 7.1 of Erickson, Nivasch and Xu, "Fusible
+    numbers and Peano Arithmetic": if x is fusible and y is its successor, every
+    fusible number in the n-th window [y+1-2^(1-n)(y-x), y+1-2^(-n)(y-x)), n >= 1,
+    is the fusion of the n-th successor of x with a fusible number in
+    [x+1-2^(1-n)(y-x), x+1). Equivalently, every fusible number is meek. The Lean
+    statement is FusibleNumber.conj_7_1 from google-deepmind/formal-conjectures. The
+    proof is a strong induction that also determines the height of the partner; a
+    minimal failing split is ruled out by walk counting with left ranks and ordered
+    derivatives. The proof was found and formalized with AI assistance.
+  authors:
+    - "wispiANt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "wispiANt"
+
+classification:
+  arxiv: ["math.CO", "math.LO"]
+
+sources:
+  - title: "Conjecture 7.1 on fusible numbers: the proof the Lean development follows"
+    type: other
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion write-up: a summary of the argument, section by section, naming
+      the Lean module for each step. Long case analyses are complete only in Lean.
+      AI readers checked an earlier written version of the argument and found no
+      error in the steps they could recompute; the steps they marked as sketched
+      are proved in Lean.
+  - title: "Fusible numbers and Peano Arithmetic"
+    authors:
+      - "Jeff Erickson"
+      - "Gabriel Nivasch"
+      - "Junyan Xu"
+    id: "doi:10.46298/lmcs-18(3:6)2022"
+    type: paper
+    location: >-
+      Logical Methods in Computer Science 18(3) (2022), article 6, pp. 6:1–6:26;
+      arXiv:2003.14342v9. Section 7, Conjecture 7.1 (p. 6:22).
+    relationship: independently-proves
+    note: >-
+      ENX state the conjecture and report computational evidence. This development
+      proves it; the proof is not taken from the paper.
+    author_endorsement: not-contacted
+  - title: "Fusible numbers and Peano Arithmetic"
+    authors:
+      - "Jeff Erickson"
+      - "Gabriel Nivasch"
+      - "Junyan Xu"
+    id: "doi:10.46298/lmcs-18(3:6)2022"
+    type: paper
+    location: >-
+      Section 2 (pp. 6:4–6:8), including Observations 2.1 and 2.5, the construction
+      in Lemma 2.2, Lemmas 2.3, 2.4, 2.8, 2.9, 2.11, 2.12, 2.15 and 2.16,
+      and Corollaries 2.7, 2.13 and 2.17.
+    relationship: formalizes
+    note: >-
+      FusBase, EnxClosed, EnxRun and EnxLimit prove the forms used here
+      (informal-proof.md, section 2), including a variant of the decomposition in
+      Lemma 2.11 and the forward implication of Corollary 2.17.
+    author_endorsement: not-contacted
+  - title: "formal-conjectures: FormalConjectures/Paper/FusibleNumber.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Paper/FusibleNumber.lean"
+    type: formal-statement
+    location: "FusibleNumber.IsFusible and FusibleNumber.conj_7_1, commit 9097e2f9"
+    relationship: adapts
+    license: "Apache-2.0"
+    note: >-
+      Challenge source. Challenge.lean copies the definition and the statement with
+      the Apache-2.0 notice; it imports Mathlib instead of FormalConjecturesUtil and
+      drops the category and AMS attributes and two test lemmas. The definition and
+      the statement are unchanged.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/lpha-z/lean-fusible-numbers/commit/b6cb1d03438a77c71ae77feb4a3942ced55a8869"
+    relationship: independent
+    note: "Proof commit 2026-12-12, reporting a Lean proof of ENX Conjecture 7.1 for the formal-conjectures statement. Found after this proof was complete (2026-12-14); not used."
+  - id: "https://github.com/alonamit1729/fusible-numbers/tree/de5bd3982837cdaefede0103c5b0f18e0f279f8e"
+    relationship: independent
+    note: "Published 2026-12-13: a Lean proof of ENX Conjecture 7.1 in its own formulation, Pilot.conjecture71. Found after this proof was complete (2026-12-14); not used."
+
+status:
+  scope: >-
+    Formalized: ENX Conjecture 7.1 for every n >= 1, in the formal-conjectures form
+    FusibleNumber.conj_7_1 (catalog index n >= 0 is ENX index n + 1), with no
+    hypotheses beyond the statement. The proof also establishes h(q) = h(z) + 1
+    for the canonical partner z in each window. It formalizes the supporting ENX
+    Section 2 facts it uses, but not the paper's order-type, density-bound, or
+    Peano Arithmetic results. The sorry counts describe the solution and its proof
+    library, not the deliberate placeholder in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "FusibleNumber.conj_7_1"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Astra", "GPT-6.3 Astra", "GPT-6.2 Sol"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.5 coordinated other AI models (GPT-6.2 Astra, GPT-6.3 Astra, GPT-6.2 Sol).
+        AI agent sessions found the proof, wrote the informal write-up and the Lean 4 /
+        Mathlib proof; separate agents reviewed the written argument and audited the Lean statement.
+        Lean checked with the kernel and #print axioms.
+      cost:
+        wall_time: "about two weeks of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; Lean builds on local machines"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author (wispiANt) directed AI agent sessions; the agents produced the proof, the
+    write-up and the formalization. Human review: none. Correctness rests on the
+    Lean kernel check and Comparator; the written argument was reviewed only by AI agents.
+
+fidelity:
+  divergences: >-
+    None in mathematical content. The formal-conjectures statement differs from the
+    paper's wording in four ways recorded in its docstring: the window index is
+    shifted by one (catalog n is ENX n + 1, which removes the condition n >= 1); the
+    (n+1)-st successor is written as x + (2 - 1/2^n)(y - x); the successor y is given
+    by adjacency (no fusible number strictly between x and y); and instead of asking
+    for some z with q = s^(n+1)(x) ~ z it asserts that the unique such z,
+    2q - 1 - s^(n+1)(x), is fusible. The range of z and the legality of the fusion
+    follow from the bounds on q. An AI statement audit found the two statements
+    equivalent.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (statement audit)"
+    - "AI reviewer (written argument)"
+  notes: >-
+    An AI agent audited the Lean statement against ENX Conjecture 7.1 and checked that
+    the final theorem has exactly the formal-conjectures type, with no extra hypotheses
+    and only the standard axioms. AI agents read an earlier written version of the
+    argument; they found no error in the steps they could recompute but could not
+    verify every step from the text alone. The informal-proof.md in this package has
+    not been reviewed separately. No human mathematical review.
+
+alignment:
+  namespace: "FusibleNumber"
+  statements:
+    - source: "ENX Conjecture 7.1 (Section 7), formal-conjectures FusibleNumber.conj_7_1"
+      lean: "FusibleNumber.conj_7_1"
+      module: "Solution"
+      status: "complete"
+      note: >-
+        Challenge.lean contains the matching statement. Solution.lean proves it from
+        FusibleNumber.Main.conj_7_1 (module Fusible.Main),
+        which applies FusibleNumber.TheoremC.HeightBridge.EB.Integration.partner_final
+        (module Fusible.IntegrationFinal).
+
+acknowledgements: "Mathlib; Lean 4; google-deepmind/formal-conjectures for the statement."

@@ -1,0 +1,75 @@
+# Conjecture 7.1 on fusible numbers (Erickson–Nivasch–Xu)
+
+A Lean 4 / Mathlib proof of Conjecture 7.1 of Erickson, Nivasch and Xu. For a fusible
+number $x$ with successor $y$, partition $[x+1,y+1)$ into their windows indexed by $n\ge1$.
+Every fusible number in the $n$-th window is the fusion of the $n$-th successor of $x$ with
+a fusible partner. In their terminology, every fusible number is meek. The statement is
+the `google-deepmind/formal-conjectures`
+formalization `FusibleNumber.conj_7_1`, restated unchanged in `Challenge.lean` and proved
+in full here, with no hypotheses beyond the statement and only the standard axioms.
+
+## The theorem
+
+A rational is fusible if it lies in the least set containing $0$ and closed under
+$a \sim b = (a+b+1)/2$ for $|a-b|<1$. Let $x<y$ be fusible with no fusible number strictly
+between them, put $m=y-x$ and $\ell(n)=y+1-m/2^n$. Then for every $n\ge0$ and every
+fusible $q$ with $\ell(n)\le q<\ell(n+1)$, the number $2q-1-x-(2-2^{-n})m$ is fusible.
+
+This is ENX Conjecture 7.1 at index $n+1$: $x+(2-2^{-n})m$ is the $(n+1)$-st successor
+of $x$, and the displayed number is the unique $z$ with $q=s^{(n+1)}(x)\sim z$. Its
+range $[x+1-m/2^n,\,x+1)$ and the legality of the fusion follow from the bounds on $q$.
+
+## Source and proof
+
+- J. Erickson, G. Nivasch, J. Xu, [*Fusible numbers and Peano Arithmetic*](https://doi.org/10.46298/lmcs-18(3:6)2022),
+  *Logical Methods in Computer Science* **18**(3) (2022), article 6
+  ([arXiv:2003.14342v9](https://arxiv.org/abs/2003.14342v9)), §7, Conjecture 7.1. The Lean
+  proof uses the results and variants listed in §2 of [the proof outline](informal-proof.md).
+  The rest of the proof is not taken from ENX.
+- Statement: [`FormalConjectures/Paper/FusibleNumber.lean`](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Paper/FusibleNumber.lean)
+  at commit `9097e2f9` (Apache-2.0). `Challenge.lean` copies the definition and the
+  statement with its attribution; only the imports, attributes and test lemmas differ.
+
+The proof is a strong induction on fusible numbers that also proves the exact height
+$h(q)=h(z)+1$ of the partner. Successors, small values and integer bases are handled
+directly. At a limit the remaining case is one split of the parent. A minimal failing
+split is normalized and ruled out by following the walks of its operands under the
+canonical descent, with a calculus of left ranks and ordered derivatives. See
+[the informal proof](informal-proof.md) for the steps and the Lean module for each.
+
+## Other formalizations
+
+Two independent projects report Lean proofs of ENX Conjecture 7.1, published shortly
+before this proof was complete (2026-12-14):
+[`lpha-z/lean-fusible-numbers`](https://github.com/lpha-z/lean-fusible-numbers/commit/b6cb1d03438a77c71ae77feb4a3942ced55a8869)
+(proof commit 2026-12-12, for the formal-conjectures statement) and
+[`alonamit1729/fusible-numbers`](https://github.com/alonamit1729/fusible-numbers/tree/de5bd3982837cdaefede0103c5b0f18e0f279f8e)
+(2026-12-13, its own formulation `Pilot.conjecture71`). We found both only after this proof
+was complete, and neither was used.
+
+## Files
+
+- `Challenge.lean`: the statement, `FusibleNumber.conj_7_1`, with the only `sorry`.
+- `Solution.lean`: the same declaration, proved from the library; it does not import the challenge.
+- `Fusible.lean` and `Fusible/`: the proof library (365 modules). `Fusible/Main.lean` states
+  the final theorem.
+
+## Build and check
+
+```sh
+lake exe cache get
+lake build
+```
+
+`Challenge.lean` is the Comparator challenge and imports only Mathlib. `Solution.lean`
+proves the same declaration using `Fusible/`. From the containing repository, run
+`bash scripts/verify-comparator.sh fusible-conjecture` to check with Lean and the bundled
+NanoDa and con-ron kernels, using the supplied `comparator.json`. The permitted axioms
+are `propext`, `Classical.choice` and `Quot.sound`. The package pins Lean and Mathlib at
+`v4.35.0-rc2`.
+
+**AI disclosure.** AI agent sessions (Claude Opus 5.5 working with GPT-6.2 Astra, GPT-6.3 Astra
+and GPT-6.2 Sol) found the proof, wrote the informal write-up and wrote this formalization,
+under human direction. See `formalization.yaml`.
+
+Author and maintainer: `wispiANt`. License: [Apache-2.0](../LICENSE).
