@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Locating-total domination in twin-free graphs: the two-thirds bound"
+  description: >-
+    Every finite twin-free graph on n vertices without isolated vertices has a locating-total
+    dominating set of size at most 2n/3: a set D such that every vertex has a neighbour in D and
+    distinct vertices outside D have distinct neighbourhoods within D. This proves Conjecture 1
+    of Foucaud and Henning. The proof adapts their proof of the 3n/4 bound. A minimum total
+    dominating set S, chosen to maximize the number of vertices in S with at least two
+    neighbours in S, gives each vertex of S that is not the sole S-neighbour of an outside
+    vertex a private marker.
+    Enlarging S to a maximal set D whose outside classes keep pace gives a first locating-total
+    dominating set of size n - k, where k counts the classes. A second set keeps at most k(S)
+    coordinates of S, the rest of D, the singleton classes and at most one reserved vertex per
+    repeated class, and has size at most 2k. One of the two sets has size at most 2n/3. This package
+    contains the full Lean proof and its informal counterpart. The proof was found and
+    formalized by GPT-6.3 Astra agents directed by a GPT-6.3 Astra orchestrator, and
+    double-checked by Claude Opus 5.5.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69"]
+
+sources:
+  - title: "Twin-free graphs have locating-total dominating sets of size at most 2n/3"
+    type: other
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal proof, written for this package; each step names the Lean
+      declarations that prove it. Its section 8 credits earlier work: the case of graphs
+      without 4-cycles and the general 3n/4 bound (Foucaud-Henning), cobipartite, split,
+      block and subcubic graphs (Chakraborty, Foucaud, Hakanen, Henning and Wagler), line
+      graphs (Foucaud-Henning, Discrete Math. 2017) and connected twin-free claw-free cubic
+      graphs (Henning-Loewenstein, Discrete Math. 2012). An AI literature and prior-work search
+      (arXiv, Semantic Scholar and OpenAlex citations of both source papers, author pages,
+      MathOverflow, GitHub code search, formal-conjectures and the Palomar registry, as of
+      2026-12-14) found no earlier proof, disproof or formalization of the full conjecture;
+      this is not a claim of priority.
+  - title: "Locating-Total Dominating Sets in Twin-Free Graphs: a Conjecture"
+    authors: ["Florent Foucaud", "Michael A. Henning"]
+    id: "doi:10.37236/5147"
+    type: paper
+    location: "Electron. J. Combin. 23(3) (2016), #P3.9; arXiv:1503.02950v2, section 1 (definitions), Conjecture 1, Theorems 5 and 7"
+    relationship: adapts
+    note: >-
+      We prove Conjecture 1 as stated (its definitions of total domination, location and
+      twin-freeness are the formalized statement) and adapt the proof of Theorem 7, the
+      general 3n/4 bound, to obtain 2n/3. We prove directly, under our hypotheses, the
+      private-marker property of the starting set given by Theorem 5 and used in Theorem 7.
+      We replace the condition 2k(D) >= |D| used to choose D by the stronger
+      k(D) >= k(S) + |D \ S|, which gives the singleton separation of Claim 7.A, and the
+      first set is the set of Claim 7.B. The second set combines a projection of the
+      coordinates of S, the rest of D, the singleton classes and at most one reservation
+      per repeated class.
+    author_endorsement: not-contacted
+status:
+  scope: >-
+    Formalized: Conjecture 1 in full, for every finite simple graph (connected or not,
+    including the empty graph) with no isolated vertex, injective open neighbourhoods and
+    injective closed neighbourhoods. The witness D is a Finset with 3|D| <= 2n. Not
+    formalized: sharpness of the bound and the special-class results of the cited papers. The
+    sorry counts describe the solution and its proof library, not the deliberate placeholder
+    in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "FoucaudHenning.conjecture_1"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The whole research was done by a GPT-6.3 Astra orchestrator directing GPT-6.3 Astra
+        agents, and double-checked by Claude Opus 5.5. The Astra agents ran the literature
+        screen, wrote the paper proof, audited it by reconstruction and wrote the Lean 4 /
+        Mathlib proof, adjusting three choices of the earlier paper proof (the tie-breaker,
+        the markers and the reservations). Claude Opus 5.5 sessions double-checked it: they
+        reviewed the paper proof independently of its author, searched for a failing choice
+        in the earlier paper proof on all admissible graphs through order eight, checked the
+        Lean statement against the papers and read the whole Lean proof. Claude Opus 5.5
+        sessions also ported the proof to the Palomar template and edited this package's
+        documents. Lean checked with lake build, #print axioms and Comparator (Lean kernel,
+        NanoDa and con-ron).
+      cost:
+        wall_time: "under 1 day of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; Lean builds and the finite search on local machines"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author (wispiANt) directed the AI agent sessions. A GPT-6.3 Astra orchestrator
+    directing GPT-6.3 Astra agents produced the proof, the write-up and the formalization;
+    Claude Opus 5.5 double-checked them. Human mathematical review: none. The Lean kernel check
+    and Comparator are the checks of record.
+
+fidelity:
+  divergences: >-
+    The graph is a Mathlib SimpleGraph on a finite type. "No isolated vertex" is stated as
+    every vertex having a neighbour. Twin-free is stated as injectivity of the open
+    neighbourhood map G.neighborSet and of the closed neighbourhood map
+    x -> insert x (G.neighborSet x). Total domination requires a neighbour in D for every
+    vertex, including members of D. Location is stated as: two vertices outside D with equal
+    neighbourhoods within D are equal. The bound |D| <= 2n/3 is written 3|D| <= 2n in natural
+    numbers, which is the same for an integer |D|. The statement asserts a set of this size
+    rather than bounding the minimum, which is equivalent.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (paper proof, independent of its author, different model)"
+    - "AI reviewer (paper proof, reconstruction and audit)"
+    - "AI reviewer (finite search for a failing choice in the earlier paper proof, order at most 8)"
+    - "AI reviewer (Lean statement against the papers)"
+    - "AI reviewer (whole Lean proof against the informal proof)"
+    - "AI reviewers (literature and attribution of the package, two independent reads)"
+  notes: >-
+    The paper proof was reviewed by a separate Claude Opus 5.5 session that reconstructed
+    it from the definitions and found no gap, and was audited by a separate GPT-6.3 Astra
+    session. A Claude Opus 5.5 session checked every legal choice in the earlier paper proof
+    on all admissible graphs through order eight, up to isomorphism, and found no failure.
+    This finite check predates the changes described in Section 9 of the informal proof; it
+    supports the proof but does not prove it. The GPT-6.3 Astra orchestrator audited both
+    reviews and the search, and its agents wrote the Lean proof and checked its build,
+    axioms and kernel replay. A Claude Opus 5.5 session checked the Lean statement against
+    both papers. A Claude Opus 5.5 session read the whole Lean proof against the informal
+    proof and found no gap. Two GPT-6.3 Astra sessions checked the literature claims and
+    attribution of this package; their corrections are applied. The package build and
+    Comparator run were done afresh after these corrections. No human mathematical review.
+
+alignment:
+  namespace: "FoucaudHenning"
+  statements:
+    - source: "Foucaud-Henning, arXiv:1503.02950v2, Conjecture 1: every twin-free graph G of order n without isolated vertices has a locating-total dominating set of size at most 2n/3"
+      lean: "FoucaudHenning.conjecture_1"
+      module: "Challenge"
+      status: "complete"
+      note: "Connected or not, including the empty graph. Proved in FoucaudHenning.lean as FoucaudHenning.two_thirds."
+
+acknowledgements: "Mathlib; Lean 4."
