@@ -14,6 +14,7 @@ An open question, or a named case of one, answered here. For Yuster’s Conjectu
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
+| [directed-location-domination](directed-location-domination/) | Every finite twin-free digraph on n vertices has a locating-dominating set T with 3|T| ≤ 2n + (number of sources), so |T| ≤ 2n/3 without sources and |T| ≤ ⌈2n/3⌉ in general, while the exact 2n/3 fails with a source (the question in Section 8 of Foucaud, Heydarshahi and Parreau) | Pending submission |
 | [fractional-triangle-decomposition](fractional-triangle-decomposition/) | Every n-vertex tournament (n ≥ 3) has a full fractional triangle decomposition of transitive weight at least n(n−3)/6; hence Yuster's Conjecture 1 | [PALOMAR-2026-12-06-000069](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000069&version=1) |
 | [fusible-conjecture](fusible-conjecture/) | For a fusible number x with successor y, every fusible number in the n-th window of [x+1, y+1) is the fusion of the n-th successor of x with a fusible partner: every fusible number is meek (Erickson–Nivasch–Xu Conjecture 7.1) | Pending submission |
 | [locating-total-domination](locating-total-domination/) | Every finite twin-free graph on n vertices without isolated vertices has a locating-total dominating set of size at most 2n/3 (Foucaud–Henning Conjecture 1) | Pending submission |
