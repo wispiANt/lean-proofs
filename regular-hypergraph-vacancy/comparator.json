@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Lee.question_9_2",
+    "Lee.mean_quantitative",
+    "Lee.mean_rate",
+    "Lee.weighted_count",
+    "Lee.weighted_asymptotic"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,228 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Mean vacancy of a uniformly random matching in a regular linear hypergraph"
+  description: >-
+    For every fixed k >= 3, a uniformly random matching (empty matching included) of an
+    n-vertex d-regular linear k-uniform hypergraph leaves (1 + o_d(1)) n d^(-1/k) vertices
+    uncovered in expectation, uniformly over all such hypergraphs of every order n. This
+    answers Question 9.2 of H. Lee, arXiv:2611.17197v1 (p. 56) affirmatively; Lee proves it
+    when d >= n^epsilon. The relative error is O(d^(-1/12) log d) for k = 3 and
+    O(d^(-1/(2k(k-1)))) for k >= 4. The proof goes through the weighted count: for every
+    order n, uniformly for activities z in a compact interval of (0, infinity),
+    log Z_H(z) = n ((log(zd) - k + 1)/k + (zd)^(-1/k)) + O(n B_d) with B_d = d^(-1/2) log^2 d
+    for k = 3 and d^(-1/(k-1)) for k >= 4, which is o(n d^(-1/k)). The proof adapts Lee's
+    method (greedy stages stopping at half the vertices, regular completions, an upper bound
+    that fixes the uncovered set) with deterministic counting in place of the random greedy
+    process and the entropy step: an energy drift count of good endpoints, grid completions,
+    a one-block induction for perfect matchings, and a Holder inequality over uncovered sets.
+    AI: GPT-6.3 Astra and Claude Opus 5.5.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C65", "05C70", "05A16", "60C05"]
+
+sources:
+  - title: "A finite counting proof of Lee's Question 9.2"
+    type: other
+    relationship: background
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal proof, written for this package; each step names the Lean
+      declarations that prove it. It follows the method of Lee, arXiv:2611.17197v1 (listed
+      below as adapted), replacing the probabilistic and entropy steps by deterministic counts
+      with no dependence on the order. Its last section lists earlier work. The concurrent
+      manuscript listed below also addresses both asymptotics. We make no priority claim.
+  - title: "Matching statistics in regular hypergraphs and applications"
+    authors: ["Hyunwoo Lee"]
+    id: "arXiv:2611.17197v1"
+    type: paper
+    location: "https://arxiv.org/pdf/2611.17197v1#page=56; Section 9, Question 9.2, p. 56; Theorems 1.1, 1.6, 1.7; Sections 4-7"
+    relationship: adapts
+    note: >-
+      States Question 9.2: "For each fixed k >= 3, is E[|U(H)|] = (1 + o_d(1)) n d^(-1/k)
+      valid uniformly over all n-vertex d-regular linear k-uniform hypergraphs as d -> infinity,
+      with no restriction on n?" The paper proves the weighted count (Theorem 1.1; Theorem 1.6
+      in general) and the mean, with L2 concentration and large deviations (Theorem 1.7), when
+      d >= n^epsilon. This package proves the weighted count and the mean for every order and
+      adapts the paper's method: greedy stages that stop when half the vertices remain and
+      regular completions (Section 4), and an upper bound that fixes the uncovered set and then
+      counts perfect matchings (Sections 5-6), with the mean from changing the activity
+      (Section 7). Concentration and large deviations are not formalized.
+    author_endorsement: not-contacted
+  - title: "Random matchings in regular graphs"
+    authors: ["Jeff Kahn", "Jeong Han Kim"]
+    id: "doi:10.1007/PL00009817"
+    type: paper
+    location: "Combinatorica 18(2) (1998), 201-226; p. 204"
+    relationship: background
+    note: >-
+      Proves the pointwise vacancy estimate for graphs. Lee (p. 5) and Gupta (p. 2) cite
+      Kahn and Kim, p. 204, for the order-uniform estimate E|U(H)| = o_d(n)
+      for regular linear hypergraphs and attribute it to A. Johansson.
+    author_endorsement: not-contacted
+  - title: "On the number of nearly perfect matchings in almost regular uniform hypergraphs"
+    authors: ["A. S. Asratian", "N. N. Kuzjurin"]
+    id: "doi:10.1016/S0012-365X(99)00127-2"
+    type: paper
+    location: "Discrete Math. 207 (1999), 1-8"
+    relationship: background
+    note: "Counts nearly perfect matchings; the bound E|U(H)| = o_d(n) for every order also follows from it."
+    author_endorsement: not-contacted
+  - title: "A rate for the average vacancy of uniformly random matchings in linear hypergraphs"
+    authors: ["Anish Gupta"]
+    id: "arXiv:2609.26133v1"
+    type: paper
+    location: "https://arxiv.org/abs/2609.26133v1"
+    relationship: background
+    note: >-
+      For every order, E|U(H)|/n <= (max{3, k-1} + o_d(1)) log log d / log d for d-regular
+      linear k-uniform hypergraphs, k >= 3.
+    author_endorsement: not-contacted
+  - title: "Random matchings in linear hypergraphs"
+    authors: ["Hyunwoo Lee"]
+    id: "doi:10.1017/fms.2026.10253"
+    type: paper
+    location: "Forum Math. Sigma 14 (2026), e117; arXiv:2406.06421"
+    relationship: background
+    note: >-
+      Disproves Kahn's pointwise conjecture for every k >= 3 with regular linear hypergraphs
+      whose order is very large compared with the degree. The result here concerns the average
+      over vertices only.
+    author_endorsement: not-contacted
+  - title: "Asymptotics of hypergraph matching, covering and coloring problems"
+    authors: ["Jeff Kahn"]
+    id: "doi:10.1007/978-3-0348-9078-6_130"
+    type: paper
+    location: "Proceedings of the International Congress of Mathematicians (Zurich, 1994), Birkhauser, 1995, 1353-1362"
+    relationship: background
+    note: "One of the two sources of Kahn's pointwise conjecture (Conjecture 1.2 in Lee, arXiv:2611.17197v1), whose averaged form is Question 9.2."
+    author_endorsement: not-contacted
+  - title: "On some hypergraph problems of Paul Erdos and the asymptotics of matchings, covers and colorings"
+    authors: ["Jeff Kahn"]
+    id: "doi:10.1007/978-3-642-60408-9_26"
+    type: paper
+    location: "The Mathematics of Paul Erdos I, Algorithms Combin. 13, Springer, 1997, 345-371"
+    relationship: background
+    note: "The other source of Kahn's pointwise conjecture (Conjecture 1.2 in Lee, arXiv:2611.17197v1)."
+    author_endorsement: not-contacted
+  - title: "Order-uniform sharp matching pressure in low-codegree regular hypergraphs"
+    authors: ["Agent 81"]
+    type: other
+    relationship: background
+    location: "https://github.com/FlareZ123/sniper/blob/d95f8ec9fb25a0ebc7eca67d1c0cf4bebc1063a4/problems/lee-order-uniform-hypergraph-vacancy/im-results/equal-hazard-pressure-agent81.md#L5-L29"
+    note: "Concurrent manuscript dated December 10, 2026. Section 1, equations (1) and (2), proposes both all-order asymptotics by a different method."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized, for every k >= 3: the affirmative answer to Question 9.2 (question_9_2); the
+    quantitative mean bound with relative error C sqrt(B_d d^(1/k)) (mean_quantitative) and its
+    closed forms d^(-1/12) log d for k = 3 and d^(-1/(2k(k-1))) for k >= 4 (mean_rate); and the
+    two-sided weighted count with error O(n B_d) for every order, uniformly on compact
+    activity intervals (weighted_count), with its little-oh form (weighted_asymptotic). Not
+    formalized: the concentration, large deviations, nonlinear hypergraphs and applications
+    of the source paper. The sorry counts describe the solution and its proof library, not
+    the deliberate placeholders in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Lee.question_9_2"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Lee.mean_quantitative"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Lee.mean_rate"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Lee.weighted_count"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Lee.weighted_asymptotic"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      tool_setup: "Lean 4 / Mathlib"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+
+fidelity:
+  divergences: >-
+    A hypergraph is a finite vertex set V : Finset alpha in any alpha : Type with decidable
+    equality, and a finset H of k-element subsets of V in which two distinct edges share at
+    most one vertex and every vertex of V lies in exactly d edges (Regular V H k d). Every
+    finite hypergraph in Question 9.2 has this form. Linearity excludes repeated edges for k >= 3. matchings H is every
+    pairwise-disjoint subfamily of H, the empty one included; mean V H is the average over
+    them of the number of vertices of V not covered, that is, E|U(H)| under the uniform law.
+    The degree threshold (the eventual quantifier over d) is chosen before alpha, V and H, so
+    it is uniform over every order; the question's "uniformly ... with no restriction on n" is
+    read this way. The inequalities are multiplied through by the scale n d^(-1/k) rather than
+    divided by it, so n = 0 is allowed (both sides are 0); for n >= 1 they are the relative
+    statements. pressure k d z = (log(zd) - k + 1)/k + (zd)^(-1/k) is the sum of the two
+    explicit terms of Lee's formula (1.5) divided by n (for n > 0), with activity z in place of
+    lambda and the factor 1 + o(1) replaced by 1; CountBound bounds the remainder separately.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (Claude Opus 5.5, whole-package Lean and statement read)"
+    - "AI reviewer (GPT-6.3 Astra, literature and attribution read)"
+    - "AI reviewer (GPT-6.3 Astra, second independent literature and attribution read)"
+    - "AI reviewer (GPT-6.3 Astra, whole-package re-read)"
+  notes: >-
+    A Claude Opus 5.5 read checked the five statements and the definitions against the paper
+    and the whole Lean proof against informal-proof.md. Two independent GPT-6.3 Astra reads
+    checked the literature, the attributions and the comparison with earlier work. A
+    GPT-6.3 Astra re-read checked the write-up against the Lean. Their corrections are applied. Checks also include the build, the axiom check and Comparator.
+    No human mathematical review.
+
+alignment:
+  namespace: "Lee"
+  statements:
+    - source: "Lee, arXiv:2611.17197v1, Question 9.2 (p. 56): for each fixed k >= 3, E[|U(H)|] = (1 + o_d(1)) n d^(-1/k) uniformly over all n-vertex d-regular linear k-uniform hypergraphs as d -> infinity, with no restriction on n"
+      lean: "Lee.question_9_2"
+      module: "Challenge"
+      status: "complete"
+      note: "Question92 k: for every epsilon > 0, eventually in d, every Regular V H k d satisfies |mean V H - n d^(-1/k)| <= epsilon n d^(-1/k)."
+    - source: "Quantitative form (this package): relative error at most C sqrt(B_d d^(1/k))"
+      lean: "Lee.mean_quantitative"
+      module: "Challenge"
+      status: "complete"
+      note: "VacancyBound k. Proved as Lee.quantitative_of_count from the weighted count on [1/2, 2]."
+    - source: "Rate form (this package): relative error O(d^(-1/12) log d) for k = 3 and O(d^(-1/(2k(k-1)))) for k >= 4"
+      lean: "Lee.mean_rate"
+      module: "Challenge"
+      status: "complete"
+    - source: "Weighted count for every order (this package; Lee's Theorem 1.1 assumes d >= n^epsilon): |log Z_H(z) - n pressure| <= C n B_d uniformly for z in [lo, hi]"
+      lean: "Lee.weighted_count"
+      module: "Challenge"
+      status: "complete"
+      note: "CountBound k lo hi for 0 < lo <= hi. Proved as Lee.count from Lee.uniform_lower and Lee.uniform_upper."
+    - source: "Weighted count, little-oh form (this package): the error is at most epsilon n d^(-1/k) for large d"
+      lean: "Lee.weighted_asymptotic"
+      module: "Challenge"
+      status: "complete"
+
+acknowledgements: "Mathlib; Lean 4."
