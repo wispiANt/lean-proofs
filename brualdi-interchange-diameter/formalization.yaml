@@ -1,0 +1,368 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Brualdi's interchange diameter conjecture holds asymptotically with a sharp agreement correction"
+  description: >-
+    For r x c binary matrices A, B (r, c >= 1) with equal corresponding row and column sums, a
+    shortest interchange path exists and its length i satisfies
+    i <= rc/4 - max(sum_x h_x^2/(4r), sum_i g_i^2/(4c)) + rc/max(r,c)^(1/4), where h_x and g_i
+    count the cells in which A and B agree in column x and in row i. For every eps > 0 one
+    threshold N on max(r,c) gives i <= rc/4 - max(...) + eps rc and i <= rc/4 - h^2/(4rc) + eps rc
+    (h the total agreement count) for all margins and all aspect ratios. Circulant n x n examples
+    with n - 2d agreements in every line need at least d(n-d) interchanges, so the agreement
+    correction is sharp to leading order. For every size, i <= (2 - pi^2/6) rc and
+    10000 i < 3551 rc. Along the way the package proves a fractional feedback inequality for
+    bipartite digraphs, the sharp directed girth bound g e <= 4rc with all equality cases, a
+    directed 4- or 6-cycle above density 1/2, a degree-sensitive fractional feedback bound for
+    Eulerian digraphs, fractional cycle packing and its explicit rounding, signed rectangle
+    decomposition through a prescribed row, nonnegative integral rectangle covers of complete
+    orientations at two consecutive multiplicities and at every large multiplicity, the
+    equivalence between the quarter-area bound for complementary matrices and a rectangle
+    partition, exact distance rc/4 under uniform repetition in the stated range, and an exact
+    partition when a crossing graph is a forest. Brualdi's exact conjecture i <= rc/4 remains
+    open. A GPT-6.3 Astra orchestrator directing GPT-6.3 Astra agents did the research and the
+    Lean; Claude Opus 5.5 ported the package and double-checked it.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C38", "05B20"]
+
+sources:
+  - title: "Interchange bounds and their Lean proofs"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal proof, written for this package; the README maps the results to Lean
+      declarations and proof modules, and section 15 relates it to earlier work. Known pieces
+      proved again here: the girth-six case of the directed girth bound with biregularity and
+      divisibility at equality (Shen-Yuster 2002, Theorem 1.1) and its sharp construction
+      (Brualdi-Shen 2002); the complete balanced case of the fractional cycle packing (Palomar
+      entry 000043); the integral Eulerian feedback arc bound of Huang, Ma, Shapira, Sudakov and
+      Yuster (2013, Theorem 1.1), which follows from target 8 by Cauchy-Schwarz and restriction
+      to indicator weights; the equivalence for complementary matrices (Walkup 1965, as used by
+      Brualdi-Shen 2002 and Yuster 2005); and the multiplicity-m cover for 2m rows implicit in
+      the construction of Palomar entry 000043, Theorem 1(a). An AI literature
+      search (December 2026) found no earlier statement of the uniform asymptotic theorem or its
+      agreement correction; it was limited, and this is not a claim of priority.
+  - title: "Matrices of zeros and ones with fixed row and column sum vectors"
+    authors: ["Richard A. Brualdi"]
+    id: "doi:10.1016/0024-3795(80)90105-6"
+    type: paper
+    relationship: background
+    location: "Linear Algebra and its Applications 33 (1980), 159-231"
+    note: "Origin of the interchange diameter conjecture i <= rc/4, which remains open."
+    author_endorsement: not-contacted
+  - title: "Minimal interchanges of (0,1)-matrices and disjoint circuits in a graph"
+    authors: ["David W. Walkup"]
+    id: "doi:10.4153/CJM-1965-081-0"
+    type: paper
+    relationship: background
+    location: "Canadian Journal of Mathematics 17 (1965), 831-838"
+    note: >-
+      Relates minimal interchanges to disjoint cycles; antipodal_iff is known in essence from this
+      and its use by Brualdi-Shen and Yuster. The direction needed here is proved directly by
+      switches.
+    author_endorsement: not-contacted
+  - title: "Disjoint cycles in Eulerian digraphs and the diameter of interchange graphs"
+    authors: ["Richard A. Brualdi", "Jian Shen"]
+    id: "doi:10.1006/jctb.2001.2094"
+    type: paper
+    relationship: background
+    location: "Journal of Combinatorial Theory, Series B 85 (2002), 189-196"
+    note: "Earlier general diameter bound; the complementary case and the Brualdi-Shen 4-cycle decomposition conjecture."
+    author_endorsement: not-contacted
+  - title: "A note on the number of edges guaranteeing a C4 in Eulerian bipartite digraphs"
+    authors: ["Jian Shen", "Raphael Yuster"]
+    id: "doi:10.37236/1667"
+    type: paper
+    relationship: background
+    location: "Electronic Journal of Combinatorics 9 (2002), #N6, Theorem 1.1"
+    note: >-
+      Density above 2/3 in an Eulerian bipartite digraph forces a directed cycle of length at
+      most four (a digon or a directed 4-cycle); at density exactly 2/3 with no such cycle the
+      digraph is biregular and both part sizes are divisible by three; the sharp construction is
+      credited to Brualdi-Shen. These are directed_girth_bound at g = 6 and girth_sharp at k = 3;
+      girth_equality_iff further identifies every equality case at g = 2k >= 6 as a uniform
+      blow-up of a directed 2k-cycle.
+    author_endorsement: not-contacted
+  - title: "Packing 4-cycles in Eulerian and bipartite Eulerian tournaments with an application to distances in interchange graphs"
+    authors: ["Raphael Yuster"]
+    id: "doi:10.1007/s00026-005-0244-0"
+    type: paper
+    relationship: background
+    location: "Annals of Combinatorics 9 (2005), 117-124; arXiv:math/0310411, Section 1"
+    note: "Records the asymptotic form of the Brualdi-Shen conjecture for complete orientations as open."
+    author_endorsement: not-contacted
+  - title: "Packing directed cycles efficiently"
+    authors: ["Zeev Nutov", "Raphael Yuster"]
+    id: "doi:10.1016/j.dam.2006.04.033"
+    type: paper
+    relationship: background
+    location: "Discrete Applied Mathematics 155 (2007), 82-91"
+    note: "Integral and fractional cycle packing differ by o(n^2); round_cycle_packing is an explicit finite rounding and does not use it."
+    author_endorsement: not-contacted
+  - title: "Turán-type problem for a cycle of length 6 in bipartite Eulerian digraph"
+    authors: ["Hideki Goya"]
+    type: paper
+    relationship: background
+    location: "Ars Combinatoria 128 (2016), 255-262, Lemma 2 and Theorem 2 on p. 257"
+    note: "Density 9/16 for a 4- or 6-cycle (four_or_six_cycle gives 1/2) and the diameter bound 115rc/288 (interchange_bound gives i <= (2 - pi^2/6)rc < 0.3551rc)."
+    author_endorsement: not-contacted
+  - title: "Large feedback arc sets, high minimum degree subgraphs, and long cycles in Eulerian digraphs"
+    authors: ["Hao Huang", "Jie Ma", "Asaf Shapira", "Benny Sudakov", "Raphael Yuster"]
+    id: "doi:10.1017/S0963548313000394"
+    type: paper
+    relationship: background
+    location: "Combinatorics, Probability and Computing 22 (2013), 859-873, Theorem 1.1"
+    note: "eulerian_fractional_feedback_bound with Cauchy-Schwarz gives their feedback arc bound m^2/(2n^2) + m/(2n) for fractional feedback."
+    author_endorsement: not-contacted
+  - title: "Doubly stochastic matrices and dicycle covers and packings in Eulerian digraphs"
+    authors: ["Alberto Borobia", "Zeev Nutov", "Michal Penn"]
+    id: "doi:10.1016/0024-3795(95)00056-9"
+    type: paper
+    relationship: background
+    location: "Linear Algebra and its Applications 246 (1996), 361-371"
+    note: "The fractional dicycle cover and packing formulation used in fractional_feedback_bound and fractional_cycle_packing."
+    author_endorsement: not-contacted
+  - title: "On the upper bound of the diameter of interchange graphs"
+    authors: ["Jianguo Qian"]
+    id: "doi:10.1016/S0012-365X(98)00187-3"
+    type: paper
+    relationship: background
+    location: "Discrete Mathematics 195 (1999), 277-285"
+    note: "Earlier diameter bound, weaker than those here."
+    author_endorsement: not-contacted
+  - title: "The diameter of interchange graphs and the Brualdi's conjecture"
+    authors: ["Jian Guo Qian"]
+    id: "zbMATH 1881001"
+    type: paper
+    relationship: background
+    location: "Acta Mathematica Sinica 45(2) (2002), 411-416"
+    note: "In Chinese with an English summary; English title per zbMATH. Bound rc/2 - t(t-1)(4t+1)/6 with t = sqrt(rc/(r+c)), per the zbMATH summary; a lower-order improvement of rc/2."
+    author_endorsement: not-contacted
+  - title: "On the balanced case of the Brualdi-Shen conjecture on 4-cycle decompositions of Eulerian bipartite tournaments"
+    authors: ["Rafael Del Valle Vega"]
+    id: "doi:10.5614/ejgta.2015.3.2.7"
+    type: paper
+    relationship: background
+    location: "Electronic Journal of Graph Theory and Applications 3(2) (2015), 191-196, Corollary 5.1 (decomposition), Theorem 5.1 (coloring argument)"
+    note: >-
+      Claims the 4-cycle decomposition for K_{2n,2n}. The informal proof of Palomar entry 000043
+      (section 5) gives an explicit example on which the triangle-decomposition step of that
+      proof fails; this is a gap, not a counterexample to the statement. No result here relies on
+      the square claim.
+    author_endorsement: not-contacted
+  - title: "A survey of bipartite tournaments"
+    authors: ["Jay S. Bagga", "Lowell W. Beineke"]
+    id: "doi:10.22049/cco.2025.30326.2415"
+    type: paper
+    relationship: background
+    location: "Communications in Combinatorics and Optimization (online first, 2025), Theorem 20"
+    note: "States the square case as established, citing Del Valle Vega; see the note on that source."
+    author_endorsement: not-contacted
+  - title: "Short directed cycles in bipartite digraphs"
+    authors: ["Paul Seymour", "Sophie Spirkl"]
+    id: "doi:10.1007/s00493-019-4065-5"
+    type: paper
+    relationship: background
+    location: "Combinatorica 40 (2020), 575-599"
+    note: "Short cycles under minimum outdegree conditions; related to, but a different hypothesis from, directed_girth_bound and four_or_six_cycle."
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000043"
+    relationship: independent
+    note: >-
+      Entry 000043 proves fractional directed 4-cycle packing of weight exactly rc/4 for Eulerian
+      orientations of K_{r,c} (fractional_c4_eulerian, fractional_c4_eulerian_le) and at least
+      (rc/4)(1 - sqrt(2r/c)) arc-disjoint 4-cycles for r <= c (c4_packing_eulerian).
+      fractional_cycle_packing (target 7) in the complete balanced case gives weight rc/4, all
+      on 4-cycles: the existence conclusion of fractional_c4_eulerian, which is prior work.
+      Target 7 allows missing arcs and imbalance. For 2m rows, the construction in entry 000043's
+      proof of Theorem 1(a) already gives the multiplicity-m half of consecutive_covers (target
+      14): before weighting, each arc lies in exactly m of its 4-cycles; this package also
+      constructs a cover of multiplicity m - 1. In the complete balanced case with 0 < r <= c,
+      round_cycle_packing (target 9) applied to target 7 guarantees at least (rc/4)(1 - 2 sqrt((r-1)/c)) arc-disjoint directed
+      cycles of unspecified lengths; c4_packing_eulerian guarantees at least
+      (rc/4)(1 - sqrt(2r/c)) arc-disjoint directed 4-cycles, the same count at r = 2 and a larger
+      one for r > 2. For complementary matrices with equal margins, asymptotic_interchange
+      (target 11) gives i <= rc/4 + o(rc) as max(r,c) grows; the reverse bound i >= rc/4 follows
+      by counting changed cells. Entry 000043 states asymptotic 4-cycle packing and the
+      corresponding distance corollary informally, for growing min(r,c), using Nutov-Yuster for
+      bounded aspect ratios and its own finite 4-cycle bound for diverging ratios; that finite
+      bound also handles a bounded smaller side, so together its arguments already give this
+      complementary case for growing max(r,c). This package does not import that library.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: other
+    note: >-
+      PaperLib/Combinatorics/GaleRyser/Interchange.lean (Apache-2.0), per the repository's file
+      list and README, concerns interchange connectivity between matrices with equal margins
+      (reachability, with Anstee-Brualdi-Ross), not distance bounds. Not imported; its proofs
+      were not consulted.
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      tool_setup: >-
+        A GPT-6.3 Astra orchestrator directing GPT-6.3 Astra agents did the research and the
+        Lean 4 / Mathlib formalization, checking the build, the axioms and Comparator.
+      prompting_notes: "Session prompts directing an attempt on an open problem: formalize the strongest feasible results and audit the statements."
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.5 ported the package to the Palomar template and double-checked it: a fresh
+        build with the pinned toolchain, the axiom check and Comparator. It also wrote this
+        package's documents.
+  spend_usd: "subscription-based"
+  notes: >-
+    The author (wispiANt) directed the AI agent sessions. A GPT-6.3 Astra orchestrator directing
+    GPT-6.3 Astra agents did the research and the Lean; Claude Opus 5.5 ported the package and
+    double-checked it. Human mathematical review: none. The Lean kernel check and Comparator are
+    the checks of record.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (Claude Opus 5.5, mathematical and package read of targets 1-15)"
+    - "AI reviewer (Claude Opus 5.5, cross-model whole-package Lean and statement read of all 19 targets)"
+    - "AI reviewer (GPT-6.3 Astra, literature and attribution read)"
+    - "AI reviewer (GPT-6.3 Astra, second independent literature and attribution read)"
+  notes: >-
+    A Claude Opus 5.5 read covered targets 1-15 of an earlier snapshot; a later Claude Opus 5.5
+    whole-package read covered all 19 targets, the definitions, the full proof and the
+    documents. Two independent GPT-6.3 Astra literature reads checked the attributions and the
+    comparison with earlier work; their corrections are applied. No human mathematical review;
+    the Lean kernel check and Comparator are the checks of record.
+
+fidelity:
+  divergences: >-
+    Dimensions are positive where the statements say so. Matrix entries are Boolean and each
+    legal interchange is a constructor of an indexed path (SwitchPath), so the theorems witness
+    a shortest path and bound its length. Both the analytic constant 2 - pi^2/6 and the rational
+    inequality are proved. Digraphs are bipartite with in- and out-neighbourhoods P x, N x of
+    each column; cycles are simple directed cycles given by injective vertex sequences, digons
+    included. The rectangle results use sign matrices without zeros and finite sums of allowed
+    rectangles (additive submonoid closure); only the signed statement permits negative
+    coefficients, and only on rectangles through the prescribed row. With 2(k+1) rows the
+    nonnegative statements give multiplicities k and k+1 and every t >= k(k-1); they do not give
+    a unit cover for all sizes. The b x d repetition replaces every cell by a constant block.
+    The repeated-board theorem requires complementary boards with equal margins and a
+    condition on bd in terms of either base dimension. The forest condition is the finite leaf
+    criterion for acyclicity.
+
+status:
+  scope: >-
+    Formalized: the nineteen Comparator targets, including the uniform and asymptotic
+    interchange bounds with agreement correction, the circulant lower bound, the bound
+    (2 - pi^2/6) rc for every size, the fractional feedback, girth and packing results, signed
+    and nonnegative rectangle covers, the antipodal equivalence, product covers, exact distance
+    for uniform repetitions in the stated range, and the forest decomposition. Not proved:
+    Brualdi's exact conjecture i <= rc/4 and the Brualdi-Shen 4-cycle decomposition conjecture
+    in general. The sorry counts exclude the deliberate placeholders in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "BipartiteFeedback.fractional_feedback_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BipartiteFeedback.directed_girth_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BipartiteFeedback.four_or_six_cycle"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BipartiteFeedback.girth_sharp"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BipartiteFeedback.interchange_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BipartiteFeedback.girth_equality_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BipartiteFeedback.fractional_cycle_packing"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BipartiteFeedback.eulerian_fractional_feedback_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BipartiteFeedback.round_cycle_packing"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BipartiteFeedback.uniform_interchange"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BipartiteFeedback.asymptotic_interchange"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BipartiteFeedback.circulant_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BipartiteFeedback.signed_decomposition"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BipartiteFeedback.consecutive_covers"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BipartiteFeedback.eventual_covers"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BipartiteFeedback.antipodal_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BipartiteFeedback.product_cover_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BipartiteFeedback.repeated_antipodal"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BipartiteFeedback.forest_decomposition"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+acknowledgements: "Mathlib; Lean 4."

@@ -1,0 +1,31 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BipartiteFeedback.fractional_feedback_bound",
+    "BipartiteFeedback.directed_girth_bound",
+    "BipartiteFeedback.four_or_six_cycle",
+    "BipartiteFeedback.girth_sharp",
+    "BipartiteFeedback.interchange_bound",
+    "BipartiteFeedback.girth_equality_iff",
+    "BipartiteFeedback.fractional_cycle_packing",
+    "BipartiteFeedback.eulerian_fractional_feedback_bound",
+    "BipartiteFeedback.round_cycle_packing",
+    "BipartiteFeedback.uniform_interchange",
+    "BipartiteFeedback.asymptotic_interchange",
+    "BipartiteFeedback.circulant_lower_bound",
+    "BipartiteFeedback.signed_decomposition",
+    "BipartiteFeedback.consecutive_covers",
+    "BipartiteFeedback.eventual_covers",
+    "BipartiteFeedback.antipodal_iff",
+    "BipartiteFeedback.product_cover_iff",
+    "BipartiteFeedback.repeated_antipodal",
+    "BipartiteFeedback.forest_decomposition"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
