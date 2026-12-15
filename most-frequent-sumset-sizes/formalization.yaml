@@ -1,0 +1,233 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Most frequent sizes of iterated sumsets: answers to Questions 1 and 2 of Awan et al."
+  description: >-
+    For k-element subsets A of {1,...,q}, with M(t) = C(t+k-1, k-1) and P_l = M(h) - M(l-1) (taking M(-1) = 0),
+    the package proves three statements about Questions 1 and 2 of Awan, Miller, Nguyen,
+    Senger and Wong (arXiv:2611.07303v2). (1) For every k >= 4 there is a constant c_k such
+    that for all h >= 2 and q > c_k h^(2k-4) the values P_0, ..., P_(h-1) are distinct and each
+    is strictly more frequent as |hA| than every value outside the list; this improves the
+    exponent 2k-1 of the paper's Remark 4.2 to 2k-4 for k >= 4. (2) For every k >= 4 and all
+    sequences with q -> infinity, the proportion of B_h-sets tends to 1 if and only if
+    h = o(q^(1/(k-2))). (3) For h = 2 and k = 4, the quantity q(1 - |B_h(q)|/C(q,4)) of
+    Question 2 has a strict peak at every q = 12n+1 with n >= 3, so it is neither eventually
+    nondecreasing nor eventually nonincreasing. The proof bounds the tuples with two
+    independent relations by a lattice reduction to a minimal pair of rows, bounded lifts and
+    a packing count; explicit primitive rows and the authors' gap lemma give the lower bounds;
+    a weighted count and truncation in h give the threshold; and exact cubic counts on three
+    residue classes mod 12 give the peaks. It builds on the authors' Lean formalization, five
+    modules of which are vendored. AI: GPT-6.3 Astra and Claude Opus 5.5.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B13", "11B75", "05A16"]
+
+sources:
+  - title: "Most frequent sizes of iterated sumsets: the proof the Lean development follows"
+    type: other
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal proof, written for this package; each step names the Lean
+      declarations that prove it. Its section 0 quotes Corollary 4.1, an excerpt from Remark 4.2
+      and the first paragraphs of Questions 1 and 2 of the source paper and says which part of each question each target answers;
+      its section 9 credits earlier work. An AI literature and prior-work search (arXiv,
+      Crossref, OpenAlex citations of the source paper, MathOverflow, GitHub, formal-conjectures,
+      openai/math and the Palomar registry, as of December 2026) found no earlier proof of the
+      first two targets; this is not a claim of priority. No novelty is claimed for the third
+      target (see the kolinhuang0427/open-math-results entry).
+  - title: "Gaps in the Most Frequent Sizes of Integer Sumsets"
+    authors: ["Saad A. Awan", "Steven J. Miller", "Linh Nguyen", "Steven Senger", "Elvis Wong"]
+    id: "arXiv:2611.07303v2"
+    type: paper
+    location: >-
+      arXiv:2611.07303v2 (2026): Definitions 2.1, 2.2 and 3.1, Lemmas 3.2 and 3.6,
+      Proposition 3.5, Corollary 4.1, Remark 4.2, Corollary 5.1, Questions 1 and 2; ancillary
+      files anc/PolyMathJr_MSTD/RequestProject/{Defs,Prelim,Counting,Construction,MainTheorem}.lean
+    relationship: adapts
+    license: "CC BY 4.0"
+    note: >-
+      The targets answer parts of Questions 1 and 2 of this paper, which poses them; the
+      paper does not contain the results, so the relationship is adapts rather than
+      formalizes. The package states them with the paper's definitions and proves them on top
+      of the paper's lemmas (equal-sum criterion, normalization of relations, independence of
+      coefficient vectors, gap size lemma) as formalized in the authors' Lean code. Five
+      modules of that code are vendored from the arXiv v2 ancillary files (CC BY 4.0; a
+      snapshot of github.com/sawan201/PolyMathJr_MSTD at commit b4bca0a4b856, a repository
+      that states no license). Changes: the umbrella Mathlib import of Defs.lean is replaced
+      by specific modules, one Mathlib import is added to MainTheorem.lean, and line 114 of
+      Counting.lean reads exact this instead of simpa [g] using this, for the newer toolchain.
+      All other declarations and proofs are unchanged. Challenge.lean copies five definitions
+      verbatim. The authors credit part of their Lean code to Awan and part to Aristotle,
+      Harmonic's automated theorem prover. The Lean statements differ from the questions:
+      target 1 is for k >= 4 only, with one constant c_k for all h >= 2, and does not rank
+      the list; target 2 settles a related growth question for the B_h proportion only; target 3
+      treats (h,k) = (2,4) and eventual monotonicity only.
+    author_endorsement: not-contacted
+  - title: "Iterated-sumset spectra: The complete exponent law and its rank geometry"
+    authors: ["H. Shin"]
+    id: "arXiv:2609.01690"
+    type: paper
+    location: "arXiv:2609.01690v1 (2026), Theorem 11.6 (pp. 91-92), Proposition 11.8 (p. 93), Remark 11.13 and Corollary 11.14 (pp. 99-100)"
+    relationship: background
+    note: >-
+      For fixed k >= 3 and h >= 2, Theorem 11.6 gives frequency kappa_(k,r) q^(k-1) +
+      O_(h,k)(q^(k-2)) for M(h) - M(h-r), 2 <= r <= h. The maximum has frequency
+      C(q,k) - K_(h,k) q^(k-1) + O_(h,k)(q^(k-2)), and every other size has frequency
+      O_(h,k)(q^(k-2)). Here K_(h,k) = sum_r kappa_(k,r), and each kappa_(k,r) sums the
+      relative normalized volumes of the sections of the ordered chamber 0 < x_1 < ... < x_k < 1
+      by the relation hyperplanes, over primitive directions modulo sign. Thus the limit in
+      Question 2 exists for fixed (h,k) and equals k! K_(h,k) (Corollary 11.14). Proposition
+      11.8 gives K_(h,k) ~ I_k h^(k-2)/(2 zeta(k-1)) as h -> infinity, and Remark 11.13 names
+      q of order h^(k-2) as the natural critical scale and says the error terms are not uniform
+      enough for a joint regime. These results fix h before q -> infinity; they give neither
+      the joint threshold, nor the uniform bound of target 1, nor eventual monotonicity. Not
+      cited by the source paper; not used here.
+    author_endorsement: not-contacted
+  - title: "open-math-results: targets/awan-2611.07303-q2"
+    authors: ["kolinhuang0427"]
+    id: "https://github.com/kolinhuang0427/open-math-results/tree/f4fea05c78ea954ace0f1d51da6c9c189e68ccf0/targets/awan-2611.07303-q2"
+    type: other
+    location: "commit f4fea05c78ea, 2026-11-28; PROOF.md; repository README index, entry 155"
+    relationship: background
+    note: >-
+      Reports an informal answer to Question 2 with Python checks and no Lean proof for this
+      target. It claims fixed-(h,k) convergence, a volume formula for the limit, and
+      counterexamples to eventual monotonicity of q times the non-B_h proportion at (h,k) =
+      (3,3) and (2,4). For (2,4) it claims an increase from q to q+1 at every even q >= 6 and a
+      decrease at every odd q >= 71. We did not use it and claim no novelty for the (2,4)
+      counterexample.
+  - title: "Triangular gaps in the most frequent sizes of hA for |A|=4"
+    authors: ["Steven Senger"]
+    id: "arXiv:2511.03008"
+    type: paper
+    location: "arXiv:2511.03008v1 (2025), Theorems 1 and 2"
+    relationship: background
+    note: >-
+      Theorem 2 proves the triangular gaps for k = 4 and q large in terms of h. Theorem 1
+      states that the proportion of B_h-sets in C([q],4) is increasing in q; the third target
+      concerns q times the complementary proportion, so the two do not conflict.
+    author_endorsement: not-contacted
+  - title: "Triangular and tetrahedral number differences of sumset sizes in additive number theory"
+    authors: ["Melvyn B. Nathanson"]
+    id: "doi:10.5281/zenodo.23018242"
+    type: paper
+    location: "Integers 26A (2026), Paper A18, Problem 5"
+    relationship: background
+    note: "Observed the triangular gaps between the most popular sumset sizes for |A| = 4."
+    author_endorsement: not-contacted
+  - title: "The sharp threshold for threefold sumsets of four-element sets"
+    authors: ["slowjamz66"]
+    id: "https://github.com/slowjamz66/threefold-sumset-threshold/blob/b0d852e9d0c3986bd7298d6f42f5052fee15c077/README.md"
+    type: other
+    location: "commit b0d852e9, 2026-11-30; README.md"
+    relationship: background
+    note: "Reports q_0(3,4) = 16 for the single pair (h,k) = (3,4) of Question 1."
+
+related_formalizations:
+  - id: "https://github.com/sawan201/PolyMathJr_MSTD"
+    relationship: builds-on
+    note: >-
+      Saad A. Awan's Lean formalization of the source paper (with code generated by Aristotle,
+      as the authors state). Five of its modules are vendored, as taken from the arXiv v2
+      ancillary files (CC BY 4.0); the GitHub repository states no license.
+
+status:
+  scope: >-
+    Formalized: the three Comparator targets (improved frequency bound for k >= 4, the sharp
+    B_h threshold for k >= 4 and arbitrary sequences, and non-monotonicity of the Question 2
+    quantity for (h,k) = (2,4)); the library also proves the sequence form of the improved
+    bound (eventual h >= 2 and h = o(q^(1/(2k-4))) suffice for eventual separation as q tends to
+    infinity), the exact counts of U on the residues 0, 1, 2 mod 12,
+    and the identification of F with the Question 2 quantity. Not formalized: the case k = 3
+    of the improved bound, optimality of the exponent, the growth threshold for the full list,
+    convergence and the limit in Question 2. The sorry counts describe the solution and its
+    proof library, not the deliberate placeholders in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Sumsets.improved_frequency"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Sumsets.sharp_threshold"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Sumsets.counterexample"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+      prompting_notes: "Session prompts directing an attempt on open questions of the source paper."
+      cost:
+        hardware: "API-only agents; Lean builds on local machines"
+  spend_usd: "subscription-based"
+  notes: >-
+    AI: GPT-6.3 Astra and Claude Opus 5.5. The vendored upstream code is by Awan et al., with
+    Aristotle as they state. Human review: none. The Lean kernel check and Comparator are the
+    checks of record.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (Claude Opus 5.5, whole-package Lean read)"
+    - "AI reviewer (GPT-6.3 Astra, literature read)"
+    - "AI reviewer (GPT-6.3 Astra, second literature read)"
+    - "AI reviewer (GPT-6.3 Astra, whole-package re-read)"
+  notes: >-
+    Reads: a whole-package Lean read by Claude Opus 5.5, two literature reads by GPT-6.3
+    Astra, and a whole-package re-read by GPT-6.3 Astra. No human review. The Lean kernel check and Comparator are the checks of record.
+
+fidelity:
+  divergences: >-
+    The definitions (kSubsets, M, Mpred, P, sizeCount) are the authors' Lean definitions,
+    copied verbatim: k-subsets of [1,q] are finsets of integers, h A is the pointwise h-fold
+    sum (h • A), and sizeCount h k q v counts the k-subsets with |hA| = v. Target 1 asserts,
+    for one natural constant c > 0 per k and all h >= 2 and q > c h^(2k-4), that the list
+    P_0, ..., P_(h-1) has h distinct members and that every member is strictly more frequent
+    than every natural number outside it; this is the statement that the h most frequent
+    values are exactly the list, with no ranking inside it, and it omits the gap identity of
+    Corollary 4.1, which is arithmetic. Target 2 is stated for arbitrary natural sequences
+    h(n), q(n) with q(n) -> infinity, and h(n) = 0 is allowed: for h = 0 the definitions give
+    0A = {0} and M(0) = 1, so every k-set qualifies; the B_h proportion is a real quotient by C(q,k) (0 when
+    q < k, which holds only finitely often), and the little-o uses the real power
+    q^(1/(k-2)). Target 3 defines U(q) by |A + A| < 10 = M(2,4) and F(q) = q U(q)/C(q,4) as a
+    real number; F_eq_scaled_loss proves F(q) = q(1 - B_h proportion) for q >= 4, and
+    eventual monotonicity is MonotoneOn or AntitoneOn on some [N, infinity).
+
+alignment:
+  namespace: "Sumsets"
+  statements:
+    - source: "Awan et al., arXiv:2611.07303v2, Question 1 (first part: can the bound q_0(h,k) <= 2^k k! h (2h+1)^(2k-2) + 1 of Remark 4.2 be improved?)"
+      lean: "Sumsets.improved_frequency"
+      module: "Challenge"
+      status: "complete"
+      note: "Partial answer: k >= 4 only, q_0(h,k) <= c_k h^(2k-4) + 1 with one explicit constant c_k. Proved as Sumsets.Packing.gap_pattern_improved in Sumset/Finite.lean."
+    - source: "Awan et al., arXiv:2611.07303v2, Question 1 (related growth problem for the B_h proportion)"
+      lean: "Sumsets.sharp_threshold"
+      module: "Challenge"
+      status: "complete"
+      note: "Complete for the related density threshold when k >= 4: the B_h proportion tends to 1 iff h = o(q^(1/(k-2))). The full-list growth question remains outside this target. See Sumsets.Packing.maximal_probability_little_o_iff in Sumset/Threshold.lean."
+    - source: "Awan et al., arXiv:2611.07303v2, Question 2 (is q(1 - |B_(h,k)(q)|/C(q,k)) eventually monotone in q?), at (h,k) = (2,4)"
+      lean: "Sumsets.counterexample"
+      module: "Challenge"
+      status: "complete"
+      note: "Negative answer at (2,4): strict peaks at q = 12n+1 for n >= 3. Proved from Sumsets.Four.peaks and Sumsets.Four.neither_eventually_monotone in Sumset/Peaks.lean."
+
+acknowledgements: "Mathlib; Lean 4; the Lean formalization of Awan et al. (with Aristotle)."
