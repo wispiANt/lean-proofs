@@ -1,0 +1,147 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Odd regular graphs: cycle-edge decompositions into at most n - 1 parts"
+  description: >-
+    Every finite simple (2k+1)-regular graph on n >= 1 vertices, for every k >= 0, has an
+    edge partition into at most n - 1 nonempty parts, each a single edge or a 2-regular
+    subgraph. This proves Conjecture 6.4 of Akbari, Aloni, Beikmohammadi and Clow. For k = 0
+    each matching edge forms one part. For k >= 1 the proof grows a long cycle in each
+    component to a set of edges that realizes every even parity demand there. Toggling the
+    cycle and combining the cheaper choices gives an edge set with odd degree at every
+    vertex and at most n - k - 1 edges. Hall's theorem splits the even remainder into at
+    most k nonempty two-regular parts. This package contains the full Lean proof and its
+    informal counterpart. The proof was found and formalized with AI assistance.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C70", "05C38"]
+
+sources:
+  - title: "Odd regular graphs decompose into at most n - 1 two-regular subgraphs and edges"
+    type: original-proof
+    relationship: formalizes
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal proof, written for this package. Its section 6 credits earlier
+      work: the source paper's perfect-matching remark, its Theorem 1.3 (degree 3) and the
+      degree-5 consequence of Theorems 3.1 and 1.5, Choi-Kim-Kostochka-Park-West (Graphs
+      Combin. 35 (2019), cubic case), and a September 2026 public GitHub report
+      (xiaoyuyu6420/erdos184-ai-campaign, commit d44657b9) that states the same parity
+      reduction and proves the cubic case; it was found after the proof was complete and was
+      not used. What this package adds is a uniform proof of the singleton bound n - k - 1
+      for every odd degree and the complete formal proof. This is not a claim of priority
+      for the parts others had.
+  - title: "Tight bounds for cycle-edge decompositions and covers"
+    authors: ["Saieed Akbari", "Jonny Aloni", "Arash Beikmohammadi", "Alexander Clow"]
+    id: "arXiv:2509.01901v2"
+    type: paper
+    location: "https://arxiv.org/abs/2509.01901v2, section 1 (definitions), Theorem 1.5 (section 4), Conjecture 6.4 (section 6)"
+    relationship: formalizes
+    note: >-
+      Conjecture 6.4 and the section 1 definitions of a decomposition and of f_re are the
+      formalized statement. The even splitting lemma adapts the proof of Theorem 1.5
+      (pad to a regular bipartite multigraph, split into perfect matchings, project each
+      matching to a 2-regular part); the balanced orientation comes from Hall's theorem
+      instead of an Eulerian circuit, so disconnected remainders need no separate case.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/shijc25/cycle-edge-decomposition"
+    relationship: other
+    note: >-
+      J. Shi, version 1.0.0 (commit 69dcd8ae56da3d5f853d70c41a0e6d1cabdaa6b4). A Lean proof
+      that every finite simple graph decomposes into at most 12(n - c) simple cycles and
+      single edges, where c counts connected components, including isolated vertices. A
+      different, weaker bound for a wider class of graphs; it does not give n - 1 for odd
+      regular graphs. Not used here.
+
+status:
+  scope: >-
+    Formalized: Conjecture 6.4 for every k >= 0 and every finite simple (2k+1)-regular
+    graph on a nonempty vertex set, connected or not, with f_re defined as the least number
+    of parts in a partition of the edge set into nonempty parts, each a single edge or an
+    edge set meeting every vertex in 0 or 2 edges. Not formalized: sharpness at the
+    complete graph on 2k+2 vertices, and the exact formula f_re = tau + k of the informal
+    remarks. The sorry counts describe the solution and its proof library, not the
+    deliberate placeholder in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "CycleEdge.conjecture_6_4"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5", "GPT-6.2 Sol"]
+      framework: "Claude Code"
+      tool_setup: >-
+        A GPT-6.3 Astra session directed the research: it chose the route, wrote the
+        task briefs and reviewed every returned result. A second GPT-6.3 Astra session
+        found and wrote the paper proof of the parity budget, with a small exhaustive
+        check script. Claude Opus 5.5 sessions ran an exhaustive census of small cubic and
+        quintic graphs, wrote the Lean 4 / Mathlib proof module by module, ported it to the
+        Palomar template, added the case k = 0, and wrote this package's documents. A
+        GPT-6.2 Sol session reviewed the literature and prior work, and two further GPT-6.3
+        Astra sessions reviewed the literature, the final statement and the Lean proof. Lean
+        checked with lake build, #print axioms and Comparator (Lean kernel, NanoDa and
+        con-ron).
+      cost:
+        wall_time: "about 1 day of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; Lean builds and the census on local machines"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author (wispiANt) directed AI agent sessions; the agents produced the proof, the
+    write-up and the formalization. Human mathematical review: none. The Lean kernel check
+    and Comparator are the checks of record.
+
+fidelity:
+  divergences: >-
+    An edge is an unordered pair (Sym2 V), and a part is a finite set of edges
+    (Finset (Sym2 V)). A 2-regular part
+    is stated as an edge set meeting every vertex in 0 or 2 edges, which is the paper's
+    2-regular graph on the vertices it touches, possibly disconnected. Parts are required
+    to be nonempty and pairwise disjoint with union E(G). The paper leaves k implicit; the
+    statement quantifies over every natural k, including k = 0. The vertex type is assumed
+    nonempty, since the bound n - 1 presumes n >= 1.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (paper proof and finite checks)"
+    - "AI reviewer (Lean statements and build records of each module)"
+    - "AI reviewer (literature and prior work)"
+    - "AI reviewer (final statement and full Lean proof)"
+  notes: >-
+    The directing AI session, separate from the one that wrote the proof, checked the
+    paper proof against sections 1, 4 and 6 of the source and replayed its finite checks,
+    and checked each Lean module's exported statement, source hashes and build record,
+    including the integrated theorem for k >= 1. It read the recorded builds rather
+    than rebuilding; the package build and Comparator run were done afresh at porting.
+    The paper proof was reviewed by the same model (GPT-6.3 Astra) that wrote it, in a
+    separate session; the Lean proof, written by Claude Opus 5.5, was reviewed by
+    GPT-6.3 Astra. A separate AI review checked the final
+    statement, including k = 0 and the definition of f_re, and read the full Lean proof.
+    No human mathematical review.
+
+alignment:
+  namespace: "CycleEdge"
+  statements:
+    - source: "Akbari-Aloni-Beikmohammadi-Clow, arXiv:2509.01901v2, Conjecture 6.4: f_re(G) <= n - 1 for every n-vertex (2k+1)-regular graph G"
+      lean: "CycleEdge.conjecture_6_4"
+      module: "Challenge"
+      status: "complete"
+      note: "For every k >= 0 and a nonempty vertex set. Proved in OddReg.Main.conjecture_6_4."
+
+acknowledgements: "Mathlib; Lean 4."
