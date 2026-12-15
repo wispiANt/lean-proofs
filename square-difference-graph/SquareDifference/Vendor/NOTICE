@@ -1,0 +1,7 @@
+Sarkozy.lean: Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
+Released under the license in the file LICENSE (Apache 2.0), copied unchanged from the upstream
+repository root.
+
+Upstream: github.com/facebookresearch/atlas-lean at commit 5d2bbea27beea4c52237341f01ad734ae807f723,
+file MathlibExt/Combinatorics/Additive/Sarkozy.lean.
+Changes: none to the file's contents; it is served here as module SquareDifference.Vendor.Sarkozy.

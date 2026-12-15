@@ -1,0 +1,197 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Induced subgraphs of the square-difference graph with large girth and chromatic number"
+  description: >-
+    In the graph on the integers in which x and y are adjacent when |x - y| is the square of a
+    nonzero integer, for all k and g some finite induced subgraph has chromatic number greater
+    than k and girth greater than g. This proves Conjecture 6.4 of R. Alweiss. The proof samples
+    r = 2ks numbers from an interval of length N = t^(4g), with s = t^(2g+1). A finite form of
+    Sárközy's theorem and a count of square-difference-free sets through a small subset and its
+    pool show that more than half of the samples have a square difference among any s of their
+    elements. Encoding each short cycle from its largest vertex, with a divisor bound for the
+    closing difference of two squares, shows that an average sample contains few short-cycle
+    vertex sets. Deleting one vertex from each in a suitable sample gives the witness. This
+    package contains the full Lean proof and its informal counterpart. The proof was found and
+    formalized with AI assistance.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05C15", "05C38", "11B30", "05D40"]
+
+sources:
+  - title: "Induced subgraphs of the square-difference graph with large girth and chromatic number"
+    type: other
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal proof, written for this package; each step names the Lean
+      declarations that prove it. An AI literature and prior-work search (arXiv and the works
+      citing the source paper, OpenAlex, formal-conjectures, the Palomar registry, GitHub code
+      search, erdosproblems.com, MathOverflow) found no earlier proof, disproof or formalization;
+      this is not a claim of priority. Section 9 relates the proof to Erdős's random-graph
+      argument and to Nguyen's theorem.
+  - title: "Monochromatic Sums and Products over Q"
+    authors: ["Ryan Alweiss"]
+    id: "arXiv:2307.08901v6"
+    type: paper
+    location: "https://arxiv.org/abs/2307.08901v6, section 6, Conjecture 6.4 (p. 14)"
+    relationship: formalizes
+    note: >-
+      Conjecture 6.4 is the formalized statement: the square-difference graph on Z, in which
+      x and x + d^2 are adjacent for all x and d != 0, has induced subgraphs of arbitrarily
+      large girth and arbitrarily large chromatic number.
+    author_endorsement: not-contacted
+  - title: "Graph Theory and Probability"
+    authors: ["P. Erdős"]
+    id: "doi:10.4153/CJM-1959-003-9"
+    type: paper
+    location: "Canadian Journal of Mathematics 11 (1959), 34–38, especially 35–37"
+    relationship: background
+    note: "Probabilistic method for large girth and chromatic number. We sample vertices of a fixed graph and delete vertices to preserve inducedness."
+    author_endorsement: not-contacted
+  - title: "On two-point configurations in a random set"
+    authors: ["Hoi H. Nguyen"]
+    id: "doi:10.1515/integ.2009.004"
+    type: paper
+    location: "Integers 9 (2009), #A03, 41–45, Theorem 7 (exponent 2), Lemma 8, Claim 9 and Theorem 10 (arXiv:0811.1312v2, Theorem 1.7, Lemma 2.1, Claim 2.2 and Theorem 3.1)"
+    relationship: adapts
+    note: >-
+      For square differences and delta = 1/(2k), sections 2–4 of informal-proof.md
+      prove a finite estimate in the setting of Nguyen's Theorem 7, with failure
+      probability at most 4^(-h) under the hypotheses of Lemma 4. We follow Nguyen's
+      supersaturation, free-set count and union bound, deriving supersaturation by
+      averaging from the qualitative theorem and counting through a fixed-size subset
+      and its pool. Section 9 of informal-proof.md clarifies the degree normalisation and
+      the eligible choices in arXiv:0811.1312v2, corrects the strict inequality in Claim 2.2
+      and supplies a count covering the full range of Lemma 2.1. The Lean proof bypasses the
+      ordered count and does not depend on that lemma.
+    author_endorsement: not-contacted
+  - title: "On difference sets of sequences of integers. I"
+    authors: ["A. Sárközy"]
+    id: "doi:10.1007/BF01896079"
+    type: paper
+    location: "Acta Math. Acad. Sci. Hungar. 31 (1978), 125-149"
+    relationship: background
+    note: >-
+      Sárközy's theorem (a set of positive upper density contains two elements differing by a
+      nonzero square) is used in its Lean form from atlas-lean (related_formalizations).
+    author_endorsement: not-contacted
+  - title: "Ergodic behavior of diagonal measures and a theorem of Szemerédi on arithmetic progressions"
+    authors: ["Harry Furstenberg"]
+    id: "doi:10.1007/BF02813304"
+    type: paper
+    location: "J. Analyse Math. 31 (1977), 204-256"
+    relationship: background
+    note: "Independent proof of the same square-difference theorem; used through atlas-lean."
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/facebookresearch/atlas-lean/blob/5d2bbea27beea4c52237341f01ad734ae807f723/MathlibExt/Combinatorics/Additive/Sarkozy.lean"
+    relationship: builds-on
+    note: >-
+      Alweiss.finite_sarkozy uses MathlibExt.Combinatorics.Additive.SarkozyWanted.furstenberg_sarkozy.
+      SquareDifference/Vendor/Sarkozy.lean is vendored unchanged from atlas-lean
+      (copyright Meta Platforms, Inc. and affiliates, Apache-2.0). The same directory
+      contains the upstream LICENSE with its opening notice line and the attribution NOTICE.
+
+status:
+  scope: >-
+    Formalized: Conjecture 6.4 in full. For every natural k and g there is a finite set X of
+    integers whose induced subgraph of the square-difference graph has chromatic number greater
+    than k and extended girth greater than g. The proof includes a finite form of Sárközy's
+    theorem, the density theorem for random samples, the short-cycle count and the deletion.
+    Sárközy's theorem itself comes from the vendored atlas-lean file, which is compiled and
+    checked with the package. Not formalized: the comparison with Nguyen's printed proof in
+    section 9 of informal-proof.md. The sorry counts describe the solution and its proof
+    library, not the deliberate placeholder in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Alweiss.conjecture_6_4"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        A GPT-6.3 Astra literature session proposed the route (random sampling, Nguyen's
+        density theorem and deletion). A GPT-6.3 Astra session directed the research: it wrote
+        the task briefs, chose the parameters and the counting route, and reviewed every
+        returned result. A further GPT-6.3 Astra session wrote the paper argument for the
+        short-cycle count (encoding a cycle at its largest vertex), with small exhaustive checks.
+        Further GPT-6.3 Astra sessions reviewed the finished package: one read of the statement
+        and of section 9, one read of the Lean proof and two literature reads.
+        Claude Opus 5.5 sessions audited Nguyen's density proof, reviewed the short-cycle
+        argument, wrote the Lean 4 / Mathlib proof module by module, checked the Lean statement
+        against the paper, rebuilt the proof independently from frozen sources, checked the
+        literature and prior work, ported the proof to the Palomar template and wrote this
+        package's documents. Lean checked with lake build, #print axioms and Comparator (Lean
+        kernel, NanoDa and con-ron).
+      cost:
+        wall_time: "under 1 day of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; Lean builds on local machines"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author (wispiANt) directed AI agent sessions; the agents produced the proof, the
+    write-up and the formalization. Human mathematical review: none. The Lean kernel check and
+    Comparator are the checks of record.
+
+fidelity:
+  divergences: >-
+    Adjacency is stated as |x - y| = d^2 for an integer d != 0, which is the paper's relation
+    (x and x + d^2 adjacent) in both orientations (Alweiss.squareGraph_step_iff); d != 0 rules
+    out loops. "Arbitrarily large girth and arbitrarily large chromatic number" is formalized as:
+    for all natural k and g, one induced subgraph with chromatic number greater than k and girth
+    greater than g. Both are Mathlib's ENat-valued chromaticNumber and extended girth egirth,
+    which is infinite for an acyclic graph. The witness is the subgraph induced on a finite set
+    (Finset Z), which is stronger than the paper asks.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (audit of Nguyen's density proof)"
+    - "AI reviewer (short-cycle paper argument)"
+    - "AI reviewer (statement and build record of each Lean module)"
+    - "AI reviewer (Lean statement against the paper)"
+    - "AI reviewer (independent rebuild and target check)"
+    - "AI reviewer (statement and section 9, different model)"
+    - "AI reviewer (Lean proof and documentation, different model)"
+    - "AI reviewer (literature and sources, different model, two reads)"
+  notes: >-
+    The short-cycle paper argument, written by GPT-6.3 Astra, was reviewed by a separate
+    Claude Opus 5.5 session. A Claude Opus 5.5 session audited Nguyen's printed density proof and
+    flagged the points discussed in section 9 of informal-proof.md. The Lean proof was written
+    by Claude Opus 5.5 sessions. Separate Claude Opus 5.5 sessions checked the statement against
+    the paper and rebuilt the proof from frozen sources, proved a separately written target
+    from it and checked the axioms of every constant. The directing GPT-6.3 Astra session
+    checked each module's exported statement, source hashes and build record. A separate
+    GPT-6.3 Astra session checked the Lean statement against the paper (faithful) and the
+    account of Nguyen's proof in section 9. A separate GPT-6.3 Astra review compared the port
+    with the original Lean sources, checked the vendored files against upstream and reviewed
+    the statement, proof and documentation using the recorded kernel checks. Two further
+    GPT-6.3 Astra sessions checked the literature, the sources and this metadata. Their
+    corrections are applied in this version. No human mathematical review.
+
+alignment:
+  namespace: "Alweiss"
+  statements:
+    - source: "Alweiss, arXiv:2307.08901v6, Conjecture 6.4: the square-difference graph on Z has induced subgraphs of arbitrarily large girth and arbitrarily large chromatic number"
+      lean: "Alweiss.conjecture_6_4"
+      module: "Challenge"
+      status: "complete"
+      note: "For all natural k and g, with one finite induced subgraph for both bounds. Proved in SquareDifference.Main as Alweiss.exists_induced_large_chromatic_girth."
+
+acknowledgements: "Mathlib; Lean 4; atlas-lean (Meta Platforms, Inc. and affiliates) for the Lean proof of the Furstenberg–Sárközy theorem."
