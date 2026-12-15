@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MatchingDiameter.conjecture30",
+    "MatchingDiameter.diameter_bounds",
+    "MatchingDiameter.diameter_strict",
+    "MatchingDiameter.diameter_maximizers"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

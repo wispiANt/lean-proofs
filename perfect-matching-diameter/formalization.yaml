@@ -1,0 +1,206 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The switch graph has the largest diameter in the perfect matching association scheme"
+  description: >-
+    For n >= 2 and every partition mu of n other than [1^n], the graph X_mu of the perfect
+    matching association scheme (perfect matchings of K_2n, adjacent when their union is a set
+    of disjoint cycles of lengths 2 mu_1, ..., 2 mu_k) is connected and its diameter D_mu is at
+    most that of the switch graph X_[2,1^(n-2)], which is n - 1. This proves Conjecture 30 of
+    Gupta, Herman, Lacaze-Masmonteil, Maleki and Meagher (Conjecture 6.2 of arXiv:2510.17135).
+    The package also proves the uniform bounds ceil((n-1)/r) <= D_mu <= min(n-1,
+    4 ceil(floor(n/2)/q)) with r = n - (number of parts) and q = sum floor(mu_i/2); the strict
+    bound D_mu <= n - 2 for every non-switch relation when n >= 5; and the list of maximizers:
+    D_mu = n - 1 exactly for the switch, for [3] at n = 3 and for [2,2] at n = 4. The proof
+    charts any pair of matchings by a permutation whose cycle type is the relation, so that
+    distances are costs of permutations. A transposition-length argument gives the lower
+    bound and the switch distance; a batch lemma realizes up to q disjoint switches in two
+    steps through an explicit common neighbour, which with a factorization into two
+    involutions gives connectivity and the upper bound; a block factorization of a full cycle,
+    paired transpositions and a sign argument give the comparison and the strict bound; and
+    explicit matchings settle n = 3 and n = 4. The paper proof and the Lean formalization were
+    done by a GPT-6.3 Astra orchestrator directing GPT-6.3 Astra agents; Claude Opus 5.5
+    sessions ported the package to this template and double-checked it.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C12", "05E30", "05C70"]
+
+sources:
+  - title: "The switch graph has the largest diameter in the perfect matching association scheme"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal proof, written for this package; each step names the Lean
+      declarations that prove it. Its section 11 states what the result says about Conjecture 30,
+      and its section 12 credits earlier work: Jennings' switch distance n - c and diameter
+      n - 1 (Sem. Lothar. Combin. 74 (2017), Art. B74e, 10 pp., Theorem 3.4 and Corollary 3.5),
+      which the package proves again without using it; connectivity for n >= 2, which already
+      follows from Higman's criterion (Sheikh, p. 1) since Sheikh treats the action of S_2n on
+      perfect matchings as primitive (for n >= 3; at n = 2 the only graph is a triangle), and
+      for n >= 5 also from the proofs of Conjecture 29 (open-problems catalog B13 report,
+      2026-10-09, whose section 4 proves the single-switch case of the common-neighbour step; the repository
+      perfect-matching-eigenvalues, 2026-11-25, which also reports a computer check of
+      Conjecture 30 for n <= 17 without a general proof; Lee's Lean formalization, 2026-12-03, whose flip and two-step
+      comparison resemble the common-neighbour step here); and Sheikh's orbital-diameter results
+      (J. Algebraic Combin. 45 (2017)), which for block size 2 give lower bounds for the switch
+      graph, a computation of the largest diameter n - 1 for 3 <= n <= 9 and a lower bound 9 at
+      n = 10, but neither the maximizers nor the uniform bounds. An AI literature and prior-work search (arXiv, Crossref,
+      OpenAlex citations of the source paper, Semantic Scholar where reachable, MathOverflow,
+      GitHub, formal-conjectures, openai/math and the Palomar registry, as of December 2026)
+      found no earlier proof, disproof or formalization of Conjecture 30, the strict bound, the
+      maximizers or the uniform bounds; this is not a claim of priority.
+  - title: "On the second largest eigenvalue of certain graphs in the perfect matching association scheme"
+    authors: ["Himanshu Gupta", "Allen Herman", "Alice Lacaze-Masmonteil", "Roghayeh Maleki", "Karen Meagher"]
+    id: "doi:10.37236/15092"
+    type: paper
+    location: "Electron. J. Combin. 33(3) (2026), #P3.39, Definition 2 and Conjecture 30; arXiv:2510.17135v2, Conjecture 6.2"
+    relationship: background
+    note: >-
+      Supplies the perfect matching association scheme (Definition 2: two perfect matchings of
+      K_2n are mu-related when their union is a set of vertex-disjoint cycles of lengths
+      2 mu_1, ..., 2 mu_k) and Conjecture 30: the diameter of X_[2,1^(n-2)] is the largest
+      diameter of all the graphs in the scheme. The paper confirms it by computer for n <= 10.
+      The Lean statement reads the conjecture over every relation other than the identity, for
+      every n >= 2, with connectivity and ties allowed; the uniform bounds, the strict bound and
+      the maximizers are additional results of this package.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/kpcpark/pm-scheme-eigenvalues"
+    relationship: other
+    note: >-
+      Lean 4 formalization by Yoon-Jong Lee (Zenodo doi:10.5281/zenodo.24773722, 2026-12-03,
+      MIT) of arXiv v2 Conjectures 1.3 and 6.1 (journal Conjectures 3 and 29, respectively) of the same paper, on the second
+      largest eigenvalue and the smallest spectral gap. For n >= 5 its spectral gap bound implies
+      that every non-identity relation graph is connected. Its abstract describes mu-preserving
+      flips and a two-step comparison with the switch graph, which resemble the common-neighbour
+      step of this package. This package does not import it and its Lean code was not consulted.
+
+status:
+  scope: >-
+    Formalized: for every n >= 2 and every partition mu of n other than [1^n], connectivity of
+    X_mu, D_mu <= D_[2,1^(n-2)] = n - 1 (Conjecture 30), the uniform bounds
+    ceil((n-1)/r) <= D_mu <= min(n-1, 4 ceil(floor(n/2)/q)), the strict bound D_mu <= n - 2 for
+    non-switch mu when n >= 5, and the exact list of maximizers. The library also proves the
+    switch distance n - c, a bijection with Mathlib's perfect matchings of the complete graph,
+    the equivalence of the relation with the paper's cycle-type definition, and the scale
+    corollary n <= 2 D_mu r, D_mu <= 4 ceil(n/r). Not formalized: the eigenvalue results of the
+    source paper and of the cited works. The sorry counts describe the solution and its proof
+    library, not the deliberate placeholders in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "MatchingDiameter.conjecture30"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MatchingDiameter.diameter_bounds"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MatchingDiameter.diameter_strict"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MatchingDiameter.diameter_maximizers"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        A GPT-6.3 Astra orchestrator directing GPT-6.3 Astra agents found the proof and wrote
+        the Lean 4 / Mathlib formalization, checking the build, the axioms, a fresh kernel replay
+        and an independent NanoDa check of an export, with a stand-alone finite enumeration
+        through n = 7 as a diagnostic. Claude Opus 5.5 sessions ported the package to the
+        Palomar template (namespace and layout), checked the Lean definitions against the
+        source paper, ran the build, the axiom check and Comparator, read the Lean proof against
+        the informal proof, checked the literature claims and wrote this package's documents.
+      cost:
+        wall_time: "under 1 day of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; Lean builds on local machines"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author (wispiANt) directed the AI agent sessions. A GPT-6.3 Astra orchestrator
+    directing GPT-6.3 Astra agents produced the paper proof and the Lean formalization; Claude
+    Opus 5.5 sessions ported the package to this template and double-checked it. Human
+    mathematical review: none. The Lean kernel check and Comparator are the checks of record.
+
+fidelity:
+  divergences: >-
+    A perfect matching of the complete graph on V is a fixed-point-free involution of V (its
+    partner map); perfectEquiv is a bijection with Mathlib's perfect matchings of the complete
+    graph. The 2n points are Fin n + Fin n; the two summands only provide labels and impose no
+    restriction on the edges. Two matchings are mu-related when some relabelling of the points
+    carries them to the matchings {L_i R_i} and {L_i R_s(i)} with s of cycle type mu (fixed
+    points as parts 1, Equiv.Perm.partition); related_iff proves this is equivalent to the
+    product of the partner maps having cycle type mu doubled, that is, to the paper's
+    Definition 2. The graph X mu joins distinct mu-related matchings; the identity relation
+    [1^n] is excluded by the hypothesis mu.parts != identityType n, and n >= 2 is assumed (at
+    n = 1 the only relation is the identity). The diameter is Mathlib's SimpleGraph.diam,
+    which is 0 for a disconnected graph, so connectivity is stated as part of conjecture30.
+    "Largest diameter" is read as D_mu <= D_switch for every non-identity mu, ties allowed;
+    the conjecture names no range of n and does not state connectivity. Ceilings are the
+    natural-number expression (a + b - 1) / b.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (Lean statements against the source paper)"
+    - "AI reviewer (whole Lean proof against the informal proof)"
+    - "AI reviewer (Lean package read: statements, proof, toolchain; verdict ready)"
+    - "AI reviewer (literature and attribution, first read)"
+    - "AI reviewer (literature and attribution, second read)"
+  notes: >-
+    The GPT-6.3 Astra agents audited the paper proof while formalizing it and checked the
+    build, axioms, a fresh kernel replay and an independent NanoDa check. Claude Opus 5.5
+    sessions checked the Lean definitions against Definition 2 and Conjecture 30 of the source
+    paper, rebuilt the package, ran the axiom check and Comparator, and read the Lean proof
+    against the informal proof while writing it. A separate Claude Opus 5.5 read of the Lean
+    package (statements against the source, every module against the informal proof,
+    toolchain) found it ready. Two GPT-6.3 Astra literature and attribution reads checked the
+    sources and prior work; their corrections are applied. No human mathematical review; the
+    Lean kernel check and Comparator are the checks of record.
+
+alignment:
+  namespace: "MatchingDiameter"
+  statements:
+    - source: "Gupta et al., Electron. J. Combin. 33(3) (2026) #P3.39, Conjecture 30 (arXiv:2510.17135v2, Conjecture 6.2): the diameter of X_[2,1^(n-2)] is the largest diameter of all the graphs in the perfect matching association scheme"
+      lean: "MatchingDiameter.conjecture30"
+      module: "Challenge"
+      status: "complete"
+      note: "For n >= 2 and mu != [1^n]: X mu is connected, diam (X mu) <= diam (X (switch hn)), and diam (X (switch hn)) = n - 1. Proved as MatchingDiameter.switch_largest in MatchingDiameter/Sharp.lean."
+    - source: "Uniform bounds (this package): ceil((n-1)/r) <= D_mu <= min(n-1, 4 ceil(floor(n/2)/q))"
+      lean: "MatchingDiameter.diameter_bounds"
+      module: "Challenge"
+      status: "complete"
+      note: "r = rank mu = n - (number of parts), q = capacity mu = sum floor(mu_i/2). Proved as MatchingDiameter.bounds."
+    - source: "Strict bound (this package): for n >= 5 every non-switch relation has D_mu <= n - 2"
+      lean: "MatchingDiameter.diameter_strict"
+      module: "Challenge"
+      status: "complete"
+      note: "Proved as MatchingDiameter.strict_bound in MatchingDiameter/Strict.lean."
+    - source: "Maximizers (this package): D_mu = n - 1 exactly for the switch, [3] at n = 3 and [2,2] at n = 4"
+      lean: "MatchingDiameter.diameter_maximizers"
+      module: "Challenge"
+      status: "complete"
+      note: "Proved as MatchingDiameter.maximizers in MatchingDiameter/Small.lean."
+
+acknowledgements: "Mathlib; Lean 4."
