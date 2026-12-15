@@ -1,0 +1,305 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Bollobás–Scott mixed hypergraph bipartitions: a counterexample at rank six and a proof at rank four"
+  description: >-
+    Bollobás and Scott asked whether every hypergraph with m_j edges of size j, 1 <= j <= r,
+    has a bipartition in which each class meets at least the sum of (1 - 2^-j) m_j plus o(m)
+    edges (display (19) of their 2002 paper; Conjecture 1.4 of Lin and Zeng). This package
+    proves in Lean that the bound is false at r = 6, with explicit simple hypergraphs (a hub,
+    all triples through it and all 6-sets inside blocks) in which every bipartition has a
+    class meeting fewer than 7m_3/8 + 63m_6/64 - m/10000 edges, and that it holds at r = 4
+    for all simple hypergraphs, with no degree or codegree condition. Restricted to 4-uniform
+    hypergraphs, the rank-four result is the Bollobás-Scott conjecture (display (14) of the
+    2002 paper) for two classes and r = 4, for simple hypergraphs; a 2018 claim of that case
+    was withdrawn in a 2020 erratum. Further results for simple hypergraphs: for every number
+    k >= 2 of colours the k-class form fails when the allowed sizes include s' = max(s,3) and 2s', holds through rank
+    three, and has sharp thresholds under pair-codegree, short-extension and vertex-density
+    hypotheses; and a finite rank-four estimate with one exceptional vertex. The rank-four
+    proof reduces to a finite expectation problem, solved by contradiction with a
+    self-consistent stationary law on hub signs (a fixed point via the cubical Sperner lemma)
+    and exact polynomial certificates. AI: GPT-6.3 Astra and Claude Opus 5.5.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C65", "05C15", "05C35"]
+
+sources:
+  - title: "Bollobás–Scott mixed hypergraph bipartitions: a counterexample at rank six and a proof at rank four"
+    type: other
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      The counterexamples, the thresholds, the rank-four proof and their Lean formalization
+      were developed in this project. The companion exposition identifies the Lean
+      declarations that prove each step; its section 9 states how the Lean definitions read
+      the sources and its section 10 relates the results to earlier work. The write-up is
+      listed with type other rather than original-proof because the positive directions adapt
+      the rounding of Lin and Zeng (arXiv:2610.19800, Section 4), recorded below as adapts.
+      All results are for simple hypergraphs. An AI literature and prior-work search
+      (OpenAlex and Semantic Scholar citation lists, arXiv full text, the authors' pages,
+      MathOverflow, GitHub code search, formal-conjectures and the Palomar registry, as of
+      2026-12-15) found no earlier counterexample or disproof of (19) and no formalization;
+      this is not a claim of priority. For Hu and Xu (2027) only the zbMATH summary (08274563)
+      was available; it reports an unspecified special case of a mixed question of Bollobás
+      and Scott. Only abstracts were
+      available for Tang, Xu and Wang (2016) and Wu and Hou (2018); the latter prove the uniform
+      bound for fixed r >= 3, k >= 2 and m = Omega(n^(r-3+eps)) for fixed eps > 0. We make no
+      novelty claim for positive, dense_threshold, positive_four or published_four.
+  - title: "Problems and results on judicious partitions"
+    authors: ["B. Bollobás", "A. D. Scott"]
+    id: "doi:10.1002/rsa.10062"
+    type: paper
+    location: "Random Structures & Algorithms 21(3-4) (2002), 414-430; display (19), p. 16, and display (14), p. 11, of the author's version https://people.maths.ox.ac.uk/scott/Papers/judprob.pdf"
+    relationship: background
+    note: >-
+      Display (19), posed as a question ("Perhaps this can be improved to"), is the statement
+      formalized as BollobasScott.Conjecture; not_bollobas_scott proves its negation and
+      published_four proves its case r = 4 for simple hypergraphs. Display (14) restates the
+      1997 conjecture (at most m/k^r + o(m) edges per class for r-uniform hypergraphs; "for
+      r >= 4 virtually nothing is known"); positive_four restricted to 4-uniform hypergraphs
+      gives it for k = 2, r = 4, for simple hypergraphs. The proofs do not use the paper's
+      methods.
+    author_endorsement: not-contacted
+  - title: "Judicious partitions of hypergraphs"
+    authors: ["B. Bollobás", "A. D. Scott"]
+    id: "doi:10.1006/jcta.1996.2744"
+    type: paper
+    location: "Journal of Combinatorial Theory, Series A 78 (1997), 15-31"
+    relationship: background
+    note: >-
+      The paper proves the case r = 3 (Theorem 1, Corollary 2) and proposes the generalization
+      as Conjecture 8; the author's copy (p. 19) prints "3-uniform" there despite the variable
+      r, and we follow the explicit r-uniform restatement in display (14) of the 2002 paper.
+      Conjecture 9 asks for m/2^r with no error term; only the asymptotic bound is addressed. The proofs do not use the paper's methods.
+    author_endorsement: not-contacted
+  - title: "On several judicious partitioning problems of graphs and hypergraphs"
+    authors: ["Siwei Lin", "Qinghou Zeng"]
+    id: "arXiv:2610.19800v1"
+    type: paper
+    location: "https://arxiv.org/abs/2610.19800v1 (2026), Conjecture 1.4 (p. 3); Section 4 (proof of Theorem 1.5)"
+    relationship: adapts
+    note: >-
+      Conjecture 1.4 states display (19) as a conjecture of Bollobás and Scott. Theorem 1.5
+      (edge sizes at most 3, positive class weights summing to one, error O_k(m^(6/7))) implies
+      BollobasScott.positive; the positive directions here adapt its Section 4 rounding,
+      with their Lemma 4.1 (convexity of the root, degrees at most 3) replaced by a chord
+      inequality for degrees from 1 to 2h+1, with degree at least h required only for terms
+      with nonzero varying coefficient (BollobasScott.Companion.root_jensen). For simple
+      4-uniform hypergraphs with m >= 1 edges, Theorem 1.10 gives four classes each meeting at
+      least 37m/64 - O(m^(8/9)) edges; Corollary 1.11 gives 4m/7 for sufficiently large m.
+      Display (14) at k = 2 instead bounds the edges inside each of two classes.
+    author_endorsement: not-contacted
+  - title: "The Bollobás–Scott conjecture for 4-uniform hypergraphs"
+    authors: ["Jianfeng Hou", "Shufei Wu", "Qinghou Zeng", "Wenxing Zhu"]
+    id: "doi:10.1137/17M1128484"
+    type: paper
+    location: "SIAM Journal on Discrete Mathematics 32 (2018), 505-521; Erratum, 34 (2020), 2583-2584, doi:10.1137/20M1360505"
+    relationship: background
+    note: >-
+      Claimed the uniform conjecture for r = 4 and all k. The erratum reports that the key
+      Lemma 4 is false even in the case k = 2 and that the conjecture remains open for r >= 4.
+      The proofs here do not use the paper's methods.
+    author_endorsement: not-contacted
+  - title: "Judiciously 3-partitioning 3-uniform hypergraphs"
+    authors: ["Hunter Spink", "Marius Tiba"]
+    id: "doi:10.1002/rsa.20908"
+    type: paper
+    location: "Random Structures & Algorithms 56 (2020), 1205-1221"
+    relationship: background
+    note: "Identified the gap in the 2018 rank-four claim, as the erratum records."
+    author_endorsement: not-contacted
+  - title: "Judicious r-partitions of r-uniform hypergraphs"
+    authors: ["Siwei Lin", "Qinghou Zeng"]
+    id: "arXiv:2611.13660v1"
+    type: paper
+    location: "https://arxiv.org/abs/2611.13660v1 (10 Nov 2026), Section 1"
+    relationship: background
+    note: "States that the bipartition form m/2^r + o(m) of the uniform conjecture remains open in general."
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/harfe/fixed-point-theorems-lean4/tree/93a3eed3364281a9dbf9652bb52356a8db65057c"
+    relationship: "adapts"
+    note: >-
+      The three files in BollobasScott/RankFourFull/Box (the cubical Sperner lemma and the
+      fixed-point theorem for the unit cube, by harfe) are copied under the MIT license, with
+      the license and copyright notice kept in Box/LICENSE; only the module headers and imports
+      were changed.
+
+status:
+  scope: >-
+    Formalized, for finite simple hypergraphs: the negation of BollobasScott.Conjecture
+    (display (19) for every rank r >= 2 with a signed o(m) error), with explicit
+    counterexamples of edge sizes 3 and 6; display (19) at rank 4 in both the meeting and the
+    internal-edge forms (published_four, positive_four); the k-colour obstruction for size
+    ranges containing s' = max(s,3) and 2s'; the k-colour guarantee through rank three; three
+    sharp thresholds under pair-codegree, short-extension and vertex-density hypotheses; and a
+    finite rank-four estimate with one exceptional vertex. Not formalized: repeated edges in
+    the positive results, rank five, three or more classes at rank four, the general
+    classification of size ranges, and the uniform conjecture for r >= 5. The sorry counts
+    describe the solution and its proof library, not the deliberate placeholders in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "BollobasScott.not_bollobas_scott"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BollobasScott.arbitrarily_large_counterexamples"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BollobasScott.negative"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BollobasScott.positive"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BollobasScott.Companion.sharp_threshold"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BollobasScott.core_threshold"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BollobasScott.dense_threshold"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BollobasScott.Hub.one_heavy_four"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BollobasScott.positive_four"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BollobasScott.published_four"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI: GPT-6.3 Astra and Claude Opus 5.5 agent sessions, writing Lean 4 / Mathlib and
+        checking it with lake build, the axiom check and Comparator (Lean kernel, NanoDa and
+        con-ron).
+      cost:
+        wall_time: "not recorded"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; Lean builds on local machines"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    AI: GPT-6.3 Astra and Claude Opus 5.5. Human mathematical review: none. The Lean
+    kernel check and Comparator are the checks of record.
+
+fidelity:
+  divergences: >-
+    Lean uses r for the maximum allowed edge size (k in (19), r in Conjecture 1.4) and
+    requires the bound for every fixed r >= 2; rank 1 alone follows by splitting the
+    singleton edges as evenly as possible. A class meets an edge when they intersect, and m
+    counts all edges. Lean considers finite simple hypergraphs with nonempty edges on a vertex
+    type in Type and allows empty classes. Neither display (19), display (14) nor Conjecture
+    1.4 specifies whether edges may repeat; Lin and Zeng use simplicity in the proof of
+    Theorem 1.5 (p. 10). For the disproof this is a strengthening, since the simple examples
+    also refute a version allowing repeated edges; the positive results are proved for simple
+    hypergraphs only. For each r, Lean allows one signed error e(m) = o(m) and a threshold M,
+    both depending on r; the threshold does not change the assertion. Good k s r is the
+    epsilon-M form of the o(m) bound for k colour classes on edge sizes s..r; the restricted
+    predicates choose delta after epsilon and before M. The general interval predicate
+    Good k s r and the three restricted predicates are this package's formulations. The mixed
+    k-class internal-edge bound itself is older: for sizes 1 and 2 it is asked in
+    Bollobas-Scott (2002, p. 17) and proved with sublinear error by Ma, Yen and Yu and with
+    square-root error by Hou and Zeng, and for sizes up to 3 it is
+    Lin and Zeng's Theorem 1.5 with p_i = 1/k. positive is that equal-weight,
+    sublinear-error case; Theorem 1.5 proves more (positive weights summing to one, error
+    O_k(m^(6/7))).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (whole-package Lean read: all ten statements and the full Lean proof, including rank four)"
+    - "GPT-6.3 Astra (read of the statements and the informal proof against the Lean)"
+    - "GPT-6.3 Astra (literature reads and re-reads of the claims, all ten results)"
+  notes: >-
+    The package was revised following these reviews. No human mathematical review.
+
+alignment:
+  namespace: "BollobasScott"
+  statements:
+    - source: "Bollobás-Scott 2002, display (19), p. 16; Lin-Zeng arXiv:2610.19800v1, Conjecture 1.4"
+      lean: "BollobasScott.not_bollobas_scott"
+      module: "Challenge"
+      status: "complete"
+      note: "Proves the negation of BollobasScott.Conjecture; it fails at r = 6. Proved by BollobasScott.not_asymptotic_six."
+    - source: "This package: explicit counterexamples with edges of sizes 3 and 6"
+      lean: "BollobasScott.arbitrarily_large_counterexamples"
+      module: "Challenge"
+      status: "complete"
+      note: "Every bipartition has a class meeting fewer than 7m_3/8 + 63m_6/64 - m/10000 edges. Proved by BollobasScott.explicit_gap."
+    - source: "This package: k-colour obstruction for size ranges containing max(s,3) and 2 max(s,3)"
+      lean: "BollobasScott.negative"
+      module: "Challenge"
+      status: "complete"
+      note: "Proved by BollobasScott.interval_failure."
+    - source: "Lin-Zeng arXiv:2610.19800v1, Theorem 1.5 (equal weights, sublinear error)"
+      lean: "BollobasScott.positive"
+      module: "Challenge"
+      status: "complete"
+      note: "Good k s r for 1 <= s <= r <= 3, simple hypergraphs. Proved by BollobasScott.positive_interval."
+    - source: "This package: pair-codegree threshold"
+      lean: "BollobasScott.Companion.sharp_threshold"
+      module: "Challenge"
+      status: "complete"
+      note: "For k >= 2 and 3 <= s <= r, Companion.Good k s r iff r < 2s. Proved by BollobasScott.Companion.pair_boundary."
+    - source: "This package: short-extension threshold"
+      lean: "BollobasScott.core_threshold"
+      module: "Challenge"
+      status: "complete"
+      note: "For k >= 2, h >= 2, 1 <= s <= h+1, s <= r, CoreGood k s r h iff r < 2(h+1). Proved by BollobasScott.core_boundary."
+    - source: "This package: vertex-density threshold"
+      lean: "BollobasScott.dense_threshold"
+      module: "Challenge"
+      status: "complete"
+      note: "For k >= 2, a >= 1, 1 <= s <= a+2, s <= r, DenseGood k s r a iff r < 2(a+2). Proved by BollobasScott.density_boundary."
+    - source: "This package: one exceptional vertex at rank four"
+      lean: "BollobasScott.Hub.one_heavy_four"
+      module: "Challenge"
+      status: "complete"
+      note: "For two colours, sizes 1 through 4 and D,E >= 0, degrees outside v at most D and 16m(D+1) <= E^2 give loss E+1. Proved by BollobasScott.Hub.one_exception."
+    - source: "Bollobás-Scott 2002, display (19) at r = 4, internal-edge form; restricted to 4-uniform hypergraphs, display (14) for k = 2, r = 4"
+      lean: "BollobasScott.positive_four"
+      module: "Challenge"
+      status: "complete"
+      note: "Good 2 1 4 for simple hypergraphs. Proved by BollobasScott.RankFour.rank_four."
+    - source: "Bollobás-Scott 2002, display (19) at r = 4, meeting form; Lin-Zeng Conjecture 1.4 at r = 4"
+      lean: "BollobasScott.published_four"
+      module: "Challenge"
+      status: "complete"
+      note: "AsymptoticBound 4 for simple hypergraphs. Proved by BollobasScott.RankFour.rank_four_published."
+
+acknowledgements: "Lean, Mathlib, the Palomar template and checker authors, harfe for the cubical fixed point theorem, and the cited mathematical authors."

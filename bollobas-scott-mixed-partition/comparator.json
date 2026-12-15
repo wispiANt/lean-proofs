@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BollobasScott.not_bollobas_scott",
+    "BollobasScott.arbitrarily_large_counterexamples",
+    "BollobasScott.negative",
+    "BollobasScott.positive",
+    "BollobasScott.Companion.sharp_threshold",
+    "BollobasScott.core_threshold",
+    "BollobasScott.dense_threshold",
+    "BollobasScott.Hub.one_heavy_four",
+    "BollobasScott.positive_four",
+    "BollobasScott.published_four"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
