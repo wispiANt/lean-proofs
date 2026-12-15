@@ -1,0 +1,195 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdos-Rothschild problem for (k+1, k): Conjecture 1.14 of Pikhurko-Staden, conditional on two published theorems"
+  description: >-
+    A conditional result, not a proof of the conjecture. Lean proves that Conjecture 1.14 of
+    Pikhurko and Staden (Forum Math. Sigma 12 (2024) e8) follows from two theorems of the same
+    paper, which are assumed and not formalized: Theorem 5.2 and the perfect-colouring
+    ("furthermore") part of Theorem 2.12, for (k+1, k) at every k >= 3. The second also uses
+    Lemma 1.8 of Pikhurko-Staden, Forum Math. Sigma 11 (2023) e23 (the unique two-colour optimum).
+    The conjecture gives, for n = j mod (k-1), the maximum number F(n; k+1, k) of red/blue edge
+    colourings with no red K_{k+1} and no blue K_k as (1 + o(1)) f(k, j, l*) 2^{t_{k-1}(n)}, and
+    the unique extremal graph. The numerical half is proved without the assumptions: l* is
+    unique, the balanced shape beats every other candidate for every k >= 3 (the paper checked
+    this by computer for k <= 10), and the lower bound on F holds. Two unit moves (shortening
+    the small part, smoothing the large parts) and decreasing ratios of f do the optimisation.
+    The proof was found and formalized with AI assistance.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C15", "05C30"]
+
+sources:
+  - title: "Conjecture 1.14 of Pikhurko and Staden from their Theorems 5.2 and 2.12"
+    type: other
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal proof of the implication, written for this package. It states the two
+      assumptions exactly as the Lean hypotheses do, next to the paper's wording. Its section 7
+      gives the relation to the source: the route is the paper's Section 5, and what this package
+      adds is a computation-free proof of the comparison of Proposition 5.3(iii) for every k >= 3
+      and the Lean proof of the implication. Literature search as of 2026-12-14: no proof,
+      disproof or formalization of Conjecture 1.14 for all k beyond the paper's Theorem 1.15.
+  - title: "Exact solutions to the Erdos-Rothschild problem"
+    authors: ["Oleg Pikhurko", "Katherine Staden"]
+    id: "doi:10.1017/fms.2023.117"
+    type: paper
+    location: "Forum of Mathematics, Sigma 12 (2024) e8 (arXiv:2108.12789): Conjecture 1.14, Theorem 1.15, Definition 2.10, Theorem 2.12, Definition 5.1, Theorem 5.2, Proposition 5.3, bound (5.6)"
+    relationship: adapts
+    license: "CC BY 4.0"
+    note: >-
+      Conjecture 1.14 is the formalized conclusion. Theorem 5.2 and the "furthermore" part of
+      Theorem 2.12 (with Definitions 2.10 and 5.1) are the two hypotheses, each stated in a form
+      it implies; they are not proved here. Of Proposition 5.3(i), the upper count h is reproved
+      for every host and the lower count h* when S >= P, which holds eventually along the
+      balanced hosts used here. The formula in Proposition 5.3(ii) is reproved, and so is the
+      upper estimate corresponding to the right side of (5.6) for one small part. Theorem 1.15
+      proves the conjecture for 3 <= k <= 10 with a computer check of Proposition 5.3(iii). This
+      package proves the comparison and multiplicative gap of Proposition 5.3(iii) for every
+      k >= 3 without computation, identifying the winning length as the unique maximiser of f;
+      the paper's numerical table is not formalized.
+    author_endorsement: not-contacted
+  - title: "Stability for the Erdos-Rothschild problem"
+    authors: ["Oleg Pikhurko", "Katherine Staden"]
+    id: "doi:10.1017/fms.2023.12"
+    type: paper
+    location: "Forum of Mathematics, Sigma 11 (2023) e23 (arXiv:2105.09991), Lemma 1.8"
+    relationship: other
+    note: >-
+      Lemma 1.8 (cited as [10, Lemma 1.8] in the published version of the source): for (k+1, k)
+      the unique optimal solution is k - 1 parts, uniform weights and both colours on every pair,
+      and (k+1, k) has the extension property. It is used, not formalized, to specialise Theorem
+      2.12 to the hypothesis Hyp212.
+    author_endorsement: not-contacted
+
+status:
+  scope: >-
+    Conditional. Formalized: the implication (for all r >= 2, Hyp52 r and Hyp212 r) -> Conj114,
+    where r = k - 1. Conj114 states all three assertions of Conjecture 1.14 for every k >= 3 and
+    0 <= j <= k - 1. Hyp52 r retains membership of every large extremal graph in J_{2r}(n) and the upper bound
+    on F from Theorem 5.2. Hyp212 r specialises the "furthermore" part of Theorem 2.12 using
+    Lemma 1.8 of Pikhurko-Staden 2023 and retains the coarsening, the size bound and a red block
+    for each vertex. Each hypothesis is implied by the published result. Not formalized: Theorem
+    5.2, Theorem 2.12 and Lemma 1.8. Proved without the hypotheses (library lemmas, not the
+    Comparator export): uniqueness of l* and 2 <= l* <= k - 1 (ErdosRothschild.Optimisation.f_peak),
+    dominance of the balanced shape with a multiplicative gap for every k >= 3
+    (ErdosRothschild.BoxDominance.box_main, ErdosRothschild.Normalisation.norm_main), and the lower bound
+    (ErdosRothschild.Assembly.lower_le, ErdosRothschild.Normalisation.hStar_limit). The sorry counts
+    describe the solution and its proof library, not the deliberate placeholder in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "ErdosRothschild.conjecture_1_14_conditional"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: >-
+            Theorem 5.2 at k = r + 1 >= 3, as ErdosRothschild.Hyp52 r: for large n every extremal
+            graph is in J_{2(k-1)}(n), and F(n; k+1, k) <= C 2^{t_{k-1}(n)}.
+          source: "Pikhurko-Staden, Exact solutions to the Erdos-Rothschild problem (doi:10.1017/fms.2023.117)"
+        - statement: >-
+            Theorem 2.12, "furthermore" part, at (k+1, k) for k = r + 1 >= 3, as
+            ErdosRothschild.Hyp212 r: for every delta > 0 there are n0 and 0 < eps < delta such that
+            for every complete multipartite G on n >= n0 vertices satisfying the density bound and
+            (2.1), at least (1 - 2^{-eps n}) F(G) valid colourings satisfy PerfectRed r delta: a
+            coarsening of the parts with the size bound of part (i), and for each vertex a block to
+            which all its edges are red (the red-block clause of Definition 2.10).
+          source: "Pikhurko-Staden, Exact solutions to the Erdos-Rothschild problem (doi:10.1017/fms.2023.117)"
+        - statement: >-
+            Lemma 1.8: opt*(k+1, k) is the single solution (k-1, both colours on every pair,
+            uniform), and (k+1, k) has the extension property; used inside Hyp212.
+          source: "Pikhurko-Staden, Stability for the Erdos-Rothschild problem (doi:10.1017/fms.2023.12)"
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        A GPT-6.3 Astra session directed the research: it chose the route, wrote the task briefs
+        and reviewed every returned result. A second GPT-6.3 Astra session found and wrote the
+        paper proof of the implication (the unit moves, the unique peak and the graph argument
+        from the two published theorems), with check scripts. Claude Opus 5.5
+        sessions ran a census of the optimisation for k <= 15, reviewed the paper proof
+        (optimisation and graph implication, separately), estimated the formalization cost,
+        wrote the Lean 4 / Mathlib proof module by module, reviewed the Lean statement and the
+        two hypotheses against the paper, checked prior work, ported the proof to the Palomar
+        template and wrote this package's documents. Lean checked with lake build, #print axioms
+        and Comparator (Lean kernel, NanoDa and con-ron).
+      cost:
+        wall_time: "about 1 day of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; Lean builds and the census on local machines"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author (wispiANt) directed AI agent sessions; the agents produced the proof, the
+    write-up and the formalization. The author decided to publish the result as conditional.
+    Human mathematical review: none. The Lean kernel check and Comparator are the checks of
+    record for the implication.
+
+fidelity:
+  divergences: >-
+    The result is conditional: Theorem 5.2 and Theorem 2.12 ("furthermore" part) are hypotheses,
+    assumed for every r = k - 1 >= 2 only (Hyp52 1 is false: at k = 2 the empty graph is
+    extremal). Hyp52 keeps only the upper half of O_k(1) and drops "at least 2"; its family InJ
+    is Definition 5.1 with the large parts unsorted. Hyp212 is Theorem 2.12 at (r+2, r+1) with
+    opt* = {(r, [2], uniform)} from Lemma 1.8 of Pikhurko-Staden 2023 built in. Its
+    PerfectRed keeps the coarsening, the size bound of part (i) and the red block of every
+    vertex, and drops the delta-good and locally good clauses. Complete multipartite graphs are
+    the graphs (top).comap p, and G - x, G - y - z are induced subgraphs. Colour 0 is the
+    paper's colour 1 (red, no K_{k+1}). A colouring labels the edges of G only. F(n) maximises over graphs on Fin n.
+    The limit is stated along n = (k-1) d + j, d -> infinity, as F(n)/2^{t_{k-1}(n)} -> f(k, j, l*),
+    which is the paper's (1 + o(1)) form since f > 0. The extremal-graph assertion is an "iff"
+    with a shape that is unique up to isomorphism. The Peak predicate includes 2 <= l*, which is
+    proved, not assumed.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (paper proof: optimisation)"
+    - "AI reviewer (paper proof: graph implication)"
+    - "AI reviewer (Lean statement and the two hypotheses against the paper)"
+    - "AI reviewer (Lean statements and build records of each module)"
+  notes: >-
+    The paper proof, written by GPT-6.3 Astra, was reviewed by two separate Claude Opus 5.5
+    sessions: one for the optimisation and one for the graph implication from the two published
+    theorems. A separate Claude Opus 5.5 session checked Conj114, Hyp52 and Hyp212 against the
+    paper and found each hypothesis implied by the published theorem for r >= 2. The Lean proof
+    was written by other Claude Opus 5.5 sessions. The directing GPT-6.3 Astra session checked
+    each Lean module's exported statement, source hashes and build record, including the final
+    conditional theorem. It read the recorded builds rather than rebuilding; the package build
+    and Comparator run were done afresh at porting. The published Theorems 5.2 and 2.12 and
+    Lemma 1.8 were not re-checked. No human mathematical review.
+
+alignment:
+  namespace: "ErdosRothschild"
+  statements:
+    - source: "Pikhurko-Staden 2024, Conjecture 1.14, assuming Theorem 5.2 and Theorem 2.12 ('furthermore' part) at (k+1, k) for every k >= 3"
+      lean: "ErdosRothschild.conjecture_1_14_conditional"
+      module: "Challenge"
+      status: "complete (conditional)"
+      note: "Statement: (for all r >= 2, Hyp52 r and Hyp212 r) -> Conj114. Proved in ErdosRothschild.Main.conj114_conditional."
+    - source: "Pikhurko-Staden 2024, Conjecture 1.14 (all three assertions, k = r + 1 >= 3, 0 <= j <= k - 1)"
+      lean: "ErdosRothschild.Conj114"
+      module: "Challenge"
+      status: "definition (the conclusion)"
+    - source: "Pikhurko-Staden 2024, Theorem 5.2 with Definition 5.1"
+      lean: "ErdosRothschild.Hyp52"
+      module: "Challenge"
+      status: "hypothesis (implied by the published theorem; not formalized)"
+    - source: "Pikhurko-Staden 2024, Theorem 2.12 ('furthermore' part) with Definition 2.10, and Pikhurko-Staden 2023, Lemma 1.8"
+      lean: "ErdosRothschild.Hyp212"
+      module: "Challenge"
+      status: "hypothesis (implied by the published results; not formalized)"
+
+acknowledgements: "Mathlib; Lean 4."
