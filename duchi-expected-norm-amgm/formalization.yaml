@@ -1,0 +1,136 @@
+version: "v0.4"
+project:
+  name: "Duchi's expected operator norm comparison: classification for orthogonal projections and a sharp four-draw constant for n ≥ 96"
+  description: >-
+    Classifies the expected product norm comparison for orthogonal projections,
+    determines the sharp four-draw coefficient for n ≥ 96 and gives PSD
+    counterexamples including four draws from five labels.
+  authors: ["AI: GPT-6.3 Astra and Claude Opus 5.5."]
+  license: Apache-2.0
+  responsible_maintainers: [wispiANt]
+classification:
+  arxiv: [math.FA, math.PR]
+  msc2020: ["15A60", "47A30", "60E15"]
+sources:
+  - title: 'Commentary on “Towards a Noncommutative Arithmetic-Geometric Mean Inequality” by B. Recht and C. Ré'
+    type: paper
+    authors: [J. C. Duchi]
+    id: https://proceedings.mlr.press/v23/duchi12/duchi12.pdf
+    location: "COLT 2012, JMLR W&CP 23, 11.25–11.27, p. 11.25, (2) with (3)"
+    relationship: background
+    note: Source question and sampling conventions.
+  - title: "Toward a Noncommutative Arithmetic-geometric Mean Inequality: Conjectures, Case-studies, and Consequences"
+    type: paper
+    authors: [B. Recht, C. Ré]
+    id: https://proceedings.mlr.press/v23/recht12/recht12.pdf
+    location: "COLT 2012, p. 11.6, Conjecture 1 (8)"
+    relationship: background
+    note: The norm of the average motivates Duchi’s question.
+  - title: Random Reshuffling is Not Always Better
+    type: paper
+    authors: [C. De Sa]
+    id: https://proceedings.neurips.cc/paper_files/paper/2020/file/42299f06ee419aa5d9d07798b56779e2-Paper.pdf
+    location: "NeurIPS 33 (2020), Section 2.3, PDF p. 5"
+    relationship: adapts
+    note: We adapt the permutation direct sum from the (6,6) example to weighted planar operators.
+related_formalizations: []
+status:
+  scope: >-
+    Expected operator norm in finite dimension. Real projection classification,
+    equal-rank counterexamples and sharp four-draw coefficient for n ≥ 96.
+    PSD inputs satisfy the comparison through three draws and admit strict
+    failures for 5 ≤ m ≤ n or m = 4 and n ≥ 5. An independent mxym/math draft states
+    the full four-draw PSD contraction range n ≥ 5. Patel (2026) proves the
+    rank-at-most-one case at m = n = 4. We found no operator-norm resolution
+    for arbitrary PSD inputs at m = n = 4. Complex statements cover the universal bounds only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6.3 Astra, Claude Opus 5.5]
+      framework: Lean 4
+      tool_setup: Lean 4.35.0-rc2 with Mathlib, Lake and Comparator
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: not tracked
+      prompting_notes: n/a
+  spend_usd: not tracked
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+fidelity:
+  divergences: >-
+    Finite-dimensional operators represent matrices. Distinct labels can
+    represent identical operators. The short and complex bounds allow empty
+    words where applicable and distinctness entails m ≤ n. The classification
+    assumes n > 0 and m ≤ n, includes m = 0 and restricts PSD inputs to
+    orthogonal projections. PSD counterexamples impose norm at most one,
+    harmless by common scaling of degree m. Real witnesses use one plane
+    per permutation in dimension 2·n!. Equal rank and the sharp coefficient
+    are additional conclusions. Minimum requires attainment on 0 < s ≤ 1/√2.
+    Complex PSD means self-adjoint with nonnegative real part of the quadratic
+    form. Complex projections use IsStarProjection.
+review:
+  status: AI-reviewed
+  reviewers: ["AI: GPT-6.3 Astra and Claude Opus 5.5."]
+  notes: "One Lean review, two literature reviews and a follow-up review of the revised package. No human review."
+alignment:
+  namespace: Duchi
+  statements:
+    - source: "Duchi (2012), p. 11.25, (2) with (3)"
+      lean: Duchi.projection_classification
+      module: Duchi.Results
+      status: proved
+      note: "Universal projection comparison iff m ≤ 3 or m = 4 and n ≤ 7"
+    - source: "Duchi (2012), p. 11.25, (2) with (3)"
+      lean: Duchi.proj_negative
+      module: Duchi.Results
+      status: proved
+      note: "Equal-rank strict failures outside the positive range"
+    - source: "Duchi (2012), p. 11.25, (2) with (3)"
+      lean: Duchi.psd_short
+      module: Duchi.Results
+      status: proved
+      note: "Known PSD bound through three draws in operator norm"
+    - source: "Duchi (2012), p. 11.25, (2) with (3)"
+      lean: Duchi.psd_negative
+      module: Duchi.Results
+      status: proved
+      note: "PSD contractions for m ≥ 5 or m = 4 and n ≥ 5, with m ≤ n"
+    - source: "Duchi (2012), p. 11.25, (2) with (3)"
+      lean: Duchi.sharp_optimum
+      module: Duchi.Optimum
+      status: proved
+      note: "Sharp four-draw bound and equality for n ≥ 96"
+    - source: "Auxiliary: Proj agrees with Mathlib’s IsStarProjection"
+      lean: Duchi.projection_iff
+      module: Duchi.Complex
+      status: proved
+      note: "Equivalence with IsStarProjection"
+    - source: "Duchi (2012), p. 11.25, (2) with (3)"
+      lean: Duchi.complex_positive
+      module: Duchi.Complex
+      status: proved
+      note: "Positive range for complex projections"
+    - source: "Duchi (2012), p. 11.25, (2) with (3)"
+      lean: Duchi.complex_psd_short
+      module: Duchi.Complex
+      status: proved
+      note: "Known PSD bound through three draws over the complex numbers"
+    - source: "Duchi (2012), p. 11.25, (2) with (3)"
+      lean: Duchi.complex_sharp_lower
+      module: Duchi.Complex
+      status: proved
+      note: "Complex lower bound for n ≥ 96"
+    - source: "Duchi (2012), p. 11.25, sampling definitions"
+      lean: Duchi.allWords
+      module: Duchi.Sampling
+      status: proved
+      note: "With-replacement sum over functions"
+    - source: "Duchi (2012), p. 11.25, sampling definitions"
+      lean: Duchi.distinctWords
+      module: Duchi.Sampling
+      status: proved
+      note: "Without-replacement mean over injections"
+acknowledgements: Lean, Mathlib and Comparator.

@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Duchi.projection_classification",
+    "Duchi.proj_negative",
+    "Duchi.psd_short",
+    "Duchi.psd_negative",
+    "Duchi.sharp_optimum",
+    "Duchi.projection_iff",
+    "Duchi.complex_positive",
+    "Duchi.complex_psd_short",
+    "Duchi.complex_sharp_lower",
+    "Duchi.allWords",
+    "Duchi.distinctWords"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

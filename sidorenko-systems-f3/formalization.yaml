@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Two Sidorenko systems over F₃ answering Questions 5.4 and 5.5 of Kamčev, Liebenau and Morrison"
+  description: >-
+    A 13 × 36 Sidorenko system over F₃ has a non-Sidorenko row in every
+    presentation and admits no nontrivial block decomposition. A 4 × 8
+    presentation of the Gowers cube over F₃ admits a square template and
+    excludes every equivalent forest template with a common tuple length.
+    We give a direct proof of the known cube count.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["11B30", "05D05"]
+
+sources:
+  - title: "Two Sidorenko systems over F₃ answering Questions 5.4 and 5.5 of Kamčev, Liebenau and Morrison"
+    type: original-proof
+    relationship: other
+    note: "We prove the row and block obstructions for the 13 × 36 system and the forest exclusion for the alternating presentation of the standard cube."
+  - title: "Towards a characterisation of Sidorenko systems"
+    authors: ["N. Kamčev", "A. Liebenau", "N. Morrison"]
+    id: "arXiv:2107.14413v3"
+    type: paper
+    location: "https://arxiv.org/pdf/2107.14413v3"
+    relationship: background
+    note: >-
+      Graph templates on pp. 2–3, Definition 1.6 on p. 4 and Questions
+      5.4 and 5.5 on pp. 16–17. Journal DOI 10.1093/qmath/haad013.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Both existence questions are proved over F₃, with full rank and
+    irredundancy. The counts include all dimensions and subsets.
+    The proof derives the classical cap bound in the dimensions needed for the weighted triple estimate.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "n/a"
+      tool_setup: >-
+        Lean v4.35.0-rc2, Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55,
+        Lake and Lean Comparator.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Local CPU for verification"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "AI-assisted mathematical proof and Lean formalization."
+
+fidelity:
+  divergences: >-
+    The count clears the denominator in Definition 1.6. Rank and irredundancy
+    are separate conjuncts. Equality of scalar kernels after permuting variables
+    allows redundant rows. The square is given by explicit cyclic endpoints.
+    Template positions need only be injective and the general template type
+    permits loops. The witness covers every variable and has distinct endpoints.
+    Forest requires a leaf with one distinct neighbour in every nonempty edge
+    subset, allowing parallel edges. A common tuple length suffices for trees
+    because lengths agree along edges. The block exclusion strengthens 5.4.
+
+review:
+  status: "AI-reviewed"
+  reviewers: ["AI"]
+  notes: "AI reviewed the Lean formalization, conducted two literature reviews and reread the revised package. No human review."
+
+alignment:
+  namespace: KLM
+  statements:
+    - source: "Question 5.4, p. 16 of arXiv:2107.14413v3"
+      lean: KLM.question54
+      module: KLM
+      status: proved
+      note: "Every presentation has a row failing the rank-one count."
+    - source: "Question 5.5, p. 17 of arXiv:2107.14413v3"
+      lean: KLM.question55
+      module: KLM
+      status: proved
+      note: "The alternating cube presentation excludes forests with a common tuple length, including all trees."
+
+acknowledgements: "AI: GPT-6.3 Astra and Claude Opus 5.5."
