@@ -63,6 +63,8 @@ def main() -> int:
         if actual != expected:
             problems.append(f"stale marker for {folder}: {actual!r}, expected {expected!r}")
     if problems:
+        if attempt != "1" and set(folders) - found:
+            problems.append('Choose "Re-run all jobs"; only this attempt\'s markers count.')
         return fail("; ".join(problems))
     print(f"All {len(folders)} selected folders were checked: {', '.join(folders)}")
     return 0

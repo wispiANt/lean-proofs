@@ -3,7 +3,7 @@
 
 Usage: python3 -I scripts/axiom-probe.py <proof-folder>  (after `lake build`; needs PyYAML)
 
-Names come from comparator.json theorem_names, formalization.yaml
+Names come from comparator.json theorem_names and definition_names, and formalization.yaml
 alignment.statements[].lean (text or list) and status.main_results[].declaration.
 They are passed to scripts/AxiomProbe.lean as data, looked up exactly in the
 environment of the solution module, and each must be a theorem or definition
@@ -21,8 +21,7 @@ import yaml
 
 CEILING = {"propext", "Classical.choice", "Quot.sound"}
 FOLDER = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
-ID = r"[^\W\d][\w'!?\u0300-\u036f]*"
-NAME = re.compile(rf"{ID}(\.{ID})*")
+NAME = re.compile(r"[^.\s]+(?:\.[^.\s]+)*")
 
 
 class ProbeError(Exception):
@@ -31,7 +30,7 @@ class ProbeError(Exception):
 
 def name_list(value, where):
     values = value if isinstance(value, list) else [value]
-    if not values or not all(isinstance(v, str) and NAME.fullmatch(v) for v in values):
+    if not values or not all(isinstance(v, str) and NAME.fullmatch(v) and v.isprintable() for v in values):
         raise ProbeError(f"{where} must be a Lean name or a nonempty list of them, not {value!r}")
     return values
 
@@ -50,6 +49,11 @@ def expected_names(folder: Path):
     if not isinstance(config, dict) or not isinstance(config.get("theorem_names"), list):
         raise ProbeError("expected a comparator object with a theorem_names array")
     names = name_list(config["theorem_names"], "comparator.json theorem_names")
+    definitions = config.get("definition_names", [])
+    if not isinstance(definitions, list):
+        raise ProbeError("expected a definition_names array")
+    if definitions:
+        names += name_list(definitions, "comparator.json definition_names")
     permitted = config.get("permitted_axioms")
     if not isinstance(permitted, list) or not all(isinstance(a, str) for a in permitted):
         raise ProbeError("expected permitted_axioms array of strings")
