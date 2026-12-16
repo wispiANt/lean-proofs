@@ -1,0 +1,201 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The size threshold for orientations of diameter three: m(n,3) = C(n-2,2)+4 for n >= 10000 (Boriboon–Kittipassorn Conjecture 4 fails at d = 3)"
+  description: >-
+    Let m(n,3) be the least m such that every bridgeless (connected, no bridge) graph of order
+    n and size at least m has an orientation of diameter at most three. For every n >= 10000,
+    m(n,3) = C(n-2,2) + 4 = C(n-3,2) + n + 1; for every n >= 5 there is a bridgeless graph of
+    order n and size C(n-2,2) + 3 (a clique on n - 2 vertices plus a path a - x - y - b with
+    distinct clique ends) with no orientation of diameter at most three. So Conjecture 4 of
+    Boriboon and Kittipassorn (arXiv:2508.17569v1), m(n,d) = C(n-d,2) + n + 2, fails at d = 3
+    for every n >= 10000; their Problem 8 holds at d = 3 for these n with an edge to spare; and
+    the graph their Problem 7 asks for does not exist at d = 3 for these n if it must be
+    bridgeless (the literal wording omits "bridgeless"). The cutoff 10000 is sufficient, not
+    optimal. For n >= 10000, minimum degree at least two and at most 2n - 7 missing edges suffice.
+    Selected edges have prescribed directions, the other edges are oriented by coins, and a counting argument
+    over Boolean assignments (t = ceil(n/64) disjoint trials per unresolved ordered pair, each succeeding
+    on at least 1/8 of assignments, and a union bound n^2 7^t < 8^t) meets all demands at once;
+    the cases are all degrees at least n/16, one vertex of degree below n/16, and a second
+    vertex of degree below n/5, with a split into two dominating classes when either low-degree vertex has just
+    one neighbour outside the pair. AI: GPT-6.3 Astra and Claude Opus 5.5.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C12", "05C35"]
+
+sources:
+  - title: "The size threshold for orientations of diameter three"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal proof, written for this package; each step names the Lean
+      declarations that prove it. The proof of the general results is original to this package. The cited papers
+      provide background. Its section 11 states what the result says about Conjecture 4
+      and Problems 7 and 8 of Boriboon and Kittipassorn, and its section 12 describes earlier
+      work: derekblair/math-proofs (PR #58, merged 2026-11-26, repository license Apache-2.0 added 2026-11-29) had already refuted
+      Conjecture 4 at n = 7 with a computer-assisted Lean proof of m(7,3) = 14 and
+      m(7,4) = 11; 14 = C(5,2) + 4 is the formula here at n = 7, outside its proved range, and
+      this package extends the numerical lower bound to every n >= 5 using a different witness
+      at n = 7. Later reports dated 2026-11-29 also gave a Lean proof of m(7,3) <= 14, stated
+      m(7,3) = 14 and reported exhaustive-search values m(7,4) = 11, m(8,3) = 19 and
+      m(8,4) = 15 (the order-eight values are computational reports not checked here), and a
+      review dated 2026-12-01 independently confirmed m(7,3) = 14 by computer; none gives a
+      general family or a result for large n. An AI literature and
+      prior-work search (arXiv, Crossref, OpenAlex and OpenCitations citations of the source
+      paper, Semantic Scholar where reachable, DataCite, zbMATH, MathOverflow, GitHub,
+      formal-conjectures, openai/math and the Palomar registry, December 2026; GitHub search
+      was rate-limited partway, so the search was not exhaustive) found no earlier proof of
+      the formula for all large n or of the general lower-bound family; this is not a claim of
+      priority.
+  - title: "A Size Condition for Small Diameter Orientable Graphs"
+    authors: ["Sopon Boriboon", "Teeradej Kittipassorn"]
+    id: "arXiv:2508.17569v1"
+    type: paper
+    location: "arXiv:2508.17569v1 (2025), p. 2 (definition of m(n,d), Theorems 2 and 3, Conjecture 4) and p. 10 (Problems 7 and 8)"
+    relationship: background
+    note: >-
+      Defines m(n,d) for 2 <= d <= n - 2 as the minimum number m such that every bridgeless
+      graph of order n and size at least m has an orientation of diameter at most d, and
+      states Conjecture 4: m(n,d) = C(n-d,2) + n + 2. Problem 7: for n >= 5 and 3 <= d <= 4,
+      construct a graph of order n and size C(n-d,2) + n + 1 without an orientation of
+      diameter at most d. Problem 8: for 3 <= d <= n - 3, prove that every bridgeless graph of
+      order n and size at least C(n-d,2) + n + 2 has an orientation of diameter at most d. The
+      paper proves the conjecture for d = n - 2 (so m(5,3) = 8) and the lower bound for
+      5 <= d <= n - 2; the case 3 <= d <= n - 3 is left open. This package refutes Conjecture 4
+      at d = 3 for n >= 10000 and determines m(n,3) there.
+    author_endorsement: not-contacted
+  - title: "A Size Condition for Diameter Two Orientable Graphs"
+    authors: ["Garner Cochran", "Éva Czabarka", "Peter Dankelmann", "László Székely"]
+    id: "doi:10.1007/s00373-020-02261-x"
+    type: paper
+    location: "Graphs Combin. 37 (2021) 527-544. See arXiv:1808.08996v1, p. 2 (Theorem 1.1 and preceding paragraph) and p. 15 (§8)."
+    relationship: background
+    note: >-
+      Proves for n >= 5 that m(n,2) = C(n,2) - n + 5 (the Koh-Tay conjecture) and asks for
+      m(n,d) in general. For n >= 5 their result already gives the weaker bound m(n,3) <= C(n,2) - n + 5.
+    author_endorsement: not-contacted
+  - title: "Optimal Orientations of Graphs and Digraphs: A Survey"
+    authors: ["K. M. Koh", "E. G. Tay"]
+    id: "doi:10.1007/s003730200060"
+    type: paper
+    location: "Graphs Combin. 18 (2002) 745-756. Attribution checked in Cochran et al., arXiv:1808.08996v1, p. 2 before Theorem 1.1 and p. 15 [8]."
+    relationship: background
+    note: "Conjectures the diameter-two size threshold later proved by Cochran, Czabarka, Dankelmann and Székely."
+    author_endorsement: not-contacted
+  - title: "A Theorem on Graphs, with an Application to a Problem of Traffic Control"
+    authors: ["H. E. Robbins"]
+    id: "doi:10.2307/2303897"
+    type: paper
+    location: "Amer. Math. Monthly 46 (1939) 281-283. Statement checked in Boriboon–Kittipassorn, arXiv:2508.17569v1, p. 2 (Theorem 1) and p. 11 [12]."
+    relationship: background
+    note: "A connected graph has an orientation of finite diameter exactly when it is bridgeless."
+    author_endorsement: n/a
+
+related_formalizations:
+  - id: "https://github.com/derekblair/math-proofs/pull/58"
+    relationship: other
+    note: >-
+      derekblair/math-proofs, research/graph-conjecture-results-2026-11-25 (merged
+      2026-11-26, repository license Apache-2.0 added 2026-11-29): a computer-assisted Lean proof (decide +kernel over graphs on
+      Fin 7) of m(7,3) = 14 and m(7,4) = 11, refuting Conjecture 4 at n = 7. It proves the
+      n = 7 case of the formula here, including its upper bound, which this package does not
+      cover. This package does not import it, and its proof files were not consulted.
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/8302"
+    relationship: other
+    note: "Lean statements of the negated conjecture, m(7,3) = 14 and m(7,4) = 11, with placeholder proofs and links to PR #58, closed unmerged on 2026-12-09."
+
+status:
+  scope: >-
+    Formalized: for every n >= 10000, the least size forcing an orientation of diameter at most
+    three among connected bridgeless graphs of order n is C(n-2,2) + 4 (diameter_three); for
+    every n >= 5, a connected bridgeless graph of size C(n-2,2) + 3 with no such orientation
+    (sharpness). The library also proves the upper bound with minimum degree two in place of
+    bridgelessness, retaining the numerical and size hypotheses (BK.sufficient). Not formalized: the exact value for 5 <= n < 10000, and any case d >= 4.
+    The sorry counts describe the solution and its proof library, not the deliberate
+    placeholders in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "BK.diameter_three"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BK.sharpness"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI: GPT-6.3 Astra and Claude Opus 5.5. AI agent sessions found and audited the proof,
+        wrote the Lean 4 / Mathlib formalization, ran the build, the axiom check, a kernel replay and Comparator, checked the literature and
+        wrote this package's documents.
+      cost:
+        wall_time: "under 1 day of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; Lean builds on local machines"
+      prompting_notes: "Session prompts asked for a solution to the general problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    AI: GPT-6.3 Astra and Claude Opus 5.5. Human mathematical review: none. The Lean kernel
+    check and Comparator are the checks of record.
+
+fidelity:
+  divergences: >-
+    Vertices are labelled Fin n; a graph is a symmetric loopless relation, that is, a simple
+    graph of order n, and every notion used is invariant under relabelling. size is half the
+    degree sum, the number of edges. Bridgeless is encoded as Sturdy: every nontrivial cut has
+    a crossing edge other than any one prescribed ordered pair, i.e. at least two crossing
+    edges, which for n >= 2 is connected with no bridge (the paper's definition). Orients puts
+    exactly one direction on each edge and no other arcs. Three is a walk of at
+    most three arcs, length zero allowed when the ends coincide, so Wins is an orientation of
+    diameter at most three. SizeForces n m quantifies over every size at least m, as the
+    paper's definition of m(n,d) does; it is monotone in m, so the IsLeast over natural
+    numbers is m(n,3). The paper's m(n,d) may be -infinity for d >= n - 1; for d = 3 <= n - 2
+    it is a natural number. Problem 7 is read as asking for a bridgeless graph; its literal
+    wording ("a graph") is easy and is not claimed. The Challenge header comment and the
+    formal statements restrict the Problem 7 consequence to bridgeless (Sturdy) graphs.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (whole-package read of the Lean statements, proofs and documents)"
+    - "AI reviewer (literature and attribution read)"
+    - "AI reviewer (second independent literature and attribution read)"
+    - "AI reviewer (revision and publication check)"
+  notes: >-
+    An AI review of the whole package checked the Challenge statements against the paper,
+    the trust surface and the informal proof against the Lean step by step. Two independent AI
+    reviews checked the literature, quotations and attribution. A further AI review checked
+    the revisions and publication wording. Changes affected only comments and documents. The previous revision passed
+    the build, axiom check, kernel replay and Comparator with the Lean kernel and NanoDa. No human mathematical review;
+    the Lean kernel check and Comparator are the checks of record.
+
+alignment:
+  namespace: "BK"
+  statements:
+    - source: "Boriboon-Kittipassorn, arXiv:2508.17569v1, d = 3 and n >= 10000: exact m(n,3), refuting Conjecture 4, ruling out a bridgeless witness for Problem 7 and proving Problem 8"
+      lean: "BK.diameter_three"
+      module: "Challenge"
+      status: "complete"
+      note: "For n >= 10000: IsLeast {m | SizeForces n m} ((n-2).choose 2 + 4). Proved as BK.threshold_of_range with BK.cutoff (BK/Cutoff.lean); upper half BK.sufficient (BK/Upper.lean)."
+    - source: "Lower bound (this package) for n >= 5: m(n,3) >= C(n-2,2) + 4"
+      lean: "BK.sharpness"
+      module: "Challenge"
+      status: "complete"
+      note: "For n >= 5: a Sturdy graph of size C(n-2,2) + 3 with no orientation of diameter at most three. Proved in BK/Lower.lean."
+
+acknowledgements: "Mathlib; Lean 4."

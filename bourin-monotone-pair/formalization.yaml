@@ -1,0 +1,249 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sharp constant 2 in Bourin's monotone-pair inequality for normal matrices (Cao's Question 6.4)"
+  description: >-
+    For a monotone pair (A, B) of positive semidefinite n x n complex matrices and a normal
+    matrix Z, the package proves ||AZB||_(k) <= 2 ||ZAB||_(k) in every Ky Fan k-norm,
+    ||AZB||_1 <= sqrt(3) ||ZAB||_1 in the trace norm, and N(s(AZB)) <= 2 N(s(ZAB)) for every
+    symmetric gauge N of the singular values (seminorms allowed); and that for each fixed
+    k >= 1 no constant below 2 works in all dimensions, even for Hermitian Z. Bourin's
+    Conjecture A (arXiv:2307.03064v1, p. 14) asked for the constant sqrt(2) in every symmetric
+    norm; Sen Cao (Zenodo, 2026) disproved it, showed that 2 is a lower bound, proved 2 for
+    the operator norm and for Hermitian Z, and 2 sqrt(2) for all normal Z, and asked in
+    Question 6.4 whether the least constant C_sym equals 2 for all normal Z. Through the
+    elementary direction of von Neumann's theorem on unitarily invariant norms (not
+    formalized), the results answer it: C_sym = 2. The proof builds a finite mixture of the
+    functions x/(x + w) interval by interval, bounds its costs by a packing argument, writes
+    AZB as a sum of diagonal compressions of ZAB and ABZ, and uses paired singular expansions
+    of these two matrices (for normal Z, |ZAB| = |(ABZ)*|) together with a
+    variational form of the Ky Fan norms; Hahn-Banach passes to symmetric gauges, and Cao's
+    staircase gives the lower bound. The method adapts Cao's harmonic-mean compression and
+    shared-modulus contraction. AI: GPT-6.3 Astra and Claude Opus 5.5.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+
+classification:
+  arxiv: ["math.FA"]
+  msc2020: ["15A60", "15A42", "47A30"]
+
+sources:
+  - title: "Sharp constant 2 in Bourin's monotone-pair inequality for normal matrices (Cao's Question 6.4)"
+    type: other
+    relationship: background
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal proof, written for this package; each step names the Lean
+      declarations that prove it. Its section 9 states what the results say about Conjecture A
+      and Question 6.4 and relates them to earlier work. The write-up is listed with type
+      other rather than original-proof because the upper bound adapts two ideas of Cao's
+      Section 6 (the harmonic-mean compression and the shared-modulus contraction) and the
+      lower bound formalizes Cao's staircase; Cao's paper is recorded below as adapts. The
+      Ky Fan bound without doubling ZAB for 1 < k <= n and the trace-norm constant sqrt(3) improve Cao's Theorem
+      6.1; sqrt(3) is not claimed to be sharp. An AI literature and prior-work search (arXiv,
+      DataCite and Zenodo, OpenAlex citation lists, GitHub, MathOverflow, formal-conjectures,
+      openai/math and the Palomar registry, as of December 2026) found no other answer to
+      Question 6.4 and no formalization; Semantic Scholar was unreachable, so the search is
+      not exhaustive. This is not a claim of priority.
+  - title: "Disproof of Bourin's 1999 Norm Inequality Conjecture and Sharp Universal Constants"
+    authors: ["Sen Cao"]
+    id: "doi:10.5281/zenodo.24632884"
+    type: paper
+    location: "Zenodo (2026), CC BY 4.0; Theorem 3.2 and Corollary 3.3 (staircase lower bound), Theorem 6.1, Lemmas 6.2 and 6.3, Question 6.4 (p. 12)"
+    relationship: adapts
+    license: "CC-BY-4.0"
+    note: >-
+      Disproves Conjecture A with a 4 x 4 counterexample (Theorem 2.1), shows that every
+      universal constant is at least 2 for the operator norm and each Ky Fan k-norm
+      (Theorem 3.2, Corollary 3.3), and proves the constant 2 for the operator norm with
+      normal Z, 2 for all symmetric norms with Hermitian Z, and 2 sqrt(2) for all normal Z
+      (Theorem 6.1). Question 6.4: "Let C_sym be the smallest universal constant such that
+      ||AZB|| <= C_sym ||ZAB|| holds for all n >= 1, all (possibly non-Hermitian) normal
+      Z in M_n, all monotone pairs (A,B) in M_n^+, and all symmetric norms ||.||. By Theorem
+      6.1, C_sym in [2, 2 sqrt(2)]. Does C_sym = 2 hold for all normal Z?" Bourin.sharp_hermitian
+      formalizes the staircase lower bound (k interleaved copies, explicit test frames). The
+      upper bound adapts the harmonic-mean compression (functions sx/(s+x), Lemmas 6.2-6.3)
+      and the shared-modulus trace contraction (Theorem 6.1, Step 2), with a different
+      construction of the mixture and a cost bound that gives the factor 2 for all normal Z.
+    author_endorsement: not-contacted
+  - title: "A Journey into Matrix Analysis"
+    authors: ["Jean-Christophe Bourin"]
+    id: "arXiv:2307.03064v1"
+    type: book
+    location: "Section 1.1: monotone pair, printed p. 13 (https://arxiv.org/pdf/2307.03064v1#page=13); Conjecture A, printed p. 14 (https://arxiv.org/pdf/2307.03064v1#page=14)"
+    relationship: background
+    note: >-
+      Monotone pair: "A pair (A, B) in M_n^+ is called a monotone pair if A = f(C) and
+      B = g(C) for two non-decreasing functions f(t), g(t) and some C in M_n^+." Conjecture A:
+      "Let Z in M_n be a normal matrix. If (A, B) is a monotone pair in M_n^+, then, for all
+      symmetric norms, ||AZB|| <= sqrt(2) ||ZAB||." Bourin records that E. Ricard proved it with
+      the constant 8. The constant sqrt(2) is false (Cao; He); the Lean statements concern the
+      optimal constant 2.
+    author_endorsement: not-contacted
+  - title: "Some inequalities for norms on matrices and operators"
+    authors: ["Jean-Christophe Bourin"]
+    id: "doi:10.1016/S0024-3795(99)00024-5"
+    type: paper
+    location: "Linear Algebra and its Applications 292 (1999), 139-154"
+    relationship: background
+    note: >-
+      The 1999 origin of the question, as cited by Bourin's monograph and by Cao. Not consulted
+      directly (the publisher page could not be opened).
+    author_endorsement: not-contacted
+  - title: "Matrix triangle inequalities: past, present, and future"
+    authors: ["Jean-Christophe Bourin", "Teng Zhang"]
+    id: "doi:10.1142/S0129055X26500236"
+    type: paper
+    location: "Reviews in Mathematical Physics (2026); Remark 3.17 of arXiv:2610.30538v1 (p. 10)"
+    relationship: background
+    note: >-
+      Remark 3.17 recalls the conjecture for monotone pairs and every symmetric norm, citing
+      the 1999 paper; the displayed remark does not restate that Z is normal, so the
+      hypotheses are taken from Conjecture A.
+    author_endorsement: not-contacted
+  - title: "A four-dimensional real symmetric counterexample to Bourin's Conjecture A"
+    authors: ["Zixuan He"]
+    id: "doi:10.5281/zenodo.24776509"
+    type: paper
+    location: "Zenodo (2026-12-03)"
+    relationship: background
+    note: "Another 4 x 4 counterexample to the constant sqrt(2), for the operator norm with a real symmetric Z."
+    author_endorsement: not-contacted
+
+status:
+  scope: >-
+    Formalized, for a monotone pair (a unitary Q and nonnegative nondecreasing lists a, b with
+    A = Q diag(a) Q*, B = Q diag(b) Q*) and normal Z: the Ky Fan inequality with factor 2 for
+    every k (including k = 0 and k > n), the trace-norm inequality with sqrt(3), the
+    inequality with factor 2 for every symmetric gauge of the singular values, the variational
+    formula for the Ky Fan norms and the trace norm, and the lower bound 2 for each fixed
+    k >= 1 already for Hermitian Z, with the least-constant statement Bourin.optimal. Not
+    formalized: the step from symmetric gauges to unitarily invariant norms on matrices
+    (the elementary direction of von Neumann's theorem), the equivalence of the
+    unitary-diagonalization form of a monotone pair with Bourin's f(C), g(C) form, the
+    counterexamples to sqrt(2) and Cao's other results. The sorry counts describe the
+    solution and its proof library, not the deliberate placeholders in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Bourin.bourin"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Bourin.symmetric"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Bourin.sharp_hermitian"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Bourin.optimal"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Bourin.ky_formula"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Bourin.ky_trace"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agent sessions found the paper proof, audited it, wrote the Lean 4 / Mathlib
+        formalization, put it on the Palomar template (module headers, Challenge and Solution
+        files), checked the build, the axioms and Comparator, searched the literature and
+        wrote this package's documents.
+      cost:
+        wall_time: "under 1 day of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; Lean builds on local machines"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    AI: GPT-6.3 Astra and Claude Opus 5.5. Human mathematical review: none. The Lean kernel
+    check and Comparator are the checks of record.
+
+fidelity:
+  divergences: >-
+    Matrices are complex Fin n x Fin n matrices (Mat n). MonotonePair A B asks for a unitary Q
+    (Q*Q = QQ* = 1) and nonnegative nondecreasing a, b with A = Q D(a) Q* and B = Q D(b) Q*;
+    this is equivalent to Bourin's definition (A = f(C), B = g(C) with f, g nondecreasing and
+    C positive semidefinite), but the equivalence is not formalized. Normality is
+    Z * Z* = Z* * Z. singular A lists the square roots of the eigenvalues of A*A in the order of
+    a Mathlib eigenbasis, unsorted; every statement is invariant under reordering. ky k A is a
+    variational quantity (the supremum of Re tr(R* A S) over contractions R, S with squared
+    Frobenius norm at most k), and ky_formula proves it equals the largest sum of at most k
+    singular values, so it is the Ky Fan k-norm for 1 <= k <= n, 0 at k = 0 and the trace norm
+    for k >= n; ky_trace states the trace-norm case. A symmetric norm in the source is a
+    unitarily invariant norm on M_n; the Lean statement symmetric is about symmetric gauges
+    N of the singular values (nonnegative, positively homogeneous, subadditive, invariant under
+    permutations and signs, seminorms allowed). Passing from gauges to unitarily invariant
+    norms uses the elementary direction of von Neumann's theorem (N(x) = ||diag(x)|| and
+    ||X|| = N(s(X))), which is not formalized. Cao's C_sym = 2 is the combination of symmetric
+    (upper bound) and sharp_hermitian at k = 1 (the operator norm), not one Lean theorem. The
+    lower bounds quantify over all dimensions n and a fixed k >= 1.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (whole Lean package: statements, definitions, trust, proof against the informal proof)"
+    - "AI reviewer (literature: sources, quotations, theorem and page numbers, prior work)"
+    - "AI reviewer (second literature review: sources, quotations, theorem and page numbers, prior work)"
+  notes: >-
+    AI agents reviewed the whole Lean package and conducted two separate
+    literature reviews. Their corrections (docstrings, source types, the modulus identity,
+    citations) are applied. No human review; the Lean kernel check and Comparator are the
+    checks of record.
+
+alignment:
+  namespace: "Bourin"
+  statements:
+    - source: "Cao, Question 6.4 (upper bound): ||AZB|| <= 2 ||ZAB|| for every normal Z, monotone pair and symmetric norm; Ky Fan form"
+      lean: "Bourin.bourin"
+      module: "Challenge"
+      status: "complete"
+      note: "For every k: ky k (A*Z*B) <= 2 * ky k (Z*(A*B)); and ky n (A*Z*B) <= sqrt 3 * ky n (Z*(A*B)). Proved in Bourin/Bounds.lean from positive_split (Bourin/Multiplier.lean)."
+    - source: "Cao, Question 6.4 (upper bound), symmetric-gauge form"
+      lean: "Bourin.symmetric"
+      module: "Challenge"
+      status: "complete"
+      note: "N (singular (A*Z*B)) <= 2 * N (singular (Z*(A*B))) for every Gauge N; proved through Bourin.dominance in Bourin/Dominance.lean. The step to unitarily invariant matrix norms is informal (von Neumann)."
+    - source: "Cao, Theorem 3.2 and Corollary 3.3 (staircase lower bound 2 for each Ky Fan k-norm)"
+      lean: "Bourin.sharp_hermitian"
+      module: "Challenge"
+      status: "complete"
+      note: "For k > 0, any constant valid for all n, monotone pairs and Hermitian Z is at least 2. Proved in Bourin/Sharp.lean."
+    - source: "Least universal constant 2 for each Ky Fan k-norm and normal Z (this package, with Cao's lower bound)"
+      lean: "Bourin.optimal"
+      module: "Challenge"
+      status: "complete"
+      note: "IsLeast of the set of valid constants, for each k > 0. Proved in Bourin/Sharp.lean."
+    - source: "Ky Fan k-norm as the sum of the min(k, n) largest singular values (standard; this package's variational definition)"
+      lean: "Bourin.ky_formula"
+      module: "Challenge"
+      status: "complete"
+      note: "Infrastructure: identifies the variational ky with the Ky Fan norm. Proved in Bourin/KyFan.lean."
+    - source: "Trace norm as the sum of all singular values (standard)"
+      lean: "Bourin.ky_trace"
+      module: "Challenge"
+      status: "complete"
+      note: "Infrastructure: ky n A is the trace norm. Proved in Bourin/KyFan.lean."
+
+acknowledgements: "Sen Cao, whose disproof, staircase and Section 6 methods this package builds on; Mathlib; Lean 4."

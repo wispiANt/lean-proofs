@@ -1,0 +1,255 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "CRIM: the partitions with Conway pair (1,0) (Bašić–Gottlieb–Krnc Question 4), with counts and the normal-play classification"
+  description: >-
+    In CRIM (Column-Row Impartial Merge) a move removes one row or one column of the Young
+    diagram of a partition. Writing a partition as its boundary word F(l1 - l2) ... F(lr),
+    with F(i) = a b^i and G(j) = a^j b, the package proves that a partition has Conway pair
+    (normal Grundy value, misère Grundy value) = (1,0) exactly when its boundary word lies in
+    the regular language C = L u Fo L Go u Fo Fo ab Go Go, L = Fo u Go (odd indices): this
+    answers Question 4 of Bašić, Gottlieb and Krnc (arXiv:2606.16828v1). It also proves that
+    on boundaries of even length (l1 + r even) normal value one is exactly membership in an
+    explicit language S (C and eight more families), and counts: for m >= 2, among
+    partitions with l1 + r = 2m, 2 + C(m,3) have pair (1,0) and 2 + 3 C(m,3) + 2 C(m-1,3) have
+    normal value one. The package also proves again the normal-play classification by
+    boundary words and Conjecture 1 (every P-position has even rank), which are prior work of
+    Zeng, and uses the classification in the proof. The zero sets of both nimbers are given by
+    explicit automata proved correct as fixed points; value one on even words follows by
+    strong induction from four inclusions between regular languages, each checked by a finite
+    automaton certificate replayed in the Lean kernel; the counts follow from a
+    fourth-difference recurrence of the automata's path counts. AI: GPT-6.3 Astra and Claude
+    Opus 5.5.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["91A46", "05A17", "68Q45"]
+
+sources:
+  - title: "CRIM: the partitions with Conway pair (1,0), with counts and the normal-play classification"
+    type: other
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal proof, written for this package; each step names the Lean
+      declarations that prove it. The three-family boundary language for pair (1,0) on all
+      partitions, the characterization of normal value one on all even boundaries and the
+      counts are the contributions presented here. The
+      normal-play classification and Conjecture 1 (targets conjecture1, losing_rules and
+      isLosing_correct, and the classification used inside the proof of Question 4) follow
+      Zeng's boundary-word classification, listed below as adapted; they are not claimed as
+      new. Section 10 of informal-proof.md lists the prior work. An AI literature and
+      prior-work search (arXiv, Crossref, DataCite, OpenAlex, Semantic Scholar, MathOverflow,
+      GitHub, formal-conjectures, the Palomar registry, as of 15 December 2026) found no
+      earlier general characterization of the positions with pair (1,0), no earlier
+      characterization of all even boundaries of normal value one, and no earlier formulas
+      for these two counts by boundary length; this is not a claim of priority. The misère
+      zero set and the pair (1,0) on rows, hooks, rectangles and bounded families are prior
+      work (informal-proof.md, section 10).
+  - title: "CRIM: A Natural Game on Integer Partitions"
+    authors: ["Ina Bašić", "Eric Gottlieb", "Matjaž Krnc"]
+    id: "arXiv:2606.16828v1"
+    type: paper
+    location: "arXiv:2606.16828v1 (15 June 2026): Question 4 (§5, p. 18); Conway pair (§2.3, p. 6); Conjecture 1 (§5, p. 17); rank (§2.1, p. 4); Theorems 17, 19 and 21 (pp. 14-16)"
+    relationship: background
+    note: >-
+      Supplies the game, the misère Grundy value with terminal value one, the Conway pair
+      CP = (G, G-), Question 4 ("Characterize positions with Conway pair (1, 0).") and
+      Conjecture 1 ("Every P-position is of even rank."). Theorems 17, 19 and 21 settle rows, hooks
+      and rectangles: among nonempty rows, hooks and rectangles exactly the odd rows and odd
+      columns have pair (1,0). Conjecture 6 of the
+      paper (pair (0,1)) is not formalized in this package.
+    author_endorsement: not-contacted
+  - title: "A Boundary-Word Classification of Losing Positions in CRIM"
+    authors: ["Zijian Zeng"]
+    id: "https://github.com/ArtificialZeng/AI-Has-Taste/tree/main/reproducible_source_code/BigWIN2/BW2-B02-P10"
+    type: paper
+    location: "Unrefereed preprint, 29 August 2026, Theorem 1.1 (p. 1), Corollary 1.2 (p. 2), Definition 3.1 (p. 3)"
+    relationship: adapts
+    note: >-
+      Zeng's Theorem 1.1 classifies normal losses by even boundary length and even
+      end-peeling score; Corollary 1.2 gives Conjecture 1. We reprove the classification in
+      Lean (Crim.lean) as recursive end-peeling rules and use it to extend the analysis to
+      normal value one on even boundaries and pair (1,0). The extension uses the equivalent
+      end-peeling rules to construct value-one options, without asserting a separate Lean
+      equivalence to Zeng's statistic M. Not claimed as new.
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "doi:10.5281/zenodo.22070744"
+    relationship: other
+    note: "Mehat (23 August 2026): classification of normal losing positions with at most six parts or largest part at most six, with a Lean 4 formalization through the even-rank corollary. Disclosed, not used. Not imported."
+  - id: "https://github.com/KalleNikula-Gill/math-results/tree/main/results/crim-conway-pair/lean"
+    relationship: other
+    note: "Nikula-Gill (November 2026): the pair (0,1) in its empty-inclusive form, with an unrefereed proof and a partial Lean formalization including an exact misère-zero classifier on boundary words, which overlaps our misère filter (Q4/Filter.lean). Disclosed, not used. Not imported."
+  - id: "https://github.com/jamesschreib/crim-even-rank-conjecture"
+    relationship: other
+    note: "Earlier Lean 4 formalization of Conjecture 1 (September 2026, Apache-2.0). Not imported."
+  - id: "https://github.com/umaia1234/agentic-conjectures/pull/73"
+    relationship: other
+    note: "jomplox formalized Zeng's classification and Conjecture 1 in PR 73 (25 October 2026, unmerged). Not imported."
+  - id: "https://github.com/umaia1234/agentic-conjectures/pull/76"
+    relationship: other
+    note: "Stacked on PR 73 (25 October 2026, unmerged). Reports a Lean classification of all misère zeros (misereP_iff_isP), the even-by-even hook direction for pair (0,1), the necessary condition that pair (0,1) forces full peel coverage and even k (covered_of_conwayPair), and the empty exception; it does not give the full converse or identify normal value one. Not imported."
+  - id: "https://github.com/jrobert1430-cyber/crim-even-rank"
+    relationship: other
+    note: "J. Roberts, Lean 4 proof of Conjecture 1 with a linear-time characterization of P-positions (doi:10.5281/zenodo.25139048, December 2026, MIT). Not imported."
+  - id: "https://github.com/lean4human/L4H-20261210-071127-90DF-CrimConjectureOneEvenRank"
+    relationship: other
+    note: "Nonempty Conjecture 1 statement registered 10 December 2026. Only the statement admission was merged by the cutoff."
+  - id: "https://github.com/google-deepmind/formal-conjectures/issues/9843"
+    relationship: other
+    note: "Statement proposed in issue 9843 and PR 9844 (9 December 2026, closed unmerged on 13 December)."
+  - id: "https://github.com/the-omega-institute/trureturing/pull/26523"
+    relationship: other
+    note: "Lean answer to Question 1 of the paper (four-part partitions), November 2026. A different question."
+  - id: "https://github.com/Destopirow/crim-hook-conjectures#existing-work-and-new-scope"
+    relationship: other
+    note: "Secondary pointer to Denyven's Lean classification and even-rank result, 28 November 2026."
+  - id: "https://github.com/KalleNikula-Gill/math-results/tree/main/results/crim-even-rank/lean"
+    relationship: other
+    note: "Normal outcomes and even rank in boundary coordinates, 28 November 2026."
+  - id: "https://github.com/raghavs1729/Research-Math/blob/main/2026-11-number-theory-q-series/07-other/conj-sweep/RESULTS.md"
+    relationship: other
+    note: "R07 checks normal automaton closure in Lean, 27 November 2026."
+  - id: "https://github.com/lean4human/L4H-20261211-002507-968B-EvenRankOfLosingCRIMPositionsWithAtMostFourRowsOrColumns/pull/2"
+    relationship: other
+    note: "Lean proof of even rank for at most four rows or at most four columns, 12 December 2026."
+  - id: "https://github.com/lean4human/L4H-20261211-025026-4BA4-CrimConjectureSixEvenByEvenHooks/pull/2"
+    relationship: other
+    note: "Lean refutation of the printed Conjecture 6 at the empty partition, 12 December 2026. The corrected nonempty statement is outside this package."
+
+status:
+  scope: >-
+    Formalized: for every partition, the answer to Question 4 (pair (1,0) iff the boundary
+    word lies in C); normal value one on boundaries of even length (membership in S); the
+    word counts of C and S and the partition counts at l1 + r = 2m; the bijection between
+    partitions and valid boundary words and its length; the normal-play classification on
+    boundary words, the correctness of the boundary scan isLosing, and Conjecture 1. The
+    library also proves a recursive test for normal value one on odd boundaries (odd_one),
+    not a Comparator target. Not formalized: Conjecture 6 of the source paper (pair (0,1)),
+    values of G other than 0 and 1, and the other conjectures and questions of the paper. The
+    sorry counts describe the solution and its proof library, not the deliberate
+    placeholders in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Crim.question_four"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Crim.even_one"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Crim.partition_counts"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Crim.partition_counts_two"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Crim.conjecture1"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Crim.isLosing_correct"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI: GPT-6.3 Astra and Claude Opus 5.5. AI agent sessions found and checked the proof,
+        wrote the Lean 4 formalization and its certificate generator, ran the build, the axiom
+        check and Comparator, checked the literature and wrote this package's documents.
+      cost:
+        wall_time: "a few days of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; Lean builds on local machines"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    AI: GPT-6.3 Astra and Claude Opus 5.5. Human mathematical review: none. The Lean kernel
+    check and Comparator are the checks of record.
+
+fidelity:
+  divergences: >-
+    A partition is a list of row lengths, positive and weakly decreasing (Partition); the
+    empty list is the empty partition. Move deletes one row (Row) or one zero-based column
+    k < width p (col k p shortens every row longer than k and drops empty rows), which is the
+    paper's row or column removal. grundy t is t at the empty partition and the mex of the
+    option values elsewhere; grundy 0 is the paper's G and grundy 1 its misère G-, so the
+    Conway pair is (grundy 0 p, grundy 1 p). Losing p is the normal-play P-position, and
+    grundy 0 p = 0 iff Losing p (normal_zero). dyson p = width p - length p is the signed
+    rank; 2 | dyson p is the paper's even rank |r - l1|. The answer to Question 4 is given as
+    a regular language C of boundary words (defined by concatenation and union of word
+    families with index conditions), with the partition-word correspondence proved by
+    encode, decode, length_boundary and the library lemma info (every rows w is a partition); the statement includes the empty partition, whose
+    pair is (0,1). even_one is stated only for boundaries of even length. The counts are
+    stated over boundary words (wordCount, partitionCount) and by l1 + r rather than by the
+    number of cells; binom is the binomial coefficient by Pascal's rule.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (whole-package Lean and statement read of all 15 targets)"
+    - "AI reviewer (literature and attribution read)"
+    - "AI reviewer (second independent literature and attribution read)"
+  notes: >-
+    A whole-package Lean read covered the 15 targets, the definitions, the full
+    proof and the documents, with an independent brute-force check of both nimbers on all
+    partitions with l1 + r <= 14. Two independent literature reads checked the
+    attributions and the comparison with earlier work. Their corrections are applied. No
+    human mathematical review; the Lean kernel check and Comparator are the checks of record.
+
+alignment:
+  namespace: "Crim"
+  statements:
+    - source: "Bašić, Gottlieb and Krnc, arXiv:2606.16828v1, Question 4 (§5, p. 18): characterize positions with Conway pair (1, 0)"
+      lean: "Crim.question_four"
+      module: "Challenge"
+      status: "complete"
+      note: "For a partition p: grundy 0 p = 1 and grundy 1 p = 0 iff C (boundary p). Proved in Q4/Classification.lean."
+    - source: "Normal value one on even boundaries (this package)"
+      lean: "Crim.even_one"
+      module: "Challenge"
+      status: "complete"
+      note: "If (boundary p).length is even: grundy 0 p = 1 iff S (boundary p). Proved in Q4/Classification.lean."
+    - source: "Counts (this package)"
+      lean: "Crim.partition_counts"
+      module: "Challenge"
+      status: "complete"
+      note: "With pair_count, one_count, count_two, count_question_four, count_even_one and partition_counts_two. Proved in Q4/Counts.lean and Q4.lean."
+    - source: "Bašić, Gottlieb and Krnc, arXiv:2606.16828v1, Conjecture 1 (§5, p. 17): every P-position is of even rank (prior: Zeng)"
+      lean: "Crim.conjecture1"
+      module: "Challenge"
+      status: "complete"
+      note: "Losing p implies 2 | dyson p. Restates Crim.conjecture_one in Crim.lean."
+    - source: "Normal-play classification by boundary words (Zeng)"
+      lean: "Crim.losing_rules"
+      module: "Challenge"
+      status: "complete"
+      note: "With isLosing_correct. They restate Crim.classification and Crim.isLosing_iff in Crim.lean."
+    - source: "Partition-word correspondence"
+      lean: "Crim.encode"
+      module: "Challenge"
+      status: "complete"
+      note: "With decode and length_boundary, in Crim.lean."
+
+acknowledgements: "Lean 4 and Std; Mathlib (pinned for the Challenge imports and the build)."

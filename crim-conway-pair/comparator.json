@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Crim.question_four",
+    "Crim.even_one",
+    "Crim.pair_count",
+    "Crim.one_count",
+    "Crim.count_two",
+    "Crim.count_question_four",
+    "Crim.count_even_one",
+    "Crim.partition_counts",
+    "Crim.partition_counts_two",
+    "Crim.conjecture1",
+    "Crim.losing_rules",
+    "Crim.isLosing_correct",
+    "Crim.encode",
+    "Crim.decode",
+    "Crim.length_boundary"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

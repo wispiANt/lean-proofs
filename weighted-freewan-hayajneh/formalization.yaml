@@ -1,0 +1,280 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The weighted Freewan–Hayajneh norm inequality for s, r ≥ 1 (Conjecture 3 of Freewan and Hayajneh, MIA 2024)"
+  description: >-
+    For positive definite complex n x n matrices A_1, ..., A_m and B_1, ..., B_m with sums
+    A and B, and for 0 <= t <= 1, s >= 1, r >= 1 and p > 0, the package proves
+    |||sum_i (A_i^s #_t B_i^s)^r||| <= |||(A^((1-t)srp/2) B^(tsrp) A^((1-t)srp/2))^(1/p)|||
+    for every unitarily invariant norm (seminorms allowed), together with the underlying
+    inequalities between the sums of the k largest eigenvalues and between Ky Fan k-norms.
+    This is a partial answer to Conjecture 3 of Freewan and Hayajneh (Math. Inequal. Appl.
+    27 (2024), p. 195), which asks for all r, s > 0 with sr >= 1 and is false in general
+    (counterexamples of Colbrook, Kang, and Ma and Zhang, all outside s, r >= 1). It proves
+    Conjecture 3.7 of arXiv:2401.00337v1 (read at t = 1/2) for every s >= 1, and its weighted
+    analogue, without the condition rp >= 1. The proof bounds determinants of compressions to
+    k-frames, interpolates them with Hadamard's three-lines theorem, cancels the inner
+    geometric-mean factors in a product of three interpolated factors, and then uses two
+    prefix comparisons and a Hahn-Banach supporting functional. AI: GPT-6.3 Astra and Claude
+    Opus 5.5.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+
+classification:
+  arxiv: ["math.FA"]
+  msc2020: ["15A60", "15A42", "47A64", "47A30"]
+
+sources:
+  - title: "The weighted Freewan–Hayajneh norm inequality for s, r ≥ 1 (Conjecture 3 of Freewan and Hayajneh, MIA 2024)"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal proof, written for this package; each step names the Lean
+      declarations that prove it. Its section 9 states what the result says about Conjecture 3
+      and Conjecture 3.7, lists the known cases and the counterexamples, and describes the
+      search. The framed-determinant interpolation, the factorization Z_i = A_i^(s/2) T_i^(t/2)
+      with its two unitary endpoints, and the cancellation of the T_i powers are not taken from
+      the cited papers; the standard tools are Hadamard's three-lines theorem, the unitary
+      factorization of the geometric mean, Ky Fan's variational principle and the Hahn-Banach
+      theorem. The column-mass computation and the Hahn-Banach dominance step adapt the
+      authors' own Lean package for Bourin's monotone-pair inequality, which is not yet
+      public. Zhao, Positivity 28 (2024), article 33 (doi:10.1007/s11117-024-01053-4), cites
+      the 2023 paper (its reference 7); its full text is paywalled and was not checked. Two
+      Lean4Human repositories created on 11 December 2026 register Conjectures 2 and 3 as Lean
+      targets; neither README claims a proof for s, r >= 1. An AI literature and prior-work
+      search (arXiv, Crossref, OpenAlex forward citations of the three Freewan-Hayajneh papers,
+      DataCite and Zenodo, GitHub repositories and READMEs, MathOverflow, as of 15 December
+      2026) found no other proof for every unitarily invariant norm throughout the full range
+      s >= 1, r >= 1, 0 <= t <= 1, p > 0 for arbitrary finite families. Semantic Scholar and
+      OpenAlex were partly rate-limited, so the search is not exhaustive; this is not a claim
+      of priority.
+  - title: "On a conjecture related to the geometric mean and norm inequalities"
+    authors: ["Shaima'a Freewan", "Mostafa Hayajneh"]
+    id: "doi:10.7153/mia-2024-27-15"
+    type: paper
+    location: "Math. Inequal. Appl. 27(1) (2024), 193-200, Conjecture 2 (p. 194) and Conjecture 3 (p. 195); https://files.ele-math.com/articles/mia-27-15.pdf#page=3"
+    relationship: background
+    note: >-
+      States Conjecture 3: for A_i, B_i positive definite and t in [0,1],
+      |||sum_i (A_i^s #_t B_i^s)^r||| <= |||((sum A_i)^((1-t)srp/2) (sum B_i)^(tsrp)
+      (sum A_i)^((1-t)srp/2))^(1/p)||| for all p > 0, all r, s > 0 with sr >= 1 and all
+      unitarily invariant norms. The Lean statements are this inequality on the region
+      s >= 1, r >= 1, every t and p. The paper also gives another proof of the case s = 2,
+      t = 1/2, r >= 1, rp >= 1, and the factorization A # B = A^(1/2) U B^(1/2) (Lemma 1).
+    author_endorsement: not-contacted
+  - title: "Norm inequalities involving geometric means"
+    authors: ["Shaima'a Freewan", "Mostafa Hayajneh"]
+    id: "arXiv:2401.00337v1"
+    type: paper
+    location: "Theorem 3.6 (p. 10) and Conjecture 3.7 (p. 12); https://arxiv.org/pdf/2401.00337v1#page=12"
+    relationship: background
+    note: >-
+      Theorem 3.6 proves the case t = 1/2, s >= 2, r >= 1, rp >= 1. Conjecture 3.7 asks for
+      1 <= s <= 2, r >= 1, rp >= 1 with the unweighted mean on the left and an unbound t on the
+      right; the scalar case m = n = 1, B_1 = 1 forces t = 1/2. The package proves it at
+      t = 1/2 for every s >= 1 without rp >= 1, and also with #_t on the left.
+    author_endorsement: not-contacted
+  - title: "On norm inequalities related to the geometric mean"
+    authors: ["Shaima'a Freewan", "Mostafa Hayajneh"]
+    id: "doi:10.1016/j.laa.2023.04.012"
+    type: paper
+    location: "Linear Algebra Appl. 670 (2023), 104-120, as summarized in arXiv:2401.00337v1, p. 3, Conjecture 1.3 and (1.10)"
+    relationship: background
+    note: >-
+      Poses the case s = 2 (Conjecture 2 of the 2024 paper). The authors report the result at
+      s = 2, t = 1/2 for every family size in every unitarily invariant norm when r >= 1 and
+      rp >= 1, and a trace-norm result at t = 1/2. The earlier arXiv:2210.14023v1 gives the
+      all-norm comparison for m = 2, p >= 1, r >= 1 (Corollary 3.5) and the trace comparison
+      for every m, p > 0, r >= 1 (Theorem 4.1), both at t = 1/2. The journal text was not
+      available.
+    author_endorsement: not-contacted
+  - title: "An inequality for t-geometric means"
+    authors: ["Trung Hoa Dinh"]
+    id: "doi:10.7153/mia-19-56"
+    type: paper
+    location: "Math. Inequal. Appl. 19(2) (2016), 765-768; inequality (1.8) of arXiv:2401.00337v1"
+    relationship: background
+    note: "The case s = 1, every t in [0,1], r >= 1, p > 0, as attributed to Dinh in arXiv:2401.00337v1, p. 2, (1.8)."
+    author_endorsement: not-contacted
+  - title: "Geometry and inequalities of geometric mean"
+    authors: ["Trung Hoa Dinh", "Sima Ahsani", "Tin-Yau Tam"]
+    id: "doi:10.1007/s10587-016-0292-8"
+    type: paper
+    location: "Czechoslovak Math. J. 66(3) (2016), 777-792, Theorem 2.1 (p. 779), Theorem 3.1 (p. 784) and the conjecture on p. 787"
+    relationship: background
+    note: >-
+      Theorem 3.1 is the case s = 1, t = 1/2, r = 2, p = 1 (inequality (1.7) of
+      arXiv:2401.00337v1), extended by Dinh. Theorem 2.1, applied to A^s and B^s with
+      parameter rp and raised to the power r, also gives the single-pair case m = 1.
+    author_endorsement: not-contacted
+  - title: "Counterexamples to a conjecture on norms of sums of weighted geometric means"
+    authors: ["Sungwoo Kang"]
+    id: "doi:10.5281/zenodo.23591153"
+    type: paper
+    location: "Zenodo, versions of 23 October 2026 (doi:10.5281/zenodo.23591154) and 4 December 2026 (doi:10.5281/zenodo.24810640); record abstract"
+    relationship: background
+    note: >-
+      Per its abstract: operator-norm counterexamples at (s, r) = (2, 1/2) and (1/2, 2) with
+      t = 1/2; the trace-norm inequality for every t and p when s >= 1 and sr >= 1; and every
+      unitarily invariant norm when m = 1 or the matrices commute. The record's files were
+      not accessible, so only the abstract was read.
+    author_endorsement: not-contacted
+  - title: "Sharp exponents in Freewan and Hayajneh's norm conjectures for geometric means"
+    authors: ["Haobo Ma", "Wenlin Zhang"]
+    id: "doi:10.5281/zenodo.25249194"
+    type: paper
+    location: "Zenodo, 15 December 2026; record abstract"
+    relationship: other
+    note: >-
+      Appeared on 15 December 2026, while this package was being prepared. Per its abstract:
+      operator-norm counterexamples on sr = 1 for every s != 1 and 0 < t < 1, and the
+      trace-norm bound throughout sr >= 1. The counterexamples lie outside s, r >= 1.
+    author_endorsement: not-contacted
+  - title: "Numerical Linear Algebra, Explained: Twenty Problem Resolutions"
+    authors: ["Matthew J. Colbrook", "George Stepaniants"]
+    id: "arXiv:2611.40370v1"
+    type: paper
+    location: "Section 16, Theorem 16.1 (pp. 58-59); problem MI-21 of the Open Problems in Numerical Linear Algebra repository (resolution of 11 September 2026)"
+    relationship: other
+    note: >-
+      Colbrook's operator-norm counterexample to Conjecture 3 at s = t = 1/2, r = 2 for every
+      p > 0, with two 2 x 2 summands; outside s, r >= 1.
+    author_endorsement: not-contacted
+  - title: "Log-majorizations between quasi-geometric type means for matrices"
+    authors: ["Fumio Hiai"]
+    id: "doi:10.1016/j.laa.2026.01.003"
+    type: paper
+    location: "Linear Algebra Appl. 735 (2026), 123-174 (arXiv:2510.04691), Theorem 3.1(e) (p. 9)"
+    relationship: background
+    note: "For m = 1 use Theorem 3.1(e), credited there to Hiai, Log-majorization related to Renyi divergences, Linear Algebra Appl. 563 (2019), Proposition 5.1(a)."
+    author_endorsement: not-contacted
+  - title: "Log-majorization related to Rényi divergences"
+    authors: ["Fumio Hiai"]
+    id: "doi:10.1016/j.laa.2018.11.004"
+    type: paper
+    location: "Linear Algebra Appl. 563 (2019), 255-276 (arXiv:1808.03866), Proposition 5.1(a)"
+    relationship: background
+    note: "Proposition 5.1(a) gives the log-majorization that yields the single-pair case m = 1 in every unitarily invariant norm."
+    author_endorsement: not-contacted
+  - title: "A matrix subadditivity inequality for f(A+B) and f(A)+f(B)"
+    authors: ["Jean-Christophe Bourin", "Mitsuru Uchiyama"]
+    id: "doi:10.1016/j.laa.2007.02.019"
+    type: paper
+    location: "Linear Algebra Appl. 423 (2007), 512-518"
+    relationship: background
+    note: "The convex-function inequality for sums of positive matrices; with f(x) = x^(sr) it gives the endpoint weights t = 0 and t = 1."
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/matrix-inequalities-and-norms/MI-21"
+    relationship: other
+    note: >-
+      Lean formalization by George Stepaniants of Colbrook's counterexample to Conjecture 3
+      (s = t = 1/2, r = 2), outside the region proved here. Only its README was read; this
+      package does not import it.
+  - id: "https://github.com/the-omega-institute/trureturing/blob/2d36357927d1d19934b649ad58ed6e28bddf58e2/D5/S3/Quantum/Matrix/FreewanHayajnehConjectureRefutation.lean"
+    relationship: other
+    note: >-
+      Lean file linked from Ma and Zhang's Zenodo record (counterexamples on sr = 1, outside the
+      region proved here). It was not read; this package does not import it.
+
+status:
+  scope: >-
+    Formalized: for every nonempty finite index type of the family, every finite index type
+    of the matrices, positive definite A_i and B_i, 0 <= t <= 1, s >= 1, r >= 1 and p > 0:
+    the sums of the k largest eigenvalues (k <= n) and the Ky Fan k-norms (every k, padded
+    with zeros, so the trace norm for k >= n) of sum_i (A_i^s #_t B_i^s)^r are at most those
+    of (A^((1-t)srp/2) B^(tsrp) A^((1-t)srp/2))^(1/p), and, for nonempty matrix index type n,
+    N(left) <= N(right) for every
+    complex seminorm N invariant under left and right multiplication by unitary matrices.
+    Not formalized: the counterexamples outside this region and results of the cited papers
+    outside the stated scope. The sorry counts describe the solution and its proof library, not the deliberate
+    placeholders in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "FH.freewanHayajneh_eigenSum"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "FH.freewanHayajneh_kyFan"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "FH.freewanHayajneh"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI: GPT-6.3 Astra and Claude Opus 5.5. AI agent sessions found the paper proof, wrote
+        the Lean 4 / Mathlib formalization, ran the build, the axiom check and Comparator,
+        checked the literature and wrote this package's documents.
+      cost:
+        wall_time: "under 1 day of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; Lean builds on local machines"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    AI: GPT-6.3 Astra and Claude Opus 5.5. Human mathematical review: none. The Lean kernel check and Comparator are the
+    checks of record.
+
+fidelity:
+  divergences: >-
+    Matrices are complex matrices Sq n indexed by a finite type n, and the family is indexed by
+    a nonempty finite type (m >= 1); the source uses n x n matrices and i = 1, ..., m.
+    Positive definiteness is Mathlib's Matrix.PosDef. power X x is the spectral real power
+    U diag(lambda_i^x) U* for Hermitian X (0 otherwise); it is only applied to positive
+    definite matrices (geometric_eq, identify). geometric A B s t is
+    A^(s/2) (A^(-s/2) B^s A^(-s/2))^t A^(s/2), which equals A^s #_t B^s because
+    (A^s)^(1/2) = A^(s/2) and (A^s)^(-1/2) = A^(-s/2); lhs and rhs are the two matrices of
+    Conjecture 3 with the source's exponents. A unitarily invariant norm is generalized to a
+    complex seminorm with N(UXV) = N(X) for all unitary U, V (every such norm is one), and
+    freewanHayajneh assumes n nonempty. eigenSum k is the sum of the k largest eigenvalues,
+    stated for k <= n; kyFanNorm k sums the min(k, n) largest singular values (square roots of
+    the eigenvalues of X* X). The source's region sr >= 1, r, s > 0 is restricted to
+    s >= 1, r >= 1, where the conjecture is proved; it is false elsewhere in general.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI reviewer (whole-package Lean read: statements, definitions, every library module and the informal proof against the Lean)"
+    - "AI reviewer (literature read: sources, quotations, known cases and prior work)"
+    - "AI reviewer (second, independent literature read)"
+  notes: >-
+    The package was revised following these reviews. No human mathematical review; the Lean
+    kernel check and Comparator (Lean kernel, NanoDa and con-ron) are the checks of record.
+
+alignment:
+  namespace: "FH"
+  statements:
+    - source: "Freewan and Hayajneh, Math. Inequal. Appl. 27 (2024), Conjecture 3 (p. 195), on s >= 1, r >= 1: Ky Fan form by eigenvalue sums"
+      lean: "FH.freewanHayajneh_eigenSum"
+      module: "Challenge"
+      status: "complete"
+      note: "For k <= n: eigenSum k (lhs A B s t r) <= eigenSum k (rhs A B s t r p). Proved through FH.kyFan in FH/KyFan.lean."
+    - source: "Freewan and Hayajneh, Math. Inequal. Appl. 27 (2024), Conjecture 3 (p. 195), on s >= 1, r >= 1: Ky Fan norms"
+      lean: "FH.freewanHayajneh_kyFan"
+      module: "Challenge"
+      status: "complete"
+      note: "For every natural k: kyFanNorm k (lhs A B s t r) <= kyFanNorm k (rhs A B s t r p). Proved through FH.kyFanNorm_pd in FH/Singular.lean."
+    - source: "Freewan and Hayajneh, Math. Inequal. Appl. 27 (2024), Conjecture 3 (p. 195), on s >= 1, r >= 1, every unitarily invariant norm; at t = 1/2 this contains Conjecture 3.7 of arXiv:2401.00337v1"
+      lean: "FH.freewanHayajneh"
+      module: "Challenge"
+      status: "complete"
+      note: "For nonempty n and every complex seminorm N on Sq n with N (U * X * V) = N X for unitary U, V: N (lhs A B s t r) <= N (rhs A B s t r p). Proved through FH.dominance in FH/Dominance.lean."
+
+acknowledgements: "Mathlib; Lean 4."
