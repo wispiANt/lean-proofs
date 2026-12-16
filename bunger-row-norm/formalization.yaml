@@ -1,0 +1,75 @@
+version: "v0.4"
+
+project:
+  name: "Bünger’s row-norm conjecture and the equality case"
+  description: >-
+    A real square matrix of order n ≥ 2 whose rows have Euclidean length at
+    least √(n−1) expands some nonzero vector weakly in every absolute coordinate.
+    For n ≥ 3 we classify all failures of strict expansion under this row bound.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.RA"]
+  msc2020: ["15A45", "15A60"]
+
+sources:
+  - title: "A 100 € Problem"
+    authors: ["Siegfried M. Rump"]
+    type: other
+    location: "Conjecture 2, p. 1, sharpness, pp. 1–2, PDF metadata dated 2026-09-09, https://www.tuhh.de/ti3/rump/100EuroProblem.pdf"
+    relationship: independently-proves
+    note: >-
+      Rump attributes Conjecture 2 to Florian Bünger. On pp. 1–2 he gives the
+      staircase matrix as his sharpness example, citing his 1997 Lemma 5.7.
+      He reports accepting an unnamed submitter’s AI-assisted solution on
+      6 August 2026 and awarding €100. No published version was located as of
+      16 December 2026. This proof is independent and makes no priority claim.
+    author_endorsement: not-contacted
+  - title: "[Formalization of Brouwer’s fixed-point theorem maintained by The-Anh Vu-Le]"
+    authors: ["The-Anh Vu-Le"]
+    type: other
+    location: "https://github.com/vltanh/lean4-fixed-point/tree/5f650f00b1db63837a452696331a98ca886b94a8"
+    relationship: adapts
+    note: >-
+      The equilibrium argument uses Brouwer.exists_fixedPoint. The required
+      eight modules are included unchanged under Apache-2.0.
+    author_endorsement: not-contacted
+
+status:
+  scope: >-
+    Conjecture 2 for every n ≥ 2 and the classification of failures of strict
+    expansion for n ≥ 3 up to independent row and column sign changes and a
+    simultaneous permutation of both indices. Only the challenge statements
+    contain placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+
+fidelity:
+  divergences: >-
+    Fin n indexes both rows and columns from zero. The Euclidean row norm
+    is the square root of the sum of squared entries. The classification of
+    failures of strict expansion for n ≥ 3 is stated separately.
+
+review:
+  status: "A formal proof review, two literature reviews and a publication review were completed. No human review."
+
+alignment:
+  namespace: "Bunger"
+  statements:
+    - source: "Rump, p. 1, Conjecture 2"
+      lean: "Bunger.conjecture_two"
+      module: "Challenge"
+      status: "complete"
+    - source: "Sharpness example in Rump, pp. 1–2, classified here in informal-proof.md §§4–6"
+      lean: "Bunger.strict_failure"
+      module: "Challenge"
+      status: "complete"
