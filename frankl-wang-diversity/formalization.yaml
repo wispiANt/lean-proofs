@@ -1,0 +1,73 @@
+version: "v0.4"
+project:
+  name: "Maximum diversity of intersecting families for n ≥ 4k"
+  description: >-
+    For k ≥ 2 and n ≥ 4k, an intersecting family of k-subsets of an n-element
+    set has diversity at most C(n−3,k−2). Equality holds exactly when some
+    triple meets every member at least twice and every k-set meeting the
+    triple exactly twice belongs to the family. This proves Frankl and Wang's
+    Conjecture 5.2 and includes the boundary n = 4k. Zhang's Theorem 1.4
+    already gives both conclusions for n ≥ 6000 in this range.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05C65"]
+sources:
+  - title: "On the C-diversity of intersecting hypergraphs"
+    authors: ["Peter Frankl", "Jian Wang"]
+    type: paper
+    location: "https://arxiv.org/abs/2308.14028v2"
+    relationship: formalizes
+    note: "Conjecture 5.2, p. 15. The equality description appears in Theorem 1.6, p. 2, for n > 36k."
+    author_endorsement: not-contacted
+  - title: "Maximum diversity of intersecting families"
+    authors: ["Leilei Zhang"]
+    type: paper
+    location: "https://arxiv.org/abs/2612.08871v1"
+    relationship: adapts
+    note: >-
+      The spectral and shadow method on pp. 4–8. We strengthen the projection
+      estimate and use separate finite and polynomial certificates. Theorem
+      1.4 on p. 2 is prior work and is not used as a premise.
+    author_endorsement: not-contacted
+  - title: "Diversity"
+    authors: ["Peter Frankl", "Andrey Kupavskii"]
+    type: paper
+    location: "https://arxiv.org/abs/1811.01111v1"
+    relationship: formalizes
+    note: "We prove the following consequence of Theorem 3, p. 2, for the two exclusive links of rank t − 1 on n − 2 points. With u = v = 3 and both size inequalities strict, there is a common point avoided by fewer than C(n − 6, t − 4) members of each link. Theorem 18, p. 7, states the colex shadow bound used in the exposition."
+    author_endorsement: not-contacted
+related_formalizations: []
+status:
+  scope: "The diversity bound and both directions of the equality characterization for all k ≥ 2 and n ≥ 4k."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+fidelity:
+  divergences: >-
+    Fin n labels the ground set from zero. Both targets assume k ≥ 2. For k = 1
+    an intersecting family has at most one member, so its diversity is 0.
+    The conjecture asks for the inequality at n > 4k. Both targets include
+    n = 4k, and the second extends the equality statement of Theorem 1.6.
+review:
+  status: "AI reviewers completed one review of the formal proof and two literature reviews. There was no human review."
+  reviewers: []
+alignment:
+  namespace: "FranklWang"
+  statements:
+    - source: "Frankl and Wang, Conjecture 5.2, p. 15 (n > 4k), extended here to n = 4k"
+      lean: "FranklWang.franklWang"
+      module: "Challenge"
+      status: "complete"
+    - source: "Frankl and Wang, Theorem 1.6, p. 2, equality extended to n ≥ 4k"
+      lean: "FranklWang.franklWang_equality"
+      module: "Challenge"
+      status: "complete"
+acknowledgements: "The pinned dependency supplies the count of fixed-size subsets meeting a set in a prescribed number of points."

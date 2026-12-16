@@ -1,0 +1,122 @@
+version: "v0.4"
+
+project:
+  name: "Frankl–Kupavskii Conjecture 2 for matching number two"
+  description: >-
+    Determine the largest family of k-subsets of an n-set with two disjoint
+    members, no three pairwise disjoint members and no cover of size at most
+    two. The candidate list in (10) is sharp. The maximum is evaluated by
+    binomial coefficients and is attained for every k ≥ 2 and n ≥ 2k.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05C65"]
+
+sources:
+  - title: "Two problems on matchings in set families – in the footsteps of Erdős and Kleitman"
+    authors: ["P. Frankl", "A. Kupavskii"]
+    type: paper
+    relationship: formalizes
+    location: "15 October 2018, p. 3 (6), p. 4 (9), Conjecture 2 (10) and Theorem 3"
+    id: "arXiv:1607.06126v3"
+    note: "The problem and constructions at s = 2. Theorem 3 covers k ≥ 3 and n ≥ 27k."
+    author_endorsement: not-contacted
+  - title: "The Erdős matching conjecture for families with no three pairwise disjoint sets"
+    type: other
+    relationship: adapts
+    id: "https://github.com/wispiANt/lean-proofs/tree/028de0c3269198abdcb8d6b70db9da5092fbee82/erdos-matching-three"
+    location: "erdos-matching-three, sections 1–5 of informal-proof.md and the corresponding modules"
+    note: >-
+      The partition argument, shifting, disjoint averages, swaps, marked points
+      and moments are reused. The density, deficit propagation, witness bounds
+      and certificates here address the stronger covering condition.
+    author_endorsement: not-contacted
+  - title: "The Erdős Matching Conjecture for families with no three pairwise disjoint sets: all n for sufficiently large r"
+    authors: ["D.-A. Bence-Muk"]
+    type: paper
+    relationship: adapts
+    id: "arXiv:2612.18564v1"
+    location: "arXiv v1 submitted 11 December 2026, p. 2 (1.2) and §11, p. 27"
+    note: >-
+      Adapts the reduction to n = 3k+1 via erdos-matching-three. The bound and uniqueness in Theorems
+      1.1 and 1.2 already cover n ≥ 3k+10√k and all sufficiently large ranks
+      above the partition threshold. Neither theorem is assumed.
+    author_endorsement: not-contacted
+  - title: "The Erdős matching conjecture for large n"
+    authors: ["E. Iarovikova", "M. Koshelev", "A. Kupavskii", "F. Noskov", "Y. Shubin", "G. Sokolov", "N. Terekhov", "A. Tian"]
+    type: paper
+    relationship: adapts
+    id: "arXiv:2612.23446v1"
+    location: "arXiv v1 submitted 14 December 2026, Appendix E, (124)–(125) pp. 84–85, Lemma 77 p. 86 and §E.3.3 p. 88 onward"
+    note: >-
+      Adapts the complementary square, two marked points and moment comparisons
+      to a single uniform layer with one unused point. Theorem 1 covers all
+      matching sizes for sufficiently large n.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/wispiANt/lean-proofs/tree/028de0c3269198abdcb8d6b70db9da5092fbee82/erdos-matching-three"
+    relationship: adapts
+    note: "erdos-matching-three, Apache-2.0. The imported modules are included under EMC with the notices below."
+  - id: "https://github.com/bence-muk/emc-three-disjoint/tree/bb5bce14e0ce6e09da767f16950c9037cb50c616"
+    relationship: adapts
+    note: "D.-A. Bence-Muk, MIT. Copyright and permission text are retained in all three upstream modules."
+  - id: "https://github.com/LeanPool/lean-pool/tree/8b871a76c49bde4f9d018bd76aaccc8e61b9f42b/LeanPool/ErdosMatchingThree/Uniform"
+    relationship: adapts
+    note: >-
+      LeanPool’s Apache-2.0 distribution via erdos-matching-three. The imported portions
+      provide shifts and cardinalities, the deletion and link split and two-point
+      bookkeeping. See EMC/Upstream/LICENSE and EMC/Upstream/NOTICE.
+
+status:
+  scope: >-
+    The conjectured bound at matching number two and its attained numerical
+    value for all feasible parameters. Only the two tasks in Challenge.lean
+    have placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: frankl_kupavskii_two
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: frankl_kupavskii_two_sharp
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+
+fidelity:
+  divergences: >-
+    Labels begin at zero. The family may equal the full layer. Prefixes
+    exceeding the ground set are truncated. Matching number two is expressed
+    by a disjoint pair and the absence of a disjoint triple. Every set of at
+    most two points misses a member. The numerical evaluation uses the
+    necessary and sufficient feasibility conditions k ≥ 2 and n ≥ 2k.
+review:
+  status: self-assessed
+  notes: "Reviews: One Lean read and two literature reads. No human review."
+
+alignment:
+  statements:
+    - source: "Frankl–Kupavskii, Conjecture 2, p. 4, (10) at s = 2"
+      lean: frankl_kupavskii_two
+      module: Challenge
+      status: complete
+      note: "Upper bound in terms of the original candidates."
+    - source: "Evaluation and attainment proved here for the candidates in Frankl–Kupavskii (10) at s = 2"
+      lean: frankl_kupavskii_two_sharp
+      module: Challenge
+      status: complete
+      note: "The greatest size in every feasible case."
