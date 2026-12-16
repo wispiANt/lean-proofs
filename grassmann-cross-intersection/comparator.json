@@ -1,0 +1,33 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FT.mixed_bound",
+    "FT.mixed_equality",
+    "FT.star_attains",
+    "FT.hyperplane_attains",
+    "FT.shimizu_tokushige",
+    "FT.shimizu_tokushige_equality",
+    "FT.zero_rank",
+    "FT.gaussian_product",
+    "Width.gaussian_real",
+    "Width.width_spec",
+    "Width.width_unique",
+    "Width.width_empty",
+    "Width.nonempty",
+    "Width.extremal_cross",
+    "Width.extremal_ne",
+    "Width.shimizu_tokushige",
+    "Width.empty_slot",
+    "Width.including_empty",
+    "Width.empty_counterexample",
+    "Width.weighted",
+    "Width.weighted_star"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "definition_names": []
+}

@@ -1,0 +1,111 @@
+version: "v0.4"
+
+project:
+  name: "Cross-intersection and width on Grassmannians"
+  description: >-
+    The sharp mixed-rank product for all admissible dimensions and finite fields,
+    with equality and extremal constructions. Equal ranks give Shimizu–Tokushige
+    Conjecture 2 including its equality cases. We remove the large-rank
+    condition in Shimizu–Tokushige Theorem 5, treat mixed ranks and empty
+    slots, and deduce weighted products on both sides of annihilator duality.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05B25"]
+
+sources:
+  - title: "Cross-intersection on Grassmannians"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md"
+
+status:
+  scope: >-
+    Positive ranks, r at least two, r times each rank at most
+    (r−1)n. The vanishing product at zero rank is separate. On the union side
+    n is at most r times every rank for the nonempty sum and weighted bound.
+    Empty slots have a separate sharp sum bound and counterexamples for n < r.
+    Counts exclude the deliberate Challenge placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: FT.mixed_bound
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: FT.mixed_equality
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: FT.shimizu_tokushige
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: FT.shimizu_tokushige_equality
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Width.nonempty
+      file: Width/Main.lean
+      comparator_config: comparator.json
+    - declaration: Width.shimizu_tokushige
+      file: Width/Main.lean
+      comparator_config: comparator.json
+    - declaration: Width.including_empty
+      file: Width/Main.lean
+      comparator_config: comparator.json
+    - declaration: Width.weighted
+      file: Width.lean
+      comparator_config: comparator.json
+    - declaration: Width.weighted_star
+      file: Width.lean
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+
+fidelity:
+  divergences: >-
+    The dimension condition is cleared of denominators and applied to every slot.
+    Equality and constructions supplement the 2016 inequality. The equal-rank
+    statement uses the exponent r from Conjecture 2. The zero-rank result avoids
+    a negative Gaussian index by stating vanishing directly. Theorem 5 is
+    proved without a further size threshold. The mixed version distinguishes
+    nonempty families from the convention that an empty family has width zero.
+
+review:
+  status: "self-assessed"
+  notes: "One Lean read and two literature reads. No human review."
+
+alignment:
+  module: Challenge
+  solution: Solution
+  statements:
+    - source: "Frankl–Tokushige, Invitation to intersection problems for finite sets, doi:10.1016/j.jcta.2016.06.017, §8, Conjecture 8.1, repository PDF p. 25 (https://real.mtak.hu/44164/1/jcta50_survey_u.pdf#page=25)"
+      note: "Full mixed-rank inequality."
+      lean: [FT.mixed_bound]
+    - source: "Equality refinement and sharpness, informal-proof.md §§9–10 and Appendix B"
+      note: "Common line, plus a common hyperplane for two half ranks."
+      lean: [FT.mixed_equality, FT.star_attains, FT.hyperplane_attains]
+    - source: "Shimizu–Tokushige, A product theorem for r-cross intersecting families of subspaces, arXiv:2608.28013v1, Conjecture 2, p. 2"
+      note: "Equal ranks, including both directions of equality. Compare Theorem 4 on p. 2."
+      lean: [FT.shimizu_tokushige, FT.shimizu_tokushige_equality]
+    - source: "Degenerate extension and Gaussian normalization"
+      note: "The zero-rank product and denominator-cleared Gaussian formula."
+      lean: [FT.zero_rank, FT.gaussian_product]
+    - source: "Shimizu–Tokushige, arXiv:2608.28013v1, real Gaussian and width convention, pp. 2–3"
+      note: "Product formula, existence, uniqueness and the empty-family convention."
+      lean: [Width.gaussian_real, Width.width_spec, Width.width_unique, Width.width_empty]
+    - source: "Mixed-rank extension, README.md, Mixed-rank width. Equal-rank comparisons with Shimizu–Tokushige, arXiv:2608.28013v1, Theorems 5 and 7, p. 3"
+      note: "Numerical and geometric equality, admissibility and equal ranks."
+      lean: [Width.nonempty, Width.extremal_cross, Width.extremal_ne, Width.shimizu_tokushige]
+    - source: "Empty slots, README.md, Mixed-rank width"
+      note: "Conditional optimum, equality for n ≥ r and counterexamples for n < r."
+      lean: [Width.empty_slot, Width.including_empty, Width.empty_counterexample]
+    - source: "Weighted products, README.md, Mixed-rank width"
+      note: "Sharp normalized products and equality for cross-union and cross-intersection."
+      lean: [Width.weighted, Width.weighted_star]
