@@ -1,0 +1,69 @@
+version: "v0.4"
+
+project:
+  name: "The Brass number Br(3,4) is infinite"
+  description: >-
+    For every deletion budget there is a finite set in Euclidean four-space
+    whose original diameter graph still requires at least four colours after
+    any deletions within budget. A family of cyclic grids in two orthogonal
+    planes, with two sets of cap points, forces incompatible colour sums.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["52C10", "05C15"]
+
+sources:
+  - title: "The Brass number Br(3,4) is infinite"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md"
+    note: "The accompanying argument gives the construction and the obstruction after deletions."
+  - title: "On Diameter Graphs Problems: A proof of Brass’s Conjecture"
+    type: paper
+    authors: ["Gyivan Lopez-Campos"]
+    id: "arXiv:2611.05631v1"
+    location: "arXiv v1 submitted 3 November 2026 (title page dated 5 November 2026), §4 p. 12, §4.1 p. 13 and Table 1 p. 14"
+    relationship: other
+    note: >-
+      Source of the definition and prediction. The table prints infinity,
+      while the text says the author has found no construction.
+    author_endorsement: not-contacted
+
+status:
+  scope: "The complete deletion statement for three colours in four dimensions. Counts refer to the solution."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Br34.brass_three_four"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+
+fidelity:
+  divergences: >-
+    Unbounded minima are expressed by a witness for each natural bound.
+    Intersecting a deletion set with the witness leaves the same survivors.
+    A constant colouring witnesses attainment of the positive diameter.
+
+review:
+  status: "AI reviews completed"
+  notes: "One formal proof review and two literature reviews. No human review."
+
+alignment:
+  namespace: Br34
+  statements:
+    - source: "Lopez-Campos, arXiv:2611.05631v1, 3 November 2026, §4 p. 12, §4.1 p. 13 and Table 1 p. 14"
+      lean: "Br34.brass_three_four"
+      module: Solution
+      status: complete
