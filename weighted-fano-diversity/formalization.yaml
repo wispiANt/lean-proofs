@@ -1,0 +1,112 @@
+version: "v0.4"
+project:
+  name: "A linear threshold for weighted diversity of intersecting families"
+  description: >-
+    For 3/2 ≤ C < 7/3 and k ≥ 3, determine the maximum of the size of
+    an intersecting k-uniform family minus C times its maximum point degree
+    when (7 − 3C)n ≥ 10^18 k. Classify equality, including balanced
+    four-point additions at C = 7/4 and the six-point tie in rank three.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05C65"]
+
+sources:
+  - title: "On the C-diversity of intersecting hypergraphs"
+    authors: ["Peter Frankl", "Jian Wang"]
+    type: paper
+    relationship: formalizes
+    id: "arXiv:2308.14028v2"
+    location: "Submitted 27 August 2023, revised 10 December 2024, Theorem 1.8 (p. 3), Theorem 5.1 and the immediately following unnumbered question (p. 15)"
+    note: >-
+      Source of the question and the proposed value. We give a sufficient
+      linear constraint, correct the lower-endpoint equality statement in
+      rank three and include the transition weight.
+    author_endorsement: not-contacted
+  - title: "A generalization of diversity for intersecting families"
+    authors: ["Van Magnan", "Cory Palmer", "Ryan Wood"]
+    type: paper
+    relationship: adapts
+    id: "arXiv:2306.00384v1"
+    location: "Submitted 1 June 2023, title page dated 2 June 2023, Theorem 3 and Corollary 4 (p. 4), threshold discussion (p. 5), Proposition 12 (folklore) and Lemma 13 (p. 11), appendix starting on p. 23"
+    note: >-
+      Fano constructions and weighted rigidity of intersecting triple systems.
+      We derive the support alternatives from disjoint pairs in the links
+      and use explicit incidence bounds with an approximation error.
+    author_endorsement: not-contacted
+  - title: "Maximum diversity of intersecting families"
+    authors: ["Leilei Zhang"]
+    type: paper
+    relationship: adapts
+    id: "arXiv:2612.08871v1"
+    location: "Submitted 5 December 2026, Theorem 1.5 (p. 3) and its argument in Section 3, Lemma 3.1 (p. 8), Lemma 3.2 (p. 9) and Claim 3.1 (p. 10)"
+    note: >-
+      Adapts constrained shifts, heavy links and the comparison of bad traces
+      with missing line extensions to weighted diversity. We shift two
+      families of possibly different ranks together and control high-degree
+      points directly.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/bence-muk/emc-three-disjoint/tree/bb5bce14e0ce6e09da767f16950c9037cb50c616"
+    relationship: adapts
+    note: "Daniel-Antoniu Bence-Muk, MIT. Single-family shifts, transpositions and weight descent."
+  - id: "https://github.com/LeanPool/lean-pool/tree/8b871a76c49bde4f9d018bd76aaccc8e61b9f42b/LeanPool/ErdosMatchingThree/Uniform"
+    relationship: adapts
+    note: "Apache-2.0 distribution of the shifting lemmas. License and notices included."
+  - id: "https://github.com/wispiANt/lean-proofs/tree/b543a4d4f1bcbd9d60e88306ca9d75a2fe1d071a/frankl-wang-diversity"
+    relationship: adapts
+    note: "Apache-2.0. Generalizes the bijection counting prescribed traces to arbitrary trace sizes."
+
+status:
+  scope: >-
+    Attainment, the universal upper bound and both implications of the
+    equality criterion. The two statement placeholders are confined to Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: Weighted.weighted_maximum
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: Weighted.weighted_equality
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+
+fidelity:
+  divergences: >-
+    We use the half-open weight range in the display and require k ≥ 3.
+    The linear coefficient is 10^18/(7 − 3C). The negative lower binomial
+    index at k = 3 contributes zero. At C = 7/4 only the seven core degrees
+    of the selected extensions must agree. At k = 3 and C = 3/2 the
+    isomorphism claim in Theorem 5.1 misses the six-point family.
+
+review:
+  status: self-assessed
+  notes: "Reviews: pending."
+
+alignment:
+  statements:
+    - source: "Frankl and Wang, p. 15, question after Theorem 5.1, displayed bound"
+      lean: Weighted.weighted_maximum
+      module: Challenge
+      status: complete
+      note: "Greatest value over all intersecting k-uniform families, including attainment."
+    - source: "Frankl and Wang, p. 15, Theorem 5.1 and the following question, equality cases"
+      lean: Weighted.weighted_equality
+      module: Challenge
+      status: complete
+      note: "Bound with corrected classification for the full displayed weight range."
