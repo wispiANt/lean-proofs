@@ -1,0 +1,125 @@
+version: "v0.4"
+
+project:
+  name: "The Erdős matching conjecture for families with no three pairwise disjoint sets"
+  description: >-
+    For every k ≥ 1 and n ≥ 3k the maximum size of a family of k-subsets of
+    an n-set with no three pairwise disjoint members is the larger of
+    C(3k−1,k) and C(n,k) − C(n−2,k). At n = 3k the maximizers consist
+    of all sets avoiding a point. For n ≥ 3k+1 they consist of all sets
+    meeting a fixed pair. The argument treats the critical layer n = 3k+1
+    at every rank using complementary pairs and a square inequality.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05C65"]
+
+sources:
+  - title: "A problem on independent r-tuples"
+    authors: ["P. Erdős"]
+    type: paper
+    relationship: formalizes
+    location: "Ann. Univ. Sci. Budapest. Eötvös Sect. Math. 8 (1965), 93–95, p. 95, (9)"
+    id: "https://users.renyi.hu/~p_erdos/1965-01.pdf"
+    note: >-
+      Specialize the forbidden matching size to three and subtract one
+      from the forcing threshold. The equality classification is additional.
+    author_endorsement: not-contacted
+  - title: "The Erdős Matching Conjecture for families with no three pairwise disjoint sets: all n for sufficiently large r"
+    authors: ["D.-A. Bence-Muk"]
+    type: paper
+    relationship: adapts
+    id: "arXiv:2612.18564v1"
+    location: "11 December 2026, p. 2, (1.2) and §11, p. 27"
+    note: >-
+      Uses the reduction to n = 3k+1. The bound and uniqueness in Theorems
+      1.1 and 1.2 already cover n ≥ 3k+10√k and all sufficiently large ranks
+      above the partition threshold. Neither theorem is assumed.
+    author_endorsement: not-contacted
+  - title: "The Erdős matching conjecture for large n"
+    authors: ["E. Iarovikova", "M. Koshelev", "A. Kupavskii", "F. Noskov", "Y. Shubin", "G. Sokolov", "N. Terekhov", "A. Tian"]
+    type: paper
+    relationship: adapts
+    id: "arXiv:2612.23446v1"
+    location: "Appendix E, (124)–(125), Lemma 77 and section E.3.3"
+    note: >-
+      Adapts the complementary square, two marked points and moment comparisons
+      to a single uniform layer with one unused point. Theorem 1 covers all
+      matching sizes for sufficiently large n.
+    author_endorsement: not-contacted
+  - title: "Intersection theorems for systems of finite sets"
+    authors: ["P. Erdős", "C. Ko", "R. Rado"]
+    type: paper
+    relationship: background
+    location: "Quart. J. Math. Oxford Ser. (2) 12 (1961), 313–320"
+    id: "doi:10.1093/qmath/12.1.313"
+    note: "The intersecting-family bound on 2k+1 points is applied on the complement of a member."
+
+related_formalizations:
+  - id: "https://github.com/bence-muk/emc-three-disjoint/tree/bb5bce14e0ce6e09da767f16950c9037cb50c616"
+    relationship: adapts
+    note: "D.-A. Bence-Muk, MIT. Reused through the distribution below. Copyright and permission text retained in all three files."
+  - id: "https://github.com/LeanPool/lean-pool/tree/8b871a76c49bde4f9d018bd76aaccc8e61b9f42b/LeanPool/ErdosMatchingThree/Uniform"
+    relationship: adapts
+    note: >-
+      LeanPool distributes Bence-Muk’s Lean files under Apache-2.0.
+      Families.lean provides shifting, cardinalities and inversion. Reduction.lean
+      retains Bence-Muk’s formal reduction emc2_of_diagonal and
+      extracts and strengthens the split from Corollary.lean. Here emc2_critical
+      proves its hypothesis at n = 3k+1 for every positive rank. A strengthened
+      induction also tracks equality. Bookkeeping.lean
+      extracts the two-point count from NearStar.lean. See EMC/Upstream/LICENSE
+      and EMC/Upstream/NOTICE.
+
+status:
+  scope: >-
+    The bound and the equivalence characterizing equality for positive k and n ≥ 3k.
+    The two placeholders in Challenge.lean specify the tasks and are outside the proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: erdos_matching_three
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: erdos_matching_three_equality
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+
+fidelity:
+  divergences: >-
+    The paper counts the edges needed to force a matching. Here k is the
+    uniformity and the forbidden matching has size three. The cardinality
+    bound is one below the forcing threshold. The ground set is indexed
+    from zero. Positive rank makes disjoint members distinct. The companion
+    informal-proof.md derives both equality cases and the bound.
+
+review:
+  status: self-assessed
+  notes: "Reviews: one Lean read, two literature reads and two documentation reads. No human review."
+
+alignment:
+  statements:
+    - source: "Erdős (1965), p. 95, (9), forbidden matching size three"
+      lean: erdos_matching_three
+      module: Challenge
+      status: complete
+      note: "The maximum bound for n ≥ 3k."
+    - source: "Equality in that bound, informal-proof.md, sections 1–6"
+      lean: erdos_matching_three_equality
+      module: Challenge
+      status: complete
+      note: "An equivalence with the full family avoiding a point or meeting a pair, according to n."
