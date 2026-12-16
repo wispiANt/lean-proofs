@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Check the axioms of every comparator target and every advertised supporting result.
+
+Usage: python3 -I scripts/axiom-probe.py <proof-folder>  (after `lake build`; needs PyYAML)
+
+Names come from comparator.json theorem_names, formalization.yaml
+alignment.statements[].lean (text or list) and status.main_results[].declaration.
+They are passed to scripts/AxiomProbe.lean as data, looked up exactly in the
+environment of the solution module, and each must depend on no axiom outside
+both comparator.json permitted_axioms and propext, Classical.choice, Quot.sound.
+"""
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import yaml
+
+CEILING = {"propext", "Classical.choice", "Quot.sound"}
+FOLDER = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
+ID = r"[^\W\d][\w'!?]*"
+NAME = re.compile(rf"{ID}(\.{ID})*")
+
+
+class ProbeError(Exception):
+    pass
+
+
+def name_list(value, where):
+    values = value if isinstance(value, list) else [value]
+    if not values or not all(isinstance(v, str) and NAME.fullmatch(v) for v in values):
+        raise ProbeError(f"{where} must be a Lean name or a nonempty list of them, not {value!r}")
+    return values
+
+
+def expected_names(folder: Path):
+    config = json.loads((folder / "comparator.json").read_text(encoding="utf-8"))
+    names = name_list(config.get("theorem_names"), "comparator.json theorem_names")
+    permitted = config.get("permitted_axioms", [])
+    if not isinstance(permitted, list):
+        raise ProbeError("comparator.json permitted_axioms must be a list")
+    modules = [config.get("solution_module"), config.get("challenge_module")]
+    for module in modules:
+        name_list(module, "comparator.json solution_module/challenge_module")
+    metadata = yaml.safe_load((folder / "formalization.yaml").read_text(encoding="utf-8"))
+    statements = ((metadata or {}).get("alignment") or {}).get("statements") or []
+    results = ((metadata or {}).get("status") or {}).get("main_results") or []
+    if not isinstance(statements, list) or not isinstance(results, list):
+        raise ProbeError("alignment.statements and status.main_results must be lists")
+    for index, entry in enumerate(statements):
+        if not isinstance(entry, dict) or "lean" not in entry:
+            raise ProbeError(f"alignment.statements[{index}] has no lean field")
+        names += name_list(entry["lean"], f"alignment.statements[{index}].lean")
+    for index, entry in enumerate(results):
+        if not isinstance(entry, dict) or "declaration" not in entry:
+            raise ProbeError(f"status.main_results[{index}] has no declaration")
+        names += name_list(entry["declaration"], f"status.main_results[{index}].declaration")
+    return sorted(set(names)), CEILING & set(permitted), modules
+
+
+def main() -> int:
+    if len(sys.argv) != 2 or not FOLDER.fullmatch(sys.argv[1]):
+        print("usage: axiom-probe.py <proof-folder>", file=sys.stderr)
+        return 2
+    folder = Path(__file__).resolve().parents[1] / sys.argv[1]
+    if folder.is_symlink() or not folder.is_dir():
+        print(f"error: {sys.argv[1]} is not a proof folder", file=sys.stderr)
+        return 2
+    try:
+        names, allowed, (solution, challenge) = expected_names(folder)
+    except (OSError, ValueError, yaml.YAMLError, ProbeError) as error:
+        print(f"error: {sys.argv[1]}: {error}", file=sys.stderr)
+        return 1
+    probe = Path(__file__).resolve().parent / "AxiomProbe.lean"
+    with tempfile.TemporaryDirectory(prefix="axiom-probe.") as scratch:
+        names_file, out_file = Path(scratch, "names.txt"), Path(scratch, "axioms.json")
+        names_file.write_text("".join(n + "\n" for n in names), encoding="utf-8")
+        run = subprocess.run(
+            ["lake", "env", "lean", "--run", str(probe),
+             solution, challenge, str(names_file), str(out_file)],
+            cwd=folder,
+        )
+        if run.returncode != 0:
+            print(f"error: Lean axiom probe exited with {run.returncode}", file=sys.stderr)
+            return run.returncode
+        found = json.loads(out_file.read_text(encoding="utf-8"))
+    problems = []
+    if sorted(found) != names:
+        problems.append(f"probe reported {sorted(found)}, expected {names}")
+    for name in names:
+        entry = found.get(name)
+        if entry is None:
+            problems.append(f"{name}: not declared in {solution} or its imports")
+            continue
+        axioms = entry["axioms"]
+        print(f"{name} ({entry['kind']}): axioms {axioms}")
+        if entry["kind"] == "axiom":
+            problems.append(f"{name} is itself an axiom")
+        if "sorryAx" in axioms:
+            problems.append(f"{name} depends on sorry")
+        extra = sorted(set(axioms) - allowed)
+        if extra:
+            problems.append(f"{name} uses axioms outside {sorted(allowed)}: {extra}")
+    for problem in problems:
+        print(f"error: {problem}", file=sys.stderr)
+    return int(bool(problems))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

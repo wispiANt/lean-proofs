@@ -42,6 +42,8 @@ jobs:
       fail-fast: false
       matrix:
         folder: ${{ fromJson(needs.list.outputs.folders) }}
+    env:
+      FOLDER: ${{ matrix.folder }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -50,15 +52,67 @@ jobs:
         with:
           ruby-version: "3.3.12"
       - name: Validate formalization.yaml
-        run: ruby scripts/validate-formalization.rb "${{ matrix.folder }}/formalization.yaml"
+        run: ruby scripts/validate-formalization.rb "$FOLDER/formalization.yaml"
+      - name: Check out Palomar's reviewed metadata loader
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: PalomarRegistry/PalomarSubmission
+          ref: 371b10270cd842146ac1d535cfa756092da526ff
+          path: .palomar-submission
+          persist-credentials: false
+      # Palomar's requirements.txt pins PyYAML wheels for CPython 3.11 only, like its own CI.
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.11.18"
+      - name: Run Palomar's metadata loader
+        run: |
+          python3 -m venv "$RUNNER_TEMP/palomar-venv"
+          "$RUNNER_TEMP/palomar-venv/bin/pip" install -q --disable-pip-version-check --require-hashes --no-deps --only-binary=:all: -r .palomar-submission/requirements.txt
+          "$RUNNER_TEMP/palomar-venv/bin/python" -I scripts/palomar-metadata.py .palomar-submission "$FOLDER/formalization.yaml"
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
           build: true
           lake-package-directory: ${{ matrix.folder }}
+      - name: Check axioms of comparator targets and supporting results
+        run: '"$RUNNER_TEMP/palomar-venv/bin/python" -I scripts/axiom-probe.py "$FOLDER"'
       - name: Install bubblewrap for lake comparator's sandbox
         run: |
           sudo apt-get update -qq >/dev/null
           sudo apt-get install -y -qq bubblewrap >/dev/null
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Run lake comparator
-        run: ./scripts/verify-comparator.sh "${{ matrix.folder }}"
+        run: ./scripts/verify-comparator.sh "$FOLDER"
+      - name: Record that every check ran for this folder
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
+          printf '%s %s %s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$FOLDER" > "$RUNNER_TEMP/evidence/$FOLDER"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: evidence-${{ matrix.folder }}
+          path: ${{ runner.temp }}/evidence/${{ matrix.folder }}
+          retention-days: 1
+          overwrite: true
+
+  checked:
+    name: Every selected folder was checked
+    needs: [list, proof]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - if: needs.proof.result == 'success'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: evidence-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/evidence
+      - name: Compare selection with the per-folder markers
+        env:
+          LIST_RESULT: ${{ needs.list.result }}
+          PROOF_RESULT: ${{ needs.proof.result }}
+          FOLDERS: ${{ needs.list.outputs.folders }}
+          SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: python3 scripts/check-all-checked.py "$RUNNER_TEMP/evidence"
