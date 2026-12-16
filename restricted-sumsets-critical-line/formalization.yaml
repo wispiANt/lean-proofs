@@ -1,0 +1,71 @@
+version: "v0.4"
+project:
+  name: "Restricted sumsets near the critical line"
+  description: >-
+    For a fixed positive bound on both deletion degrees in a prime field,
+    the maximum number of missing residues at or above the critical total
+    size has logarithmic order. Below it we determine the exact maximum
+    loss at or above an explicit sufficient cutoff, including the two small-size
+    cases. The intermediate window remains open.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B13", "11B75"]
+sources:
+  - title: "Restricted Sumsets with Bounded-Degree Relations Near the Critical Line"
+    authors: ["Boyan Duan", "Minghui Ouyang", "Zheng Wang"]
+    type: paper
+    id: "https://ouyangminghui.me/papers/restricted-sumsets-ii.pdf"
+    location: "Introductory notation on p. 1, Theorem 1.2 and Corollary 1.3 on p. 2, Definition 2.1 on p. 3, Lemmas 2.2–2.3 on pp. 3–4, Section 3 on pp. 9–11, both maxima and Question 4.1 on p. 11, Question 4.2 on p. 12"
+    relationship: adapts
+    note: >-
+      The two questions supply the targets. We adapt the ternary construction
+      for the lower bound and use translation loss. The paper leaves the
+      logarithmic upper bound and the gap transition as questions.
+    author_endorsement: not-contacted
+  - title: "Ouyang's unbounded avoiding-set problem, affine dissociation for strict surplus"
+    type: other
+    id: "https://github.com/FlareZ123/sniper/tree/d78601d373c02b326de86e175e10f59acfecbb53/problems/ouyang-unbounded-avoiding-set"
+    location: "Sharp logarithmic order via affine dissociation"
+    relationship: adapts
+    note: >-
+      The matching argument extends the transport and balanced-relation
+      method to positive gaps by bounding the external slack. No external
+      formal proof is imported.
+    author_endorsement: not-contacted
+status:
+  scope: "Question 4.1 in full and Question 4.2 at or above the specified cutoff. The intervening window remains open."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "AI assistance"
+      notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+fidelity:
+  divergences: >-
+    Two explicit inequalities, one universal and one witnessed at equality,
+    give the order asked for in Question 4.1. The maximum in Question 4.2
+    is a greatest element of a set of signed integer losses. The sufficient
+    cutoff is not asserted to be necessary.
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "One formal proof review"
+    - "Two literature reviews"
+  notes: "No human review."
+alignment:
+  namespace: "Dow"
+  statements:
+    - source: "Question 4.1, p. 11"
+      lean: "Dow.critical_order"
+      module: "Challenge"
+      status: "complete"
+    - source: "Question 4.2, p. 12, at or above the sufficient cutoff"
+      lean: "Dow.question42_exact"
+      module: "Challenge"
+      status: "complete"
+acknowledgements: "AI: GPT-6.3 Astra and Claude Opus 5.5."
