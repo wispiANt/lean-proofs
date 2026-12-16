@@ -1,0 +1,8 @@
+The West transversal bound for uniform hypergraphs of maximum degree three.
+Includes Apache-2.0 code from Google DeepMind’s formal-papers-2026 (704d409a167f1834d9c4b31e8c03bba27373ed83) and formal-papers (73c76b4ba5589d4214cc55baeacc7d3984d29c86), and TauCetiProject’s TauCeti (d91980bdc255e6e50506be147ad9bcb88eb9fcc0).
+TauCeti files © 2026 The Tau Ceti contributors.
+The mathematical adaptation builds on Eli Berger and Ron Holzman, A sharp bound on the integrality gap in the 3-set cover problem, © 2026, https://arxiv.org/abs/2606.16921v1, https://creativecommons.org/licenses/by/4.0/.
+Changes include formalization, weighted penalties and the partial-shadow argument.
+See README.md for changes by file.
+Provided without warranties.
+No endorsement implied.

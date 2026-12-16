@@ -1,0 +1,117 @@
+version: "v0.4"
+
+project:
+  name: "The Erdős–Kleitman problem for four disjoint members on 4k+1 points"
+  description: >-
+    For every positive k the maximum family of subsets of a (4k+1)-set
+    avoiding four pairwise disjoint members is attained by assigning weight
+    two to two points and one to all others, and taking all sets of weight
+    at least k+1. These are all maximizers up to relabelling for k ≥ 2.
+    At k = 1 there is also a second orbit with three singleton members.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05C65"]
+
+sources:
+  - title: "Extremal Families for the Erdős–Kleitman Problem: The Missing Constructions"
+    authors: ["Cheng Chi", "Yan Wang"]
+    type: paper
+    relationship: formalizes
+    id: "arXiv:2607.25611v2"
+    location: "31 August 2026, p. 4, Conjecture 1.4"
+    note: "Statement only. We prove the value and classification for s = 4, m = k, c = 1 and ℓ = 3."
+    author_endorsement: not-contacted
+  - title: "Solution of the Erdős–Kleitman matching problem for large matchings"
+    authors: ["Cheng Chi", "Andrey Kupavskii", "Georgy Sokolov", "Yan Wang"]
+    type: paper
+    relationship: background
+    id: "arXiv:2612.09792v1"
+    location: "6 December 2026, pp. 2–3, (1.1)–(1.2) and Conjecture 1.2"
+    note: "Candidate definitions and restatement of the numerical conjecture. No large-matching theorem is invoked."
+    author_endorsement: not-contacted
+  - title: "The Erdős matching conjecture for large n"
+    authors: ["E. Iarovikova", "M. Koshelev", "A. Kupavskii", "F. Noskov", "Y. Shubin", "G. Sokolov", "N. Terekhov", "A. Tian"]
+    type: paper
+    relationship: adapts
+    id: "arXiv:2612.23446v1"
+    location: "Appendix E, pp. 84–85, (124)–(125), p. 86, Lemma 77, and p. 88, §E.3.3"
+    note: >-
+      Adapts the complementary square test, two marked points and moment
+      comparisons via the uniform three-member argument to layers of different
+      sizes. No uniform matching theorem is assumed.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/wispiANt/lean-proofs/tree/28303139dde487a23077fb413623fc469acd1012/erdos-matching-three"
+    relationship: adapts
+    note: >-
+      Reuses averaging, projections, moments, polynomial arithmetic and counting.
+      Adapts the spectral and shift arguments to the nonuniform problem. Apache-2.0.
+  - id: "https://github.com/bence-muk/emc-three-disjoint/tree/bb5bce14e0ce6e09da767f16950c9037cb50c616"
+    relationship: adapts
+    note: "D.-A. Bence-Muk, MIT. Shifting and two-point counts via the distribution below."
+  - id: "https://github.com/LeanPool/lean-pool/tree/8b871a76c49bde4f9d018bd76aaccc8e61b9f42b/LeanPool/ErdosMatchingThree/Uniform"
+    relationship: adapts
+    note: "Apache-2.0. The original headers, license and notice accompany the reused code."
+
+status:
+  scope: >-
+    Maximum for both empty-set conventions, equality for k ≥ 2 and both
+    equality types for k = 1. The three statement placeholders are outside the proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: erdos_kleitman_four
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: erdos_kleitman_four_equality
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: erdos_kleitman_four_equality_one
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+
+fidelity:
+  divergences: >-
+    The specialization identifies the winning families directly. Labels start at zero.
+    A matching consists of distinct members. The maximum is also stated for
+    families excluding the empty set. All extremal families exclude it.
+
+review:
+  status: self-assessed
+  notes: "The initial reviews comprised one formal proof review and two literature reviews. A further review checked the revised package and its citations. The literature reviews covered public statements and project descriptions only. No human review."
+
+alignment:
+  statements:
+    - source: "Chi and Wang, p. 4, Conjecture 1.4, s = 4 and c = 1"
+      lean: erdos_kleitman_four
+      module: Challenge
+      status: complete
+      note: "Maximum in Conjecture 1.4 and Conjecture 1.2, s = 4 and c = 1."
+    - source: "Chi and Wang, p. 4, Conjecture 1.4, s = 4 and c = 1"
+      lean: erdos_kleitman_four_equality
+      module: Challenge
+      status: complete
+      note: "All equality cases for m ≥ 2."
+    - source: "Chi and Wang, p. 4, Conjecture 1.4, s = 4 and c = 1"
+      lean: erdos_kleitman_four_equality_one
+      module: Challenge
+      status: complete
+      note: "Both equality cases for m = 1."

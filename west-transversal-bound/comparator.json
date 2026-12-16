@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["West.conjecture12"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

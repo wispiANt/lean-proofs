@@ -1,0 +1,78 @@
+version: "v0.4"
+project:
+  name: "Symmetric differences of intersecting families"
+  description: >-
+    For an intersecting family of k-subsets of an n-element set with n ≥ 10k,
+    the number of distinct symmetric differences is at most the sum of
+    binomial coefficients of n−1 in even ranks below 2k. For positive k,
+    equality holds precisely for subfamilies of a full star that realize
+    all its symmetric differences.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05"]
+sources:
+  - title: "Best possible bounds on the number of distinct differences in intersecting families"
+    authors: ["Peter Frankl", "Sergei Kiselev", "Andrey Kupavskii"]
+    type: paper
+    id: "https://arxiv.org/abs/2106.05355v2"
+    location: "Section 1, p. 1 and Section 6, p. 11, Conjecture 17, (22)"
+    relationship: other
+    license: "CC BY 4.0"
+    note: "Supplies the problem, the strict range n > 10k and the full-star example."
+    author_endorsement: not-contacted
+  - title: "Improved bound on symmetric differences of intersecting families"
+    authors: ["Lihua Feng", "Zejun Huang", "Qifan Wang", "Yongjiang Wu"]
+    type: paper
+    id: "https://arxiv.org/abs/2606.20043v2"
+    location: "Conjecture 1.1 and Theorem 1.2, p. 2, and witness classes, cross-intersection and grouping in §§3–4, pp. 5–6 and 12"
+    relationship: adapts
+    license: "CC BY 4.0"
+    note: >-
+      We adapt the witness partition, cross-intersection and grouping of
+      classes to all top differences. A shadow estimate and a double count
+      extend both conclusions beyond the range of Theorem 1.2.
+    author_endorsement: not-contacted
+  - title: "Formalization of Improved bound on symmetric differences of intersecting families"
+    type: other
+    id: "https://github.com/google-deepmind/formal-papers-2026/tree/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2606.20043"
+    location: "Papers/arxiv_2606_20043/Defs.lean"
+    relationship: adapts
+    license: "Apache-2.0"
+    note: >-
+      Retains the definitions of the star, symmetric differences and level
+      slices, their basic lemmas, the full-star count, the even-level
+      decomposition and level bound. The strict-range proposition supplies
+      the statement extended here.
+    author_endorsement: not-contacted
+status:
+  scope: "Conjecture 17 including n = 10k and the sharpness criterion for positive k."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "AI assistance"
+      notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+fidelity:
+  divergences: >-
+    The bound includes n = 10k and the vacuous rank-zero case. For positive
+    rank we express equality using equality of the two difference families.
+    Containment in the same star makes this equivalent to equal cardinalities.
+review:
+  status: "One Lean read and two literature reads completed. No human review."
+alignment:
+  namespace: "Papers.arxiv_2606_20043"
+  statements:
+    - source: "Conjecture 17, (22), p. 11 (n > 10k), extended here to n = 10k and k = 0"
+      lean: "Papers.arxiv_2606_20043.fkk_bound"
+      module: "Challenge"
+      status: "complete"
+    - source: "Sharpness of (22), extending the equality clause of Theorem 1.2, p. 2"
+      lean: "Papers.arxiv_2606_20043.fkk_equality_iff"
+      module: "Challenge"
+      status: "complete"
+acknowledgements: "AI: GPT-6.3 Astra and Claude Opus 5.5."

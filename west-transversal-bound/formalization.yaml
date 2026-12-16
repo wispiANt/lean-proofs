@@ -1,0 +1,91 @@
+version: "v0.4"
+project:
+  name: "The West transversal bound for uniform hypergraphs of maximum degree three"
+  description: >-
+    Henning and Yeo's Conjecture 12 holds for every integer k ≥ 2.
+    In a k-uniform hypergraph on n vertices with m edge occurrences
+    and maximum degree at most three, the minimum size of a transversal
+    is at most n/k + m/6. Equal edge occurrences count separately.
+    The proof extends a rank-three covering argument to unequal charges
+    for singleton and pair edges.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C65", "05C70"]
+sources:
+  - title: "Transversals in regular uniform hypergraphs"
+    type: paper
+    authors: ["Michael A. Henning", "Anders Yeo"]
+    id: "doi:10.1002/jgt.23051"
+    location: "Journal of Graph Theory 105 (3), 468–485, March 2024, online 5 November 2023. Accepted manuscript pp. 1–2 (definitions), p. 7 (Conjecture 12)."
+    relationship: background
+    note: "Source of the question and the convention that edges form a multiset."
+  - title: "Transversals in 4-Uniform Hypergraphs"
+    type: paper
+    authors: ["Michael A. Henning", "Anders Yeo"]
+    id: "arXiv:1504.02650v1"
+    location: "10 April 2015, pp. 6–7, 41"
+    relationship: background
+    note: "Question 1 and Conjecture 1 distinguish West’s motivation from the degree restriction attributed to Henning and Yeo (2013), reference [9] here and [10] in the accepted manuscript."
+  - title: "A sharp bound on the integrality gap in the 3-set cover problem"
+    type: paper
+    authors: ["Eli Berger", "Ron Holzman"]
+    id: "arXiv:2606.16921v1"
+    location: "15 June 2026, pp. 7–9 and 18, Theorems 2.4, 2.9–2.10, Proposition 3.1 and Lemma 3.10"
+    relationship: adapts
+    license: "CC BY 4.0"
+    note: >-
+      The argument uses the ordered-edge covering lemma and adapts the
+      minimum-counterexample and matching reductions. The weighted threshold,
+      the deficiency-two analysis and the final substitution extend the result.
+  - title: "Google DeepMind, formal-papers-2026, arxiv/2606.16921"
+    type: other
+    id: "https://github.com/google-deepmind/formal-papers-2026/tree/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2606.16921"
+    relationship: adapts
+    license: "Apache-2.0"
+    note: "Includes the ordered-edge theorem, matching theory and cover definitions. Further arguments are adapted in West."
+  - title: "Google DeepMind, formal-papers, PaperLib"
+    type: other
+    id: "https://github.com/google-deepmind/formal-papers/tree/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib"
+    relationship: adapts
+    license: "Apache-2.0"
+    note: "Local hypergraph, factor-criticality, and Gallai–Edmonds dependencies."
+  - title: "TauCetiProject, TauCeti"
+    type: other
+    id: "https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti"
+    relationship: adapts
+    license: "Apache-2.0"
+    note: "Transitive dependencies for hypergraphs and Hall deficiency."
+status:
+  scope: "Conjecture 12, all uniformities k ≥ 2. Counts refer to the solution."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "West.conjecture12"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+fidelity:
+  divergences: >-
+    Edge indices implement a finite multiset. The statement expands the
+    minimum over all vertex sets meeting each indexed edge. A supporting
+    lemma proves attainment, including for the empty edge family.
+review:
+  status: "AI review complete"
+  notes: "The formal proof was reviewed once and the literature twice. No human review."
+alignment:
+  namespace: West
+  statements:
+    - source: "Henning and Yeo, Conjecture 12"
+      lean: "West.conjecture12"
+      module: Solution
+      status: complete
