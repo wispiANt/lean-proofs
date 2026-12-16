@@ -2,8 +2,10 @@
 """Check that every folder the list job selected got a proof job that finished every step.
 
 Usage: check-all-checked.py <evidence-dir>, with LIST_RESULT, PROOF_RESULT, FOLDERS,
-SHA and RUN_ID in the environment. Each proof job writes one marker file named after
-its folder, containing "<sha> <run id> <folder>", after its last check.
+SHA, RUN_ID and GITHUB_RUN_ATTEMPT in the environment. Each proof job uploads one artifact
+evidence-<attempt>-<folder> holding a file named after its folder, containing
+"<sha> <run id> <attempt> <folder>", after its last check. Only the current attempt
+counts, so a retry must re-run all jobs.
 """
 import json
 import os
@@ -42,12 +44,22 @@ def main() -> int:
     if proof != "success":
         return fail(f"proof result is {proof!r}, not success")
     evidence = Path(sys.argv[1])
-    found = {p.name for p in evidence.iterdir()} if evidence.is_dir() else set()
+    attempt = env["GITHUB_RUN_ATTEMPT"]
+    prefix = f"evidence-{attempt}-"
+    found = set()
+    if evidence.is_dir():
+        for item in evidence.iterdir():
+            folder = item.name.removeprefix(prefix)
+            if (not item.name.startswith(prefix) or folder not in folders
+                    or not item.is_dir() or item.is_symlink()
+                    or list(item.iterdir()) != [item / folder]
+                    or not (item / folder).is_file() or (item / folder).is_symlink()):
+                return fail(f"unexpected evidence {item.name!r}")
+            found.add(folder)
     problems = [f"no marker for {f}" for f in sorted(set(folders) - found)]
-    problems += [f"unexpected marker {f}" for f in sorted(found - set(folders))]
-    for folder in sorted(found & set(folders)):
-        expected = f"{env.get('SHA')} {env.get('RUN_ID')} {folder}"
-        actual = (evidence / folder).read_text(encoding="utf-8").strip()
+    for folder in sorted(found):
+        expected = f"{env['SHA']} {env['RUN_ID']} {attempt} {folder}"
+        actual = (evidence / (prefix + folder) / folder).read_text(encoding="utf-8").strip()
         if actual != expected:
             problems.append(f"stale marker for {folder}: {actual!r}, expected {expected!r}")
     if problems:

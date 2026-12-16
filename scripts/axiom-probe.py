@@ -6,7 +6,8 @@ Usage: python3 -I scripts/axiom-probe.py <proof-folder>  (after `lake build`; ne
 Names come from comparator.json theorem_names, formalization.yaml
 alignment.statements[].lean (text or list) and status.main_results[].declaration.
 They are passed to scripts/AxiomProbe.lean as data, looked up exactly in the
-environment of the solution module, and each must depend on no axiom outside
+environment of the solution module, and each must be a theorem or definition
+declared in the package's own source and depend on no axiom outside
 both comparator.json permitted_axioms and propext, Classical.choice, Quot.sound.
 """
 import json
@@ -20,7 +21,7 @@ import yaml
 
 CEILING = {"propext", "Classical.choice", "Quot.sound"}
 FOLDER = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
-ID = r"[^\W\d][\w'!?]*"
+ID = r"[^\W\d][\w'!?\u0300-\u036f]*"
 NAME = re.compile(rf"{ID}(\.{ID})*")
 
 
@@ -36,19 +37,39 @@ def name_list(value, where):
 
 
 def expected_names(folder: Path):
-    config = json.loads((folder / "comparator.json").read_text(encoding="utf-8"))
-    names = name_list(config.get("theorem_names"), "comparator.json theorem_names")
-    permitted = config.get("permitted_axioms", [])
-    if not isinstance(permitted, list):
-        raise ProbeError("comparator.json permitted_axioms must be a list")
+    def unique(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ProbeError(f"duplicate comparator key {key!r}")
+            obj[key] = value
+        return obj
+
+    config = json.loads((folder / "comparator.json").read_text(encoding="utf-8"),
+                        object_pairs_hook=unique)
+    if not isinstance(config, dict) or not isinstance(config.get("theorem_names"), list):
+        raise ProbeError("expected a comparator object with a theorem_names array")
+    names = name_list(config["theorem_names"], "comparator.json theorem_names")
+    permitted = config.get("permitted_axioms")
+    if not isinstance(permitted, list) or not all(isinstance(a, str) for a in permitted):
+        raise ProbeError("expected permitted_axioms array of strings")
     modules = [config.get("solution_module"), config.get("challenge_module")]
-    for module in modules:
-        name_list(module, "comparator.json solution_module/challenge_module")
+    if modules != ["Solution", "Challenge"]:
+        raise ProbeError("expected Solution and Challenge")
     metadata = yaml.safe_load((folder / "formalization.yaml").read_text(encoding="utf-8"))
-    statements = ((metadata or {}).get("alignment") or {}).get("statements") or []
-    results = ((metadata or {}).get("status") or {}).get("main_results") or []
-    if not isinstance(statements, list) or not isinstance(results, list):
-        raise ProbeError("alignment.statements and status.main_results must be lists")
+    if not isinstance(metadata, dict):
+        raise ProbeError("expected metadata mapping")
+
+    def entries(section, field):
+        obj = metadata.get(section, {})
+        if not isinstance(obj, dict) or not isinstance(obj.get(field, []), list):
+            raise ProbeError(f"invalid {section}.{field}")
+        return obj.get(field, [])
+
+    statements = entries("alignment", "statements")
+    results = entries("status", "main_results")
+    if not statements and not results:
+        raise ProbeError("missing advertised declarations")
     for index, entry in enumerate(statements):
         if not isinstance(entry, dict) or "lean" not in entry:
             raise ProbeError(f"alignment.statements[{index}] has no lean field")
