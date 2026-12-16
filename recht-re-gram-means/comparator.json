@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Gram.universal_bound",
+    "Gram.C_range",
+    "Gram.conjecture9_counterexample",
+    "Gram.C_six_six",
+    "Gram.C_nonzero",
+    "Gram.sharp_rates"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

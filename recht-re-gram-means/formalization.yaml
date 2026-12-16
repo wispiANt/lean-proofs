@@ -1,0 +1,111 @@
+version: "v0.4"
+project:
+  name: Sharp rates for the Recht–Ré comparison of expected Gram matrices
+  description: >-
+    Two uniform estimates for the supremum of the without-replacement to
+    with-replacement norm ratio for expected product Grams, and a six-label
+    counterexample in dimension 16.
+  authors: ["AI: GPT-6.3 Astra and Claude Opus 5.5."]
+  license: Apache-2.0
+  responsible_maintainers: ["wispiANt"]
+
+classification:
+  arxiv: [math.FA, math.PR]
+  msc2020: [15A60, 15A45, 60B20]
+
+sources:
+  - title: Sharp rates for the Recht–Ré comparison of expected Gram matrices
+    type: original-proof
+    relationship: other
+    location: informal-proof.md
+    note: Two uniform rates and the six-label positive semidefinite certificate.
+  - title: "Toward a Noncommutative Arithmetic-geometric Mean Inequality: Conjectures, Case-studies, and Consequences"
+    type: paper
+    authors: [Benjamin Recht, Christopher Ré]
+    id: "arXiv:1202.4184"
+    location: "https://proceedings.mlr.press/v23/recht12/recht12.pdf#page=6"
+    relationship: background
+    note: >-
+      COLT 2012, p. 11.6, Conjecture 1, display (9).
+      The preprint has Conjecture 3.1, display (3.2), p. 6.
+
+related_formalizations:
+  - id: "https://github.com/lean4human/L4H-20261211-202305-0BBF-RechtReQuadraticMatrixProductMean/blob/47afa25f7acf6607feb362a0ebaf614c5311f6cb/lean/targets/proposition/Target.lean"
+    relationship: independent
+    note: >-
+      Lean4Human independently states the real PSD Gram comparison (9)
+      for lengths up to n. This target gives neither a counterexample nor rates.
+
+status:
+  scope: >-
+    Real positive semidefinite matrices of arbitrary finite dimension for
+    2 ≤ m ≤ n. The universal bound also holds for arbitrary real inputs
+    and m ≤ n. The estimates leave exact finite suprema and the minimum
+    failing label count undetermined.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not recorded"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The kernel checks the integer certificate and the uniform estimates.
+    Challenge.lean contains the six statement placeholders. Solution.lean
+    supplies the proofs.
+
+fidelity:
+  divergences: >-
+    We specialize to real matrices, write m for k and reverse the word
+    by a bijection. The supremum and rates extend the question. De Sa,
+    Random Reshuffling is Not Always Better (2020), §2.2, p. 4, already disproved
+    (9) with ten labels. That example is related prior work and is unused
+    in these proofs.
+
+review:
+  status: AI-reviewed
+  reviewers: []
+  notes: "AI reviewed the formal proofs, conducted two literature reviews and reread the revised package. No human review."
+
+alignment:
+  namespace: Gram
+  statements:
+    - source: Distinct summands in the full Gram sum
+      lean: Gram.universal_bound
+      module: Solution
+      status: proved
+      note: All real matrices and m ≤ n.
+    - source: Bounds for the supremum
+      lean: Gram.C_range
+      module: Solution
+      status: proved
+      note: Both endpoints bound C for 2 ≤ m ≤ n.
+    - source: Recht–Ré Conjecture 1 (9)
+      lean: Gram.conjecture9_counterexample
+      module: Solution
+      status: proved
+      note: Refutation at m = n = 6 in dimension 16.
+    - source: Six-label lower bound
+      lean: Gram.C_six_six
+      module: Solution
+      status: proved
+      note: C(6,6) exceeds 1.000080.
+    - source: Removing the zero family
+      lean: Gram.C_nonzero
+      module: Solution
+      status: proved
+      note: Individual zero matrices are allowed.
+    - source: Uniform relative excess and logarithmic estimates
+      lean: Gram.sharp_rates
+      module: Solution
+      status: proved
+      note: One positive absolute constant works for both estimates.
+
+acknowledgements: "AI: GPT-6.3 Astra and Claude Opus 5.5."

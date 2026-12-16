@@ -1,0 +1,41 @@
+name = "NoncommutativeAMGM"
+version = "0.1.0"
+defaultTargets = ["Zhang", "Recht", "Combined", "Challenge", "Solution", "Cubic", "Zhao", "Norms", "UI3", "UI4"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0-rc2"
+
+[[lean_lib]]
+name = "Zhang"
+
+[[lean_lib]]
+name = "Recht"
+
+[[lean_lib]]
+name = "Combined"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+globs = ["Challenge", "Challenge.+"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "Cubic"
+
+[[lean_lib]]
+name = "Zhao"
+
+[[lean_lib]]
+name = "Norms"
+
+[[lean_lib]]
+name = "UI3"
+
+[[lean_lib]]
+name = "UI4"
