@@ -1,0 +1,177 @@
+version: "v0.4"
+project:
+  name: RangeSumDegreeGap
+  description: >-
+    For every odd prime p, the nonconstant polynomials over the prime field
+    whose least residues sum to p have degree at least 5(p−1)/9 outside
+    two explicitly classified affine families. Equality occurs at 19.
+    Cubic fibre counts attain the floor of 2(p−1)/3 strictly below the
+    rational threshold for arbitrarily large primes.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: Apache-2.0
+repository:
+  role: substantive-development
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11T06", "11T55"]
+sources:
+  - title: "The degree gap, the equality cases and the cubic obstruction"
+    type: other
+    relationship: other
+    location: "informal-proof.md"
+    note: "Companion proof with references to the Lean lemmas."
+  - title: "On polynomials of small range sum"
+    authors: ["Gergely Kiss", "Ádám Markó", "Zoltán Lóránt Nagy", "Gábor Somlai"]
+    contributors:
+      - {name: "Gergely Kiss", role: problem-proposer}
+      - {name: "Ádám Markó", role: problem-proposer}
+      - {name: "Zoltán Lóránt Nagy", role: problem-proposer}
+      - {name: "Gábor Somlai", role: problem-proposer}
+    type: paper
+    id: "arXiv:2311.06136v3"
+    location: "Theorem 1.2, discussion following Proposition 1.3 and Problem 5.1. Accepted manuscript, doi:10.26493/1855-3974.3884.4ae."
+    relationship: independently-proves
+    note: >-
+      The classification extends Theorem 1.2 to all odd primes.
+      Problem 5.1 is answered for nonconstant polynomials. The cubic examples
+      refute the subsequent exact proposal by a direct moment computation.
+      The projection formula gives an alternative derivation of their degree.
+  - title: "A new proof of Rédei’s theorem on the number of directions"
+    authors: ["Gábor Somlai"]
+    type: paper
+    id: "arXiv:2212.12823"
+    location: "Theorem 1.2 and proof"
+    relationship: background
+    note: "Earlier half-degree lower bound, with the constant exception and sum over the field."
+  - title: "New bound on small range sum polynomials of degree (p−1)/2"
+    authors: ["Ádám Markó"]
+    type: paper
+    id: "arXiv:2409.03413v1"
+    location: "Abstract and Theorem 1.1"
+    relationship: background
+    note: "The abstract discusses classification. The displayed degree bound needs a nonconstancy assumption."
+  - title: "Degree gap of polynomials of small range sum"
+    authors: ["Ádám Markó", "Gábor Somlai"]
+    type: paper
+    id: "arXiv:2409.16437v2"
+    location: "Theorem 1.1 and Section 4"
+    relationship: independently-proves
+    note: "The uniform gap implies the stated single-degree exclusion already for p > 19."
+  - title: "On rich and poor directions determined by a subset of a finite plane"
+    authors: ["Luca Ghidelli"]
+    type: paper
+    id: "arXiv:1903.03881v1"
+    location: "Proposition 4.1 and Lemma 4.2"
+    relationship: background
+    note: "The split-polynomial threshold and divisibility are derived directly here."
+  - title: "On the intersection distribution of degree three polynomials and related topics"
+    authors: ["Gohar Kyureghyan", "Shuxing Li", "Alexander Pott"]
+    type: paper
+    id: "arXiv:2003.10040v1"
+    location: "Definition 1.3 and Theorem 2.6(3)"
+    relationship: background
+    note: "Cubic fibre distribution used in the comparison with earlier results."
+  - title: "Value sets of polynomials over finite fields"
+    authors: ["Da Qing Wan", "Peter Jau-Shyong Shiue", "Ching Shyang Chen"]
+    type: paper
+    id: "doi:10.1090/S0002-9939-1993-1155603-2"
+    location: "Proceedings of the American Mathematical Society 119 (1993), 711–717"
+    relationship: background
+    note: "Value-set inequality as stated by Mullen, Wan and Wang."
+  - title: "Value sets of polynomial maps over finite fields"
+    authors: ["Gary L. Mullen", "Daqing Wan", "Qiang Wang"]
+    type: paper
+    id: "arXiv:1210.8119v1"
+    location: "Equation (4) and Lemma 2.2"
+    relationship: background
+    note: "Provides the formulation used to recover the degree from earlier results."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2024/tree/ddfd8d4fc6153b3db68d4d48a269a10cba85e6a3/arxiv/2409.03413"
+    relationship: independent
+    note: >-
+      Google DeepMind reports classification_of_natDegree_eq_half_sub_one
+      in Papers/arxiv_2409_03413/Unicity.lean for primes at least 23.
+      The natDegree_polyFamily and polyRangeSum_polyFamily lemmas there
+      (One, NegOne, HalfSubOne, HalfAddOne) give the converse for all odd primes.
+      DegreeBound.lean gives the half-degree lower bound in
+      half_sub_one_le_natDegree_of_polyRangeSum_eq. The forward direction here
+      includes smaller odd primes. Source comparison only. No proof was imported.
+status:
+  scope: >-
+    The two affine families are characterized in both directions, the uniform
+    degree gap is sharp, and explicit cubic projections refute the exact
+    eventual two-thirds bound. This proof leaves the eventual floor and asymptotic questions unresolved.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "RangeSumDegreeGap.classification"
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: comparator.json
+    - declaration: "RangeSumDegreeGap.gap"
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: comparator.json
+    - declaration: "RangeSumDegreeGap.sharpness"
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: comparator.json
+    - declaration: "RangeSumDegreeGap.cubic"
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: comparator.json
+    - declaration: "RangeSumDegreeGap.no_cutoff"
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "OpenAI cloud coding agents"
+      tool_setup: "Lean 4, Lake and Mathlib"
+      cost:
+        wall_time: "Not separately metered"
+        spend_usd: "Not tracked"
+        hardware: "Cloud CPU"
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+fidelity:
+  divergences: >-
+    Problem 5.1 is read with nonconstancy since the constant 1 has range sum p.
+    The classification and gap need no upper degree restriction.
+    Inequalities are cleared of denominators. The counterexamples attain
+    the floor while violating the exact rational inequality.
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "AI reviews of the five Lean targets and their correspondence to the source statements."
+alignment:
+  namespace: RangeSumDegreeGap
+  statements:
+    - source: "Theorem 1.2 extended to all odd primes"
+      lean: "RangeSumDegreeGap.classification"
+      module: Solution
+      status: complete
+    - source: "Problem 5.1 with nonconstancy and C = 5/9"
+      lean: "RangeSumDegreeGap.gap"
+      module: Solution
+      status: complete
+    - source: "Equality in the uniform bound at p = 19"
+      lean: "RangeSumDegreeGap.sharpness"
+      module: Solution
+      status: complete
+    - source: "Projection of the cubic graph at slope −1"
+      lean: "RangeSumDegreeGap.cubic"
+      module: Solution
+      status: complete
+    - source: "Negation of the exact conjecture following Problem 5.1"
+      lean: "RangeSumDegreeGap.no_cutoff"
+      module: Solution
+      status: complete

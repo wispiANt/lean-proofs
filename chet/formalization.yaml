@@ -1,0 +1,75 @@
+version: "v0.4"
+project:
+  name: "Mehta's Chet matrices"
+  description: "Entrywise nonnegativity in Construction 4.27 for dimensions at least two."
+  authors: [wispiANt]
+  license: Apache-2.0
+  responsible_maintainers: [wispiANt]
+classification:
+  arxiv: [math.CO]
+  msc2020: ["15B48", "15B51"]
+sources:
+  - title: "Combinatorial and Algebraic Properties of Nonnegative Matrices"
+    authors: ["Jenish C. Mehta"]
+    contributors:
+      - name: "Jenish C. Mehta"
+        role: problem-proposer
+    id: "arXiv:2301.08181v1"
+    type: thesis
+    location: "https://arxiv.org/pdf/2301.08181v1"
+    relationship: background
+    note: "Construction 4.27 on pp. 79–80 and Conjecture 4.37 on p. 91. Section 4.11, item 4 states signs for the first three internal coefficients. Page 91 reports finite calculations."
+    author_endorsement: not-contacted
+  - title: "Edge Expansion and Spectral Gap of Nonnegative Matrices"
+    authors: ["Jenish C. Mehta", "Leonard J. Schulman"]
+    id: "arXiv:1909.12497v1"
+    type: preprint
+    location: "https://arxiv.org/abs/1909.12497v1"
+    relationship: background
+    note: "Theorem 16 concerns a different family of doubly stochastic matrices."
+    author_endorsement: not-contacted
+  - title: "Nonnegativity of Mehta's Chet matrices"
+    authors: [wispiANt]
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md"
+    note: "Formal series and a scalar intermediate value argument."
+related_formalizations: []
+status:
+  scope: "The strong form of Conjecture 4.37 holds for every n ≥ 2 with the corrected indexing. Existence of the parameters is also proved."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI API"
+      tool_setup: "Lean, Lake, Mathlib and Python-generated integer witnesses checked by the kernel."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux cloud environment"
+      prompting_notes: "Formalize the power series proof and verify all bridges to the trace construction."
+  spend_usd: "not tracked"
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+fidelity:
+  divergences: "The first border sum uses c_j under the j summation, consistent with the displayed matrix. The root requires n ≥ 2."
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Two AI reviews examined the statement and proof. Separate reviews examined the mathematical literature and selected formal libraries and registry entries."
+alignment:
+  namespace: Chet
+  statements:
+    - source: "Conjecture 4.37, strong form"
+      lean: Chet.conjecture437
+      module: Solution
+      status: proved
+      note: "The positive root is specified by its power and sign."
+    - source: "Construction 4.27"
+      lean: Chet.exists_construction
+      module: Solution
+      status: proved
+      note: "The positive root and recursive coefficients exist for every n ≥ 2."
+acknowledgements: "Mathlib supplies the algebra and analysis. The project configuration and verification scripts use PalomarTemplate under Apache-2.0."

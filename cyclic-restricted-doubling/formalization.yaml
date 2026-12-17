@@ -1,0 +1,131 @@
+version: "v0.4"
+project:
+  name: "The minimum size of a restricted double sum in a cyclic group"
+  description: >-
+    For 3 ≤ m ≤ n the least number of distinct sums of two different members
+    of an m-subset of Z/n is the smaller of the ordinary doubling minimum
+    and 2m−3, with 2m−4 replacing 2m−3 exactly when some even divisor h
+    of n divides 2m−2 with odd quotient and either h = 2 or h has an odd
+    factor greater than one. The proof includes attainment.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: Apache-2.0
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B13"]
+sources:
+  - title: "The minimum size of a restricted double sum in a cyclic group"
+    type: other
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: "Section 1 states the corrected formula. Sections 2–5 give the proof and its Lean correspondence."
+    license: Apache-2.0
+    author_endorsement: n/a
+  - title: "On the minimum size of restricted sumsets in cyclic groups"
+    authors: ["Béla Bajnok"]
+    contributors:
+      - name: "Béla Bajnok"
+        role: problem-proposer
+    id: "doi:10.1007/s10474-015-0546-1"
+    location: "https://arxiv.org/pdf/1305.2141v2"
+    type: article
+    relationship: adapts
+    note: >-
+      Conjecture 9, p. 7, poses the question and predicts a different
+      exceptional set. We use the divisor formula of Eliahou, Kervaire
+      and Plagne in Theorem 2, p. 2, and the coset construction for cyclic doubling.
+      Corollary 15, p. 24, gives the upper bound predicted by Conjecture 9.
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "On three conjectures of Lev on restricted sumsets"
+    authors: ["Yujie Wang"]
+    id: "arXiv:2612.06900v1"
+    location: "https://arxiv.org/pdf/2612.06900v1"
+    type: preprint
+    relationship: formalizes
+    note: "Proposition 2.1, p. 4, including the shift argument (2.6). The proof uses a different final argument in one recurrence case."
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "Disproof of Bajnok’s Conjecture 9 on the minimum size of restricted double sumsets in cyclic groups"
+    authors: ["Ali Romman"]
+    id: "doi:10.5281/zenodo.25175367"
+    location: "https://doi.org/10.5281/zenodo.25175367"
+    type: preprint
+    relationship: adapts
+    note: "The full and partial coset example gives an upper bound of 34 at (444,19). The general formula yields equality."
+    license: CC-BY-4.0
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/aliromman/math/blob/ef01461f069ad1180b5857de04db8e7799612d50/conjectures/BajnokRestrictedMinimum/Solution.lean"
+    relationship: independent
+    note: "BajnokRestrictedMinimum.conjecture_false disproves the prediction. No Lean code copied."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Additive/Kneser.lean"
+    relationship: builds-on
+    note: "Finset.kneser_add. The complete Apache-2.0 file is included unchanged in Bajnok/Kneser.lean with LICENSE-Kneser."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Additive/ErdosHeilbronn.lean"
+    relationship: other
+    note: "ZMod.erdos_heilbronn gives the restricted pair lower bound for prime moduli. No code reused from this file."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Additive/RestrictedSumset/PrimeField.lean"
+    relationship: other
+    note: "ZMod.card_subsumSet_ge_dias_da_silva_hamidoune specializes to the prime case for two summands. No code reused from this file."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Additive/RestrictedSumset/Karolyi.lean"
+    relationship: other
+    note: "Finset.card_subsumSet_two_ge_min_minFac gives a finite abelian lower bound capped by the least prime divisor. No code reused from this file."
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/3950d3e65adecfd7c8ff05aa7e8f406370c30566/TauCeti/Combinatorics/Additive/Polynomial/RestrictedSumset.lean"
+    relationship: other
+    note: "TauCeti.Finset.min_le_card_restrictedSumset_const gives the prime lower bound for two summands by specialization. No code reused from this file."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/6537f5643b8b94e62f8688947a98c5509bf5a458/FormalConjecturesForMathlib/Combinatorics/Additive/RestrictedSumset.lean"
+    relationship: other
+    note: "Finset.restrictedSumset defines the same pair operation using offDiag. No code reused from this file."
+  - id: "https://github.com/cslib-community/cslib-frontier/blob/62a6a493dcaea38cf88508efcdd88afb4769774c/CslibFrontier/Foundations/Combinatorics/Additive/DiasDaSilvaHamidouneAndRestrictedSumsets.lean"
+    relationship: other
+    note: "Cslib.Combinatorics.Additive.erdosHeilbronn_self_zmod_iff characterizes the uniform pair bound. In the same namespace card_restrictedKSumset_ap_zmod gives prime attainment at k = 2. The private lemmas restrictedSumset_self_eq_restrictedKSumset_two and not_sym_eh_of_composite_ne_four_nine identify the pair operation and give composite counterexamples respectively. No code reused from this file."
+  - id: "https://github.com/facebookresearch/atlas-lean/blob/db9d1ccddcaae5b176b9c6315506b84e6af3a72f/MathlibExt/Combinatorics/Additive/ErdosHeilbronn.lean"
+    relationship: other
+    note: "MathlibExt.Combinatorics.Additive.ErdosHeilbronn.dias_da_silva_hamidoune_two gives the prime pair lower bound for sets of size at least two. No code reused from this file."
+  - id: "https://github.com/LeanPool/lean-pool/blob/0ccfef3e8c68d6a02cd58913a4d853a4e0637dc8/LeanPool/PolynomialMethodRestrictedSums/DiasDaSilvaHamidoune.lean"
+    relationship: other
+    note: "dias_da_silva_hamidoune gives the prime lower bound for s distinct summands, including s = 2. No code reused from this file."
+  - id: "https://github.com/TauCetiProject/TauCetiRoadmap/blob/d1f69545f0d699c970d12da828f7e7cca266ac91/TauCetiRoadmap/PolynomialMethodInCombinatorics/Suggested.lean"
+    relationship: other
+    note: "TauCetiRoadmap.PolynomialMethodInCombinatorics.min_le_card_restrictedSumset_const states the prime bound with an unfinished proof at this revision. No code reused from this file."
+status:
+  scope: >-
+    Cyclic groups only, two distinct summands, entire range 3 ≤ m ≤ n.
+    The ordinary minimum in this range, Wang's cyclic bound and the
+    (444,19) value are supporting theorems. Counts exclude the single
+    designated Challenge proof placeholder.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI coding agent"
+      tool_setup: "Lean, Mathlib, Lake, shell and kernel-checked tactics"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud CPU"
+      prompting_notes: "Prove the corrected formula with attainment, starting with the two lifts and Wang (2.6)."
+  spend_usd: "not tracked"
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+fidelity:
+  divergences: >-
+    Replaces Conjecture 9's disproved case split. The ordinary result
+    specializes Theorem 2. Wang's bound is stated pointwise for each sum,
+    equivalently by taking minimum multiplicity.
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Two AI reviewers compared the statement with Conjecture 9 and examined the proof. No human review claimed."
+alignment:
+  namespace: Bajnok
+  statements:
+    - source: "informal-proof.md §1, corrected answer to Bajnok's Conjecture 9 question"
+      lean: Bajnok.restricted_minimum
+      module: Solution
+      status: proved
+      note: "IsLeast includes both realization and the universal lower bound."
+acknowledgements: "Mathlib, PaperLib, Bajnok, Eliahou, Kervaire, Plagne, Wang and Romman."

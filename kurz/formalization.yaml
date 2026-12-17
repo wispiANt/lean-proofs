@@ -1,0 +1,95 @@
+version: "v0.4"
+project:
+  name: "Splitting binary divisible point sets"
+  description: >-
+    For every fixed positive d, all sufficiently large r force every binary
+    2^r-divisible set of d(2^(r+1)-1) points to split into d disjoint
+    (r+1)-spaces, uniformly in the ambient dimension. This gives a positive
+    multiplier tending to infinity as requested in Kurz's Conjecture 11.13.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+classification:
+  arxiv: ["math.CO", "cs.IT"]
+  msc2020: ["51E20", "94B05", "11B30"]
+sources:
+  - title: "Splitting binary divisible point sets by additive energy"
+    type: other
+    relationship: other
+    location: "informal-proof.md"
+    note: "Companion proof of the uniform theorem and the growing multiplier."
+  - title: "Divisible Codes"
+    type: paper
+    authors: ["Sascha Kurz"]
+    contributors:
+      - name: "Sascha Kurz"
+        role: problem-proposer
+    id: "arXiv:2112.11763v5"
+    location: "https://arxiv.org/pdf/2112.11763v5#page=103"
+    relationship: independently-proves
+    note: >-
+      Conjecture 11.13, printed page 100, poses the question. Section 2 supplies
+      the conventions. Kurz.simplex independently proves the binary case of
+      Lemma 11.2 by Walsh transforms. Lemma 11.6 covers two binary spaces for
+      r at least 2. Exercise 11.12 asks about three for r at least 4.
+    author_endorsement: not-contacted
+  - title: "Projective divisible binary codes"
+    type: paper
+    authors: ["Daniel Heinlein", "Thomas Honold", "Michael Kiermaier", "Sascha Kurz", "Alfred Wassermann"]
+    id: "arXiv:1703.08291"
+    location: "https://arxiv.org/abs/1703.08291"
+    relationship: background
+    note: "The discussion after the enumeration tables gives exceptions for three spaces at r = 1, 2, 3."
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Additive"
+    relationship: builds-on
+    note: >-
+      Three unmodified Apache-2.0 modules supply Finset.balog_szemeredi_gowers_self_add,
+      Finset.pluennecke_ruzsa_sum_le and Finset.ruzsa_covering_direct_add_le.
+  - id: "https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/InformationTheory/Coding"
+    relationship: other
+    note: >-
+      TauCeti.LinearCode.IsDivisible and SubspaceCode.IsPartialSpreadFamily
+      describe related code and subspace conditions. Neither module is imported.
+status:
+  scope: "The full binary conjecture, with the uniform fixed-multiplicity theorem as a supporting result."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Kurz.conjecture_11_13"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI cloud coding agents"
+      tool_setup: "Lean 4, Lake, mathlib and three agents working on separate proof modules."
+      cost:
+        wall_time: "Not separately metered"
+        spend_usd: "Not tracked"
+        hardware: "Cloud CPU"
+      prompting_notes: "Formalize the audited additive argument and check the source statement."
+  spend_usd: "Not tracked"
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+fidelity:
+  divergences: >-
+    The function is extended to the natural numbers with no requirement at zero.
+    Each binary projective point is represented by its unique nonzero vector.
+review:
+  status: "agent-reviewed"
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Both AI reviewers compared the statement with v5, printed page 100, and examined the proof. The literature reviews covered selected publications and formal libraries. No human review or priority claim is made."
+alignment:
+  namespace: "Kurz"
+  statements:
+    - source: "Divisible Codes, Conjecture 11.13, printed page 100"
+      lean: "Kurz.conjecture_11_13"
+      module: "Solution"
+      status: "proved"
+      note: "A single positive multiplier works for every finite ambient space at each positive r and tends to infinity."
+acknowledgements: "Lean, mathlib and Google DeepMind's PaperLib. See README.md for file-level provenance."

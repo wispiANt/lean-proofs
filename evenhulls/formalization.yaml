@@ -1,0 +1,122 @@
+version: "v0.4"
+project:
+  name: "Maximum hull area of connected regular even polygons"
+  description: >-
+    An exact finite direction-count formula with attainment for n congruent
+    regular k-gons with disjoint interiors, connected along full edges,
+    for every even k at least eight and every positive n.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C15", "52A40"]
+sources:
+  - title: "From boundary cuts to an optimal polygonal path"
+    type: other
+    relationship: other
+    location: "informal-proof.md"
+    note: "Companion proof of the even case, including the triangle comparisons."
+  - title: "Maximum convex hulls of connected systems of segments and of polyominoes"
+    type: paper
+    authors: ["Károly Bezdek", "Peter Braß", "Heiko Harborth"]
+    contributors:
+      - {name: "Károly Bezdek", role: problem-proposer}
+      - {name: "Peter Braß", role: problem-proposer}
+      - {name: "Heiko Harborth", role: problem-proposer}
+    location: "https://eudml.org/doc/232207"
+    relationship: background
+    note: "The general polygon question follows Fig. 6 on p. 42 (1994). Theorem 2 treats squares."
+    author_endorsement: not-contacted
+  - title: "On a Maximization Problem for the Convex Hull of Connected Systems of Segments"
+    type: paper
+    authors: ["Michele Gori"]
+    location: "https://doi.org/10.68381/jca14005"
+    relationship: background
+    note: "Theorem 1.4 gives the segment bound specialized to center trees by Kurz on p. 111."
+    author_endorsement: not-contacted
+  - title: "Sharp asymptotic hull area for odd-sided regular polygons"
+    type: paper
+    authors: ["Shishir Pai"]
+    location: "https://media.shishirpai.com/math/odd-polygon-hulls/a740afa258278064.pdf"
+    relationship: background
+    note: "Research note of 15 December 2026, Theorem 1. The odd leading coefficient with linear error is a separate part of Kurz’s question. The note credits Astra 6.3 for proofs and formalization."
+    author_endorsement: not-contacted
+  - title: "Polyominoes with maximum convex hull: a diploma thesis and beyond"
+    type: paper
+    authors: ["Sascha Kurz"]
+    contributors:
+      - {name: "Sascha Kurz", role: problem-proposer}
+    id: "arXiv:2612.18485v1"
+    location: "https://arxiv.org/pdf/2612.18485v1#page=27"
+    relationship: adapts
+    note: >-
+      Part I, Chapter 5, p. 23 (original p. 29) repeats the maximum question.
+      Part II, Section II.11, problem 3, p. 123 restates it. Section II.9,
+      pp. 109–113 gives the model, asymptotic even coefficient, a half-boundary
+      construction and computational examples. We adapt its center directions
+      and path construction to an exact count optimization.
+    author_endorsement: not-contacted
+  - title: "Enumeration of generalized polyominoes"
+    type: paper
+    authors: ["Matthias Koch", "Sascha Kurz"]
+    contributors:
+      - {name: "Matthias Koch", role: problem-proposer}
+      - {name: "Sascha Kurz", role: problem-proposer}
+    id: "arXiv:math/0605144v1"
+    location: "https://arxiv.org/pdf/math/0605144v1#page=8"
+    relationship: background
+    note: "Pages 2–3 describe k-polyominoes. Section 4, pp. 8–9 asks for maximum hull area beyond squares."
+    author_endorsement: not-contacted
+  - title: "The maximum area of the convex hull of a polyhex"
+    type: paper
+    authors: ["Pragyaan Gaur"]
+    id: "arXiv:2609.30310v2"
+    location: "https://arxiv.org/pdf/2609.30310v2#page=3"
+    relationship: background
+    note: "Lemmas 4–8 (pp. 3–5) give related area, width and tree arguments for hexagons. The tree area bound is the first Lemma 7 on p. 4."
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/pragyaangaur/Polyhex-Hull/blob/d3fa0287ad18bf435e3b16b779e16cedeca21476/PolyhexHull/Main.lean#L213"
+    relationship: other
+    note: "Polyhex.kurz_conjecture_sharp gives an upper bound for axial hexagons. The present range excludes k = 6. No code reused."
+status:
+  scope: "Exact normalized maximum including attainment for every even k ≥ 8 and every n ≥ 1."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "EvenHulls.maximum"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI cloud coding agents"
+      tool_setup: "Lean 4, Lake and mathlib with parallel proof development and kernel-checked finite certificates."
+      cost:
+        wall_time: "Not separately metered"
+        spend_usd: "Not tracked"
+        hardware: "Cloud CPU"
+fidelity:
+  divergences: >-
+    Kurz also asks for the odd leading coefficient. Here k = 2m and m ≥ 4.
+    Both the exact and asymptotic questions for odd k are outside the theorem.
+    The common circumradius is arbitrary and positive. Areas are divided
+    by the area of one actual cell. No uniqueness or limiting shape claim.
+review:
+  status: "agent-reviewed"
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Two AI reviews compared the Lean statement with the source questions and examined the proof. No human review claimed."
+alignment:
+  namespace: "EvenHulls"
+  statements:
+    - source: "Bezdek, Braß and Harborth, p. 42. Kurz, Chapter 5 and II.11 problem 3. Koch and Kurz, Section 4."
+      lean: "EvenHulls.maximum"
+      module: "Solution"
+      status: "proved"
+      note: "The even case k ≥ 8, expressed as two attained maxima."
+acknowledgements: "Lean and mathlib. The Lean modules were written for this result without external proof code reuse. Numerical witness searches supply data checked inside Lean."
