@@ -1,0 +1,75 @@
+version: "v0.4"
+project:
+  name: "Arbitrarily many peaks of a graph inducibility profile"
+  description: >-
+    For every positive integer k, some clique with one edge deleted has
+    at least k distinct strict non-global interior local maxima of its
+    unlabelled inducibility profile over arbitrary host graphs.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C80"]
+sources:
+  - title: "Strict peaks for a clique minus one edge"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md"
+    note: "Companion argument using conditional insertion and spectral rounding."
+  - title: "Local maximum of inducibility profiles"
+    type: paper
+    authors: ["József Balogh", "Bernard Lidický", "Haoran Luo"]
+    contributors:
+      - {name: "József Balogh", role: problem-proposer}
+      - {name: "Bernard Lidický", role: problem-proposer}
+      - {name: "Haoran Luo", role: problem-proposer}
+    id: "arXiv:2605.15021v2"
+    location: "https://arxiv.org/pdf/2605.15021v2#page=4"
+    relationship: background
+    note: "Conjecture 8 asks for arbitrarily many local maxima. Pages 1 and 2 give the density and feasible region. Theorem 7 treats one peak at each of a finite list of orders. Lemma 9, pages 8–9, is a related finite graph reduction. The weighted version here is proved directly."
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/FlagAlgebra/SemiInducibility.lean#L916"
+    relationship: other
+    note: "SimpleGraph.le_upperSemiInducibility_of_tendsto and SimpleGraph.upperSemiInducibility_le_of_forall concern labelled red-blue densities. No code reused."
+status:
+  scope: "Conjecture 8 for every positive k, with strict non-global interior maxima."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Inducibility.many_peaks"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI cloud coding agents"
+      tool_setup: "Lean 4, Lake and mathlib with parallel proof development."
+      cost:
+        wall_time: "Not separately metered"
+        spend_usd: "Not tracked"
+        hardware: "Cloud CPU"
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+fidelity:
+  divergences: >-
+    The witness is specialized to a clique with one edge removed, which is complete
+    multipartite. The peaks are strict, non-global and interior. The profile uses
+    the feasible-region formulation on page 2.
+review:
+  status: "Self-assessed"
+  reviewers: ["none"]
+  notes: "Independent reviews are pending. No human review claimed."
+alignment:
+  namespace: "Inducibility"
+  statements:
+    - source: "Balogh, Lidický and Luo, Conjecture 8, page 4"
+      lean: "Inducibility.many_peaks"
+      module: "Solution"
+      status: "proved"
+      note: "One order t for all k peaks, with arbitrary growing hosts."
+acknowledgements: "Lean and mathlib. All proof modules written for this result."
