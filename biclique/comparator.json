@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Biclique.universal",
+    "Biclique.words",
+    "Biclique.progression",
+    "Biclique.counterexample",
+    "Biclique.eventual"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

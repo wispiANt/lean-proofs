@@ -1,0 +1,166 @@
+version: "v0.4"
+project:
+  name: "Spanning biclique colorings requiring 2k − 1 monochromatic components"
+  description: >-
+    For s = 8^100, R = 11^100, r = 100sR and every integer M ≥ 100r²,
+    a finite spanning k-coloring with k = rsM attains the universal
+    upper bound 2k − 1, contradicting the formal Gyárfás–Lehel bound.
+    The word obstruction has an informal translation to cross-intersecting families.
+    For all sufficiently large k the least universal spanning budget is
+    2k − 1, with a finite example for each k.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C70", "05C65"]
+sources:
+  - title: "Partition Covers and Blocking Sets in Hypergraphs"
+    authors: ["András Gyárfás"]
+    type: other
+    id: "https://users.renyi.hu/~gyarfas/Cikkek/11_Gyarfas_ParticiofedesekEsLefogohalmazokHipergrafokban.pdf"
+    location: "1977 thesis, p. 40 after Theorem 10A and pp. 40–42"
+    relationship: adapts
+    note: "Joint conjecture with Jenő Lehel. The endpoint argument uses whole components in place of stars. The earlier permutation example requires 2k − 2 components."
+    author_endorsement: not-contacted
+  - title: "Covering complete partite hypergraphs by monochromatic components"
+    authors: ["András Gyárfás", "Zoltán Király"]
+    type: paper
+    id: "arXiv:1604.02791"
+    location: "§4, p. 13"
+    relationship: background
+    note: "Distinguishes unrestricted and spanning maxima and discusses a conjectured spanning lower bound."
+    author_endorsement: not-contacted
+  - title: "Around a biclique cover conjecture"
+    authors: ["Guantao Chen", "Shinya Fujita", "András Gyárfás", "Jenő Lehel", "Ágnes Tóth"]
+    contributors:
+      - name: "András Gyárfás"
+        role: problem-proposer
+      - name: "Jenő Lehel"
+        role: problem-proposer
+    type: paper
+    id: "arXiv:1212.6861v1"
+    location: "Conjecture 2, p. 2 and Conjecture 5, p. 16"
+    relationship: background
+    note: "Theorem 1 covers 2 through 5 colors and §2 gives the reduction. Lean negates the graph bound. The exact-cross interpretation of words is informal."
+    author_endorsement: not-contacted
+  - title: "Covering complete r-partite hypergraphs with few monochromatic components"
+    authors: ["Luke Hawranick", "Ruth Luo"]
+    type: paper
+    contributors:
+      - name: "Luke Hawranick"
+        role: problem-proposer
+      - name: "Ruth Luo"
+        role: problem-proposer
+    id: "arXiv:2603.04704v1"
+    location: "Conjecture 1.3 and §1.1, p. 2, Question 1.9, p. 3"
+    relationship: background
+    note: "Question 1.9 asks for all k ≥ 4. Theorem 1.8 settles k = 2, 3 and Theorem 1.7 requires uniformity at least three."
+    author_endorsement: not-contacted
+  - title: "Looms"
+    authors: ["Ron Aharoni", "Eli Berger", "Joseph Briggs", "He Guo", "Shira Zerbib"]
+    type: paper
+    id: "arXiv:2309.03735v2"
+    location: "Conjecture 1.2 and loom definitions, pp. 2–3, §5.2 and Theorem 5.6, pp. 10–12"
+    relationship: adapts
+    note: "Independent substitution specializes their blow-up. We add the residual union bound. The informal interpretation of the word construction contradicts Conjecture 1.2."
+    author_endorsement: not-contacted
+  - title: "Balanced counterexamples to Ryser’s conjecture at prime orders"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Balanced-Counterexamples-to-Rysers-Conjecture-at-Prime-Orders-September-27-2026/paper.pdf"
+    type: paper
+    location: "§1.1, proof of Corollary 1.2"
+    relationship: adapts
+    note: "The agreement-coordinate transfer inspired the path invariant here. Only cross pairs need to agree. No prime-order theorem is used."
+    author_endorsement: not-contacted
+  - title: "Why the two-endpoint bound is sharp"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "Companion argument for the five targets."
+related_formalizations:
+  - id: "https://github.com/wispiANt/lean-proofs/tree/2cce1fa4abad69b4cf955fde1b9b732e72d99967/kiraly"
+    relationship: adapts
+    note: "Kiraly.mono, Kiraly.Component, Kiraly.Covers and Kiraly.transfer are reused with a new namespace. The earlier construction proves a different lower bound."
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2609.17567/Papers/arxiv_2609_17567/MonochromaticCover.lean"
+    relationship: other
+    note: >-
+      Papers.arxiv_2609_17567.MonochromaticComponent and HasMonochromaticCover
+      for Liu and Yang use Bool and finite sets of labeled components.
+      We use this representation with arbitrary colors and Finset on a biclique.
+      Their hasMonochromaticCover_three_of_pseudorandom and three_component_bipartite
+      give related two-color upper bounds under additional hypotheses. No import or proof reuse.
+status:
+  scope: "Formal graph negation and word obstruction with informal hypergraph translation. Question 1.9 answered on a progression and for all sufficiently large k."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Biclique.universal"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Biclique.words"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Biclique.progression"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Biclique.counterexample"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Biclique.eventual"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.36.0 and Mathlib. Python generates finite tables checked by the kernel."
+      prompting_notes: "Combine the word and graph counterexamples, explicit progression and eventual exact value."
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "The automation method records generation separately from review. GPT-6.3 Astra and Claude Opus 5.5 independently reviewed the Lean package. No human review has taken place. Expert mathematical review is needed before publicly claiming a disproof of the 1977 conjecture."
+fidelity:
+  divergences: >-
+    The graph statement quantifies over all finite nonempty shores and palettes of size at least two.
+    A word has a symbol at each color, with cells tagged by color. Equal indexed words can be
+    identified without affecting the transversal condition. The translation from words to hypergraphs is informal. The upper bound allows arbitrary shores
+    with two specified endpoints. The spanning results cover the specified progression
+    and every k beyond a single threshold K ≥ 4. Smaller cases outside both remain open here.
+alignment:
+  namespace: Biclique
+  statements:
+    - source: "Two-endpoint upper bound for every coloring with a finite palette."
+      lean: "Biclique.universal"
+      module: Challenge
+      status: complete
+    - source: "Word obstruction for k = rsM with M ≥ 100r². The informal translation in informal-proof.md gives counterexamples to Chen et al. Conjecture 5, p. 16 and Aharoni et al. Conjecture 1.2, p. 2."
+      lean: "Biclique.words"
+      module: Challenge
+      status: complete
+    - source: "Hawranick–Luo Question 1.9, p. 3. Attaining example for k = rsM with M ≥ 100r². Together with universal this determines the value."
+      lean: "Biclique.progression"
+      module: Challenge
+      status: complete
+    - source: "Negation of Chen et al. Conjecture 2 and Hawranick–Luo Conjecture 1.3, both p. 2."
+      lean: "Biclique.counterexample"
+      module: Challenge
+      status: complete
+    - source: "Hawranick–Luo Question 1.9, p. 3. Eventual exact value and matching examples."
+      lean: "Biclique.eventual"
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib. Component representation and transfer adapted from the Király project. The two constructions share wispiANt’s seed, substitution and Hall proofs. See README.md for the provenance of the Lake files, component model and generated tables."
