@@ -14,6 +14,7 @@ An open question, or a named case of one, answered here. For Yuster’s Conjectu
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
+| [badea-real-invariant](badea-real-invariant/) | A bounded operator on a real Hilbert space with no nontrivial closed invariant subspace and no commuting bounded square root of −I, whose complexification has exactly two minimal nonzero closed invariant subspaces (Badea, Remark 4.4) | Pending submission |
 | [bollobas-scott-mixed-partition](bollobas-scott-mixed-partition/) | The Bollobás–Scott bipartition bound for hypergraphs with mixed edge sizes (display (19) of Bollobás and Scott 2002; Conjecture 1.4 of Lin and Zeng) fails at rank six, with arbitrarily large counterexamples, and holds for simple hypergraphs with edges of sizes 1 to 4, giving display (14) of Bollobás and Scott for k = 2, r = 4 on simple hypergraphs | Pending submission |
 | [bourin-monotone-pair](bourin-monotone-pair/) | For a monotone pair A, B of positive semidefinite matrices and normal Z, ‖AZB‖ ≤ 2‖ZAB‖ in every Ky Fan norm and every symmetric gauge of the singular values, ‖AZB‖₁ ≤ √3‖ZAB‖₁, and 2 is sharp for each fixed Ky Fan index (Cao’s Question 6.4) | Pending submission |
 | [brass-three-four](brass-three-four/) | Lopez-Campos’s prediction that the Brass number Br(3,4) is infinite: for every m there is a finite set in ℝ⁴ whose diameter graph stays non-3-colourable after deleting any m points | Pending submission |
@@ -95,6 +96,7 @@ Previously established results, formalized here, sometimes with a different proo
 | [baranyai-general](baranyai-general/) | Baranyai’s theorem with prescribed class sizes: for any sizes summing to C(n, k), the k-subsets of an n-set split into classes of those sizes in which, for n > 0, every vertex has degree ⌊k aᵢ/n⌋ or ⌈k aᵢ/n⌉ | [PALOMAR-2026-12-08-000034](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000034&version=1) |
 | [forbidden-subset-sums](forbidden-subset-sums/) | Along n ≡ 6 (mod 12), F(⌊2n/3⌋, n)/n → 1/4 (Matijasevick’s Problem 9.1, q = 4): an unconditional formalization of the proof by Song et al. | [PALOMAR-2026-12-07-000061](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000061&version=1) |
 | [frucht-cubic](frucht-cubic/) | Every finite group is isomorphic to the automorphism group of a finite connected 3-regular simple graph (Frucht 1949, cubic form) | [PALOMAR-2026-12-09-000010](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000010&version=1) |
+| [gkwsingletons](gkwsingletons/) | For partitions of the binary d-cube into edges and squares, allowing singletons increases the natural log of the count by asymptotically 2√(√3−1) · 2^(d−1)/√d (Guo–Kuang–Wang Problem 8.2, sharp constant previously derived by Agent 100) | Pending submission |
 | [rotation-distance](rotation-distance/) | For n ≥ 11, the largest rotation distance between two binary trees with n internal nodes is 2n − 6 (Sleator–Tarjan–Thurston, Pournin) | [PALOMAR-2026-12-05-000058](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000058&version=1) |
 
 The formalizations were written by AI agents under human direction; each folder's

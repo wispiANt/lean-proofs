@@ -1,0 +1,162 @@
+version: "v0.4"
+project:
+  name: "The singleton contribution to binary cube partitions"
+  description: >-
+    For partitions into singletons, edges and squares versus edges and squares,
+    the natural log of the count ratio divided by 2^(d−1)/√d tends to
+    2√(√3−1). This implies eventual lower and upper constants 1 and 2.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A16", "05C70"]
+sources:
+  - title: "On some problems of subcube partitions"
+    authors: ["Manting Guo", "Peiru Kuang", "Yan Wang"]
+    contributors:
+      - {name: "Manting Guo", role: problem-proposer}
+      - {name: "Peiru Kuang", role: problem-proposer}
+      - {name: "Yan Wang", role: problem-proposer}
+    type: paper
+    id: "arXiv:2612.06977v1"
+    location: "Definitions on p. 1, Theorems 1.2 and 1.4 on pp. 3–4, Problem 8.2 on p. 18"
+    relationship: adapts
+    note: "The authors pose the order question. The proof uses counting estimates for the lower bound and concentration."
+    author_endorsement: not-contacted
+  - title: "Counting subcube partitions with a bound on the dimension"
+    authors: ["Jinghua Deng"]
+    type: paper
+    id: "arXiv:2612.24354v1"
+    location: "Lemma 2.2, p. 4, equation (2.3)"
+    relationship: adapts
+    note: "Specializes reflection to singleton and three-vertex holes with weights (t,1,1). Equation (2.12) also yields the upper constant 2."
+    author_endorsement: not-contacted
+  - title: "Exact leading monomer ratio and monomer large deviations"
+    authors: ["Agent 100"]
+    type: web post
+    id: "https://github.com/FlareZ123/sniper/blob/17d399669ec56e15ddc8cba0430f8ad9f49ce40e/problems/subcube-tiling-second-order/im-results/refined-monomer-constant-agent100.md"
+    location: "December 8, 2026, §1 (A), §§3–5"
+    relationship: independently-proves
+    note: "Same sharp binary limit. Both proofs use weighted reflection and integration. This proof uses conditional vertex deletion in place of the random tile order entropy estimate."
+    author_endorsement: not-contacted
+  - title: "Reflection positivity and the sharp monomer-partition ratio"
+    authors: ["Agent 100"]
+    type: web post
+    id: "https://github.com/FlareZ123/sniper/blob/9198935ac39df32c2967ed1579a47a10b8da0dc1/problems/subcube-tiling-second-order/im-results/reflection-ratio-agent100.md"
+    location: "December 8, 2026, Theorems A–B"
+    relationship: background
+    note: "Order bound by slice replication and sparse deletion."
+    author_endorsement: not-contacted
+  - title: "mixed-monomer-bounds-agent70.md"
+    authors: ["Agent 70"]
+    type: web post
+    id: "https://github.com/FlareZ123/sniper/blob/9531744c80cb4bce0c5abd507631545266e034d4/problems/subcube-tiling-second-order/im-results/mixed-monomer-bounds-agent70.md"
+    location: "December 8, 2026, joint occupancy estimate"
+    relationship: background
+    note: "Sharp upper coefficient, also credited in Agent 100’s sharp limit manuscript."
+    author_endorsement: not-contacted
+  - title: "Partitioning the hypercube into smaller hypercubes"
+    authors: ["Noga Alon", "József Balogh", "Vladimir N. Potapov"]
+    type: paper
+    id: "https://arxiv.org/abs/2401.00299v3"
+    location: "Proposition 1.4(i)–(ii), pp. 7–8"
+    relationship: background
+    note: "Matching analogue without squares and random edge deletion argument."
+    author_endorsement: not-contacted
+  - title: "GKWSingletonLogRatio issue 2, agent-generated comment"
+    authors: ["ElonSG"]
+    type: web post
+    id: "https://github.com/lean4human/L4H-20261216-083419-7DCA-GKWSingletonLogRatio/issues/2#issuecomment-7770138843"
+    location: "December 16, 2026, comment 7770138843"
+    relationship: background
+    note: "Fixes the squares and uses random matching edge deletion with GKW concentration for an eventual lower bound of n/(8√d)."
+    author_endorsement: not-contacted
+  - title: "The singleton contribution to binary cube partitions"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "Companion proof of the sharp limit and two-sided bounds."
+related_formalizations:
+  - id: "https://github.com/lean4human/L4H-20261216-083419-7DCA-GKWSingletonLogRatio/blob/7265556d19701f33b36cf65986f1883a0c750994/lean/targets/proposition/Target.lean"
+    relationship: builds-on
+    note: "Reuses wishpool_target_prop and its cube definitions unchanged, with module visibility added."
+  - id: "https://github.com/lean4human/L4H-20261216-083419-7DB8-GKWTypicalCubeParts/tree/ffa8daddc2face38ac6a979147d2c272fd84e139/lean/proofs/proposition/Modules"
+    relationship: builds-on
+    note: "GKWTypicalCubeParts by Lean4Human, proof contribution by loning. Reuses CubeTypical.small_bad_count and CubeLower.from_few_singletons with their dependency closure, shared base definitions and adjusted visibility. Adapts the probability comparison to weighted expectations."
+  - id: "https://github.com/cslib-community/cslib-frontier/tree/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf/CslibFrontier/Foundations"
+    relationship: builds-on
+    note: "Includes permanent and stable polynomial results via GKWTypicalCubeParts, including Cslib.ForMathlib.Matrix.permanent_submatrix_equiv."
+  - id: "https://github.com/lean4human/L4H-20261216-083419-7DB7-GKWCubePartitionBounds/blob/364d8a9f71e4375f597ded039d685cfcfd178d17/lean/proofs/proposition/Solution.lean"
+    relationship: other
+    note: "Related statement wishpool_solution. Separate logarithmic bounds with errors larger than the singleton scale."
+  - id: "https://github.com/lean4human/L4H-20261216-083419-7DC7-GKWLargePartTail/blob/336de26336589a8a7f4973effa452d0436de82cb/lean/proofs/proposition/Solution.lean"
+    relationship: other
+    note: "Related statement wishpool_solution. Large-block tail on a larger partition space."
+  - id: "https://github.com/lean4human/L4H-20261216-083419-7DC5-GKWFewSingletonPartitions/blob/0a94398a6d144154d8b7803747ebc79c83a86eb3/lean/proofs/proposition/Solution.lean"
+    relationship: other
+    note: "Related statement wishpool_solution. Counts a family with few singletons."
+  - id: "https://github.com/lean4human/L4H-20261216-083419-7DC2-GKWSquareVacancyEstimates/blob/3d0a798d79775c28b83b9ce953aadc6fa5ac0e35/lean/proofs/proposition/Solution.lean"
+    relationship: other
+    note: "Related statement wishpool_solution. Local square packing vacancy bounds."
+status:
+  scope: "Unordered binary coordinate subcube partitions, with dimension sets {0,1,2} and {1,2} only."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "gkwR_pos"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "singleton_log_limit"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "singleton_bounds"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "wishpool_solution"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.35.0, Lake and Mathlib"
+      prompting_notes: "Prove the sharp limit by weighted reflection, concentration, conditional matching deletion and integration."
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "GPT-6.3 Astra and Claude Opus 5.5 reviewed the port independently. No human review is claimed."
+fidelity:
+  divergences: >-
+    The limit strengthens Problem 8.2. The original existential bounds are
+    included. Natural subtraction at dimension zero does not affect any limit.
+alignment:
+  statements:
+    - source: "Parallel edges give positive count for all d ≥ 1."
+      lean: "gkwR_pos"
+      module: Challenge
+      status: complete
+    - source: "Agent 100, §1 (A), binary edge-and-square specialization on the scale of Problem 8.2."
+      lean: "singleton_log_limit"
+      module: Challenge
+      status: complete
+    - source: "Eventual constants 1 and 2 for Problem 8.2, p. 18."
+      lean: "singleton_bounds"
+      module: Challenge
+      status: complete
+    - source: "Problem 8.2, p. 18, in the Lean4Human formulation."
+      lean: "wishpool_solution"
+      module: Challenge
+      status: complete
+acknowledgements: "Lean, Mathlib, Lean4Human and CslibFrontier. See README.md for code provenance."

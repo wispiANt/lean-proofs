@@ -1,0 +1,122 @@
+version: "v0.4"
+project:
+  name: "A real Hilbert space operator with two minimal complex invariant subspaces"
+  description: >-
+    A bounded quasinilpotent operator T on a separable infinite-dimensional real
+    Hilbert space has only trivial closed real invariant subspaces and commutes
+    with no bounded real square root of minus the identity. Its complexification
+    has spectrum {0}, a nonzero proper closed invariant subspace and exactly two
+    minimal nonzero closed invariant subspaces.
+  authors: [wispiANt]
+  license: Apache-2.0
+  responsible_maintainers: [wispiANt]
+classification:
+  arxiv: [math.FA]
+  msc2020: ["47A15", "47A10"]
+sources:
+  - title: "Quasinilpotent and quasidiagonal operators without invariant subspaces on real and complex Hilbert spaces"
+    authors: ["Catalin Badea"]
+    contributors:
+      - {name: "Catalin Badea", role: problem-proposer}
+    id: "arXiv:2612.11974v1"
+    type: preprint
+    location: "https://arxiv.org/pdf/2612.11974v1#page=18"
+    relationship: adapts
+    note: >-
+      Remark 4.4, p. 18 poses the existence question. The construction adapts
+      the normalized endpoints of Lemma 2.3 and the phase argument of Theorem B,
+      allowing the norms of the internal complex structures to grow without bound.
+    author_endorsement: not-contacted
+  - title: "Some open problems and conjectures associated with the invariant subspace problem"
+    authors: ["Y. A. Abramovich", "C. D. Aliprantis", "G. Sirotkin", "V. G. Troitsky"]
+    type: paper
+    location: "https://doi.org/10.1007/s11117-004-3786-9"
+    relationship: background
+    note: >-
+      Positivity 9 (2005), 273–286. Problem I and Theorem 12 in the author
+      manuscript concern general minimality and the graph description.
+      The bounded case gives minimality. The present example excludes it.
+    author_endorsement: not-contacted
+  - title: "A counterexample to the invariant subspace problem on ℓ²"
+    authors: ["Claude (Anthropic)"]
+    type: paper
+    location: "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.pdf"
+    relationship: adapts
+    note: "Uses the multipliers and chain construction of Lemmas 3.1 and 3.2 and adapts the limit argument to real Hilbert spaces."
+    author_endorsement: not-contacted
+  - title: "A real Hilbert space operator with two minimal complex invariant subspaces"
+    type: other
+    location: "informal-proof.md (in the submitted package)"
+    relationship: other
+    note: "Companion proof of the existence result and the minimality refinement."
+related_formalizations:
+  - id: "https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces"
+    relationship: other
+    note: >-
+      Anthropic, PBC, Apache-2.0. Minimal/Main.lean states the complex result
+      IspMinimal.exists_no_invariant_subspace. This package uses ported copies of Minimal/Blocks, Slots,
+      Lemma1 and Lemma2Setup, including IspMinimal.exists_multipliers and
+      IspMinimal.exists_S. Adapts qual_reach, reach_of_qual, the split estimate,
+      basis extension and limit arguments. See README.md, LICENSE and NOTICE.
+  - id: "https://github.com/miraleung/formal-conjectures-proofs/blob/65c92878f0be81f2dfb859addf1aea3edc5174ed/invariant-subspace-problem/InvariantSubspaceProblem.lean"
+    relationship: other
+    note: "InvariantSubspaceProblem.Invariant_subspace_problem_proof concerns complex Hilbert spaces. Source comparison only."
+  - id: "https://github.com/CoolRmal/transitive-operators/blob/b53ef42e0c094d8e309c197eb485da3c174c785b/TransitiveOperators/Spectrum/Hilbert.lean"
+    relationship: other
+    note: "TransitiveOperators.exists_transitive_quasinilpotent gives a related complex existence statement. Restricting scalars preserves a commuting complex structure. Source comparison only."
+  - id: "https://github.com/tomato414941/truth-mines/blob/67a5d9c0d1f53f7e564f049cdd469843775259dc/TruthMines/Core/OperatorTheory/CoupledBlocks/Tower.lean"
+    relationship: other
+    note: "TruthMines.Core.OperatorTheory.CoupledBlocks.Tower.no_invariant_subspace gives complex transitivity under tower hypotheses. Source comparison only."
+status:
+  scope: "Existence in Remark 4.4 with quasinilpotence and exactly two minimal nonzero closed complex invariant subspaces for this example. General minimality remains outside the claim."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Badea.badea
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Badea.badea_extended
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4, Mathlib and Lake."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux cloud environment"
+      prompting_notes: "Formalize the real operator construction and check the statements against Remark 4.4."
+  spend_usd: "not tracked"
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+fidelity:
+  divergences: >-
+    Complexification uses the product topology on pairs with the usual complex
+    scalar action. The maximum norm and Hilbert sum norm are equivalent. The
+    example also has vanishing power norm roots, complex spectrum {0} and
+    precisely two minimal nonzero closed complex invariant subspaces.
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Two independent AI reviews of the Lean statements and proofs are complete. No human mathematical review."
+alignment:
+  namespace: Badea
+  statements:
+    - source: "Badea, Remark 4.4, p. 18, existence question"
+      lean: Badea.badea
+      module: Challenge
+      status: complete
+      note: "An affirmative answer with quasinilpotence."
+    - source: "Additional conclusion for the same example"
+      lean: Badea.badea_extended
+      module: Challenge
+      status: complete
+      note: "Exactly two minimal nonzero closed invariant complex subspaces."
+acknowledgements: "Lean, Mathlib and Anthropic's formalization of the complex operator construction."
