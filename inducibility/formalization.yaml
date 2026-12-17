@@ -61,9 +61,9 @@ fidelity:
     multipartite. The peaks are strict, non-global and interior. The profile uses
     the feasible-region formulation on page 2.
 review:
-  status: "Self-assessed"
-  reviewers: ["none"]
-  notes: "Independent reviews are pending. No human review claimed."
+  status: "agent-reviewed"
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Independent AI reviews covered the Lean proof, prior work and final package. No human review claimed."
 alignment:
   namespace: "Inducibility"
   statements:

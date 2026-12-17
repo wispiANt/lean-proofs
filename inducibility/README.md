@@ -25,7 +25,7 @@ lake exe cache get
 lake build
 ```
 
-With this folder installed as `inducibility`, run these checks from the [proof repository root](https://github.com/wispiANt/lean-proofs/tree/a6f66a6b8734f76c9ba1ebd01f55f0ba5c4d55b8/scripts).
+With this folder installed as `inducibility`, run these checks from the [proof repository root](https://github.com/wispiANt/lean-proofs/tree/a6f66a6b8734f76c9ba1ebd01f55f0ba5c4d55b8).
 
 ```sh
 python3 -I scripts/check-lean-sources.py
