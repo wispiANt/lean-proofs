@@ -1,0 +1,20 @@
+name = "youngcube"
+version = "0.1.0"
+defaultTargets = ["Solution", "Challenge"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "binary_fourier"
+git = "https://github.com/VjekoKovac/lean-binary-fourier.git"
+rev = "d7263e8cda4702b10f2eaea0099899b1b5a1a9d0"
+
+[[lean_lib]]
+name = "YoungCube"
+[[lean_lib]]
+name = "Challenge"
+[[lean_lib]]
+name = "Solution"

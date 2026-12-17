@@ -1,0 +1,97 @@
+version: "v0.4"
+project:
+  name: "Totally separable unit balls"
+  description: >-
+    The convex hull of N totally separable closed unit balls in dimensions
+    3 through 41 has at least the volume of the hull of N consecutively
+    tangent collinear unit balls, for every N greater than one.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+classification:
+  arxiv: ["math.MG"]
+  msc2020: ["52C17", "52A40"]
+sources:
+  - title: "On separability in discrete geometry"
+    authors: ["Károly Bezdek", "Zsolt Lángi"]
+    contributors:
+      - {name: "Károly Bezdek", role: problem-proposer}
+      - {name: "Zsolt Lángi", role: problem-proposer}
+    id: "arXiv:2407.20169v2"
+    type: paper
+    location: "https://arxiv.org/pdf/2407.20169v2#page=21"
+    relationship: background
+    note: "Definition 14 on p. 19 gives total separability. Conjecture 3 on p. 21 asks for the volume comparison proved here."
+    author_endorsement: not-contacted
+  - title: "The sausage conjecture in dimensions five and higher"
+    authors: ["Rory Stolzenberg"]
+    id: "arXiv:2612.12173v1"
+    type: paper
+    location: "https://arxiv.org/pdf/2612.12173v1#page=2"
+    relationship: background
+    note: "Theorem 1.1 treats unrestricted packings for d ≥ 5. Page 2 notes the implication for dimensions 5 through 41 of Conjecture 3."
+    author_endorsement: not-contacted
+  - title: "On finite sphere packings and coverings"
+    authors: ["Ji Hoon Chun"]
+    id: "10.14279/depositonce-25312"
+    type: paper
+    location: "https://doi.org/10.14279/depositonce-25312"
+    relationship: background
+    note: "Theorem 8.12, p. 52, in Part II of the thesis (joint work with Martin Henk), covers unrestricted packings in dimensions at least 40, including 40 and 41 here."
+    author_endorsement: not-contacted
+  - title: "Comparing two caps at a separating plane"
+    authors: ["wispiANt"]
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md"
+    note: "A cut and paired radial integration argument for the full range including 3 and 4."
+related_formalizations:
+  - id: "https://github.com/mathdb-lean/problems/blob/a112aa3920fb2ca51721c59b0fb85732c340fe72/problems/364138/ATotallySeparableSausage.lean"
+    relationship: other
+    note: "Problem.Target is a statement using equivalent center projection inequalities. No code reused."
+  - id: "https://github.com/RoryStolzenberg/sausage-conjecture-lean/blob/cac44f89499071cdb4120a0e2fd7826c5823881e/Statement/Solution.lean"
+    relationship: independent
+    note: "StatementSolution.sausage_inequality covers all packings for d ≥ 5. The present proof uses total separability throughout. No code reused."
+  - id: "https://github.com/RoryStolzenberg/sausage-conjecture-palomar/blob/a3aa81ac6171e20aee1edb96c2100e3955acd607/Solution.lean"
+    relationship: independent
+    note: "Standalone.Challenge.sausage_inequality treats arbitrary packings in dimension 24 (PALOMAR-2026-12-03-000076). No code reused."
+status:
+  scope: "Conjecture 3 for every 3 ≤ d ≤ 41, N > 1 and unit comparison direction."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "SeparableBalls.conjectureThree"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI cloud coding agents"
+      tool_setup: "Lean 4, Lake and mathlib with parallel proof development."
+      cost:
+        wall_time: "Not separately metered"
+        spend_usd: "Not tracked"
+        hardware: "Cloud CPU"
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+fidelity:
+  divergences: >-
+    The collinear comparison uses centers 2iu for 0 ≤ i < N and every unit u.
+    Nonoverlap on a segment of length 2(N−1) forces these gaps up to translation
+    and order. The target compares actual hull volumes. No uniqueness or density claim.
+review:
+  status: "agent-reviewed"
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Independent AI reviews covered the literature, statement and Lean proof. No human review claimed."
+alignment:
+  namespace: "SeparableBalls"
+  statements:
+    - source: "Bezdek and Lángi, Definition 14, p. 19 and Conjecture 3, p. 21."
+      lean: "SeparableBalls.conjectureThree"
+      module: "Solution"
+      status: "proved"
+      note: "The separating hyperplane for every pair avoids every open unit ball."
+acknowledgements: "Lean and mathlib. The formal proof was written for this question using mathlib's polar integration and Euclidean volume infrastructure."

@@ -1,0 +1,141 @@
+version: "v0.4"
+project:
+  name: "Clique-intersecting uniform hypergraphs"
+  description: >-
+    Sharp size and equality for families of labelled simple k-graphs with a
+    common t-clique in each pairwise intersection, for t at least 4096,
+    3 through t minus 2 as uniformities, and every n at least t.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05C65"]
+sources:
+  - title: "A Fourier witness for clique intersections"
+    type: other
+    relationship: other
+    location: "informal-proof.md"
+    note: "Companion argument for the two theorems."
+  - title: "Extremal Kt-intersecting graph families for large t"
+    type: paper
+    authors: ["Yijia Fang", "Hao Huang"]
+    contributors:
+      - {name: "Yijia Fang", role: problem-proposer}
+      - {name: "Hao Huang", role: problem-proposer}
+    id: "arXiv:2611.27793v1"
+    location: "https://arxiv.org/pdf/2611.27793v1#page=22"
+    relationship: adapts
+    note: >-
+      Question 7.2, p. 22 asks about fixed k. Theorem 1.2 treats graphs for large t.
+      We extend the graph argument in sections 2–5,
+      including the spectral equality test, projection, interpolation in
+      Lemma 4.1 and transfer by random coloring.
+    author_endorsement: not-contacted
+  - title: "Extension of K4-intersecting families of graphs"
+    type: paper
+    authors: ["Shu Ge"]
+    contributors:
+      - {name: "Shu Ge", role: problem-proposer}
+    location: "https://math.mit.edu/documents/spur/2022Ge.pdf#page=1"
+    relationship: background
+    note: "MIT SPUR 2022, Conjecture 1.3, pp. 1–2. Size and uniqueness in the stated range only."
+    author_endorsement: not-contacted
+  - title: "Triangle-intersecting families of graphs"
+    type: paper
+    authors: ["David Ellis", "Yuval Filmus", "Ehud Friedgut"]
+    id: "arXiv:1010.4909"
+    location: "https://arxiv.org/abs/1010.4909"
+    relationship: background
+    note: "Theorem 1.4 gives a bound for odd-cycle intersection that applies to triangle-intersecting families."
+    author_endorsement: not-contacted
+  - title: "K4-intersecting families of graphs"
+    type: paper
+    authors: ["Aaron Berger", "Yufei Zhao"]
+    id: "arXiv:2103.12671"
+    location: "https://arxiv.org/abs/2103.12671"
+    relationship: background
+    note: >-
+      Theorem 1.5 treats cross-intersection for triangles and four-cliques.
+      Problem 6.1 attributes the tetrahedron question to Ellis, Filmus and Friedgut.
+    author_endorsement: not-contacted
+  - title: "Tetrahedron-intersecting families of 3-uniform hypergraphs"
+    type: paper
+    authors: ["Nitya Mani", "Owen Jianwen Zhang"]
+    contributors:
+      - {name: "Nitya Mani", role: problem-proposer}
+      - {name: "Owen Jianwen Zhang", role: problem-proposer}
+    location: "https://math.mit.edu/research/highschool/primes/materials/2024/Mani-Zhang.pdf#page=3"
+    relationship: background
+    note: "Question 1.6 asks about triples. Theorem 1.7 treats the tetrahedron and Theorem 1.8 treats five-cliques in graphs."
+    author_endorsement: not-contacted
+  - title: "Five-clique-intersecting triple systems on up to thirteen vertices"
+    type: paper
+    authors: ["Elias Badalov"]
+    location: "https://eliasbadalov.github.io/five-clique-intersecting-triple-systems.pdf"
+    relationship: background
+    note: "Theorem 1 gives the size for triples with t equal to five and n from five to thirteen, using distinct pairs."
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://ndownloader.figshare.com/files/72137545"
+    relationship: independent
+    note: >-
+      Elias Badalov, FiveClique.lean, FiveClique.finite_intersecting_bound.
+      Version 1 archive SHA-256 3270f8958fa3f049e132dda2eb8f75bb3526e9d4987063eee13299a36d787dfc.
+      Bounded five-clique case for triples. No code reused.
+status:
+  scope: "Size and equality for 4096 ≤ t ≤ n and 3 ≤ k ≤ t − 2, including an explicit fixed-k consequence."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Clique.sharp"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Clique.eventual"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI cloud coding agents"
+      tool_setup: "Lean 4, Lake, mathlib and three parallel proof agents."
+      cost:
+        wall_time: "Not separately metered"
+        spend_usd: "Not tracked"
+        hardware: "Cloud CPU"
+      prompting_notes: "Prove the spectral bound, rigidity and coloring transfer with an explicit threshold."
+  spend_usd: "Not tracked"
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+fidelity:
+  divergences: >-
+    Pairs include equal members. Ge's r and k correspond to k and t here.
+    Equality requires the full family through one clique. Question 7.2 says
+    fixed k. Here 3 ≤ k ≤ t − 2. Fang and Huang already prove the graph case
+    k = 2 for large t. For k = 1 and n = t + 2, all subsets of size at least
+    t + 1 intersect in at least t vertices and give t + 3 distinct hypergraphs
+    against a bound of four for t ≥ 2. No claim of stability, of t below
+    4096, or of the case k = t − 1.
+review:
+  status: "agent-reviewed"
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Independent AI reviews complete. No human review claimed."
+alignment:
+  namespace: "Clique"
+  statements:
+    - source: "Ge (2022), Conjecture 1.3, pp. 1–2, first two bullets."
+      lean: "Clique.sharp"
+      module: "Solution"
+      status: "proved"
+      note: "Simultaneous range 4096 ≤ t ≤ n and 3 ≤ k ≤ t − 2. Maximizing family interpreted as all supersets."
+    - source: "Fang and Huang, arXiv:2611.27793v1, Question 7.2, p. 22."
+      lean: "Clique.eventual"
+      module: "Solution"
+      status: "proved"
+      note: "For each fixed k ≥ 3 the threshold is max(4096, k + 2), with every n ≥ t."
+acknowledgements: "Lean and mathlib. All proof files were written for this project. See README.md for credits."

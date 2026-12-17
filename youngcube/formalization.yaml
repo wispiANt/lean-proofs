@@ -1,0 +1,99 @@
+version: "v0.4"
+project:
+  name: "Mixed Young inequality on binary cubes at output two"
+  description: >-
+    Two explicit one-variable tests characterize the constant-one region for
+    independent real inputs in each positive dimension. The least constant
+    for every pair of exponents is a supporting result.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CA"]
+  msc2020: ["39A12", "26D15"]
+sources:
+  - title: "Two axis tests for the mixed Young inequality"
+    type: other
+    relationship: other
+    location: "informal-proof.md"
+    note: "Companion proof of the region and least constant."
+  - title: "Optimal Young’s convolution inequality and its reverse form on the hypercube"
+    type: paper
+    authors: ["David Beltran", "Paata Ivanisvili", "José Madrid", "Lekha Patil"]
+    contributors:
+      - {name: "David Beltran", role: problem-proposer}
+      - {name: "Paata Ivanisvili", role: problem-proposer}
+      - {name: "José Madrid", role: problem-proposer}
+      - {name: "Lekha Patil", role: problem-proposer}
+    id: "arXiv:2507.06115v1"
+    location: "https://arxiv.org/pdf/2507.06115v1#page=3"
+    relationship: adapts
+    note: >-
+      Corollary 1.5 and Figure 1 identify the unresolved part of (1.5).
+      We use the reduction of Lemma 2.1(i) and evaluate (4.1) and its
+      exchange, proving their joint sufficiency.
+    author_endorsement: not-contacted
+  - title: "Inequalities in Fourier analysis on binary cubes"
+    type: paper
+    authors: ["Tonći Crmarić", "Vjekoslav Kovač", "Shobu Shiraki"]
+    contributors:
+      - {name: "Tonći Crmarić", role: problem-proposer}
+      - {name: "Vjekoslav Kovač", role: problem-proposer}
+      - {name: "Shobu Shiraki", role: problem-proposer}
+    id: "arXiv:2507.01359v1"
+    location: "https://arxiv.org/pdf/2507.01359v1#page=27"
+    relationship: adapts
+    note: >-
+      Remark 15 leaves (1.18) incomplete at output two away from (9.15).
+      Theorem 6 uses one common input exponent. We adapt the dimension induction.
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/VjekoKovac/lean-binary-fourier/tree/d7263e8cda4702b10f2eaea0099899b1b5a1a9d0"
+    relationship: builds-on
+    note: >-
+      BinaryFourier.young_characterization has equal inputs in exponent.
+      Uses BinaryFourier.zeroExtension_norm and BinaryFourier.lattice_convolution.
+      Adapted BinaryFourier/YoungTensor.lean and BinaryFourier/Lattice.lean
+      for mixed inputs, fixed dimension and sharp factors under Apache-2.0.
+status:
+  scope: "The full region of constant one at output two for real inputs in every fixed positive dimension."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "YoungCube.mixed_young"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI cloud coding agents"
+      tool_setup: "Lean 4, Lake, mathlib and three parallel proof agents."
+      cost:
+        wall_time: "Not separately metered"
+        spend_usd: "Not tracked"
+        hardware: "Cloud CPU"
+      prompting_notes: "Check the posed region and formalize the scalar, tensor and lattice arguments."
+  spend_usd: "Not tracked"
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+fidelity:
+  divergences: >-
+    The single target covers the full square including infinity as in (1.5).
+    Remark 15 discusses finite inputs. The sharp constant and edge corollary
+    support the answer. Other output exponents and reverse inequalities are excluded.
+review:
+  status: "agent-reviewed"
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Independent AI reviews compared the Lean statement and proof with the source questions. No human review claimed."
+alignment:
+  namespace: "YoungCube"
+  statements:
+    - source: "Beltran et al., (1.5), Corollary 1.5 and Figure 1, pp. 2–3. Crmarić et al., Remark 15, p. 27."
+      lean: "YoungCube.mixed_young"
+      module: "Solution"
+      status: "proved"
+      note: "One region for the same question. The functions are independent and the lattice sum is ordinary addition."
+acknowledgements: "Lean, mathlib and the binary Fourier library by Crmarić, Kovač and Shiraki. See README.md for provenance."

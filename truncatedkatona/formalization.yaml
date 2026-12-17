@@ -1,0 +1,102 @@
+version: "v0.4"
+project:
+  name: "The threshold for truncated Katona families"
+  description: >-
+    For fixed integer t at least two, the least winning rank has deviation
+    asymptotic to half the square root of n times the natural logarithm of n,
+    measured from (n+t)/2. The comparison includes all admissible families.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "60C05"]
+sources:
+  - title: "The threshold for truncated Katona families"
+    type: other
+    relationship: other
+    location: "informal-proof.md"
+    note: "Proof of the leading asymptotic."
+  - title: "Extremal t-intersecting families in the truncated Boolean lattice"
+    type: paper
+    authors: ["Jing Gu", "Biao Wu"]
+    contributors:
+      - {name: "Jing Gu", role: problem-proposer}
+      - {name: "Biao Wu", role: problem-proposer}
+    id: "arXiv:2611.25346v2"
+    location: "https://arxiv.org/pdf/2611.25346v2#page=16"
+    relationship: adapts
+    note: "Page 16 asks to narrow the gap. We adapt the prefix exchange in Lemmas 2.5 and 2.6 to a tail comparison."
+    author_endorsement: not-contacted
+  - title: "The t-intersection Problem in the Truncated Boolean Lattice"
+    type: paper
+    authors: ["Rudolf Ahlswede", "Christian Bey", "Konrad Engel", "Levon H. Khachatrian"]
+    contributors:
+      - {name: "Rudolf Ahlswede", role: problem-proposer}
+      - {name: "Christian Bey", role: problem-proposer}
+      - {name: "Konrad Engel", role: problem-proposer}
+      - {name: "Levon H. Khachatrian", role: problem-proposer}
+    id: "doi:10.1006/eujc.2002.0590"
+    location: "https://www.math.uni-bielefeld.de/ahlswede/homepage/public/164.pdf#page=4"
+    relationship: adapts
+    note: "Problem 6 asks for exact optimality. Theorems 7 and 8 give earlier bounds. We develop the smaller-core comparison of Theorem 7 using moving binomial windows."
+    author_endorsement: not-contacted
+  - title: "Entropic curvature on graphs along Schrödinger bridges at zero temperature"
+    type: paper
+    authors: ["Paul-Marie Samson"]
+    id: "arXiv:2003.05179v6"
+    location: "https://arxiv.org/pdf/2003.05179v6#page=17"
+    relationship: adapts
+    note: "Theorem 2.5 with (4) and (28) motivates the cube midpoint inequality. We prove the needed symmetric case by finite sums and scaling."
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/SetFamily"
+    relationship: builds-on
+    note: >-
+      Finset.card_le_katonaBound_of_isTIntersecting handles k=n.
+      Set.IsTIntersecting.coordShift preserves intersection. Katona.lean and Shifting.lean
+      are included under Apache-2.0 with a visibility change in Shifting.lean.
+  - id: "https://github.com/rainwangphy/aftd-platform/blob/2f4c161e0b1084174852b7286c6a0499869414f6/lean/AFTD/Kb/Tcs/MaxCanonicalTIntersectingCard.lean"
+    relationship: other
+    note: "max_canonical_t_intersecting_card optimizes only among canonical families. No code used."
+status:
+  scope: "Fixed t at least two, both parities, eventual leastness and the leading deviation."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "TruncatedKatona.sharp_threshold"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI cloud coding agents"
+      tool_setup: "Lean 4, Lake, mathlib and three parallel proof agents."
+      cost:
+        wall_time: "Not separately metered"
+        spend_usd: "Not tracked"
+        hardware: "Cloud CPU"
+      prompting_notes: "Check the threshold question and prove the limit using shifts, entropy and binomial estimates."
+  spend_usd: "Not tracked"
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+fidelity:
+  divergences: >-
+    The normalized limit answers the asymptotic gap question on page 16.
+    Exact finite values in Problem 6, classification and growing t are outside scope.
+review:
+  status: "agent-reviewed"
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Independent AI reviews compared the Lean statement and proof with the source questions. No human review claimed."
+alignment:
+  namespace: "TruncatedKatona"
+  statements:
+    - source: "Gu and Wu v2, p. 16, closing problem. Ahlswede et al., Problem 6, equation (1), manuscript p. 3."
+      lean: "TruncatedKatona.sharp_threshold"
+      module: "Solution"
+      status: "proved"
+      note: "The theorem gives the leading deviation of the least rank with unrestricted optimality. It answers Problem 6 only partially because the exact finite threshold remains undetermined."
+acknowledgements: "Lean, mathlib and Google DeepMind PaperLib. See README.md for file provenance."
