@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ZeroSum.classification",
+    "ZeroSum.finite_iff",
+    "ZeroSum.problemOne",
+    "ZeroSum.problemTwo",
+    "ZeroSum.reverseStrict",
+    "ZeroSum.weak_iff",
+    "ZeroSum.preprintThree",
+    "ZeroSum.journalThree"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

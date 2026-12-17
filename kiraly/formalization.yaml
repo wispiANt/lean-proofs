@@ -1,0 +1,142 @@
+version: "v0.4"
+project:
+  name: "Spanning biclique colorings that require 2k − 4 components"
+  description: >-
+    For every integer k ≥ 1 a finite spanning k-coloring of a complete bipartite
+    graph forces at least 2k − 4 monochromatic components in any vertex cover
+    by such components. This implies Király's conjectured lower bound.
+    For k ≥ 4 the ordered word construction has minimum exactly 2k − 4
+    under every agreement choice. Its canonical rule is spanning.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C70"]
+sources:
+  - title: "Covering complete partite hypergraphs by monochromatic components"
+    authors: ["András Gyárfás", "Zoltán Király"]
+    contributors:
+      - name: "Zoltán Király"
+        role: problem-proposer
+    type: paper
+    id: "arXiv:1604.02791v1"
+    location: "§4, p. 13, second paragraph under Open problems"
+    relationship: background
+    note: "The second author conjectures 2k − 4√k ≤ cov(2,k)."
+    author_endorsement: not-contacted
+  - title: "Covering complete r-partite hypergraphs with few monochromatic components"
+    authors: ["Luke Hawranick", "Ruth Luo"]
+    type: paper
+    id: "arXiv:2603.04704v1"
+    location: "§1.1, pp. 2–3, discussion before Theorem 1.8 and Question 1.9"
+    relationship: adapts
+    note: >-
+      The cyclic matching example has minimum k, which implies the conjectured
+      bound for 1 ≤ k ≤ 16 by arithmetic. We use it in additive form for
+      k = 1, 2 only. Theorem 1.8 gives the universal value for k = 2, 3.
+      The general value in Question 1.9 remains outside the claim.
+    author_endorsement: not-contacted
+  - title: "Around a biclique cover conjecture"
+    authors: ["Guantao Chen", "Shinya Fujita", "András Gyárfás", "Jenő Lehel", "Ágnes Tóth"]
+    type: paper
+    id: "arXiv:1212.6861v1"
+    location: "pp. 2–3, construction preceding Proposition 1 and Proposition 1"
+    relationship: adapts
+    note: "Proposition 1 credits Gyárfás for the unrestricted example with constant rows and injective placements. Its permutation vertices see only k − 1 colors. Adding stars and auxiliary entries yields spanning. We prove the obstruction using Hall's theorem."
+    author_endorsement: not-contacted
+  - title: "Balanced counterexamples to Ryser’s conjecture at prime orders"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Balanced-Counterexamples-to-Rysers-Conjecture-at-Prime-Orders-September-27-2026/paper.pdf"
+    type: paper
+    location: "§1.1, proof of Corollary 1.2"
+    relationship: adapts
+    note: "The agreement-coordinate transfer inspired the path invariant here. Only cross pairs need to agree. No prime-order theorem is used."
+    author_endorsement: not-contacted
+  - title: "Why the two stars suffice"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "Companion proof of the spanning bound and agreement-independent minimum."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2609.17567/Papers/arxiv_2609_17567/MonochromaticCover.lean"
+    relationship: other
+    note: >-
+      Papers.arxiv_2609_17567.MonochromaticComponent and HasMonochromaticCover
+      for Liu and Yang use Bool and finite sets of labeled components.
+      We use this representation with arbitrary colors and Finset on a biclique.
+      No import or proof reuse.
+status:
+  scope: "Spanning witnesses and exactness on the specified family. No universal upper bound is asserted."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Kiraly.canonical_spanning"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Kiraly.agreeing_exact"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Kiraly.canonical_exact"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Kiraly.constant_gap"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Kiraly.kiraly_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.36.0, Lake and Mathlib, with kernel checks and comparison to a frozen statement."
+      prompting_notes: "Adapt the earlier lower bound and prove exactness on the ordered construction."
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Two independent AI reviewers compared the statements with the sources and examined the Lean proofs. No human review claimed."
+fidelity:
+  divergences: >-
+    Witness expresses a lower bound by one finite example for each k.
+    A universal covering bound must cover each such example.
+    Both bounds are real. The exact minimum counts a finite set of
+    color-component pairs, allowing overlap and repeated colors.
+    Ordered permutations remain distinct right vertices even for equal words.
+alignment:
+  namespace: Kiraly
+  statements:
+    - source: "Construction lemma for n ≥ 0, k = n + 3. The canonical rule agrees and spans k colors."
+      lean: "Kiraly.canonical_spanning"
+      module: Challenge
+      status: complete
+    - source: "Construction lemma for n ≥ 1. Every agreeing rule has minimum 2(n + 3) − 4."
+      lean: "Kiraly.agreeing_exact"
+      module: Challenge
+      status: complete
+    - source: "For k ≥ 4 the canonical example spans k colors and has minimum 2k − 4."
+      lean: "Kiraly.canonical_exact"
+      module: Challenge
+      status: complete
+    - source: "Strengthening of the §4 conjecture to 2k − 4 for k ≥ 1."
+      lean: "Kiraly.constant_gap"
+      module: Challenge
+      status: complete
+    - source: "Gyárfás–Király arXiv:1604.02791v1 §4 p. 13. For k ≥ 1, cov(2,k) ≥ 2k − 4√k."
+      lean: "Kiraly.kiraly_lower_bound"
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib. The proof adapts an earlier Lean development by the same project. The Lake setup and comparator configuration adapt perfect-matching-diameter. See README.md for provenance."

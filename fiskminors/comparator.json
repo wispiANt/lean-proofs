@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Fisk.question5",
+    "Fisk.question6",
+    "Fisk.corrected",
+    "Fisk.weighted",
+    "Fisk.interlacing",
+    "Fisk.correctedSlice"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": true
+}

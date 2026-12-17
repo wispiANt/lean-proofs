@@ -1,0 +1,142 @@
+version: "v0.4"
+project:
+  name: "The sign of Fisk’s adjacent minors"
+  description: >-
+    Refutes the two printed signs by a positive stable pencil. Proves a corrected
+    pair theorem, the nonnegative first-slice result, an all-degree weighted
+    classification and a pencil interlacing conclusion.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CA"]
+  msc2020: ["26C10", "30C15"]
+sources:
+  - title: "Questions about determinants and polynomials"
+    authors: ["Steve Fisk"]
+    contributors:
+      - name: "Steve Fisk"
+        role: problem-proposer
+    type: paper
+    id: "arXiv:0808.1850v1"
+    location: "Definition 1 and interlacing on p. 1, Questions 5 and 6 (d = 1) and Remarks 5 and 6 on p. 3"
+    relationship: background
+    note: "Poses the printed claims. Both fail even with full support."
+    author_endorsement: not-contacted
+  - title: "Iterated sequences and the geometry of zeros"
+    authors: ["Petter Brändén"]
+    type: paper
+    id: "arXiv:0909.1927v3"
+    location: "Sections 2 and 3, Theorem 4.2 (i) and (ii) on p. 7"
+    relationship: adapts
+    note: "Adapts the coefficient identity and polarization. The strict, normalized all-degree single-input equivalence follows from (i) and (ii) by endpoint squares and factorization. The pair and interlacing statements extend it."
+    author_endorsement: not-contacted
+  - title: "Polynomials, roots, and interlacing"
+    authors: ["Steve Fisk"]
+    type: paper
+    id: "arXiv:math/0612833v2"
+    location: "Lemma 1.20, Remark 1.21, Lemma 3.20 and Question 103"
+    relationship: background
+    note: "Factor deletions, minor signs and an earlier question about contiguous minors up to sign."
+    author_endorsement: not-contacted
+  - title: "An introduction to upper half plane polynomials"
+    authors: ["Steve Fisk"]
+    type: paper
+    id: "arXiv:0711.4043v1"
+    location: "Facts 2 and 5–7"
+    relationship: background
+    note: "Specialization, differentiation and consecutive coefficient interlacing provide context for the slice reduction."
+    author_endorsement: not-contacted
+  - title: "From deletions to a stable pencil"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/Interlacing/Wagner.lean"
+    relationship: other
+    note: >-
+      Polynomial.brandenInterlaces_of_splits_linear_mul_add and
+      Polynomial.brandenInterlaces_iff_im_div_nonpos supply the cone criterion
+      and orientation. Basic, Obreschkoff and Wagner are vendored unchanged
+      from The Formal Papers Authors under Apache-2.0.
+status:
+  scope: "Printed Questions 5 and 6 at d = 1, their corrections, and a weighted extension of Question 5."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Fisk.question5"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Fisk.question6"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Fisk.corrected"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Fisk.weighted"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Fisk.interlacing"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Fisk.correctedSlice"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.36.0, Lake, Mathlib and PaperLib"
+      prompting_notes: "Check the printed signs and prove the corrected and weighted results."
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "GPT-6.3 Astra and Claude Opus 5.5 completed independent AI reviews of the Lean package. No human review claimed."
+fidelity:
+  divergences: >-
+    The literal conclusions are refuted. The corrected sign and proportional
+    exception, nonnegative slice and all weighted results are separate statements.
+    Only d = 1 is considered in Question 6.
+alignment:
+  namespace: Fisk
+  statements:
+    - source: "Fisk v1 p. 3 Question 5, stable pencil with printed value −1"
+      lean: "Fisk.question5"
+      module: Challenge
+      status: complete
+    - source: "Fisk v1 p. 3 Question 6 at d = 1, full positive stable example with value −1"
+      lean: "Fisk.question6"
+      module: Challenge
+      status: complete
+    - source: "Correction to Question 5 with degree, strict signs, roots and proportionality"
+      lean: "Fisk.corrected"
+      module: Challenge
+      status: complete
+    - source: "Weighted pairs and a strict normalized all-degree consequence of Brändén v3 Theorem 4.2 (i)–(ii)"
+      lean: "Fisk.weighted"
+      module: Challenge
+      status: complete
+    - source: "Stable output pencil under normalization and all binomial tests for nonproportional good pencils"
+      lean: "Fisk.interlacing"
+      module: Challenge
+      status: complete
+    - source: "Correction to Question 6 at d = 1 with nonnegative support and zero slices"
+      lean: "Fisk.correctedSlice"
+      module: Challenge
+      status: complete
+acknowledgements: "Lean, Mathlib and The Formal Papers Authors. See README.md for code provenance and licensing."

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Kiraly.canonical_spanning",
+    "Kiraly.agreeing_exact",
+    "Kiraly.canonical_exact",
+    "Kiraly.constant_gap",
+    "Kiraly.kiraly_lower_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

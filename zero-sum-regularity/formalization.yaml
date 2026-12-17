@@ -1,0 +1,187 @@
+version: "v0.4"
+project:
+  name: "Zero-sum regularity of homogeneous linear equations"
+  description: >-
+    For k ≥ 3 positive integer variables and k nonzero integer coefficients,
+    finiteness of the zero-sum Rado number modulo k is equivalent to finiteness
+    of the two-color Rado number. The k-regular family is a proper subset.
+    The predecessor-color family coincides at k = 3 and is a proper subset for k ≥ 4.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D10", "11B75"]
+sources:
+  - title: "Zero-sum regularity of homogeneous linear equations"
+    authors: ["wispiANt"]
+    type: other
+    relationship: other
+    location: "informal-proof.md in this package"
+    note: "Profile construction, exact sum completion and a separating equation in every arity."
+  - title: "Erdős-Ginzburg-Ziv type generalizations for linear equations and linear inequalities in three variables"
+    authors: ["Mario Huicochea", "Amanda Montejano"]
+    contributors:
+      - {name: "Mario Huicochea", role: problem-proposer}
+      - {name: "Amanda Montejano", role: problem-proposer}
+    type: paper
+    id: "arXiv:2109.07539v1"
+    relationship: background
+    location: "§1 pp. 1–2 and §4 pp. 9–10, Problems 1–3"
+    note: "The authors pose all three questions. Equation (1) gives weak inclusions. Problem 3 uses weak inclusion. The ternary example also appears here, as in the journal version below."
+    author_endorsement: not-contacted
+  - title: "Erdős-Ginzburg-Ziv type generalizations for linear equations and linear inequalities in three variables"
+    authors: ["Mario Huicochea", "Amanda Montejano"]
+    contributors:
+      - {name: "Mario Huicochea", role: problem-proposer}
+      - {name: "Amanda Montejano", role: problem-proposer}
+    type: paper
+    id: "https://ajc.maths.uq.edu.au/pdf/86/ajc_v86_p430.pdf"
+    relationship: independently-proves
+    location: "Australasian Journal of Combinatorics 86(3) (2023), 430–441, §4 pp. 438–439, Proposition 4.1 and Problems 1–3"
+    note: "The authors pose Problems 1–3 with strict inclusion in Problem 3. Beyond the weak inclusions, the overlap is Problem 2 at k = 3. Their example x + 2y = 4z proves ternary strictness via Proposition 4.1 and the valuation obstruction. Our uniform construction uses x + y = 4z at three."
+    author_endorsement: not-contacted
+  - title: "Resolving a Conjecture on Degree of Regularity of Linear Homogeneous Equations"
+    authors: ["Noah Golowich"]
+    id: "arXiv:1404.3384v1"
+    type: paper
+    relationship: background
+    location: "p. 1, abstract"
+    note: "Motivation from ordinary regularity of the Fox–Radoičić family."
+  - title: "Equations Resolving a Conjecture of Rado on Partition Regularity"
+    authors: ["Boris Alexeev", "Jacob Tsimerman"]
+    id: "arXiv:0812.1314v2"
+    type: paper
+    relationship: background
+    location: "p. 1, abstract"
+    note: "Background on separating ordinary color degrees."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Ramsey"
+    relationship: builds-on
+    note: >-
+      Google DeepMind PaperLib, Apache-2.0. Four vendored modules including
+      Nat.exists_homogeneous_brauer_bound and Combinatorics.homogRegularFamily_anti.
+      Combinatorics.homogRegularFamily_subset_homogZeroSumRegularFamily and
+      Combinatorics.homogZeroSumRegularFamily_subset_homogRegularFamily_two supply the weak inclusions.
+      RadoNumber includes Combinatorics.radoNumber_two_le_zeroSumRadoNumber
+      and Combinatorics.zeroSumRadoNumber_le_radoNumber for the numerical bounds.
+      HomogeneousRegularity defines Combinatorics.ZeroSumThreeStrictSubfamilyConjecture,
+      Combinatorics.ZeroSumStrictSuperfamilyConjecture and Combinatorics.ZeroSumSubfamilyPredColorConjecture.
+      Challenge extracts definitions. Both sides expose toPNatVec. RadoNumber exposes both number definitions for comparison.
+  - id: "https://github.com/google-deepmind/formal-papers-2021/blob/44d59df0aa601f2129f6a1eab8d44caedfddbccc/arxiv/2109.07539/Papers/arxiv_2109_07539/OtherDirections.lean"
+    relationship: other
+    note: >-
+      Papers.arxiv_2109_07539.homogRegularFamily_three_ssubset_homogZeroSumRegularFamily
+      proves the ternary instance of Problem 2. The same namespace includes
+      homogRegularFamily_three_chain and homogZeroSumRegularFamily_three_subset_pred
+      for the ternary comparisons, zeroSumThreeStrictSubfamilyConjecture_iff_exists_rado_separation
+      for Problem 1 and reductions of preprint Problems 2 and 3 to k ≥ 4 in
+      zeroSumStrictSuperfamilyConjecture_iff_forall_four_le and
+      zeroSumSubfamilyPredColorConjecture_iff_forall_four_le. No code reused.
+status:
+  scope: "All k ≥ 3 with fixed arity, arbitrary colorings and repeated entries allowed. Only finiteness is compared."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: ZeroSum.classification
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ZeroSum.finite_iff
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ZeroSum.problemOne
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ZeroSum.problemTwo
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ZeroSum.reverseStrict
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ZeroSum.weak_iff
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ZeroSum.preprintThree
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ZeroSum.journalThree
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI cloud coding agents"
+      tool_setup: "Lean 4.36.0, Mathlib, Lake and Comparator."
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+fidelity:
+  divergences: >-
+    The source describes Fᵣ without an explicit arity restriction and Zₖ for k variables.
+    Allowing all arities in Fᵣ makes Problem 1 trivially true and Problem 2 false
+    by equations of other arities. Following (1), we fix arity k on both sides
+    and require every coefficient to be nonzero, excluding dummy variables.
+    Problem 3 uses weak inclusion in the preprint and strict inclusion in the journal. The journal answer is pointwise for every k ≥ 3.
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Independent AI reviews covered the Lean proof and both versions of the questions. No human review claimed."
+alignment:
+  namespace: ZeroSum
+  statements:
+    - source: "Huicochea and Montejano, arXiv:2109.07539v1 p. 10, §4 Problems 1–3"
+      lean: ZeroSum.classification
+      module: Challenge
+      status: complete
+      note: "Family equality in every arity."
+    - source: "Huicochea and Montejano, arXiv:2109.07539v1 p. 10, §4 Problems 1–3"
+      lean: ZeroSum.finite_iff
+      module: Challenge
+      status: complete
+      note: "Finiteness equivalence for each admissible coefficient vector."
+    - source: "Huicochea and Montejano, arXiv:2109.07539v1 p. 10 and Australas. J. Combin. 86(3) p. 439, §4 Problem 1"
+      lean: ZeroSum.problemOne
+      module: Challenge
+      status: complete
+      note: "Negative by equality at three."
+    - source: "Huicochea and Montejano, arXiv:2109.07539v1 p. 10 and Australas. J. Combin. 86(3) p. 439, §4 Problem 2"
+      lean: ZeroSum.problemTwo
+      module: Challenge
+      status: complete
+      note: "Strict inclusion in every arity."
+    - source: "Huicochea and Montejano, arXiv:2109.07539v1 p. 10, §4 Problem 3"
+      lean: ZeroSum.reverseStrict
+      module: Challenge
+      status: complete
+      note: "Strict reverse inclusion from four onward."
+    - source: "Huicochea and Montejano, arXiv:2109.07539v1 p. 10, §4 Problem 3"
+      lean: ZeroSum.weak_iff
+      module: Challenge
+      status: complete
+      note: "Weak inclusion exactly at three."
+    - source: "Huicochea and Montejano, arXiv:2109.07539v1 p. 10, §4 Problem 3"
+      lean: ZeroSum.preprintThree
+      module: Challenge
+      status: complete
+      note: "Negative for the universal weak question."
+    - source: "Huicochea and Montejano, journal p. 439, §4 Problem 3"
+      lean: ZeroSum.journalThree
+      module: Challenge
+      status: complete
+      note: "Strict inclusion fails at every arity."
