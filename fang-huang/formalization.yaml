@@ -1,0 +1,148 @@
+version: v0.4
+project:
+  name: Concave Hamming costs at densities one half and one quarter
+  description: Every subcube of codimension one or two minimizes the ordered pair
+    sum of any nonnegative nondecreasing discretely concave Hamming cost among families
+    of its size.
+  authors:
+  - wispiANt
+  responsible_maintainers:
+  - wispiANt
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05D05
+  - 05C65
+sources:
+- title: Concave Hamming costs at densities one half and one quarter
+  type: original-proof
+  relationship: other
+  location: informal-proof.md
+  note: Walsh comparison for the two largest densities.
+- title: Average pairwise Hamming distance of a subset in a hypercube
+  authors:
+  - Yijia Fang
+  - Hao Huang
+  contributors:
+  - name: Yijia Fang
+    role: problem-proposer
+  - name: Hao Huang
+    role: problem-proposer
+  id: arXiv:2610.40486v1
+  type: paper
+  relationship: background
+  location: https://arxiv.org/pdf/2610.40486v1#page=6
+  note: Ordered sum on p. 6 and Question 3.2 on p. 7. The introduction traces
+    the average-distance problem to Ahlswede and Katona.
+  author_endorsement: not-contacted
+- title: The influence of variables on Boolean functions
+  authors: [Jeff Kahn, Gil Kalai, Nathan Linial]
+  type: paper
+  relationship: background
+  location: FOCS 1988, pp. 68–80
+  note: Half-size result cited via Rashtchian and Raynaud below.
+- title: Edge Isoperimetric Inequalities for Powers of the Hypercube
+  authors: [Cyrus Rashtchian, William Raynaud]
+  id: arXiv:1909.10435
+  location: https://arxiv.org/pdf/1909.10435
+  type: paper
+  relationship: background
+  note: Equation (3) recalls Kahn, Kalai and Linial's all-radius half-size theorem.
+    It implies the entire half-size claim by summing increments.
+- title: 'Edge-Isoperimetric Inequalities and Ball-Noise Stability: Linear Programming and Probabilistic Approaches'
+  authors: [Lei Yu]
+  id: arXiv:2002.03296v2
+  location: https://arxiv.org/pdf/2002.03296v2#page=8
+  type: paper
+  relationship: background
+  note: Pages 8–9 give sharp ball comparisons at half size and at quarter size
+    for r ≤ n/2 − 1. The latter covers caps through floor(n/2).
+- title: 'On the minimum average distance of binary codes: linear programming approach'
+  authors: [Fang-Wei Fu, Victor K. Wei, Raymond W. Yeung]
+  type: paper
+  relationship: background
+  location: Discrete Applied Mathematics 111 (2001), pp. 263–281
+  note: Linear special cases cited via Yu and Tan below.
+- title: An Improved Linear Programming Bound on the Average Distance of a Binary Code
+  authors: [Lei Yu, Vincent Y. F. Tan]
+  id: arXiv:1910.09416v1
+  type: paper
+  relationship: background
+  note: The introduction recalls Fu, Wei and Yeung's linear bound, sharp at both sizes.
+    Althöfer and Sillke's earlier bound is sharp at half size.
+- title: Discussion of Fang and Huang's Question 3.2
+  location: https://github.com/the-omega-institute/trureturing/issues/24215#issuecomment-6524163276
+  type: web post
+  relationship: background
+  note: Prior reduction to capped distances and cumulative pair counts.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2610.40486/Papers/arxiv_2610_40486/ConcludingRemarks.lean
+  relationship: other
+  note: Papers.arxiv_2610_40486.concaveWeightedSubcubeMinQuestion states all four
+    cases. isAllDimWeightedSubcubeMinimizer_const proves the constant case.
+    avgHammingDist_ge_of_density_one_sixteenth is conditional and linear.
+- id: https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2610.40486/Papers/arxiv_2610_40486/MainTheorem.lean
+  relationship: other
+  note: avgHammingDist_ge_of_card_eq_two_pow_sub_three treats linear cost
+    at one eighth with an equality characterization.
+- id: https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2610.40486/Papers/arxiv_2610_40486/Basic.lean
+  relationship: other
+  note: isSubcubeWithDim_iff_exists_fixed relates dimension to fixed coordinates.
+- id: https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Computability/CommunicationComplexity/BooleanFourier.lean
+  relationship: other
+  note: walsh_parseval and fourier_parseval use two normalizations.
+- id: https://github.com/MaxwellKoegler/fang-huang-hamming-density-1-16/blob/c53cde4dabb78e7c4ccc63360e97757ce9032103/lean/Base/Main.lean
+  relationship: other
+  note: hamming_avgDist treats linear cost at density one sixteenth.
+status:
+  scope: Question 3.2 for k = 1, 2 only, all n >= k.
+  # Counts cover the solution. Challenge.lean holds three designated holes.
+  # Only firstTwo is a Comparator target.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: FangHuang.firstTwo
+    file: Solution.lean
+    comparator_config: comparator.json
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.3 Astra
+    framework: OpenAI cloud coding agents
+    tool_setup: Lean 4, Lake, mathlib and three parallel proof agents.
+    cost:
+      wall_time: Not separately metered
+      spend_usd: Not tracked
+      hardware: Cloud CPU
+    prompting_notes: Prove the concave-cost inequality and check the statement.
+  spend_usd: Not tracked
+  notes: 'AI: GPT-6.3 Astra and Claude Opus 5.5.'
+fidelity:
+  divergences: Two of four sizes. The weight extends to all natural numbers with hypotheses
+    only through n.
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: Independent statement and proof reviews covered the two-density result.
+alignment:
+  namespace: FangHuang
+  statements:
+  - source: Fang and Huang, Question 3.2, pp. 6–7
+    lean: FangHuang.firstTwo
+    module: Solution
+    status: proved
+    note: Question 3.2 for k = 1, 2 only, all n >= k.
+acknowledgements: Lean and mathlib. No code from the related formalizations is included.
+  The build setup follows the repository's knesergrundy package.

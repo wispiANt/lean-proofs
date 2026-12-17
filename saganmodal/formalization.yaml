@@ -1,0 +1,114 @@
+version: "v0.4"
+project:
+  name: "Modal chains for bounded compositions"
+  description: >-
+    A formal proof of both parts of Sagan’s Question 3.6. Every principal
+    ideal of strong compositions partitions into saturated chains through
+    a common rank. The development includes the finite transport argument,
+    rank unimodality and the construction of chains.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["06A07", "05A17"]
+sources:
+  - title: "Compositions inside a rectangle and unimodality"
+    authors: ["Bruce E. Sagan"]
+    contributors:
+      - name: "Bruce E. Sagan"
+        role: problem-proposer
+    id: "arXiv:0707.1052v1"
+    type: paper
+    relationship: adapts
+    location: "Pages 1–2 and §3, Theorem 3.3 p. 6 and Question 3.6 p. 7"
+    note: >-
+      Sagan poses both questions. The proof uses his first-part recurrence
+      and proves the needed unimodality in Lean. The modal decomposition
+      is the answer to his question.
+    author_endorsement: not-contacted
+  - title: "Compositions inside a rectangle and unimodality"
+    authors: ["Bruce E. Sagan"]
+    type: paper
+    id: "10.1007/s10801-008-0140-5"
+    relationship: background
+    location: "Journal of Algebraic Combinatorics 29 (2009), 405–411, p. 410"
+    note: "Journal version retains the informal rectangle challenge and omits the general question."
+  - title: "On a rank-unimodality conjecture of Morier-Genoud and Ovsienko"
+    authors: ["Thomas McConville", "Bruce E. Sagan", "Clifford Smyth"]
+    type: paper
+    id: "10.1016/j.disc.2021.112483"
+    relationship: background
+    location: "Discrete Mathematics 344 (2021), 112483. See arXiv:2008.13232v1, proof of Theorem 4.1, p. 10."
+    note: >-
+      The nested chain construction for a two-segment fence implies the
+      two-cap case by order duality as explained in README.md.
+      The proof here does not depend on that construction.
+  - title: "Modal chains for bounded compositions"
+    authors: ["wispiANt"]
+    type: other
+    relationship: other
+    location: "informal-proof.md in this package"
+    note: "Finite flows on successive length layers and Hall matchings."
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Combinatorics/Hall/Finite.lean"
+    relationship: builds-on
+    note: "Imports Finset.all_card_le_biUnion_card_iff_existsInjective' (Apache-2.0). No Lean source copied."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Order/Chain/SymmetricChain.lean"
+    relationship: other
+    note: "Order.exists_isSymmetricChainDecomp_chainProd concerns a product or grid. It does not join the different lengths here. No code reused."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Order/Chain/BoundedSymmetricChain.lean"
+    relationship: other
+    note: "Order.exists_isBoundedSymmetricChainDecomp_chainProd concerns a product or grid. It does not join the different lengths here. No code reused."
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/c08757b1306869250cd489f94b650f049d74646b/TauCeti/Order/SymmetricChainDecomposition/ProductOfChains.lean"
+    relationship: other
+    note: "TauCeti.exists_isSymmetricChainDecomposition_piFin concerns a product or grid. It does not join the different lengths here. No code reused."
+  - id: "https://github.com/LeanPool/lean-pool/blob/28c3b21678d3a14347ee8dc01dac5b59abc1a5ff/LeanPool/MarkoffModP/BGS/Combinatorics/SymmetricChainRectangle.lean"
+    relationship: other
+    note: "gridChainEquiv concerns a product or grid. It does not join the different lengths here. No code reused."
+  - id: "https://github.com/LeanPool/lean-pool/blob/28c3b21678d3a14347ee8dc01dac5b59abc1a5ff/LeanPool/MarkoffModP/BGS/Combinatorics/SymmetricChainProduct.lean"
+    relationship: other
+    note: "productWithChain concerns a product or grid. It does not join the different lengths here. No code reused."
+status:
+  scope: "Positive caps of any finite length, empty list included. No mode formula."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: Sagan.modal
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: Sagan.rectangle
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "ChatGPT"
+      tool_setup: "Lean 4.36.0, Lake, Mathlib and Comparator."
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+fidelity:
+  divergences: >-
+    Chains are the nonempty fibers of a label function. Uniqueness at
+    each rank and cover steps toward the common rank give precisely the
+    required saturated chains. The padded coordinates use zero-based indices.
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Independent literature and Lean reviews completed on the proof package. No human review claimed."
+alignment:
+  namespace: Sagan
+  statements:
+    - source: "Sagan, Question 3.6 p. 7, general principal ideal"
+      lean: Sagan.modal
+      module: Challenge
+      status: complete
+    - source: "Sagan, Question 3.6 p. 7, rectangle"
+      lean: Sagan.rectangle
+      module: Challenge
+      status: complete

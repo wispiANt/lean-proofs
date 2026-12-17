@@ -1,0 +1,104 @@
+version: "v0.4"
+project:
+  name: "Fractional covering numbers of looms"
+  description: >-
+    A full-support (8,8)-loom on 65 vertices has fractional covering number
+    15/2 for each side and their union. The union has integral covering number
+    15. Independent substitution gives rank 8^t, order 65^t, fractional value
+    (15/2)^t and joint integral minimum 2 times 8^t minus one for every positive t.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C65", "05C69"]
+sources:
+  - title: "Looms"
+    authors: ["Ron Aharoni", "Eli Berger", "Joseph Briggs", "He Guo", "Shira Zerbib"]
+    contributors:
+      - {name: "Ron Aharoni", role: problem-proposer}
+      - {name: "Eli Berger", role: problem-proposer}
+      - {name: "Joseph Briggs", role: problem-proposer}
+      - {name: "He Guo", role: problem-proposer}
+    id: "arXiv:2309.03735v2"
+    type: paper
+    relationship: adapts
+    location: "Definition 1.5 p. 3, fractional cover p. 4, Conjectures 4.1 and 4.2 p. 8, section 5.2 pp. 10–11"
+    note: >-
+      Both conjectures appear in arXiv:2309.03735v1 by the four listed proposers.
+      We cite the five-author v2 throughout. Corollary 2.5 gives the union upper
+      bound. Theorems 7.3 and 8.1 and Corollary 8.2 treat special cases.
+      We disprove both conjectures and adapt the blow-up construction
+      of section 5.2 to iterate the example, proving the required properties directly.
+    author_endorsement: not-contacted
+  - title: "Fractional covering numbers of looms"
+    type: other
+    relationship: other
+    location: "informal-proof.md (in this package)"
+    note: "Companion proof of the counterexamples and their powers."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/SetFamily/FractionalTransversal.lean"
+    relationship: other
+    note: >-
+      Finset.IsFracTransversal uses weights bounded by one.
+      Finset.fracTransversalNum_le_card_div_of_forall_le_card gives the
+      uniform upper bound 65/8 here. We use a cheaper nonuniform cover.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Hypergraph/FractionalMatching.lean"
+    relationship: other
+    note: >-
+      Hypergraph.IsFracMatching'.fracMatchingWeight_le_fracVertexCoverCost
+      gives general weak duality. The proof here sums fifteen inequalities directly.
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/46e44f3143644397ef96b927d7746cb4b7bf559b/TauCeti/Combinatorics/SetFamily/FractionalCover.lean"
+    relationship: other
+    note: "TauCeti.IsFractionalCover.sum_le_sum_mul treats fractional covers by indexed sets. No code imported from either project."
+status:
+  scope: >-
+    Both counterexamples and the positive powers are proved. The two deliberate
+    Challenge placeholders are excluded from solution counts. No assertion
+    about pinnable looms is part of these theorems.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Loom.eight"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Loom.powers"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI agent environment with Lean 4 and Lake"
+      tool_setup: "Lean with Mathlib. A Python generator writes a finite case analysis checked by the Lean kernel."
+      prompting_notes: "Prove the counterexamples and verify their correspondence with the cited questions."
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+fidelity:
+  divergences: >-
+    Equal ranks suffice for the disproofs. Both supports are the entire finite type.
+    The two Side.closed equivalences quantify over all finite sets of vertices.
+    Minimum is attainment plus a universal lower bound. The fractional witness
+    has equality on every edge. Lower permits arbitrary nonnegative real weights.
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Independent AI reviews covered the literature, statements and proofs. No human review is claimed."
+alignment:
+  namespace: "Loom"
+  statements:
+    - source: "Looms v2, Conjectures 4.1 and 4.2, p. 8"
+      lean: "Loom.eight"
+      module: "Challenge"
+      status: complete
+      note: "Counterexample with all three fractional optima 15/2 below rank eight."
+    - source: "Counterexamples for positive powers using Looms v2, section 5.2"
+      lean: "Loom.powers"
+      module: "Challenge"
+      status: complete
+      note: "Independent substitution preserves the two closure identities and multiplies the fractional optima."
+acknowledgements: "Lean 4 and Mathlib. No third-party proof files vendored or adapted."
