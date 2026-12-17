@@ -2,6 +2,8 @@
 
 In [*Looms* v2](https://arxiv.org/pdf/2309.03735v2), Aharoni, Berger, Briggs, Guo and Zerbib ask whether the fractional cover number of the union always equals the larger rank (4.1), and whether each side always has fractional cover number equal to the opposite rank (4.2). In our example all three values are 15/2 and both ranks are eight.
 
+[Maksim Sekletsov, *Fractional counterexamples for looms*](https://doi.org/10.5281/zenodo.22945080), Theorems 1.1 and 1.2, already gave both negative answers and the vanishing ratios. We give a different construction with exact optima.
+
 ## The 65 vertices
 
 Use five points modulo five. For each i make two links from i to i+1 and one from i to i+2. Give each link a tile of three cells. Give each point two private tiles of two cells each. The cells are distinct vertices, 45 on links and 20 private. In `Board.lean` a cell records a tile and an index in it.

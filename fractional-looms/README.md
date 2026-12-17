@@ -2,7 +2,9 @@
 
 The answer to both Conjectures 4.1 and 4.2 in [*Looms*, arXiv v2, p. 8](https://arxiv.org/pdf/2309.03735v2#page=8) is negative. Conjecture 4.1 predicts that the fractional covering number of the union equals the larger rank. Conjecture 4.2 predicts that each side has fractional covering number equal to the opposite rank.
 
-The Lean theorems assert existence. In `Loom.eight`, the same weight covers the union and each side for a total of 15/2, below the predicted 8 in all three cases. The lower bounds show that this cost is optimal. For every positive integer t, the ratio of the optimum to the predicted value is (15/16)^t < 1.
+Maksim Sekletsov had already answered both questions in [*Fractional counterexamples for looms*](https://doi.org/10.5281/zenodo.22945080) (3 September 2026). Theorem 1.1 uses binary marginals and cloning to construct a (12,32)-loom. Theorem 1.2 gives equal ranks with all three fractional optima divided by the rank tending to zero. For the individual sides, fractional matching and covering have the same optimum by linear programming duality.
+
+Here we formalize a different construction based on a doubled pentagon. It starts at equal ranks (8,8) on 65 vertices and gives exact integral and fractional minima for every positive power. The Lean theorems assert existence. In `Loom.eight`, the same weight covers the union and each side for a total of 15/2, below the predicted 8 in all three cases. The lower bounds show that this cost is optimal. For every positive integer t, the ratio of the optimum to the predicted value is (15/16)^t < 1.
 
 | Lean theorem | Order | Both ranks | Integral minimum on each side | Integral minimum on union | Fractional minimum on each side and union |
 |---|---:|---:|---:|---:|---:|

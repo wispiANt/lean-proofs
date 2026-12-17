@@ -28,8 +28,20 @@ sources:
       Both conjectures appear in arXiv:2309.03735v1 by the four listed proposers.
       We cite the five-author v2 throughout. Corollary 2.5 gives the union upper
       bound. Theorems 7.3 and 8.1 and Corollary 8.2 treat special cases.
-      We disprove both conjectures and adapt the blow-up construction
+      We give alternative counterexamples and adapt the blow-up construction
       of section 5.2 to iterate the example, proving the required properties directly.
+    author_endorsement: not-contacted
+  - title: "Fractional counterexamples for looms"
+    authors: ["Maksim Sekletsov"]
+    id: "https://doi.org/10.5281/zenodo.22945080"
+    type: paper
+    relationship: other
+    location: "Theorems 1.1 and 1.2"
+    note: >-
+      Sekletsov (3 September 2026) previously disproved both conjectures
+      with a (12,32)-loom and proved vanishing ratios at equal ranks.
+      Our Lean proof uses a different (8,8) construction and gives exact
+      optima for its powers.
     author_endorsement: not-contacted
   - title: "Fractional covering numbers of looms"
     type: other
