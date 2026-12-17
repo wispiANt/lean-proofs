@@ -1,0 +1,120 @@
+version: "v0.4"
+project:
+  name: "Grundy domination of Kneser graphs"
+  description: >-
+    For each r >= 2 and n >= 3r, the maximum legal sequence length
+    in the disjointness graph of r-subsets of an n-set is C(n-1,r-1).
+    A star attains this length and dominates. The ordinary Grundy domination
+    number therefore has this value.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05D05"]
+sources:
+  - title: "Grundy domination of Kneser graphs"
+    type: other
+    relationship: other
+    location: "informal-proof.md"
+    note: "Companion proof of the equality."
+  - title: "An integer programming approach for solving a generalized version of the Grundy domination number"
+    authors: ["Manoel Campêlo", "Daniel Severín"]
+    contributors:
+      - {name: "Manoel Campêlo", role: problem-proposer}
+      - {name: "Daniel Severín", role: problem-proposer}
+    id: "arXiv:1912.12752v2"
+    type: paper
+    relationship: background
+    location: "https://arxiv.org/pdf/1912.12752v2#page=31"
+    note: "Definitions on pp. 4–5, Kneser graphs in section 6.5, equality conjecture in the last paragraph of section 7."
+    author_endorsement: not-contacted
+  - title: "Grundy domination and zero forcing in Kneser graphs"
+    authors: ["Boštjan Brešar", "Tim Kos", "Pablo Torres"]
+    contributors:
+      - {name: "Boštjan Brešar", role: problem-proposer}
+      - {name: "Tim Kos", role: problem-proposer}
+      - {name: "Pablo Torres", role: problem-proposer}
+    id: "doi:10.26493/1855-3974.1881.384"
+    type: paper
+    relationship: background
+    location: "https://amc-journal.eu/index.php/amc/article/download/1881/1395"
+    note: "Proposition 3.1 and Theorem 3.2 prove the rank-two and sufficiently large n cases. Problem 7.1 on pp. 428–429 asks the corresponding set-pair question for general parameters."
+    author_endorsement: not-contacted
+  - title: "Grundy domination of Kneser graphs and graph products"
+    authors: ["Deep Bhattacharjee"]
+    id: "doi:10.5281/zenodo.24175963"
+    type: paper
+    relationship: adapts
+    location: "https://github.com/creelie/Paper_1/blob/95d69eb9fa2cfbb3827ee79d346a89667049ddad/paper/GrundyPaper.pdf"
+    note: "Version 3.0.0, Theorem 4.4. The prime-power argument uses a star factorization. The general equality gives 286 in Problem 10.6, pp. 32–33."
+    author_endorsement: not-contacted
+  - title: "Diversity"
+    authors: ["Peter Frankl", "Andrey Kupavskii"]
+    id: "arXiv:1811.01111v1"
+    type: paper
+    relationship: background
+    location: "https://arxiv.org/pdf/1811.01111v1#page=1"
+    note: "Theorem 1, attributed there to Kupavskii and Zakharov. We use the integer parameter specialization."
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/anaxia-research/Paper_1/blob/4365f36be576741112631b528b33d8f673667cbc/lean/KneserSequences.lean"
+    relationship: other
+    note: "Grundy.seq_8_3_legal and the companion legality and length checks for (8,3), (9,4), (10,4), (11,4) and (11,5) certify individual sequences outside n ≥ 3r. No code reused."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/SimpleGraph/Kneser.lean"
+    relationship: other
+    note: "SimpleGraph.kneserGraph and indepNum_kneserGraph treat disjointness and maximum independent sets. The latter gives the star size, without the upper bound on legal sequences. No code reused from this module."
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/3950d3e65adecfd7c8ff05aa7e8f406370c30566/TauCeti/Combinatorics/SimpleGraph/Kneser/ErdosKoRado.lean"
+    relationship: other
+    note: "TauCeti.isIndepSet_kneserStar, card_kneserStar and indepNum_kneserGraph supply the star and independence results. No code reused from this module."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/SetFamily/KupavskiiZakharov.lean"
+    relationship: builds-on
+    note: "Finset.card_le_of_diversity_ge_nat and its dependencies are included."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/SetFamily/SkewBollobas/Basic.lean"
+    relationship: builds-on
+    note: "Finset.fintypeCard_le_choose_add_of_isOrderedSkewBollobas. Local elaboration options restored. The closure includes Tau Ceti exterior algebra."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/GrundyDomination/Basic.lean"
+    relationship: other
+    note: "SimpleGraph.grundyDominationNumber uses legal lists. exists_isGrundySeq_length_eq and IsGrundySeq.isDominatingSet_of_length_eq give attainment and domination for finite graphs. No code reused."
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/3950d3e65adecfd7c8ff05aa7e8f406370c30566/TauCeti/Combinatorics/SimpleGraph/Kneser.lean"
+    relationship: other
+    note: "TauCeti.kneserGraph uses distinct disjoint sets. No graph code reused."
+  - id: "https://github.com/LeanPool/lean-pool/blob/cb1d3fffe62895cb6cc6c4b52469e34e3dbf1f50/LeanPool/BooleanIsoperimetry/KruskalKatona.lean"
+    relationship: other
+    note: "BooleanIsoperimetry.upperLayerShadow_min minimizes a single upper shadow. No code reused."
+status:
+  scope: "All r >= 2 and n >= 3r, for ordinary closed neighborhoods."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "KneserGrundy.kneser_grundy"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI cloud coding agents"
+      tool_setup: "Lean 4, Lake, mathlib and three parallel proof agents."
+      cost: {wall_time: "Not separately metered", spend_usd: "Not tracked", hardware: "Cloud CPU"}
+      prompting_notes: "Formalize the equality and audit its dependencies."
+  spend_usd: "Not tracked"
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+fidelity:
+  divergences: "Fin n relabels the points by subtracting one. The first conjunct gives the greatest legal length (Proposition 2.1). The second supplies a legal dominating sequence of that length. The third identifies this value with grundy, defined as the supremum of lengths of legal dominating sequences."
+review:
+  status: "agent-reviewed"
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Two independent AI reviews compared the Lean statement with section 7 and examined the proof. No human review claimed."
+alignment:
+  namespace: "KneserGrundy"
+  statements:
+    - source: "Campêlo and Severín, section 7, p. 31"
+      lean: "KneserGrundy.kneser_grundy"
+      module: "Solution"
+      status: "proved"
+      note: "The first conjunct identifies the greatest legal length, the second gives attainment with domination and the third gives the graph invariant."
+acknowledgements: "Lean, mathlib, PaperLib and Tau Ceti. See README.md for the included Apache-2.0 sources."
