@@ -1,0 +1,97 @@
+version: "v0.4"
+project:
+  name: "Three shifts into a proper subfamily"
+  description: >-
+    A maximal three-wise intersecting family on six points with 13 members shifts
+    into a shifted proper subfamily of the 20 sets containing at least three of
+    the first four points. This disproves Conjecture 3 and Lemma 4 of
+    Tokushige, arXiv:2304.13466v3.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05"]
+sources:
+  - title: "Strong stability of 3-wise t-intersecting families"
+    authors: ["Norihide Tokushige"]
+    contributors:
+      - name: "Norihide Tokushige"
+        role: problem-proposer
+    type: paper
+    id: "arXiv:2304.13466v3"
+    location: "Conjecture 3 p. 10, Lemma 4 p. 5, definitions pp. 1–2 and §2.2 pp. 4–5"
+    relationship: background
+    note: "Poses the universal reversal question and states its three-wise specialization. Both are refuted here."
+    author_endorsement: not-contacted
+  - title: "Maximal 3-wise Intersecting Families"
+    authors: ["József Balogh", "Ce Chen", "Kevin Hendrey", "Ben Lund", "Haoran Luo", "Casey Tompkins", "Tuan Tran"]
+    type: paper
+    id: "arXiv:2110.12708v2"
+    location: "Balanced pair of linked cubes, p. 2"
+    relationship: adapts
+    note: "The starting family, its maximality and size are known. We specialize to six labels, reprove these properties and track three shifts."
+    author_endorsement: not-contacted
+  - title: "Why the second shift has a different starting hypothesis"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "Shift table and proof of the two negations."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/SetFamily/Shifting.lean"
+    relationship: other
+    note: "Finset.card_coordShift proves cardinality preservation for coordinate shifting. No code reused."
+  - id: "https://github.com/LeanPool/lean-pool/blob/96742e97fecc6c0ce3a257e8db488125f2a16e85/LeanPool/ErdosMatchingThree/Biased/Shifting.lean"
+    relationship: other
+    note: "FullEMC.shift separates colliding members from moving ones. We define a single image independently."
+status:
+  scope: "Full negations of the two v3 implications from one strict witness. No classification or stability result."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "ShiftExample.six_points"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ShiftExample.not_conjecture3"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ShiftExample.not_lemma4"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6", "GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.36.0, Lake and Mathlib"
+      prompting_notes: "Check maximality by blocking pairs and prove both negations using the same shift sequence."
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Independent AI package reads completed. No human mathematical review claimed."
+fidelity:
+  divergences: "Fin n uses labels 0 through n−1. Choices may repeat. We include t ≤ n as presupposed by the model index range. Refutation on this restricted domain suffices. Shifting means a finite sequence of shifts with i < j ending at a shifted family (v3 p. 4). The strict witness implies the inclusive containment used in v3."
+alignment:
+  namespace: ShiftExample
+  statements:
+    - source: "Six-point counterexample in informal-proof.md, using the linked cubes on p. 2 of arXiv:2110.12708v2."
+      lean: "ShiftExample.six_points"
+      module: Challenge
+      status: complete
+    - source: "Negation of Conjecture 3, arXiv:2304.13466v3 p. 10."
+      lean: "ShiftExample.not_conjecture3"
+      module: Challenge
+      status: complete
+    - source: "Negation of Lemma 4, arXiv:2304.13466v3 p. 5."
+      lean: "ShiftExample.not_lemma4"
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib. Lake configuration adapted from perfect-matching-diameter as detailed in README.md."
