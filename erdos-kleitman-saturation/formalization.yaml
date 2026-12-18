@@ -1,0 +1,115 @@
+version: "v0.4"
+project:
+  name: "Erdős–Kleitman saturation with symmetric blocks"
+  description: >-
+    For all sufficiently large r, partition a finite set into r blocks of size at least r.
+    Suppose a family of nonempty subsets is invariant under permutations within blocks
+    and maximal among all families with no r+1 disjoint members. At most a fraction
+    2^(-r) of subsets are missing. Equality means strict majority in some block with
+    all sizes odd, or meeting a fixed block of size r. Both work. For n ≥ r, equality forces the majority
+    form for every such partition with block sizes at least n if and only if n ≥ r+1.
+    The density bound partially answers Conjecture 3. The block restrictions are ours.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05"]
+sources:
+  - title: "Erdős–Kleitman saturation with symmetric blocks"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md"
+    note: "Companion argument for the symmetric case and its equality classification."
+  - title: "Extremal problems among subsets of a set"
+    authors: ["Paul Erdős", "Daniel J. Kleitman"]
+    contributors:
+      - name: "Paul Erdős"
+        role: problem-proposer
+      - name: "Daniel J. Kleitman"
+        role: problem-proposer
+    type: paper
+    id: "https://users.renyi.hu/~p_erdos/1970-04.pdf"
+    location: "Second Chapel Hill Conference on Combinatorial Mathematics and its Applications (1970), §I₃ p. 148 and question 4° pp. 152–153"
+    relationship: background
+    note: "Minimum question without the block restrictions. The printed exponent differs by one from Conjecture 3 below."
+    author_endorsement: not-contacted
+  - title: "Extremal problems among subsets of a set"
+    authors: ["Paul Erdős", "Daniel J. Kleitman"]
+    contributors:
+      - name: "Paul Erdős"
+        role: problem-proposer
+      - name: "Daniel J. Kleitman"
+        role: problem-proposer
+    type: paper
+    id: "https://users.renyi.hu/~p_erdos/1974-09.pdf"
+    location: "Discrete Mathematics 8 (1974), §1.3 p. 283 and problem (4) p. 285"
+    relationship: background
+    note: "Restatement of the 1970 question. The printed exponent differs by one from Conjecture 3 below."
+    author_endorsement: not-contacted
+  - title: "Minimum saturated families of sets"
+    authors: ["Matija Bucić", "Shoham Letzter", "Benny Sudakov", "Tuan Tran"]
+    id: "arXiv:1801.05471v3"
+    type: paper
+    location: "Conjecture 3 p. 2 and Example 11 p. 7"
+    relationship: background
+    note: >-
+      Modern indexing of the density conjecture, the general 1 − 1/s lower bound
+      (Theorem 4) and the known construction by
+      maximal intersecting families on separate parts. Both equality families are
+      instances. The package proves the converse under block and size restrictions.
+    author_endorsement: not-contacted
+  - title: "Improvement on the Erdős-Kleitman conjecture via the KKL theorem"
+    authors: ["Gennian Ge", "Jialuo Wang", "Zixiang Xu"]
+    type: paper
+    id: "arXiv:2603.18948v1"
+    location: "Theorem 1.2 and Proposition 5.1"
+    relationship: background
+    note: "Unrestricted lower bound and examples using equal odd majority blocks."
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2603.18948/Papers/arxiv_2603_18948/Defs.lean"
+    relationship: other
+    note: "Papers.arxiv_2603_18948.IsMatchingSaturated uses the same indexed matching convention. No code imported or copied."
+status:
+  scope: "The symmetric case for sufficiently large r only. The general conjecture remains outside the theorem."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: EK.symmetric_threshold
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: "Lean 4 and Mathlib with Lake. Independent AI reviews completed."
+      cost:
+        wall_time: "Total time unrecorded"
+        spend_usd: "Unrecorded"
+        hardware: "Cloud CPU"
+      prompting_notes: "Prove and formalize a partial answer to the minimum saturation question."
+  spend_usd: "Unrecorded"
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+fidelity:
+  divergences: >-
+    Use s=r+1 with Conjecture 3's exponent. A nonempty omitted set must have r disjoint
+    witnesses outside it. Adding the empty set allows a constant empty tuple. Families
+    permitting the empty set once under a distinctness convention are outside scope.
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "No human mathematical review claimed."
+alignment:
+  namespace: EK
+  statements:
+    - source: "Conjecture 3 for sufficiently large s=r+1 and r symmetric blocks of sizes at least r, with equality and cutoff as in the companion proof"
+      lean: EK.symmetric_threshold
+      module: Challenge
+      status: complete
+      note: "The restrictions are essential to the statement. No assertion of a necessary size condition for the density bound."
+acknowledgements: "Lean and Mathlib. All proof modules are local work. The Lake and Comparator configuration follows the repository template."

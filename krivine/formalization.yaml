@@ -1,0 +1,98 @@
+version: "v0.4"
+project:
+  name: "The minimum normalized Krivine parameter"
+  description: "The unique nonnegative unit level of the absolute inverse series is at least arsinh(1) on the closed square, with equality precisely at the origin."
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: Apache-2.0
+classification:
+  arxiv: ["math.CV", "cs.DS"]
+  msc2020: ["30B10"]
+sources:
+  - title: "Approximating Operator Norms via Generalized Krivine Rounding"
+    authors: ["Vijay Bhattiprolu", "Mrinalkanti Ghosh", "Venkatesan Guruswami", "Euiwoong Lee", "Madhur Tulsiani"]
+    contributors:
+      - name: "Vijay Bhattiprolu"
+        role: "problem-proposer"
+      - name: "Mrinalkanti Ghosh"
+        role: "problem-proposer"
+      - name: "Venkatesan Guruswami"
+        role: "problem-proposer"
+      - name: "Euiwoong Lee"
+        role: "problem-proposer"
+      - name: "Madhur Tulsiani"
+        role: "problem-proposer"
+    type: paper
+    id: "arXiv:1804.03644v2"
+    location: "§2.4 (printed p. 10), Theorem 3.18 and unnumbered conjecture at the opening of §4 (printed p. 18)"
+    relationship: background
+    note: "The authors pose the lower bound and discuss special cases and an approximate estimate in §4. See README.md for a numerical caveat about Theorem 4.2. We take the normalized coefficient formula as the definition and prove the scalar bound and its equality case."
+    author_endorsement: not-contacted
+  - title: "A single circle and a finite coefficient estimate"
+    type: original-proof
+    location: "informal-proof.md"
+    relationship: other
+related_formalizations:
+  - id: "https://github.com/facebookresearch/atlas-lean/blob/67f2f4431126d3494d4b5dbd40240dbebf47b57b/MathlibExt/RingTheory/PowerSeries/HermiteLagrangeSeries.lean"
+    relationship: other
+    note: "MetaMathlibExt.hermite_lagrange_inversion by @toskua and Meta Muse. Full file. See notices/Atlas-LICENSE including the ML-use notice. Relocated imports for this project."
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Analysis/Analytic/TaylorSeries.lean"
+    relationship: other
+    note: "HasFPowerSeriesAt.coeff_taylorSeries. Full files from TauCeti/Analysis/Analytic and Calculus/DSlope/Basic. Relocated imports for this project."
+  - id: "https://github.com/LeanPool/lean-pool/blob/62166401702a90f12b421650580426be6f393f8f/LeanPool/CarlsonFunctions/Pochhammer/Vandermonde.lean"
+    relationship: other
+    note: "ascPochhammer_eval_add_sum_range and ascPochhammer_add_eval. Both Pochhammer files, omitting a maintenance reminder. Relocated imports for this project."
+  - id: "https://github.com/LeanPool/lean-pool/blob/62166401702a90f12b421650580426be6f393f8f/LeanPool/SuzukiCancellation/Analysis/Normed/Algebra/Power.lean"
+    relationship: other
+    note: "FQFP.norm_pow_sub_pow_le_of_common_bound. Full file. Relocated imports for this project."
+  - id: "https://github.com/bjbraams/lean-codes/blob/fcc2be9a086c1bdd572db91f005e868b80a8d644/Pochhammer/Vandermonde.lean"
+    relationship: other
+    note: "Bastiaan J Braams, ascPochhammer_eval_add_sum_range. Lean Pool added expose annotations to both files and normalized prose spacing. Relocated imports for this project."
+  - id: "https://github.com/BryceT233/Foresight-Quantum-Formalization-Projects/blob/40b042ff69f569bbc8d94273620ee0b59d272455/FQFP/Analysis/Normed/Algebra/Power.lean"
+    relationship: other
+    note: "Foresight Quantum, FQFP.norm_pow_sub_pow_le_of_common_bound. Lean Pool added a change comment only. Relocated imports for this project."
+  - id: "https://github.com/google-deepmind/formal-papers-2021/blob/44d59df0aa601f2129f6a1eab8d44caedfddbccc/arxiv/2104.02812/Papers/arxiv_2104_02812/AnalyticGenerating.lean"
+    relationship: other
+    note: "taylorSeries_comp and helpers, lines 155–161 and 168–209. Changed namespace and imports, added jet and binomial results. Retained the CC BY 4.0 paper credit in the file. Relocated imports for this project."
+  - id: "https://github.com/lean-dojo/SymLean/blob/f68874c0f3dbce56ddde42578cc9fe14a69f2a34/CAS/Numerics/SignedPolynomial.lean"
+    relationship: other
+    note: "CAS.Numerics.intPolynomial_eq_of_eval_eq and helper, lines 64–95. Combined excerpts and narrowed imports. Relocated imports for this project."
+  - id: "https://github.com/lean-dojo/PDEAtlas/blob/902b8e4fbff7ce413c51bf2c4f26c0b7cf3784de/PDE/Numerics/Certificates/TrigPoly2Product.lean"
+    relationship: other
+    note: "CAS.Numerics.kroneckerSubstitution_injective and helpers, lines 65–153. Removed PDE.Analysis opening and added specialization. Outside the Analysis exception. Relocated imports for this project."
+  - id: "https://github.com/CBirkbeck/mathlib4/blob/3cde04bc067bdd92636768743a34ca473f252b67/Mathlib/Analysis/Analytic/Order.lean"
+    relationship: other
+    note: "Chris Birkbeck, mathlib PR 39083. Tau Ceti credits an earlier version for order lemmas including analyticOrderAt_prod and analyticOrderAt_comp_pow_zero. This pin identifies the compared PR head. Relocated imports for this project."
+status:
+  scope: "Full normalized scalar question for a,b in [0,1], including uniqueness and endpoint coefficients."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: Krivine.minimum
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: "Lean 4.36.0, Mathlib and generated polynomial witnesses checked by the kernel."
+      prompting_notes: "Prove the full scalar question via finite mixtures and Lagrange inversion."
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Independent AI reviews by GPT-6.3 Astra and Claude Opus 5.5. No human review claimed."
+fidelity:
+  divergences: "Both substitution identities and convergence at the level are explicit. Equality and uniqueness strengthen the source."
+alignment:
+  namespace: Krivine
+  statements:
+    - source: "Bhattiprolu et al., arXiv:1804.03644v2 §4, printed p. 18, lower bound for the normalized inverse level."
+      lean: Krivine.minimum
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib. See README.md for code provenance and retained notices."

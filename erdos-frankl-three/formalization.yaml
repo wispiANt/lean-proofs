@@ -1,0 +1,113 @@
+version: "v0.4"
+project:
+  name: Three-wise intersection in the Boolean cube
+  description: >-
+    For every 1 ≤ t ≤ n, among families of subsets of n labels where each triple
+    (allowing repetitions) has at least t common labels, the maximum size is the
+    largest of 2^(n−t−3a) times the sum of binom(t+3a,j) over 0 ≤ j ≤ a,
+    for integers 0 ≤ 3a ≤ n−t. Equality holds precisely for all sets omitting
+    at most a labels from a fixed block of t+3a labels, for any maximizing a.
+    The proof uses complements, shifts and a product bound for three families.
+  authors: [wispiANt]
+  responsible_maintainers: [wispiANt]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05D05"]
+sources:
+  - title: Three-wise intersection in the Boolean cube
+    type: other
+    relationship: other
+    location: informal-proof.md
+    note: Theorem 1 is the target. Theorem 2 supports the proof.
+  - title: "The Maximum Size of an r-wise t-Intersecting Family for r ≥ 5"
+    authors: [Peter Frankl, Jian Wang, Yaoran Yang, Yutong Zhang]
+    contributors:
+      - {name: Paul Erdős, role: problem-proposer}
+      - {name: Peter Frankl, role: problem-proposer}
+    id: "arXiv:2612.26851v1"
+    type: paper
+    relationship: adapts
+    location: "Section 1, pp. 1–2, conjecture preceding Theorem 1.1. Theorem 2.1 and Section 4."
+    note: >-
+      Gives the question and repetition convention. We adapt the shift reversal,
+      reflection and missing-set ideas to a three-family argument. Their
+      Theorem 1.1 treats r ≥ 5. Theorems 1.4 and 1.5 record earlier special cases.
+    author_endorsement: not-contacted
+  - title: VC dimension and a union theorem for set systems
+    authors: [Stijn Cambie, António Girão, Ross J. Kang]
+    contributors:
+      - {name: Paul Erdős, role: problem-proposer}
+      - {name: Peter Frankl, role: problem-proposer}
+    id: "arXiv:1808.02352v2"
+    type: paper
+    relationship: background
+    location: "Conjecture 3.1, p. 4"
+    note: "Equivalent size question for k = 3 and 1 ≤ d = n−t < n."
+    author_endorsement: not-contacted
+  - title: Families of finite sets satisfying an intersection condition
+    authors: [Peter Frankl]
+    id: "https://doi.org/10.1017/S0004972700036777"
+    type: paper
+    relationship: background
+    location: "p. 73"
+    note: "Joint attribution to Erdős and Frankl. The paper treats the triple case at t = 2."
+    author_endorsement: not-contacted
+  - title: Random partition for Tokushige’s r-wise intersecting conjecture
+    authors: [Yongjiang Wu, Lihua Feng]
+    id: "arXiv:2606.31075v1"
+    type: paper
+    relationship: background
+    location: "Theorems 1.1 and 1.2, p. 2"
+    note: "Tokushige’s theorem (1.1) and the extension by Wu and Feng (1.2) both cover t = 1 at constant probability one half for n ≥ 2."
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2606.31075/Papers/arxiv_2606_31075/MainTheorem.lean"
+    relationship: other
+    note: "Papers.arxiv_2606_31075.tokushige_vecBiasedMeasure_le_first and tokushige_vecBiasedMeasure_eq_first_iff give the t = 1 case for n ≥ 2 by specialization of the Tokushige bound. No code reused."
+  - id: "https://github.com/wispiANt/lean-proofs/tree/a6f66a6b8734f76c9ba1ebd01f55f0ba5c4d55b8/erdos-matching-three/EMC"
+    relationship: adapts
+    note: >-
+      Finite averages and EMC.Spec.psd in Filtration, avg_insert in Sampling,
+      and the mix_psd argument in Slice. See README for file mapping.
+status:
+  scope: "The r = 3 size question including attainment and all equality cases. Counts exclude the intentional Challenge placeholder."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: ThreeWise.erdosFrankl
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: Claude Code
+      tool_setup: "Lean 4, Lake and Mathlib."
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "No human mathematical review claimed."
+fidelity:
+  divergences: >-
+    Fin n labels replace [n]. The three independent membership quantifiers
+    permit repeated sets. The omission block can be any block of the required
+    size, implementing isomorphism. All maximizing radii are permitted.
+alignment:
+  namespace: ThreeWise
+  statements:
+    - source: "Erdős–Frankl conjecture for r = 3, arXiv:2612.26851v1, pp. 1–2. Theorem 1 of informal-proof.md adds the equality classification."
+      lean: ThreeWise.erdosFrankl
+      module: Challenge
+      status: complete
+      note: "Includes existence and both directions of equality for every 1 ≤ t ≤ n."
+    - source: "Theorem 2 of informal-proof.md, product lemma for nonempty cross-union families with 0 ≤ u < n."
+      lean: ThreeWise.theorem2
+      module: ThreeWise.TheoremTwo
+      status: complete
+      note: "Support for the proof including attainment, equality and the shifted block."
+acknowledgements: "Lean, Mathlib and the EMC modules listed in README."

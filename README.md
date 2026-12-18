@@ -67,6 +67,7 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
 | [cliqueintersecting](cliqueintersecting/) | Sharp size bound and equality cases for clique-intersecting k-uniform hypergraphs on n vertices when n ≥ t ≥ 4096 and 3 ≤ k ≤ t − 2 (Fang–Huang, Question 7.2) | Pending submission |
+| [erdos-frankl-three](erdos-frankl-three/) | The sharp Erdős–Frankl bound for three-wise t-intersecting families of subsets of an n-set, with all equality cases for 1 ≤ t ≤ n. | Pending submission |
 | [erdos-matching-three](erdos-matching-three/) | Erdős’s matching conjecture for three pairwise disjoint sets holds for every rank k ≥ 1 and n ≥ 3k, with the extremal families characterised | Pending submission |
 | [frankl-wang-diversity](frankl-wang-diversity/) | Frankl and Wang’s Conjecture 5.2: an intersecting family of k-subsets of an n-set with n ≥ 4k (k ≥ 2) has diversity at most C(n−3, k−2), with the equality cases | Pending submission |
 | [grassmann-cross-intersection](grassmann-cross-intersection/) | Frankl and Tokushige’s Conjecture 8.1: r-cross-intersecting families of subspaces of dimensions k_i ≤ (r−1)n/r over a finite field have product of sizes at most ∏ [n−1, k_i−1]_q, with the equality cases, and width and weighted product bounds | Pending submission |
@@ -128,6 +129,7 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 | [bunger-row-norm](bunger-row-norm/) | Bünger’s conjecture: a real n × n matrix whose rows all have Euclidean norm at least √(n−1) has a nonzero x with \|Ax\| ≥ \|x\| entrywise; for n ≥ 3, strict expansion fails only for Rump’s staircase matrix up to signs and a common permutation | Pending submission |
 | [chet](chet/) | Every Chet matrix of Construction 4.27 is entrywise nonnegative for n ≥ 2 (Mehta’s Conjecture 4.37) | Pending submission |
 | [fiskminors](fiskminors/) | Fisk’s Questions 5 and 6 (d = 1) give −1 on a stable pencil as printed. The sign-corrected adjacent minors satisfy a real-rootedness theorem with an exact criterion for vanishing | Pending submission |
+| [krivine](krivine/) | The normalized Krivine parameter on the closed unit square has minimum arsinh(1), attained only at the origin. | Pending submission |
 | [youngcube](youngcube/) | Complete constant-one region for the mixed Young inequality at output exponent two on the binary cube in each positive dimension | Pending submission |
 
 </details>
@@ -169,6 +171,7 @@ These projects give new bounds, special cases or extensions. Some asymptotic con
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
 | [erdos-kleitman-four](erdos-kleitman-four/) | Chi and Wang’s Conjecture 1.4 in the case s = 4, n = 4k + 1: the exact maximum size of a family of subsets of a (4k+1)-set with no four pairwise disjoint members, with every maximizer classified | Pending submission |
+| [erdos-kleitman-saturation](erdos-kleitman-saturation/) | For sufficiently large r, the Erdős–Kleitman saturation bound holds with both equality cases for families invariant under permutations within r blocks of size at least r. | Pending submission |
 | [fang-huang](fang-huang/) | Subcubes minimize every nonnegative nondecreasing concave Hamming cost at densities 1/2 and 1/4 (two of four cases of Fang–Huang, Question 3.2) | Pending submission |
 | [frankl-kupavskii-two](frankl-kupavskii-two/) | Frankl and Kupavskii’s Conjecture 2 at matching number two: the proposed bound, its exact value and attainment for families of k-sets with no three pairwise disjoint members that cannot be covered by two points, for all k and n | Pending submission |
 | [most-frequent-sumset-sizes](most-frequent-sumset-sizes/) | Questions 1 and 2 of Awan, Miller, Nguyen, Senger and Wong on the most frequent sizes of hA: for k ≥ 4 the h most frequent sizes are the expected list once q > c_k h^(2k−4) (improving the exponent 2k−1 of their Remark 4.2), the proportion of B_h-sets tends to 1 exactly when h = o(q^(1/(k−2))), and for h = 2, k = 4 the Question 2 quantity has a strict peak at every q = 12n+1 (n ≥ 3), so it is not eventually monotone | Pending submission |
