@@ -1,6 +1,6 @@
 name = "youngcube"
 version = "0.1.0"
-defaultTargets = ["Solution", "Challenge"]
+defaultTargets = ["YoungCubeSolution", "YoungCubeChallenge"]
 
 [[require]]
 name = "mathlib"
@@ -15,6 +15,6 @@ rev = "d7263e8cda4702b10f2eaea0099899b1b5a1a9d0"
 [[lean_lib]]
 name = "YoungCube"
 [[lean_lib]]
-name = "Challenge"
+name = "YoungCubeChallenge"
 [[lean_lib]]
-name = "Solution"
+name = "YoungCubeSolution"

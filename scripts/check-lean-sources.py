@@ -3,6 +3,7 @@
 
 Scanner functions follow PalomarSubmission/scripts/source_requirements.py.
 """
+import json
 import os
 import re
 from pathlib import Path
@@ -81,6 +82,10 @@ def lean_source_files(root: Path) -> list[Path]:
 def main() -> int:
     root = Path(__file__).resolve().parents[1]
     failed = False
+    challenges = set()
+    for config in root.glob("*/comparator.json"):
+        name = json.loads(config.read_text(encoding="utf-8"))["challenge_module"]
+        challenges.add(config.parent / f"{name}.lean")
     for path in lean_source_files(root):
         relative = path.relative_to(root)
         if path.is_symlink():
@@ -96,7 +101,7 @@ def main() -> int:
         if path.name != "lakefile.lean" and not has_module_header(text):
             print(f"{relative}: must use the module header keyword")
             failed = True
-        if relative.parts[1:] == ("Challenge.lean",) and (
+        if (path in challenges or relative.parts[1:] == ("Challenge.lean",)) and (
             physical_lines(text) > 1_000 or len(text.encode("utf-8")) > 100 * 1024
         ):
             print(f"{relative}: Challenge exceeds 1,000 lines or 100 KiB")

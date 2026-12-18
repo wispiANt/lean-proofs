@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "Solution",
+  "challenge_module": "YoungCubeChallenge",
+  "solution_module": "YoungCubeSolution",
   "theorem_names": ["YoungCube.mixed_young"],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
