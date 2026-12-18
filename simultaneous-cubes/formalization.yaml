@@ -1,0 +1,80 @@
+version: "v0.4"
+project:
+  name: "Positive integer matrices and their entrywise cubes"
+  description: >-
+    Integer matrices with every entry at least two and determinant +1
+    both before and after entrywise cubing exist in every order at least
+    four. There are infinitely many at each fixed order at least six.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: Apache-2.0
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11C20", "15A15"]
+sources:
+  - title: "Simultaneous Unimodularity of Positive Integer Matrices and Their Entrywise Cubes"
+    authors: ["Xinyi Li", "Shuochen Wang", "Zimeng Ye", "Alexandru Zaharescu"]
+    contributors:
+      - name: Richard Guy
+        role: problem-proposer
+    type: paper
+    id: "arXiv:2610.14546v1"
+    location: "Equation (1.1) and Theorem 1.1 on p. 2, §9 on p. 22"
+    relationship: independently-proves
+    note: >-
+      The authors cite Guy for the cube question and pose the small-order problem.
+      We independently prove the fixed-order infinitude clause of Theorem 1.1
+      and extend its range to n ≥ 6. The separate infinite array is outside scope.
+    author_endorsement: not-contacted
+  - title: Adding two rows and two columns
+    type: other
+    location: informal-proof.md
+    relationship: other
+    note: "The seed matrices, block determinant proof and injective family."
+status:
+  scope: "Existence for n ≥ 4 and infinitude at each fixed n ≥ 6."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: exists_good
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: infinite_good
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.36.0, Lake, Mathlib and Comparator."
+      prompting_notes: "Formalize the supplied two-row construction with exact integer determinants."
+  notes: |
+    AI: GPT-6.3 Astra and Claude Opus 5.5.
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Independent AI reviews of the Lean proof are complete. No human review is claimed."
+fidelity:
+  divergences: >-
+    Equation (1.1) is encoded exactly. The lower thresholds extend the
+    fixed-order conclusion and partially answer the question in §9.
+    We leave order 3, infinitude at orders 4 and 5, the common array and
+    the question of arbitrarily large minimum entries at fixed order unresolved here.
+alignment:
+  namespace: _root_
+  statements:
+    - source: "Section 9, p. 22 asks about existence in orders 3 through 9. The result covers orders 4 through 9."
+      lean: exists_good
+      module: Challenge
+      status: partial
+    - source: "Theorem 1.1, p. 2 gives fixed-order infinitude for (1.1) at every n ≥ 10. The proof extends this to n ≥ 6."
+      lean: infinite_good
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib. Lake and comparison configuration adapted from perfect-matching-diameter as detailed in README.md."
