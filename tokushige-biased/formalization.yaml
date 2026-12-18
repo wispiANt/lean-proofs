@@ -1,0 +1,239 @@
+version: v0.4
+project:
+  name: The three-wise biased maximum and the cross product
+  description: For n ≥ t ≥ 2 and 0 < p ≤ 2/(√(4t+9)−1), the maximum measure is p^t and the maximum three-row product
+    is p^(3t). Equality requires a common t-star or, at the endpoint with n ≥ t+3, a common one-omission family
+    on t+3 points.
+  authors:
+  - wispiANt
+  responsible_maintainers:
+  - wispiANt
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05D05
+  - 60C05
+sources:
+- title: The maximum measure of 3-wise t-intersecting families
+  authors:
+  - Norihide Tokushige
+  contributors:
+  - name: Norihide Tokushige
+    role: problem-proposer
+  type: paper
+  id: arXiv:2112.08685v3
+  location: Pages 1–2, Theorem 1 and the unnumbered conjecture after it
+  relationship: independently-proves
+  note: Theorem 1 proves the diagonal case for t ≥ 15. The same article asks for t from 2 to 14. The cross product
+    strengthens both.
+  author_endorsement: not-contacted
+- title: Weighted 3-wise 2-intersecting families
+  authors:
+  - Peter Frankl
+  - Norihide Tokushige
+  type: paper
+  id: https://n-tokushige.github.io/x/a.pdf
+  location: Author manuscript, page 2, Theorem 2
+  relationship: background
+  note: Proves the sharp value for p < 0.5018. The present argument includes that range.
+  author_endorsement: not-contacted
+- title: Invitation to intersection problems for finite sets
+  authors:
+  - Peter Frankl
+  - Norihide Tokushige
+  id: https://real.mtak.hu/44164/1/jcta50_survey_u.pdf
+  type: paper
+  location: Theorem 4.2(i), page 16
+  relationship: background
+  note: Credits Frankl with the fair cross-union product and equality. Complementation gives the cases t=2,3 at half.
+  author_endorsement: not-contacted
+- title: A sharp p-biased product bound for r-cross-intersecting families
+  authors:
+  - Fan Chang
+  - Hong Liu
+  - Miao Liu
+  id: arXiv:2606.15618v1
+  type: paper
+  location: Lemma 3.2, page 7
+  relationship: background
+  note: Comparison on increasing closures transfers the fair product bound to smaller biases.
+  author_endorsement: not-contacted
+- title: Erdős’s Matching Conjecture and s-wise t-intersection Conjecture
+  authors:
+  - Vladimir Blinovsky
+  id: arXiv:1402.1505v4
+  type: paper
+  location: Conjecture 2, page 3 and equations (26)–(28), pages 12–13
+  relationship: background
+  note: The claimed uniform bound would imply the diagonal value by lifting. See README for the unresolved sign issue.
+  author_endorsement: not-contacted
+- title: Some exact results for multiply intersecting families
+  authors:
+  - Peter Frankl
+  type: paper
+  id: https://doi.org/10.1016/j.jctb.2018.11.001
+  location: Publisher summary indexed at zbMATH 1414.05290
+  relationship: background
+  note: The summary gives the diagonal bound at t=4 and p=1/2.
+  author_endorsement: not-contacted
+- title: Short proofs of three results about intersecting systems
+  authors:
+  - József Balogh
+  - William Linz
+  id: arXiv:2104.00778v4
+  location: Theorem 9, page 5
+  type: paper
+  relationship: background
+  note: At d=3 this gives the single-family bound for 0 < p < β with β = (1−β)^t.
+  author_endorsement: not-contacted
+- title: On r-wise t-intersecting uniform families
+  authors:
+  - Peter Frankl
+  - Jian Wang
+  id: arXiv:2409.19344v1
+  location: Theorem 1.5, page 2
+  type: paper
+  relationship: background
+  note: The uniform bound at r=3 implies the diagonal value for p ≤ 1/(1+√(2.5t)) by adding free labels and restricting to one rank.
+  author_endorsement: not-contacted
+- title: Stability versions of Erdős-Ko-Rado type theorems, via isoperimetry
+  authors:
+  - David Ellis
+  - Nathan Keller
+  - Noam Lifshitz
+  type: paper
+  id: arXiv:1604.02160v4
+  location: Lemma 2.7(1), page 11
+  relationship: background
+  note: For increasing families the single-family bound at one bias gives star uniqueness strictly below it.
+  author_endorsement: not-contacted
+- title: From three cross families to the biased conjecture
+  type: other
+  location: informal-proof.md
+  relationship: other
+  note: Companion argument including the cross strengthening, equality and exact finite checks.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/SetFamily/WeightedIntersection.lean
+  relationship: other
+  note: BooleanFunction.pBiasedMeasure_le_pow_of_isTIntersecting gives the diagonal bound at p ≤ 1/(t+1). BooleanFunction.pBiasedMeasure_akNonUniformBall computes the second mass with parameter t+1. No code reuse.
+- id: https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/BooleanFunction/ProductMeasure.lean
+  relationship: other
+  note: BooleanFunction.pBiasedMeasure_principalUpper computes the star mass. No code reuse.
+- id: https://github.com/wispiANt/lean-proofs/tree/90e9dd3d68ce496eb5c167da60a756ea96177bf6/erdos-frankl-cross
+  relationship: adapts
+  note: EF.biased_theorem and EF.optimizers for p ≤ 1/2 imply the required product when t ≥ 4. Their import closure
+    is included unchanged. FW and TT also adapt the shift and section arguments.
+- id: https://github.com/wispiANt/lean-proofs/tree/e73afb895803d761b5b230fe1039de44a3a2f5ce/erdos-frankl-three
+  relationship: adapts
+  note: ThreeWise.erdosFrankl is a cardinality result. ThreeWise.unshift and consensus are adapted for recovery
+    of common cores.
+- id: https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/SetFamily/CrossIntersectingTuple.lean
+  relationship: other
+  note: Set.IsCrossIntersectingTuple requires nonempty joint intersection. Here the minimum is t ≥ 2. No code reuse.
+- id: https://github.com/wispiANt/lean-proofs/tree/1ada99238495910191b7423bcb0954b878486483/tokushige-strong
+  relationship: other
+  note: Tokushige.triple gives common containment near the maximum for t ≥ 4. No code reuse.
+status:
+  scope: Common bias through the critical endpoint, including repeated choices. No uniform result.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: TB.conjecture
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: TB.product_bound
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: TB.diagonal_bound
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: TB.attainment
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: TB.critical_two
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: TB.critical_three
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.3 Astra
+    framework: OpenAI agent environment
+    tool_setup: Lean 4.36.0, Mathlib, Lake, integer witness generation and kernel reduction.
+    prompting_notes: Combine the two small cases with the general common-bias theorem and verify the endpoint classification.
+  notes: 'AI: GPT-6.3 Astra and Claude Opus 5.5.'
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: Independent AI package reads completed. No human review claimed.
+fidelity:
+  divergences: The diagonal conjecture is stated directly. The product extends it to three rows. Choices may repeat.
+    The second model needs t+3 labels. Only the supporting sums assume nonempty rows for convenience.
+alignment:
+  namespace: TB
+  statements:
+  - source: Tokushige, arXiv:2112.08685v3, p. 2. Conjecture immediately after Theorem 1, p. 2, 2 ≤ t ≤ 14 with both
+      equality cases.
+    lean: TB.conjecture
+    module: Challenge
+    status: complete
+  - source: This package, informal-proof.md lines 3–31. Three-row strengthening of Tokushige, arXiv:2112.08685v3, p. 2, Theorem 1 and following conjecture, for all t ≥ 2 with one common maximizing block.
+    lean: TB.product_bound
+    module: Challenge
+    status: complete
+  - source: Tokushige, arXiv:2112.08685v3, p. 2. Theorem 1 for t ≥ 15 and the conjecture immediately after it for 2 ≤ t ≤ 14, including both equality cases.
+    lean: TB.diagonal_bound
+    module: Challenge
+    status: complete
+  - source: This package, informal-proof.md lines 24–29. Supporting result on cross admissibility and product attainment for the models of Tokushige, arXiv:2112.08685v3, p. 2.
+    lean: TB.attainment
+    module: Challenge
+    status: complete
+  - source: This package, informal-proof.md, A power sum at the critical bias, lines 35–61. Supporting sum for nonempty cross rows at t = 2 with exponent 9/20.
+    lean: TB.critical_two
+    module: Challenge
+    status: complete
+  - source: This package, informal-proof.md, A fifth-root bound at the transition, lines 204–218 and the final interpolation. Supporting sum for nonempty cross rows at t = 3 with exponent 1/5.
+    lean: TB.critical_three
+    module: Challenge
+    status: complete
+acknowledgements: Lean and Mathlib. See README.md for EF, ThreeWise, EMC, the two companion proofs and exact witnesses.

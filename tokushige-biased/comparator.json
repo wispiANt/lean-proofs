@@ -1,0 +1,7 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["TB.conjecture", "TB.product_bound", "TB.diagonal_bound", "TB.attainment", "TB.critical_two", "TB.critical_three"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": true
+}
