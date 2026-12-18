@@ -73,6 +73,7 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 | [grassmann-cross-intersection](grassmann-cross-intersection/) | Frankl and Tokushige’s Conjecture 8.1: r-cross-intersecting families of subspaces of dimensions k_i ≤ (r−1)n/r over a finite field have product of sizes at most ∏ [n−1, k_i−1]_q, with the equality cases, and width and weighted product bounds | Pending submission |
 | [intersecting-symmetric-differences](intersecting-symmetric-differences/) | Frankl, Kiselev and Kupavskii’s Conjecture 17: for n ≥ 10k, an intersecting k-uniform family has at most Σ_{0≤ℓ<k} C(n−1, 2ℓ) distinct symmetric differences, with equality characterized | Pending submission |
 | [threewise](threewise/) | A common bound of 2^(n − c n^(1/21)) for three-wise intersecting families that are regular and increasing or transitive | Pending submission |
+| [tokushige-disproof](tokushige-disproof/) | Three families on three points exceed the common-star product conjectured by Tokushige immediately after Theorem 4. The theorem itself remains intact. | Pending submission |
 | [weighted-fano-diversity](weighted-fano-diversity/) | Frankl and Wang’s question after Theorem 5.1: for k ≥ 3, 3/2 ≤ C < 7/3 and (7 − 3C)n ≥ 10^18 k, the maximum C-weighted diversity of an intersecting k-uniform family on [n] and every family attaining it, under a linear constraint on n | Pending submission |
 
 </details>

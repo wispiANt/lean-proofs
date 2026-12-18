@@ -1,0 +1,81 @@
+version: "v0.4"
+project:
+  name: "A counterexample to Tokushige’s unequal-bias conjecture"
+  description: >-
+    For cross t-intersecting families the proposed universal upper bound
+    by the common star product fails. Three families on three points
+    suffice with t = 2 and ceiling 3/5. A five-point example also works
+    at the threshold with ceiling 1/2.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05"]
+sources:
+  - title: "A product version of the Erdős–Ko–Rado theorem"
+    authors: ["Norihide Tokushige"]
+    contributors:
+      - name: "Norihide Tokushige"
+        role: problem-proposer
+    type: paper
+    id: "https://n-tokushige.github.io/x/product-final-elsart.pdf"
+    location: "Author manuscript p. 5, conjecture after Theorem 4, formula (4) on p. 2"
+    relationship: background
+    note: "Poses the extension. Theorem 4 itself has additional hypotheses."
+    author_endorsement: not-contacted
+  - title: "r-Cross t-intersecting families via necessary intersection points"
+    authors: ["Pranshu Gupta", "Yannick Mogge", "Simón Piga", "Bjarne Schülke"]
+    type: paper
+    id: "https://doi.org/10.1112/blms.12803"
+    location: "arXiv:2010.11928v2 pp. 2–4, Theorem 1.4 and the families A and B"
+    relationship: background
+    note: "Same construction at a = t+1 for a sum objective. The product comparison here is separate."
+  - title: "Why one flexible family suffices"
+    type: original-proof
+    location: "informal-proof.md"
+    relationship: other
+    note: "Two explicit counterexamples to the proposed extension."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/SetFamily/CrossIntersectingTuple.lean"
+    relationship: other
+    note: "BooleanFunction.FranklTokushigeCrossIntersectingConjecture concerns t = 1 with a closed bias interval. No code reused."
+  - id: "https://github.com/LeanPool/lean-pool/blob/96742e97fecc6c0ce3a257e8db488125f2a16e85/LeanPool/ErdosMatchingThree/Biased/BiasedMeasure.lean"
+    relationship: other
+    note: "FullEMC.muP uses the same finite Bernoulli sum. No code reused."
+status:
+  scope: "Disproof of the upper bound in the conjectured extension. No replacement classification."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "EF.unequal_disproof"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6", "GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.36.0, Lake, Mathlib, kernel reduction and exact arithmetic."
+      prompting_notes: "Formalize two witnesses and independently review the statements and proofs."
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Independent statement and proof reviews completed. No human review claimed."
+fidelity:
+  divergences: >-
+    We negate the universal upper bound implied by the maximum and rigidity assertion.
+    A common star attains the proposed value. A strict violation disproves the conjunction.
+    The ceiling is b and the exponent 1 minus r is an integer.
+alignment:
+  namespace: EF
+  statements:
+    - source: "Tokushige, author manuscript p. 5, conjecture after Theorem 4. Negation of its upper bound."
+      lean: "EF.unequal_disproof"
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib. Finite definitions adapted from the same project's work on cross intersection."
