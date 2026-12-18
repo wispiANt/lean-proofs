@@ -1,5 +1,6 @@
 module
 
+public import Zhang.Numerals
 public import Zhang.Norm
 
 @[expose] public section
@@ -97,7 +98,9 @@ theorem Data.norm_iff (d : Data P E Q F) (hr : Root r) :
     fun ⟨x,y,z,h⟩ => ⟨x,h.nz,(d.lower_iff hr h.nz).mpr ⟨y,z,h⟩⟩⟩
 
 def α : ℝ := 11/86
+open scoped AMGMNumerals in
 def γ : ℝ := 16/43
+open scoped AMGMNumerals in
 def δ : ℝ := 88/1849
 
 /-- Actions in the basis x, y = Ex, z = Fy, w = Qx - αx. -/

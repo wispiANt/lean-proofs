@@ -22,6 +22,9 @@ abbrev V (K : Type) [RCLike K] (d : ℕ) := EuclideanSpace K (Fin d)
 abbrev Op (K : Type) [RCLike K] (d : ℕ) := V K d →L[K] V K d
 abbrev basis (K : Type) [RCLike K] (d : ℕ) := EuclideanSpace.basisFun (Fin d) K
 
+def error (A : Op K d) (B : Op K n) (T : V K n →ₗᵢ[K] V K d) :=
+  ‖A.comp T.toContinuousLinearMap - T.toContinuousLinearMap.comp B‖
+
 def proj (v : V K d) := rankOne K v v
 
 lemma form (a x : V K d) : re ⟪x, proj a x⟫_K = ‖⟪a,x⟫_K‖^2 := by

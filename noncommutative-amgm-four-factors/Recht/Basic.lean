@@ -1,5 +1,6 @@
 module
 
+public import Zhang.Numerals
 public import Zhang.Norm
 public import Mathlib.Tactic.FinCases
 
@@ -23,6 +24,7 @@ def F₄ (A : Fin n → Mat d K) :=
     if k ≠ j ∧ i ≠ j ∧ i ≠ k ∧ l ≠ j ∧ l ≠ k ∧ l ≠ i then
       A i * A j * A k * A l else 0
 
+open scoped AMGMNumerals in
 def rate (n : ℕ) : ℝ := ((n:ℝ)-1)*(n-2 : ℝ)*(n-3 : ℝ)/(n:ℝ)^3
 def Common (A : Fin n → Mat d K) (x : d → K) :=
   ∀ i, A i *ᵥ x = (1/(n:ℝ)) • x

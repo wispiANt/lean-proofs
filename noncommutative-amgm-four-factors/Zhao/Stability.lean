@@ -14,9 +14,6 @@ open scoped MatrixOrder InnerProductSpace
 set_option maxHeartbeats 1200000
 variable {K : Type} [RCLike K] {n d m : ℕ}
 
-def error (A : Op K d) (B : Op K n) (T : V K n →ₗᵢ[K] V K d) :=
-  ‖A.comp T.toContinuousLinearMap - T.toContinuousLinearMap.comp B‖
-
 lemma rank_dist (T : V K n →ₗᵢ[K] V K d) (a : V K d) (b x : V K n)
     (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) :
     ‖proj a (T x) - T (proj b x)‖ ≤ 2 * ‖a - T b‖ * ‖x‖ := by

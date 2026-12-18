@@ -1,5 +1,6 @@
 module
 
+public import Zhang.Numerals
 public import Recht.Compression
 
 @[expose] public section
@@ -16,6 +17,7 @@ def T := ∑ i, A i * A i
 def U := ∑ i, A i * A i * A i
 def V := ∑ i, A i * S A * A i
 def F₂ := S A * S A - T A
+open scoped AMGMNumerals in
 def F₃ := S A * S A * S A - S A * T A - T A * S A - V A + (2:ℝ) • U A
 def shift (c : ℝ) (i : Fin n) := A i - c • (1 : Mat m K)
 

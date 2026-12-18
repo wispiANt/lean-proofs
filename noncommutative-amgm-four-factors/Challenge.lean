@@ -20,10 +20,21 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 @[expose] public section
 
+-- Stable witnesses for numerals shared by definitions in separate solution modules.
+-- Otherwise Lean can reuse a different declaration's auxiliary proof in Challenge.
+namespace AMGMNumerals
+scoped instance two : Nat.AtLeastTwo 2 := by infer_instance
+scoped instance three : Nat.AtLeastTwo 3 := by infer_instance
+scoped instance four : Nat.AtLeastTwo 4 := by infer_instance
+scoped instance sixteen : Nat.AtLeastTwo 16 := by infer_instance
+scoped instance fortyThree : Nat.AtLeastTwo 43 := by infer_instance
+scoped instance eighteenFortyNine : Nat.AtLeastTwo 1849 := by infer_instance
+end AMGMNumerals
+
 section
 namespace Cubic
 noncomputable section
-
+open scoped AMGMNumerals in
 /-- Fraction of ordered triples with distinct indices. -/
 def coeff (n : ℕ) : ℝ := ((n : ℝ) - 1) * (n - 2 : ℝ) / (n : ℝ)^2
 
@@ -36,13 +47,13 @@ section
 
 namespace Zhang
 noncomputable section
-
+open scoped AMGMNumerals in
 /-- `k = 4/27`. -/
 def k : ℝ := 4/27
-
+open scoped AMGMNumerals in
 /-- `γ = 16/43`. -/
 def γ : ℝ := 16/43
-
+open scoped AMGMNumerals in
 /-- `δ = 88/1849`. -/
 def δ : ℝ := 88/1849
 
@@ -51,7 +62,7 @@ end Zhang
 
 namespace Recht
 noncomputable section
-
+open scoped AMGMNumerals in
 /-- `rate n = (n-1)(n-2)(n-3)/n³ = n(n-1)(n-2)(n-3)/n⁴`. -/
 def rate (n : ℕ) : ℝ := ((n:ℝ)-1)*(n-2 : ℝ)*(n-3 : ℝ)/(n:ℝ)^3
 
@@ -64,7 +75,7 @@ section
 
 namespace Recht
 noncomputable section
-
+open scoped AMGMNumerals in
 /-- The number `n(n-1)(n-2)(n-3)` of ordered quadruples of distinct indices. -/
 def count (n : ℕ) : ℝ := (n:ℝ)*(n-1 : ℝ)*(n-2 : ℝ)*(n-3 : ℝ)
 
@@ -102,7 +113,7 @@ def T := ∑ i, A i * A i
 def U := ∑ i, A i * A i * A i
 
 def V := ∑ i, A i * S A * A i
-
+open scoped AMGMNumerals in
 def F₃ := S A * S A * S A - S A * T A - T A * S A - V A + (2:ℝ) • U A
 end Recht
 end
@@ -142,7 +153,7 @@ def negative (h : X.IsHermitian) (k : ℕ) := fan (fun i => max (-h.eigenvalues 
 
 def kyFanNorm (X : Mat d K) (k : ℕ) :=
   ky (CFC.sqrt_nonneg (Xᴴ * X)).posSemidef.isHermitian k
-
+open scoped AMGMNumerals in
 /-- Negative part on Hermitian matrices, via the Gram square root. -/
 def negPart (X : Mat d K) := (1/2:ℝ) • (CFC.sqrt (Xᴴ * X) - X)
 
@@ -160,7 +171,7 @@ variable {K : Type} [RCLike K] {n d : ℕ}
 abbrev V (K : Type) [RCLike K] (d : ℕ) := EuclideanSpace K (Fin d)
 
 abbrev Op (K : Type) [RCLike K] (d : ℕ) := V K d →L[K] V K d
-
+open scoped AMGMNumerals in
 def endpoint (m : ℕ) : ℝ := (m - 1 : ℝ) / (4 * m)
 
 def error (A : Op K d) (B : Op K n) (T : V K n →ₗᵢ[K] V K d) :=
@@ -172,7 +183,7 @@ end
 section
 noncomputable section
 namespace UI4
-
+open scoped AMGMNumerals in
 def weight (x e : ℝ) :=
   let k := max (1-x) 0
   let h := max (x-1) 0
@@ -188,10 +199,10 @@ open scoped MatrixOrder ComplexOrder
 
 namespace Zhang
 noncomputable section
-
+open scoped AMGMNumerals in
 /-- `p = 1/2 + 2k`, the eigenvalue of `P` in the upper extremizer. -/
 def p : ℝ := 43/54
-
+open scoped AMGMNumerals in
 /-- The sharp upper constant `c = p²/4` for `4 block`. -/
 def c : ℝ := 1849/11664
 
@@ -429,16 +440,16 @@ noncomputable section
 
 /-- Real `2 × 2` matrices. -/
 abbrev Two := Mat (Fin 2) ℝ
-
+open scoped AMGMNumerals in
 /-- `A = (2,1)(2,1)ᵀ/10`. -/
 def A : Two := ray (1/10) ![2,1]
-
+open scoped AMGMNumerals in
 /-- `B = (1,2)(1,2)ᵀ/10`. -/
 def B : Two := ray (1/10) ![1,2]
-
+open scoped AMGMNumerals in
 /-- `C = (1,-2)(1,-2)ᵀ/10`. -/
 def C : Two := ray (1/10) ![1,-2]
-
+open scoped AMGMNumerals in
 /-- `D = (2,-1)(2,-1)ᵀ/10`. -/
 def D : Two := ray (1/10) ![2,-1]
 
@@ -691,6 +702,7 @@ structure Model (A : Fin n → Mat d K) (Q : Mat d K) : Prop where
   reduce : S A * Q = Q * S A
   mean : ∀ i, Q * Z A i * Q = 0
   action : ∀ j i, A j * Z A i * Q = (2 * (δ j i - avg n)) • (A j * S A * Q)
+open scoped AMGMNumerals in
 def Blocks (ha : ∀ i, 0 ≤ A i) (k : ℕ) :=
   ∃ Q : Mat d K, Model A Q ∧ tr Q = k ∧ (∃ J : Mat d K, S A * Q * J = Q) ∧
     4 * tr (Q * B A) = ky (bh ha) k

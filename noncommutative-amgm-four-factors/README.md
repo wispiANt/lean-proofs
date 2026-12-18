@@ -20,6 +20,8 @@ Import `Combined` for all seven libraries or `Solution` to include the publicati
 
 ## Verification
 
+Comparator checks the names of auxiliary proofs inside definitions. Lean can reuse a proof across definitions in the single challenge file that it generates separately in different solution modules. To keep the names consistent, both sides give the same six numeral witnesses explicit names (see [Zhang/Numerals.lean](Zhang/Numerals.lean)) and define `Zhao.error` before `Zhao.proj` in the same module.
+
 Use the pinned [toolchain](lean-toolchain) and [dependencies](lake-manifest.json). The [verification script](scripts/verify-comparator.sh) lists the required executables. Run these commands from the package directory.
 
 ```sh

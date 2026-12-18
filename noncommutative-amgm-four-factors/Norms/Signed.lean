@@ -1,5 +1,6 @@
 module
 
+public import Zhang.Numerals
 public import Norms.KyFan
 
 @[expose] public section
@@ -152,6 +153,7 @@ lemma Model.full (m : Model A Q) (hn : 2 ≤ n) (ha : ∀ i, 0 ≤ A i) (ne : S 
   have y : 0 < tr (Q*B A) := eq.symm ▸ (by have := ky_pos ha ne hk kp; positivity)
   linarith only [s,v,mul_pos rp y]
 
+open scoped AMGMNumerals in
 /-- The spectral cutoff is expressed by the top sum, so no choice of order
 among tied blocks is needed. J inverts S on Q. -/
 def Blocks (ha : ∀ i, 0 ≤ A i) (k : ℕ) :=
