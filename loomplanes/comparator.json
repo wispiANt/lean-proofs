@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Loom.reduction",
+    "Loom.duality",
+    "Loom.bound",
+    "Loom.classification",
+    "Loom.conjecture34",
+    "Loom.attainment",
+    "Loom.rank_one",
+    "Loom.question32",
+    "Loom.order_six"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

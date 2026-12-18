@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Evans.fixed", "Evans.reoptimized"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

@@ -1,0 +1,178 @@
+version: "v0.4"
+project:
+  name: "Fractional covers of mutually cross-intersecting hypergraphs"
+  description: >-
+    For m mutually cross-intersecting families of r-element sets on a finite ground set,
+    with m ≥ r+2 and r ≥ 2 the least individual fractional cover number
+    is at most r−1+1/r. Equality forces every family to consist of all
+    lines of one projective plane of order r−1. For r ≥ 2 and m = r+1 the higher
+    value r is achievable exactly at affine plane orders.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C65", "05B25", "05B15"]
+sources:
+  - title: "Fractional covers of mutually cross-intersecting hypergraphs"
+    type: other
+    relationship: other
+    location: "informal-proof.md"
+    note: "Companion proof of the bound, equality classification and affine criterion."
+  - title: "Looms"
+    authors: ["Ron Aharoni", "Eli Berger", "Joseph Briggs", "He Guo", "Shira Zerbib"]
+    contributors:
+      - {name: "Ron Aharoni", role: problem-proposer}
+      - {name: "Eli Berger", role: problem-proposer}
+      - {name: "Joseph Briggs", role: problem-proposer}
+      - {name: "He Guo", role: problem-proposer}
+    type: paper
+    relationship: adapts
+    id: "arXiv:2309.03735v2"
+    location: "Pages 6–7, Theorem 3.1, Question 3.2, Definition 3.3, Conjecture 3.4 and Theorem 3.5"
+    note: >-
+      Both questions occur on p. 7 of arXiv:2309.03735v1 by the four proposers.
+      Zerbib joined the author list in v2. We use the repeated-plane construction
+      and adapt the distinct-index intersection argument of Theorem 3.1, (5),
+      to recover affine parallel classes at m = r+1.
+      Theorem 3.5 gives the numerical bound for some sufficiently large m.
+    author_endorsement: not-contacted
+  - title: "Maximum degree and fractional matchings in uniform hypergraphs"
+    authors: ["Zoltán Füredi"]
+    type: paper
+    relationship: background
+    id: "doi:10.1007/BF02579271"
+    note: "The single intersecting family bound applies if some family is internally intersecting."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819"
+    relationship: other
+    note: >-
+      Adapts LatinSquare.not_exists_orthogonal_fin_six and dependencies.
+      Hypergraph.HasNonemptyEdges.exists_isFracMatching_weight_ge_iff is equivalent
+      to Loom.duality after zero extension. Configuration.AffinePlane gives related
+      incidence infrastructure. Neither module is imported. See README for changes.
+  - id: "https://github.com/cslib-community/cslib-frontier/tree/3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c"
+    relationship: other
+    note: "Uses Matrix.exists_nonneg_mulVec_eq_iff and Fourier–Motzkin elimination."
+  - id: "https://github.com/yooeonwoo/bruck-ryser-lean/tree/acbe03d03b9212a90d2c12a8a34092c57cf3e569"
+    relationship: other
+    note: "Solution.lean, Erdos723.erdos_723.variants.bruck_ryser. Alternative obstruction after projective completion. No code used."
+  - id: "https://github.com/cslib-community/cslib-frontier/tree/8477ddfa46bd023daaf9ca0fc9206ef8aa9f57c2"
+    relationship: other
+    note: "BruckRyserChowla.lean, bruck_ryser_projective_plane. Related incidence obstruction. No code used from this module."
+  - id: "https://github.com/google-deepmind/formal-papers-2022/tree/a21e82040a1aeee5094971a08c6eac4fb58fe3d4"
+    relationship: other
+    note: "Papers.arxiv_2207_00832.fractional_duality gives equality of optimal values. No code used."
+status:
+  scope: >-
+    Includes finite attainment above r−1, the finite LP bridge, rank one,
+    active vertices, repeated families and all original edges.
+    No general classification of plane orders is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Loom.reduction"
+      file: "Loom/Reduction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Loom.duality"
+      file: "Loom/Duality.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Loom.bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Loom.classification"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Loom.conjecture34"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Loom.attainment"
+      file: "Loom/Attainment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Loom.rank_one"
+      file: "Loom/Covers.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Loom.question32"
+      file: "Loom/Geometry.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Loom.order_six"
+      file: "Loom/Six.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "ChatGPT"
+      tool_setup: "Lean 4.36.0, Lake and Mathlib. See README for upstream modules."
+      prompting_notes: "Formalize the two questions in Section 3 of Looms."
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+fidelity:
+  divergences: >-
+    Lower is a lower bound on the cost of every fractional cover.
+    The supremum of these simultaneous lower bounds is used for g.
+    Above r−1 it is attained. Fin n ranges over all finite carriers up
+    to relabeling. The reduction allows arbitrary ambient types.
+    A triangle counts at rank two. Rank one has no plane convention.
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Independent AI reviews covered the statements, proofs, literature and formal prior work. No human review claimed."
+alignment:
+  namespace: "Loom"
+  statements:
+    - source: "Finite reduction for Definition 3.3"
+      lean: "Loom.reduction"
+      module: "Challenge"
+      status: "complete"
+    - source: "Finite fractional matching and cover duality"
+      lean: "Loom.duality"
+      module: "Challenge"
+      status: "complete"
+    - source: "Conjecture 3.4, p. 7, cover bound"
+      lean: "Loom.bound"
+      module: "Challenge"
+      status: "complete"
+    - source: "Strengthening of Conjecture 3.4, equality on all edges"
+      lean: "Loom.classification"
+      module: "Challenge"
+      status: "complete"
+    - source: "Conjecture 3.4, p. 7, extremal value and equality criterion"
+      lean: "Loom.conjecture34"
+      module: "Challenge"
+      status: "complete"
+    - source: "Attainment above r−1 for Definition 3.3"
+      lean: "Loom.attainment"
+      module: "Challenge"
+      status: "complete"
+    - source: "Rank-one numerical convention for Definition 3.3"
+      lean: "Loom.rank_one"
+      module: "Challenge"
+      status: "complete"
+    - source: "Question 3.2, p. 7, affine criterion"
+      lean: "Loom.question32"
+      module: "Challenge"
+      status: "complete"
+    - source: "Question 3.2, p. 7, negative instance"
+      lean: "Loom.order_six"
+      module: "Challenge"
+      status: "complete"
+acknowledgements: "Lean, Mathlib, PaperLib and cslib-frontier."

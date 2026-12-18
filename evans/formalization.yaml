@@ -1,0 +1,110 @@
+version: "v0.4"
+project:
+  name: "Unbounded starting-level ratios for semialternating paths"
+  description: >-
+    For each C ≥ 1 and n > 3C a mutually avoiding example with n lines
+    of each color has optimum 2n at level n and a positive optimum at
+    most six at level two. This disproves Conjecture 4 for both a fixed
+    directed pseudoline and separately optimized paths.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["52C30", "52C10"]
+sources:
+  - title: "On problems related to crossing families"
+    authors: ["William Evans", "Noushin Saeedi"]
+    contributors:
+      - name: "William Evans"
+        role: problem-proposer
+      - name: "Noushin Saeedi"
+        role: problem-proposer
+    type: paper
+    id: "arXiv:1906.00191v1"
+    location: "Conjecture 4, p. 23. See §4.1 and Definition 6, p. 20."
+    relationship: background
+    note: "Poses the starting-level ratio question for 1-avoiding arrangements."
+    author_endorsement: not-contacted
+  - title: "Linear crossing families via dual levels"
+    authors: ["Tim Gehrunger"]
+    type: paper
+    id: "arXiv:2609.29449v1"
+    location: "Theorem 1.1 and the remark on spoke sets before §3."
+    relationship: background
+    note: "Linear lower bounds for crossing families and spoke sets do not compare all positive starting-level optima."
+    author_endorsement: not-contacted
+  - title: "Larger Linear Size Crossing Families"
+    authors: ["Joachim Orthaber", "Patrick Schnider"]
+    type: paper
+    id: "arXiv:2610.38658v2"
+    location: "Theorem 11."
+    relationship: background
+    note: "The bipartite crossing-family bound allows free choice of the segments. It imposes no starting level."
+    author_endorsement: not-contacted
+  - title: "Two positive optima suffice"
+    type: original-proof
+    location: "informal-proof.md"
+    relationship: other
+    note: "A parabolic path and a bound from the prefix before the final pair."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/SimpleGraph/GeometricGraph/SpokeSet.lean"
+    relationship: other
+    note: "PaperLib.EuclideanGeometry.exists_spokeSet_of_crossingFamily constructs spokes from crossing families. It gives no starting-level ratio. No code reused."
+  - id: "https://github.com/GTimG/LinearCrossingFamilies/blob/b1062c14a94b7a72b5d23a38f858b71ab6755823/LinearCrossingFamiliesAll.lean"
+    relationship: other
+    note: "LinearCrossingFamilies.linear_crossing_families gives a linear bound for crossing families in general position. No code reused."
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2609.29449/Papers/arxiv_2609_29449/MainTheorem.lean"
+    relationship: other
+    note: "Papers.arxiv_2609_29449.main_theorem and Papers.arxiv_2609_29449.spoke_set_remark address crossing families and spoke sets. Neither compares starting levels. No code reused."
+status:
+  scope: "Conjecture 4 under both readings. The other conjectures and the full profile are outside the claim."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Evans.fixed"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Evans.reoptimized"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.36.0, Lake, Mathlib and bundled Comparator."
+      prompting_notes: "Prove both readings using a specified curve and a paired prefix."
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Independent AI reviews covered the source statement, both path conventions and the Lean proofs. No human review claimed."
+fidelity:
+  divergences: >-
+    Two positive optima suffice for an arbitrarily large ratio. A path
+    uses decreasing real time. Pair indices name one line of each color
+    with distinct transverse sign changes between consecutive even cuts.
+    Levels count only selected lines. Geometry uses signed chord heights
+    to certify avoidance by strict separation of the opposite hull.
+    In Evans.reoptimized each competitor need only cross the selected
+    lines once each. Allowing this larger class strengthens the upper
+    bound at level two. The level-n witness crosses every line and
+    also witnesses size four at level two by restriction.
+alignment:
+  namespace: Evans
+  statements:
+    - source: "Conjecture 4, p. 23, counterexample with the directed pseudoline fixed."
+      lean: "Evans.fixed"
+      module: Challenge
+      status: complete
+    - source: "Conjecture 4, p. 23, counterexample allowing separate path optimization."
+      lean: "Evans.reoptimized"
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib. No external Lean proof code copied or adapted."

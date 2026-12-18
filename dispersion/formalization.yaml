@@ -1,0 +1,105 @@
+version: "v0.4"
+project:
+  name: "Dispersion time increases stochastically with particle count"
+  description: >-
+    On n ≥ 1 sites particles redraw synchronously and uniformly, including their current
+    site, whenever they share a site. For integer t ≥ 1 the probability of still having a collision after t−1 rounds is
+    nondecreasing in the number of particles starting together, from two
+    particles onwards. The tail at zero is one.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60J10", "60E15"]
+sources:
+  - title: "Dispersion on the Complete Graph"
+    authors: ["Umberto De Ambroggio", "Tamás Makai", "Konstantinos Panagiotou"]
+    contributors:
+      - name: "Umberto De Ambroggio"
+        role: problem-proposer
+      - name: "Tamás Makai"
+        role: problem-proposer
+      - name: "Konstantinos Panagiotou"
+        role: problem-proposer
+    type: paper
+    id: "arXiv:2306.02474v3"
+    location: "Model & Results, p. 2, (3) and Directions for Future Research, p. 3, (4)"
+    relationship: background
+    note: "The authors define the process, give near-critical tail bounds in Theorems 1.1–1.2 and conjecture the comparison in (4)."
+    author_endorsement: not-contacted
+  - title: "Dispersion processes"
+    authors: ["Colin Cooper", "Andrew McDowell", "Tomasz Radzik", "Nicolás Rivera", "Takeharu Shiraga"]
+    type: paper
+    id: "arXiv:1712.03389v1"
+    location: "Introduction and Theorem 1"
+    relationship: background
+    note: "Introduces synchronous dispersion and gives bounds away from half capacity."
+  - title: "Limit Laws for Critical Dispersion on Complete Graphs"
+    authors: ["Umberto De Ambroggio", "Tamás Makai", "Konstantinos Panagiotou", "Annika Steibel"]
+    type: paper
+    id: "arXiv:2403.05372v3"
+    location: "Theorem 1.1"
+    relationship: background
+    note: "A distributional limit for the rescaled dispersion time in the critical window."
+  - title: "Dispersion on the complete graph"
+    authors: ["Konstantinos Panagiotou"]
+    type: paper
+    id: "doi:10.4171/OWR/2025/42"
+    location: "Combinatorics, Probability and Computing, Oberwolfach Report 42/2025, pp. 2289–2292, especially p. 2289"
+    relationship: background
+    note: >-
+      Joint work with Umberto De Ambroggio, Tamás Makai and Annika Steibel.
+      Panagiotou describes the effect of adding particles informally in a discussion
+      of typical dispersion times. This account gives no proof of (4).
+  - title: "Comparing collisions with fresh landings"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md"
+    note: "A marked throw identity gives the comparison for increasing tests."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Probability/Combinatorics/BallsAndBins/SingletonOccupancy.lean"
+    relationship: other
+    note: >-
+      ProbabilityTheory.singletonCount_le_min bounds singleton bins in an
+      allocation by the smaller of the numbers of bins and throws.
+      ProbabilityTheory.card_singletonCount_eq gives the exact singleton
+      count distribution for one uniform allocation, covering the first round. The
+      comparison here includes stationary particles and repeated rounds.
+      No code was copied or imported from this file.
+status:
+  scope: "Equation (4) for every finite horizon, including more particles than sites. Counts refer to the solution."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Dispersion.dispersion_tail"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.36.0, Lake, Mathlib and finite sums over labelled draw tables."
+      prompting_notes: "Formalize the marked-label proof and derive the count transition from configurations."
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "GPT-6.3 Astra and Claude Opus 5.5 independently reviewed the Lean proof against the conjecture. No human review claimed."
+fidelity:
+  divergences: >-
+    Site zero represents vertex 1. Each time row has M entries, including
+    unused entries for stationary particles. Above n particles dispersion
+    is impossible. Absorption gives the positive-time tail from round t−1.
+alignment:
+  namespace: Dispersion
+  statements:
+    - source: "De Ambroggio, Makai and Panagiotou, arXiv:2306.02474v3, p. 3, (4), with the model on p. 2."
+      lean: "Dispersion.dispersion_tail"
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib. Project configuration adapted from the Király package as detailed in README.md."
