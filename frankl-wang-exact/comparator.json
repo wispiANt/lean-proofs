@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ExactEKR.small_witness",
+    "ExactEKR.common_witness",
+    "ExactEKR.frankl_wang_6_4",
+    "ExactEKR.tokushige_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

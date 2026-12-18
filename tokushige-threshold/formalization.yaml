@@ -1,0 +1,160 @@
+version: "v0.4"
+project:
+  name: "The sharp nontrivial three-wise threshold"
+  description: >-
+    For t ≥ 4, n ≥ t+3 and 0 < p ≤ 2/(√(4t+9)−1), the greatest Bernoulli
+    mass of a three-wise t-intersecting family without a common t-set
+    equals the larger of the finite R and F₁ masses. The source implication
+    uses R, F₁ and F₂ separately despite the missing separator in v3.
+  authors: [wispiANt]
+  responsible_maintainers: [wispiANt]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05D05"]
+sources:
+  - title: "Strong stability of 3-wise t-intersecting families"
+    authors: ["Norihide Tokushige"]
+    contributors:
+      - name: "Norihide Tokushige"
+        role: problem-proposer
+    id: "arXiv:2304.13466v3"
+    type: paper
+    relationship: formalizes
+    location: "Definition and models pp. 1–3, Conjecture 2 p. 10"
+    note: "Poses Conjecture 2 and describes the competitors. The models theorem verifies their properties. We read the three terms separately as explained in the README."
+    author_endorsement: not-contacted
+  - title: "The maximum measure of 3-wise t-intersecting families"
+    authors: ["Norihide Tokushige"]
+    id: "arXiv:2112.08685v3"
+    type: paper
+    relationship: background
+    location: "Theorem 1, p. 2"
+    note: "Earlier star bound for t ≥ 15."
+    author_endorsement: not-contacted
+  - title: "The exact Erdős-Ko-Rado Theorem for 3-wise t-intersecting uniform families"
+    authors: [Peter Frankl, Jian Wang]
+    id: "arXiv:2603.07991v2"
+    type: paper
+    relationship: background
+    location: "Theorems 1.7 and 1.13, pp. 3–4"
+    note: "Uniform results giving earlier subranges by an asymptotic transfer, including Balogh–Linz."
+    author_endorsement: not-contacted
+  - title: "Stability versions of Erdős-Ko-Rado type theorems, via isoperimetry"
+    authors: [David Ellis, Nathan Keller, Noam Lifshitz]
+    id: "arXiv:1604.02160v4"
+    type: paper
+    relationship: independently-proves
+    location: "Theorem 2.10, p. 12"
+    note: "We prove the intersection shadow estimate credited there to Katona, using a finite incidence matrix."
+    author_endorsement: not-contacted
+  - title: "The two endpoint families"
+    type: other
+    relationship: other
+    location: "informal-proof.md"
+    note: "Finite maximum, separate-competitor consequence, short dimensions, comparisons and section estimate."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/SetFamily/TwoShiftIntersection.lean"
+    relationship: other
+    note: "PaperLib's Finset.card_le_card_shadow_iterate_of_isTIntersecting_fin proves Katona's uniform shadow estimate. TokThreshold.shadowRank independently proves the corresponding bound for an injectively indexed family and a set containing its shadow."
+  - id: "https://github.com/wispiANt/lean-proofs/tree/90e9dd3d68ce496eb5c167da60a756ea96177bf6/erdos-frankl-cross"
+    relationship: adapts
+    note: "The bundled 78 EF modules match the corresponding files in the public General R package."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/SetFamily/WeightedIntersection.lean"
+    relationship: other
+    note: "PaperLib, BooleanFunction.pBiasedMeasure_akNonUniformBall and BooleanFunction.pBiasedMeasure_le_pow_of_isTIntersecting. With parameter t+1 this gives the F₁ mass. The pair bound gives SectionBound with x=0 through p=1/(t+2)."
+  - id: "https://github.com/wispiANt/lean-proofs/tree/e73afb895803d761b5b230fe1039de44a3a2f5ce/erdos-frankl-three"
+    relationship: adapts
+    note: "Bundled ThreeWise library. EF uses ThreeWise.theorem2 and ThreeWise.union_theorem and adapts its counting arguments."
+  - id: "https://github.com/wispiANt/lean-proofs/tree/a6f66a6b8734f76c9ba1ebd01f55f0ba5c4d55b8/erdos-matching-three/EMC"
+    relationship: adapts
+    note: "ThreeWise adapts avg_insert and mix_psd from EMC as described in the README."
+status:
+  scope: "Exact finite maximum with attainment and the three-competitor implication when n ≥ t+6. Counts exclude the seven Challenge stubs."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: TokThreshold.models
+      file: TokThreshold/Finish.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: TokThreshold.maximum
+      file: TokThreshold/Finish.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: TokThreshold.conjectureTwo
+      file: TokThreshold/Finish.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: TokThreshold.small
+      file: TokThreshold/Structure.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: TokThreshold.reflection
+      file: TokThreshold/Reflection.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: TokThreshold.interpolation
+      file: TokThreshold/Interpolation.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: TokThreshold.sectionBound
+      file: TokThreshold/Section.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6", "GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.36.0, Lake and Mathlib"
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Independent AI package reads completed. No human mathematical review claimed."
+fidelity:
+  divergences: >-
+    We supply the missing separator in v3 Conjecture 2, interpreting R, F₁
+    and F₂ separately as explained in the README. F₂ requires n ≥ t+6.
+    The maximum strengthens the implication. No uniqueness claim.
+alignment:
+  namespace: TokThreshold
+  statements:
+    - source: "arXiv:2304.13466v3, Fᵢ on p. 2 and R in equation (3) on p. 3. Independent mass calculations."
+      lean: TokThreshold.models
+      module: Challenge
+      status: complete
+    - source: "arXiv:2304.13466v3, Conjecture 2 p. 10, finite strengthening."
+      lean: TokThreshold.maximum
+      module: Challenge
+      status: complete
+    - source: "arXiv:2304.13466v3, Conjecture 2 p. 10 with separate competitors."
+      lean: TokThreshold.conjectureTwo
+      module: Challenge
+      status: complete
+    - source: "arXiv:2304.13466v3, Definitions pp. 1–2. Short-dimension complement to Conjecture 2 on p. 10."
+      lean: TokThreshold.small
+      module: Challenge
+      status: complete
+    - source: "Supporting reflection lemma in informal-proof.md, Two comparisons."
+      lean: TokThreshold.reflection
+      module: Challenge
+      status: complete
+    - source: "Supporting interpolation lemma in informal-proof.md, Two comparisons."
+      lean: TokThreshold.interpolation
+      module: Challenge
+      status: complete
+    - source: "Supporting section estimate in informal-proof.md, Reduction and sections."
+      lean: TokThreshold.sectionBound
+      module: Challenge
+      status: complete
+acknowledgements: "Our EF.biased_theorem, EF.optimizers, EF simultaneous shifts and biased Brace–Daykin section arguments are bundled or adapted here. See the README for ThreeWise, EMC and configuration credits."

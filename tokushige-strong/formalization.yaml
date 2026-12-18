@@ -1,0 +1,125 @@
+version: "v0.4"
+project:
+  name: "Strong stability for three-wise intersection through the tie"
+  description: >-
+    For t ≥ 4 and 0 < p ≤ p₀ = 2/(√(4t+9)−1), there is δ > 0 such that
+    for every n ≥ t, arbitrary cross t-intersecting triples with product
+    of Bernoulli masses above (p^t)^3−δ lie in one common t-star or,
+    only at p = p₀, one common family missing at most one of t+3 fixed points.
+    For each such t and p there is ε > 0 working for every n ≥ t and every
+    three-wise t-intersecting family of mass above p^t−ε, with the same
+    containment and only the star conclusion for strict bias p < p₀.
+    Transversal choices allow repetitions.
+  authors: [wispiANt]
+  responsible_maintainers: [wispiANt]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05D05"]
+sources:
+  - title: "Strong stability of 3-wise t-intersecting families"
+    authors: ["Norihide Tokushige"]
+    contributors:
+      - name: "Norihide Tokushige"
+        role: problem-proposer
+    id: "arXiv:2304.13466v3"
+    type: paper
+    relationship: background
+    location: "Conjecture 1 p. 2 and discussion p. 3, Lemmas 2–3 pp. 4–5"
+    note: "Strict question, counterexamples at t = 2, 3 and Theorem 5 for sufficiently large t. One-step results are relevant to earlier single-family deductions."
+    author_endorsement: not-contacted
+  - title: "The maximum measure of 3-wise t-intersecting families"
+    authors: ["Norihide Tokushige"]
+    contributors:
+      - name: "Norihide Tokushige"
+        role: problem-proposer
+    id: "arXiv:2112.08685v3"
+    type: paper
+    relationship: background
+    location: "Models and Theorems 1–2 p. 2, Conjecture 1 p. 3"
+    note: "Question including the tie. Earlier extremal and shifted stability results give a route for t ≥ 15."
+    author_endorsement: not-contacted
+  - title: "The exact Erdős-Ko-Rado Theorem for 3-wise t-intersecting uniform families"
+    authors: [Peter Frankl, Jian Wang]
+    id: "arXiv:2603.07991v2"
+    type: paper
+    relationship: background
+    location: "Exact EKR theorem for non-uniform families, p. 25"
+    note: "Credits P. Frankl with the bound giving the comparison at t = 4 and p = 1/2."
+    author_endorsement: not-contacted
+  - title: "Stability versions of Erdős-Ko-Rado type theorems, via isoperimetry"
+    authors: [David Ellis, Nathan Keller, Noam Lifshitz]
+    id: "arXiv:1604.02160v4"
+    type: paper
+    relationship: background
+    location: "Theorem 3.1 p. 13"
+    note: "Together with the comparison bound gives a route for t = 4 below the tie."
+    author_endorsement: not-contacted
+  - title: "From equality to containment"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md"
+    note: "Product classification, mixed deletion, restoration and diagonal consequences."
+related_formalizations:
+  - id: "https://github.com/wispiANt/lean-proofs/tree/90e9dd3d68ce496eb5c167da60a756ea96177bf6/erdos-frankl-cross"
+    relationship: adapts
+    note: "The bundled 78 EF modules match the corresponding files in the public General R package."
+  - id: "https://github.com/wispiANt/lean-proofs/tree/e73afb895803d761b5b230fe1039de44a3a2f5ce/erdos-frankl-three"
+    relationship: adapts
+    note: "Bundled ThreeWise library. EF uses ThreeWise.theorem2 and ThreeWise.union_theorem and adapts its counting arguments."
+  - id: "https://github.com/wispiANt/lean-proofs/tree/a6f66a6b8734f76c9ba1ebd01f55f0ba5c4d55b8/erdos-matching-three/EMC"
+    relationship: adapts
+    note: "ThreeWise adapts avg_insert and mix_psd from EMC as described in the README."
+status:
+  scope: "All three results for t ≥ 4. Counts exclude the three intentional Challenge stubs."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Tokushige.triple
+      file: Strong.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Tokushige.stability
+      file: Strong.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Tokushige.strict
+      file: Strong.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6", "GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.36.0, Lake and Mathlib"
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Independent AI package reads completed. No human mathematical review claimed."
+fidelity:
+  divergences: >-
+    Both single-family questions are restricted to t ≥ 4 and n ≥ t.
+    The earlier one includes the tie. The later one requires strict bias.
+    The cross-triple product assertion is a strengthening.
+alignment:
+  namespace: Tokushige
+  statements:
+    - source: "arXiv:2112.08685v3, Conjecture 1 p. 3, cross strengthening for t ≥ 4 in informal-proof.md"
+      lean: Tokushige.triple
+      module: Challenge
+      status: complete
+    - source: "arXiv:2112.08685v3, Conjecture 1 p. 3 for t ≥ 4 through the tie"
+      lean: Tokushige.stability
+      module: Challenge
+      status: complete
+    - source: "arXiv:2304.13466v3, Conjecture 1 p. 2 for t ≥ 4 below the tie"
+      lean: Tokushige.strict
+      module: Challenge
+      status: complete
+acknowledgements: "We include our EF product classification and optimizer proofs with the ThreeWise library. See README.md for adaptations from EMC and configuration credits."

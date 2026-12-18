@@ -1,0 +1,107 @@
+version: "v0.4"
+project:
+  name: "Counterexamples to two uniform star bounds"
+  description: >-
+    Ten-element sets on 13 points disprove Frankl and Wang's Conjecture 6.4.
+    Six copies of a family on 1026 points disprove Tokushige's common-level
+    Conjecture 3. Both use the classical model allowing two omissions.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05"]
+sources:
+  - title: "The exact Erdős-Ko-Rado Theorem for 3-wise t-intersecting uniform families"
+    authors: ["Peter Frankl", "Jian Wang"]
+    contributors:
+      - name: "Peter Frankl"
+        role: problem-proposer
+      - name: "Jian Wang"
+        role: problem-proposer
+    type: paper
+    id: "arXiv:2603.07991v2"
+    location: "Definitions 1.1 and 6.1, Conjecture 6.4 and (6.2), pp. 1 and 25"
+    relationship: adapts
+    note: "Poses the exact bound. Both counterexamples specialize the classical families of Definition 6.1 to uniform layers and reprove their intersection property."
+    author_endorsement: not-contacted
+  - title: "The eigenvalue method for cross t-intersecting families"
+    authors: ["Norihide Tokushige"]
+    contributors:
+      - name: "Norihide Tokushige"
+        role: problem-proposer
+    type: paper
+    id: "doi:10.1007/s10801-012-0419-4"
+    location: "J. Algebraic Combin. 38 (2013), p. 655, Conjecture 3"
+    relationship: background
+    note: "Poses the common-level product inequality refuted here."
+    author_endorsement: not-contacted
+  - title: "Counting missing points"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "Counts and the two contradictions."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/SetFamily/CrossIntersectingTuple.lean"
+    relationship: other
+    note: "Set.IsCrossIntersectingTuple requires a common element. The same file states BooleanFunction.FranklTokushigeCrossIntersectingConjecture for biased measures at t = 1. Here we count sets on one uniform layer and require at least t common elements. No code reused."
+status:
+  scope: "Both universal negations and their explicit witnesses. No assertion of optimality."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "ExactEKR.small_witness"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ExactEKR.common_witness"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ExactEKR.frankl_wang_6_4"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ExactEKR.tokushige_3"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6", "GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.36.0, Lake and Mathlib"
+      prompting_notes: "Count complement traces and compare by falling factorials."
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Independent AI package reads completed. No human review claimed."
+fidelity:
+  divergences: "Fin n starts at zero. The reciprocal of p raised to r−1 expresses p raised to 1−r. Both witnesses satisfy strict comparisons."
+alignment:
+  namespace: ExactEKR
+  statements:
+    - source: "A margin of one set in informal-proof.md, applying Definition 6.1 on p. 25 of arXiv:2603.07991v2."
+      lean: "ExactEKR.small_witness"
+      module: Challenge
+      status: complete
+    - source: "Six equal families in informal-proof.md, for Tokushige (2013), p. 655 and Frankl–Wang v2, p. 25."
+      lean: "ExactEKR.common_witness"
+      module: Challenge
+      status: complete
+    - source: "Negation of Conjecture 6.4, arXiv:2603.07991v2, p. 25."
+      lean: "ExactEKR.frankl_wang_6_4"
+      module: Challenge
+      status: complete
+    - source: "Negation of Tokushige (2013), p. 655, Conjecture 3."
+      lean: "ExactEKR.tokushige_3"
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib. Build and comparator configuration adapted from perfect-matching-diameter as detailed in README.md."

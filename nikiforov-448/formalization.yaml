@@ -1,0 +1,110 @@
+version: "v0.4"
+project:
+  name: "The Turán graph maximizes the Schatten p-norm among r-partite graphs"
+  authors: [wispiANt]
+  responsible_maintainers: [wispiANt]
+  license: Apache-2.0
+  description: >-
+    For n ≥ r ≥ 2 and real p > 2, the balanced complete r-partite graph uniquely
+    maximizes the adjacency Schatten p-norm up to isomorphism among r-colorable
+    simple graphs of order n. The proof uses balancing, cloning and a separate
+    comparison with the complete graph of a coloring for 2 < p < 3.
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C50", "05C35"]
+sources:
+  - title: "Balancing and completion for Schatten norms"
+    type: other
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: "Companion argument with a guide to the Lean modules."
+  - title: "Beyond graph energy: norms of graphs and matrices"
+    authors: ["V. Nikiforov"]
+    contributors:
+      - name: "V. Nikiforov"
+        role: problem-proposer
+    id: "arXiv:1510.02850v2"
+    location: "Section 4.5.2, Conjecture 4.48, p. 50. Journal version DOI 10.1016/j.laa.2016.05.011, p. 135."
+    type: paper
+    relationship: background
+    note: "Poses the graph problem and records the elementary p = 2 comparison."
+    author_endorsement: not-contacted
+  - title: "Refutation of Nikiforov’s Complex r-Partite Schatten p-Norm Conjecture (Conjecture 4.42) and Partial Resolution of Conjecture 4.48: Counterexamples on r ∈ {3, 4, 5}, Exact r = 3 Maximum on (2, 4], All-Even-Integer Resolution, and Complete-Multipartite Schur-Concavity on (2, 4]"
+    authors: ["Omar"]
+    type: manuscript
+    id: "https://github.com/omar7550/ml-optimization-frontiers/blob/8ee3a3105c91b115d3b2c46d43fc8ad528ded6a0/rpartite-schatten-norms-nikiforov/proof.pdf"
+    location: "Section 6, Theorem 4(c)"
+    relationship: adapts
+    note: "The complete multipartite argument for 2 < p < 4 adapts the determinant method via a resolvent formula. For p ≥ 4 the proof uses a secant bound and fourth moments. The manuscript also covers bipartite graphs and even powers."
+    author_endorsement: not-contacted
+  - title: "Resolution of Nikiforov's Section 4 Schatten p-Norm Conjectures (p > 2)"
+    type: manuscript
+    id: "https://github.com/lluiseriksson/nikiforov-schatten-norm-conjectures/tree/86a07ab1d20fa061e1e8555a546764aa12f2b21f"
+    location: "Main Results, item 4"
+    relationship: background
+    note: "Eriksson reports bipartite and even-power cases and a complete tripartite case (3 divides n, p ≥ 4). The present proof includes these cases via spectral comparisons."
+    author_endorsement: not-contacted
+  - title: "The graph energy game"
+    id: "arXiv:2012.14114v2"
+    location: "Proposition 4.7(ii)"
+    type: paper
+    relationship: background
+    note: "Gerardo and Octavio Arizmendi give the bipartite energy bound. Maximizing the number of edges gives the r = 2 case with uniqueness. DOI 10.1016/j.dam.2023.01.030."
+    author_endorsement: not-contacted
+  - title: "A note on maximal Schatten p-norms of a graph"
+    id: "https://doi.org/10.2298/AADM241111013B"
+    location: "Theorem 3"
+    type: paper
+    relationship: background
+    note: "Vladimir Božin and Ivan Lazarević prove the r = n case."
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/lluiseriksson/nikiforov-schatten-norm-conjectures/blob/86a07ab1d20fa061e1e8555a546764aa12f2b21f/lean/NikiforovSchatten.lean#L524"
+    relationship: other
+    note: "NikiforovSchatten.conj448_robin_hood_product_increase checks the integer sum and product under a balancing move. No code reused."
+status:
+  scope: "Conjecture 4.48 for n ≥ r ≥ 2, including nondivisible orders. Counts exclude the Challenge placeholder."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Nikiforov.conjecture448
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: "Lean 4, Mathlib and rational polynomial identities generated with SymPy and proved in Lean."
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+fidelity:
+  divergences: >-
+    Fin n labels the vertices. Unused colors can be split off from nonsingleton
+    classes when n ≥ r. Equality means isomorphism. The conjecture prints n ≥ r.
+    The main theorem uses r ≥ 2, with one_part covering the edgeless r = 1 case.
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Independent AI package reads completed. No human mathematical review claimed."
+alignment:
+  namespace: Nikiforov
+  statements:
+    - source: "Nikiforov, arXiv:1510.02850v2, Conjecture 4.48, p. 50. Journal version DOI 10.1016/j.laa.2016.05.011, p. 135."
+      lean: Nikiforov.conjecture448
+      module: Challenge
+      status: complete
+      note: "For n ≥ r ≥ 2 and real p > 2, strict comparison outside the Turán isomorphism class."
+    - source: "One-part boundary of the same comparison"
+      lean: Nikiforov.one_part
+      module: Nikiforov.Graph
+      status: complete
+      note: "A 1-colorable graph is edgeless."
+    - source: "Supporting clique-free bound for p ≥ 3"
+      lean: Nikiforov.cliqueFree
+      module: Nikiforov
+      status: complete
+      note: "Excluding cliques of size r+1 suffices in this range."
+acknowledgements: "Lean and Mathlib. No third-party proof code vendored."
