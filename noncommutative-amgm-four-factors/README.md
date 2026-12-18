@@ -16,7 +16,7 @@ Write $M=S/n$ and $W_m=F_m/(n)_m$, where $(n)_m=n!/(n-m)!$. [Recht and Ré, COLT
 | Three-factor invariant norms and support | `UI3` | 14 | `Recht.Three.recht_re₃`, `Recht.Three.kyFan₃_spectral_iff` |
 | Four-factor special cases and reductions | `UI4` | 37 | `UI4.projection_singular`, `UI4.projection_norm`, `UI4.lower_sharp` |
 
-Import `Combined` for all seven libraries or `Solution` to include the publication names for the first two families. The other five families retain their library theorem names. [Challenge.lean](Challenge.lean) states all 123 targets (the original 72 followed by 51 additions) independently. Its [support modules](Challenge/) contain definitions only and preserve the module boundaries for shared auxiliary proofs. The solution never imports the challenge. [comparator.json](comparator.json) is the sole target list.
+Import `Combined` for all seven libraries or `Solution` to include the publication names for the first two families. The other five families retain their library theorem names. [Challenge.lean](Challenge.lean) states all 123 targets (the original 72 followed by 51 additions) independently. The [statement guide](statements.md) gives the sources and conventions for each part. The challenge includes its own copies of the [support definitions](Challenge/). The solution never imports the challenge. [comparator.json](comparator.json) is the sole target list.
 
 ## Verification
 
