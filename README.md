@@ -1,103 +1,192 @@
 # lean-proofs
 
-Lean 4 / Mathlib formalizations by wispiANt, submitted to the
-[Palomar registry](https://palomar-registry.org/) through its
-[submission form](https://submit.palomar-registry.org/).
+Lean 4 proofs and counterexamples by wispiANt, built with Mathlib.
+Each folder contains a complete, checked proof of the statement in `Challenge.lean`.
 
-Each folder is a self-contained Lake project (Challenge, Solution, Comparator config and
-`formalization.yaml`), built from the [PalomarTemplate](https://github.com/PalomarRegistry/PalomarTemplate)
-layout. A proof is added here only once it is complete and checked.
+[Open questions settled](#open-questions-settled) · [Partial progress](#partial-progress-and-related-results) · [Known theorems](#formalizations-of-known-theorems) · [Reading a proof](#reading-a-proof)
+
+## Selected results
+
+- [Erdős’s matching conjecture for three disjoint sets](erdos-matching-three/). The sharp bound holds for every k ≥ 1 and n ≥ 3k. The proof also classifies the families that attain it.
+- [Half-diameter subsets](half-diameter-subsets/). For every n ≥ 2, one can place n points in the plane with diameter 1 so that any subset of diameter at most ½ contains at most ⌈(n + 1)/7⌉ points.
+- [The square-difference graph](square-difference-graph/). Join two integers when their difference in absolute value is a nonzero square. Finite induced subgraphs can have arbitrarily large girth and chromatic number at the same time.
+- [Frucht’s theorem](frucht-cubic/). Every finite group occurs as the symmetry group of a finite connected simple graph with three neighbours at every vertex.
 
 ## Open questions settled
 
-An open question, or a named case of one, answered here. For Yuster’s Conjecture 1, Lean proves the fractional bound; the conjecture follows by a published transfer theorem not formalized here.
+These proofs answer an open question or settle a named case. For [Yuster’s Conjecture 1](yuster-directed-c4/), Lean proves the fractional bound. The last step uses a published transfer theorem outside Lean.
+
+<details>
+<summary>Graphs, colourings and domination</summary>
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
-| [badea-real-invariant](badea-real-invariant/) | A bounded operator on a real Hilbert space with no nontrivial closed invariant subspace and no commuting bounded square root of −I, whose complexification has exactly two minimal nonzero closed invariant subspaces (Badea, Remark 4.4) | Pending submission |
 | [biclique](biclique/) | A proposed counterexample to the Gyárfás–Lehel bound and a formal proof of the spanning biclique cover formula 2k − 1 for all sufficiently large k (Hawranick–Luo, Question 1.9) | Pending submission |
-| [bollobas-scott-mixed-partition](bollobas-scott-mixed-partition/) | The Bollobás–Scott bipartition bound for hypergraphs with mixed edge sizes (display (19) of Bollobás and Scott 2002; Conjecture 1.4 of Lin and Zeng) fails at rank six, with arbitrarily large counterexamples, and holds for simple hypergraphs with edges of sizes 1 to 4, giving display (14) of Bollobás and Scott for k = 2, r = 4 on simple hypergraphs | Pending submission |
-| [bourin-monotone-pair](bourin-monotone-pair/) | For a monotone pair A, B of positive semidefinite matrices and normal Z, ‖AZB‖ ≤ 2‖ZAB‖ in every Ky Fan norm and every symmetric gauge of the singular values, ‖AZB‖₁ ≤ √3‖ZAB‖₁, and 2 is sharp for each fixed Ky Fan index (Cao’s Question 6.4) | Pending submission |
-| [brass-three-four](brass-three-four/) | Lopez-Campos’s prediction that the Brass number Br(3,4) is infinite: for every m there is a finite set in ℝ⁴ whose diameter graph stays non-3-colourable after deleting any m points | Pending submission |
-| [bunger-row-norm](bunger-row-norm/) | Bünger’s conjecture: a real n × n matrix whose rows all have Euclidean norm at least √(n−1) has a nonzero x with \|Ax\| ≥ \|x\| entrywise; for n ≥ 3, strict expansion fails only for Rump’s staircase matrix up to signs and a common permutation | Pending submission |
-| [chet](chet/) | Every Chet matrix of Construction 4.27 is entrywise nonnegative for n ≥ 2 (Mehta’s Conjecture 4.37) | Pending submission |
-| [cliqueintersecting](cliqueintersecting/) | Sharp size bound and equality cases for clique-intersecting k-uniform hypergraphs on n vertices when n ≥ t ≥ 4096 and 3 ≤ k ≤ t − 2 (Fang–Huang, Question 7.2) | Pending submission |
-| [crim-conway-pair](crim-conway-pair/) | In CRIM, a partition has Conway pair (1,0) exactly when its boundary word lies in an explicit three-family regular language (Bašić–Gottlieb–Krnc Question 4), with the counts by boundary length and normal value one on all even boundaries | Pending submission |
-| [cyclic-restricted-doubling](cyclic-restricted-doubling/) | Exact minimum size of the restricted double sum of an m-element subset of ℤ/n for 3 ≤ m ≤ n, correcting Bajnok’s formula after Romman’s counterexample | Pending submission |
-| [cyclicprob](cyclicprob/) | Cyclic probabilities of finite groups are nowhere dense and have an isolated accumulation point (the case 1/2 follows from Chatterjee and Das) | Pending submission |
-| [directed-location-domination](directed-location-domination/) | Every finite twin-free digraph on n vertices has a locating-dominating set T with 3|T| ≤ 2n + (number of sources), so |T| ≤ 2n/3 without sources and |T| ≤ ⌈2n/3⌉ in general, while the exact 2n/3 fails with a source (the question in Section 8 of Foucaud, Heydarshahi and Parreau) | Pending submission |
 | [dispersion](dispersion/) | On a complete graph with all particles starting together, the probability that dispersion takes at least t rounds is nondecreasing in the number of particles from two onward, for every finite t. | Pending submission |
-| [edge-disjoint-cycle-cover](edge-disjoint-cycle-cover/) | Conjecture 9.2 of Lo, Patel and Yıldız is false: for every k ≥ 3 and n ≥ 11 there is a digraph on n vertices with minimum semi-degree at least n/k that no family of edge-disjoint cycles covers, and there is a strongly connected such digraph on 12 vertices with minimum semi-degree 4 | Pending submission |
-| [erdos-matching-three](erdos-matching-three/) | Erdős’s matching conjecture for three pairwise disjoint sets holds for every rank k ≥ 1 and n ≥ 3k, with the extremal families characterised | Pending submission |
-| [evans](evans/) | Evans and Saeedi’s Conjecture 4 fails for both fixed and reoptimized paths. The ratio of positive optima across starting levels is unbounded. | Pending submission |
-| [evenhulls](evenhulls/) | Exact maximum convex hull area, in units of one cell, for n regular congruent k-gons connected along full edges with disjoint interiors, for every n ≥ 1 and even k ≥ 8 | Pending submission |
-| [fiskminors](fiskminors/) | Fisk’s Questions 5 and 6 (d = 1) give −1 on a stable pencil as printed. The sign-corrected adjacent minors satisfy a real-rootedness theorem with an exact criterion for vanishing | Pending submission |
-| [fractional-triangle-decomposition](fractional-triangle-decomposition/) | Every n-vertex tournament (n ≥ 3) has a full fractional triangle decomposition of transitive weight at least n(n−3)/6; hence Yuster's Conjecture 1 | [PALOMAR-2026-12-06-000069](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000069&version=1) |
-| [frankl-wang-diversity](frankl-wang-diversity/) | Frankl and Wang’s Conjecture 5.2: an intersecting family of k-subsets of an n-set with n ≥ 4k (k ≥ 2) has diversity at most C(n−3, k−2), with the equality cases | Pending submission |
-| [fusible-conjecture](fusible-conjecture/) | For a fusible number x with successor y, every fusible number in the n-th window of [x+1, y+1) is the fusion of the n-th successor of x with a fusible partner: every fusible number is meek (Erickson–Nivasch–Xu Conjecture 7.1) | Pending submission |
-| [grassmann-cross-intersection](grassmann-cross-intersection/) | Frankl and Tokushige’s Conjecture 8.1: r-cross-intersecting families of subspaces of dimensions k_i ≤ (r−1)n/r over a finite field have product of sizes at most ∏ [n−1, k_i−1]_q, with the equality cases, and width and weighted product bounds | Pending submission |
-| [half-diameter-subsets](half-diameter-subsets/) | For every n ≥ 2 there is an n-point planar set of diameter 1 in which every subset of diameter at most 1/2 has at most ⌈(n + 1)/7⌉ points, so Conjecture 21 of Dumitrescu and Lángi, g(n) = n/6 − O(1), is false; the construction is close to Bezdek and Henderschedt's Example 2 | Pending submission |
 | [inducibility](inducibility/) | For every positive integer k, a clique minus one edge has at least k distinct strict non-global interior local maxima of its inducibility profile (a strengthening of Balogh, Lidický and Luo, Conjecture 8) | Pending submission |
-| [intersecting-symmetric-differences](intersecting-symmetric-differences/) | Frankl, Kiselev and Kupavskii’s Conjecture 17: for n ≥ 10k, an intersecting k-uniform family has at most Σ_{0≤ℓ<k} C(n−1, 2ℓ) distinct symmetric differences, with equality characterized | Pending submission |
 | [kiraly](kiraly/) | For every k ≥ 1 a spanning k-coloring of a complete bipartite graph requires at least 2k − 4 monochromatic components to cover its vertices, proving Király’s lower bound of 2k − 4√k | Pending submission |
 | [kneser-grundy](kneser-grundy/) | The Grundy domination number of the Kneser graph K(n,r) equals C(n−1,r−1) for every r ≥ 2 and n ≥ 3r (Campêlo–Severín conjecture) | Pending submission |
-| [kurz](kurz/) | Kurz’s Conjecture 11.13 on splitting binary divisible point sets into disjoint subspaces for a multiplier tending to infinity | Pending submission |
 | [locating-total-domination](locating-total-domination/) | Every finite twin-free graph on n vertices without isolated vertices has a locating-total dominating set of size at most 2n/3 (Foucaud–Henning Conjecture 1) | Pending submission |
-| [loomplanes](loomplanes/) | Conjecture 3.4 of Looms holds, including the equality classification. For Question 3.2 the value r with r + 1 families is attainable exactly when an affine plane of order r exists, for r ≥ 2. | Pending submission |
-| [nonclustered-colourability-threshold](nonclustered-colourability-threshold/) | A nonclustered sequence of 3-uniform hypergraphs satisfying (A4) with r = 2 whose random induced subhypergraph is not 2-colourable with probability tending to 1 at some p = o(p_H): a negative answer to Problem 2.12 of Friedgut, Kuperwasser, Samotij and Schacht for s = 3, r = 2 | Pending submission |
-| [odd-regular-cycle-edge](odd-regular-cycle-edge/) | Every finite simple (2k+1)-regular graph on n ≥ 1 vertices has an edge partition into at most n − 1 parts, each a single edge or a 2-regular subgraph (Conjecture 6.4 of Akbari, Aloni, Beikmohammadi and Clow) | Pending submission |
 | [peng-yan](peng-yan/) | Near-rainbow Hamilton cycles in properly edge-coloured Dirac graphs and the balanced bipartite matching analogue, including equality at the degree threshold. The minimum-degree strengthening for cycles fails | Pending submission |
 | [perfect-matching-diameter](perfect-matching-diameter/) | In the perfect matching association scheme on K₂ₙ (n ≥ 2), every relation graph is connected and none has larger diameter than the switch graph, whose diameter is n − 1 (Conjecture 30 of Gupta, Herman, Lacaze-Masmonteil, Maleki and Meagher); for n ≥ 5 every other relation has diameter at most n − 2 | Pending submission |
 | [rainbow-connection-surplus](rainbow-connection-surplus/) | There is a constant C (C = 512 works) such that every graph on at least two vertices with minimum degree at least n/2 + C has rainbow connection number at most 2 (Conjecture 6.1 of Barát, Boyadzhiyska and Freschi), with Ore-type and minimum-degree forms | Pending submission |
 | [rainbow-diamonds](rainbow-diamonds/) | Every finite simple graph of maximum degree at most six has a proper 21-colour edge colouring in which every diamond (K4 minus an edge) is rainbow (Wang’s Conjecture 1.4 at degree six) | [PALOMAR-2026-12-07-000038](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000038&version=1) |
 | [rainbow-path-q5](rainbow-path-q5/) | Every properly edge-coloured subgraph of the five-dimensional cube with no rainbow path of five edges has at most 64 edges (Crawford–King–Spiro Conjecture 2, five-edge path in dimension five) | [PALOMAR-2026-12-07-000048](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000048&version=1) |
-| [range-sum-degree-gap](range-sum-degree-gap/) | For nonconstant polynomials of range sum p over an odd prime field, the sharp uniform degree bound outside the two extremal families is 5(p−1)/9. The exact eventual 2(p−1)/3 bound fails | Pending submission |
-| [regular-hypergraph-vacancy](regular-hypergraph-vacancy/) | For every fixed k ≥ 3, a uniformly random matching of an n-vertex d-regular linear k-uniform hypergraph leaves (1 + o(1)) n d^(−1/k) vertices uncovered in expectation, for every order n (Question 9.2 of H. Lee, arXiv:2611.17197) | Pending submission |
-| [restricted-sumsets-critical-line](restricted-sumsets-critical-line/) | Duan, Ouyang and Wang’s Question 4.1: for A, B ⊆ 𝔽_p with \|A\| + \|B\| ≥ p, deleting pairs of bounded degree loses Θ(log p) sums; and the exact maximum loss in Question 4.2 above an explicit gap cutoff | Pending submission |
-| [saganmodal](saganmodal/) | Modal chain decompositions for every principal ideal of strong compositions, including rectangles (Sagan, Question 3.6) | Pending submission |
-| [sarvate-zhang-embedding](sarvate-zhang-embedding/) | For m ≥ 3 groups, m ≡ 1, 3 (mod 6), group size n ≡ 5 (mod 6) and index λ ≡ 1, 5 (mod 6), the least number of added points needed to embed every group-divisible triple system into a balanced triple system of the same index, with repeated blocks allowed (the open case of Sarvate and Zhang 2024) | Pending submission |
-| [separableballs](separableballs/) | Minimum convex hull volume for totally separable unit balls in dimensions 3–41 (Bezdek–Lángi, Conjecture 3, with 5–41 following from Stolzenberg) | Pending submission |
-| [sidorenko-systems-f3](sidorenko-systems-f3/) | Two systems of linear equations over F₃ that are Sidorenko, answering Questions 5.4 and 5.5 of Kamčev, Liebenau and Morrison | Pending submission |
 | [square-difference-graph](square-difference-graph/) | The graph on the integers joining numbers that differ by a nonzero square has finite induced subgraphs of arbitrarily large chromatic number and girth (Alweiss’s Conjecture 6.4) | Pending submission |
-| [threewise](threewise/) | A common bound of 2^(n − c n^(1/21)) for three-wise intersecting families that are regular and increasing or transitive | Pending submission |
+
+</details>
+
+<details>
+<summary>Cycles, directed graphs and tournaments</summary>
+
+| Folder | Result | Palomar ID |
+| --- | --- | --- |
+| [directed-location-domination](directed-location-domination/) | Every finite twin-free digraph on n vertices has a locating-dominating set T with 3|T| ≤ 2n + (number of sources), so |T| ≤ 2n/3 without sources and |T| ≤ ⌈2n/3⌉ in general, while the exact 2n/3 fails with a source (the question in Section 8 of Foucaud, Heydarshahi and Parreau) | Pending submission |
+| [edge-disjoint-cycle-cover](edge-disjoint-cycle-cover/) | Conjecture 9.2 of Lo, Patel and Yıldız is false: for every k ≥ 3 and n ≥ 11 there is a digraph on n vertices with minimum semi-degree at least n/k that no family of edge-disjoint cycles covers, and there is a strongly connected such digraph on 12 vertices with minimum semi-degree 4 | Pending submission |
+| [fractional-triangle-decomposition](fractional-triangle-decomposition/) | Every n-vertex tournament (n ≥ 3) has a full fractional triangle decomposition of transitive weight at least n(n−3)/6; hence Yuster's Conjecture 1 | [PALOMAR-2026-12-06-000069](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000069&version=1) |
+| [odd-regular-cycle-edge](odd-regular-cycle-edge/) | Every finite simple (2k+1)-regular graph on n ≥ 1 vertices has an edge partition into at most n − 1 parts, each a single edge or a 2-regular subgraph (Conjecture 6.4 of Akbari, Aloni, Beikmohammadi and Clow) | Pending submission |
 | [tuza-tournaments](tuza-tournaments/) | In every tournament, the transitive triangles can be covered by at most twice as many arcs as the largest arc-disjoint packing has triangles (Tuza’s Problem 32, tournament case) | [PALOMAR-2026-12-07-000011](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000011&version=1) |
-| [west-transversal-bound](west-transversal-bound/) | West’s conjecture (Henning–Yeo Conjecture 12): every k-uniform hypergraph of maximum degree at most three has transversal number at most n/k + m/6, for every k ≥ 2 | Pending submission |
-| [weighted-fano-diversity](weighted-fano-diversity/) | Frankl and Wang’s question after Theorem 5.1: for k ≥ 3, 3/2 ≤ C < 7/3 and (7 − 3C)n ≥ 10^18 k, the maximum C-weighted diversity of an intersecting k-uniform family on [n] and every family attaining it, under a linear constraint on n | Pending submission |
-| [youngcube](youngcube/) | Complete constant-one region for the mixed Young inequality at output exponent two on the binary cube in each positive dimension | Pending submission |
 | [yuster-directed-c4](yuster-directed-c4/) | There is a finite loopless digraph in which the fewest arcs meeting every directed 4-cycle exceed twice the most arc-disjoint directed 4-cycles: a counterexample to Yuster’s Conjecture 1.5 at k = 4 | [PALOMAR-2026-12-08-000012](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000012&version=1) |
+
+</details>
+
+<details>
+<summary>Set families and intersection theorems</summary>
+
+| Folder | Result | Palomar ID |
+| --- | --- | --- |
+| [cliqueintersecting](cliqueintersecting/) | Sharp size bound and equality cases for clique-intersecting k-uniform hypergraphs on n vertices when n ≥ t ≥ 4096 and 3 ≤ k ≤ t − 2 (Fang–Huang, Question 7.2) | Pending submission |
+| [erdos-matching-three](erdos-matching-three/) | Erdős’s matching conjecture for three pairwise disjoint sets holds for every rank k ≥ 1 and n ≥ 3k, with the extremal families characterised | Pending submission |
+| [frankl-wang-diversity](frankl-wang-diversity/) | Frankl and Wang’s Conjecture 5.2: an intersecting family of k-subsets of an n-set with n ≥ 4k (k ≥ 2) has diversity at most C(n−3, k−2), with the equality cases | Pending submission |
+| [grassmann-cross-intersection](grassmann-cross-intersection/) | Frankl and Tokushige’s Conjecture 8.1: r-cross-intersecting families of subspaces of dimensions k_i ≤ (r−1)n/r over a finite field have product of sizes at most ∏ [n−1, k_i−1]_q, with the equality cases, and width and weighted product bounds | Pending submission |
+| [intersecting-symmetric-differences](intersecting-symmetric-differences/) | Frankl, Kiselev and Kupavskii’s Conjecture 17: for n ≥ 10k, an intersecting k-uniform family has at most Σ_{0≤ℓ<k} C(n−1, 2ℓ) distinct symmetric differences, with equality characterized | Pending submission |
+| [threewise](threewise/) | A common bound of 2^(n − c n^(1/21)) for three-wise intersecting families that are regular and increasing or transitive | Pending submission |
+| [weighted-fano-diversity](weighted-fano-diversity/) | Frankl and Wang’s question after Theorem 5.1: for k ≥ 3, 3/2 ≤ C < 7/3 and (7 − 3C)n ≥ 10^18 k, the maximum C-weighted diversity of an intersecting k-uniform family on [n] and every family attaining it, under a linear constraint on n | Pending submission |
+
+</details>
+
+<details>
+<summary>Hypergraphs and designs</summary>
+
+| Folder | Result | Palomar ID |
+| --- | --- | --- |
+| [bollobas-scott-mixed-partition](bollobas-scott-mixed-partition/) | The Bollobás–Scott bipartition bound for hypergraphs with mixed edge sizes (display (19) of Bollobás and Scott 2002; Conjecture 1.4 of Lin and Zeng) fails at rank six, with arbitrarily large counterexamples, and holds for simple hypergraphs with edges of sizes 1 to 4, giving display (14) of Bollobás and Scott for k = 2, r = 4 on simple hypergraphs | Pending submission |
+| [loomplanes](loomplanes/) | Conjecture 3.4 of Looms holds, including the equality classification. For Question 3.2 the value r with r + 1 families is attainable exactly when an affine plane of order r exists, for r ≥ 2. | Pending submission |
+| [nonclustered-colourability-threshold](nonclustered-colourability-threshold/) | A nonclustered sequence of 3-uniform hypergraphs satisfying (A4) with r = 2 whose random induced subhypergraph is not 2-colourable with probability tending to 1 at some p = o(p_H): a negative answer to Problem 2.12 of Friedgut, Kuperwasser, Samotij and Schacht for s = 3, r = 2 | Pending submission |
+| [regular-hypergraph-vacancy](regular-hypergraph-vacancy/) | For every fixed k ≥ 3, a uniformly random matching of an n-vertex d-regular linear k-uniform hypergraph leaves (1 + o(1)) n d^(−1/k) vertices uncovered in expectation, for every order n (Question 9.2 of H. Lee, arXiv:2611.17197) | Pending submission |
+| [sarvate-zhang-embedding](sarvate-zhang-embedding/) | For m ≥ 3 groups, m ≡ 1, 3 (mod 6), group size n ≡ 5 (mod 6) and index λ ≡ 1, 5 (mod 6), the least number of added points needed to embed every group-divisible triple system into a balanced triple system of the same index, with repeated blocks allowed (the open case of Sarvate and Zhang 2024) | Pending submission |
+| [west-transversal-bound](west-transversal-bound/) | West’s conjecture (Henning–Yeo Conjecture 12): every k-uniform hypergraph of maximum degree at most three has transversal number at most n/k + m/6, for every k ≥ 2 | Pending submission |
+
+</details>
+
+<details>
+<summary>Additive combinatorics, finite fields and groups</summary>
+
+| Folder | Result | Palomar ID |
+| --- | --- | --- |
+| [cyclic-restricted-doubling](cyclic-restricted-doubling/) | Exact minimum size of the restricted double sum of an m-element subset of ℤ/n for 3 ≤ m ≤ n, correcting Bajnok’s formula after Romman’s counterexample | Pending submission |
+| [cyclicprob](cyclicprob/) | Cyclic probabilities of finite groups are nowhere dense and have an isolated accumulation point (the case 1/2 follows from Chatterjee and Das) | Pending submission |
+| [range-sum-degree-gap](range-sum-degree-gap/) | For nonconstant polynomials of range sum p over an odd prime field, the sharp uniform degree bound outside the two extremal families is 5(p−1)/9. The exact eventual 2(p−1)/3 bound fails | Pending submission |
+| [restricted-sumsets-critical-line](restricted-sumsets-critical-line/) | Duan, Ouyang and Wang’s Question 4.1: for A, B ⊆ 𝔽_p with \|A\| + \|B\| ≥ p, deleting pairs of bounded degree loses Θ(log p) sums; and the exact maximum loss in Question 4.2 above an explicit gap cutoff | Pending submission |
+| [sidorenko-systems-f3](sidorenko-systems-f3/) | Two systems of linear equations over F₃ that are Sidorenko, answering Questions 5.4 and 5.5 of Kamčev, Liebenau and Morrison | Pending submission |
 | [zero-sum-regularity](zero-sum-regularity/) | For homogeneous equations of fixed arity k ≥ 3 with nonzero integer coefficients, zero-sum regularity modulo k is equivalent to two-color regularity and strictly weaker than k-color regularity (Huicochea–Montejano, Problems 1–3) | Pending submission |
+
+</details>
+
+<details>
+<summary>Discrete geometry and finite point sets</summary>
+
+| Folder | Result | Palomar ID |
+| --- | --- | --- |
+| [brass-three-four](brass-three-four/) | Lopez-Campos’s prediction that the Brass number Br(3,4) is infinite: for every m there is a finite set in ℝ⁴ whose diameter graph stays non-3-colourable after deleting any m points | Pending submission |
+| [evans](evans/) | Evans and Saeedi’s Conjecture 4 fails for both fixed and reoptimized paths. The ratio of positive optima across starting levels is unbounded. | Pending submission |
+| [evenhulls](evenhulls/) | Exact maximum convex hull area, in units of one cell, for n regular congruent k-gons connected along full edges with disjoint interiors, for every n ≥ 1 and even k ≥ 8 | Pending submission |
+| [half-diameter-subsets](half-diameter-subsets/) | For every n ≥ 2 there is an n-point planar set of diameter 1 in which every subset of diameter at most 1/2 has at most ⌈(n + 1)/7⌉ points, so Conjecture 21 of Dumitrescu and Lángi, g(n) = n/6 − O(1), is false; the construction is close to Bezdek and Henderschedt's Example 2 | Pending submission |
+| [kurz](kurz/) | Kurz’s Conjecture 11.13 on splitting binary divisible point sets into disjoint subspaces for a multiplier tending to infinity | Pending submission |
+| [separableballs](separableballs/) | Minimum convex hull volume for totally separable unit balls in dimensions 3–41 (Bezdek–Lángi, Conjecture 3, with 5–41 following from Stolzenberg) | Pending submission |
+
+</details>
+
+<details>
+<summary>Matrices, operators and inequalities</summary>
+
+| Folder | Result | Palomar ID |
+| --- | --- | --- |
+| [badea-real-invariant](badea-real-invariant/) | A bounded operator on a real Hilbert space with no nontrivial closed invariant subspace and no commuting bounded square root of −I, whose complexification has exactly two minimal nonzero closed invariant subspaces (Badea, Remark 4.4) | Pending submission |
+| [bourin-monotone-pair](bourin-monotone-pair/) | For a monotone pair A, B of positive semidefinite matrices and normal Z, ‖AZB‖ ≤ 2‖ZAB‖ in every Ky Fan norm and every symmetric gauge of the singular values, ‖AZB‖₁ ≤ √3‖ZAB‖₁, and 2 is sharp for each fixed Ky Fan index (Cao’s Question 6.4) | Pending submission |
+| [bunger-row-norm](bunger-row-norm/) | Bünger’s conjecture: a real n × n matrix whose rows all have Euclidean norm at least √(n−1) has a nonzero x with \|Ax\| ≥ \|x\| entrywise; for n ≥ 3, strict expansion fails only for Rump’s staircase matrix up to signs and a common permutation | Pending submission |
+| [chet](chet/) | Every Chet matrix of Construction 4.27 is entrywise nonnegative for n ≥ 2 (Mehta’s Conjecture 4.37) | Pending submission |
+| [fiskminors](fiskminors/) | Fisk’s Questions 5 and 6 (d = 1) give −1 on a stable pencil as printed. The sign-corrected adjacent minors satisfy a real-rootedness theorem with an exact criterion for vanishing | Pending submission |
+| [youngcube](youngcube/) | Complete constant-one region for the mixed Young inequality at output exponent two on the binary cube in each positive dimension | Pending submission |
+
+</details>
+
+<details>
+<summary>Partitions, compositions and fusible numbers</summary>
+
+| Folder | Result | Palomar ID |
+| --- | --- | --- |
+| [crim-conway-pair](crim-conway-pair/) | In CRIM, a partition has Conway pair (1,0) exactly when its boundary word lies in an explicit three-family regular language (Bašić–Gottlieb–Krnc Question 4), with the counts by boundary length and normal value one on all even boundaries | Pending submission |
+| [fusible-conjecture](fusible-conjecture/) | For a fusible number x with successor y, every fusible number in the n-th window of [x+1, y+1) is the fusion of the n-th successor of x with a fusible partner: every fusible number is meek (Erickson–Nivasch–Xu Conjecture 7.1) | Pending submission |
+| [saganmodal](saganmodal/) | Modal chain decompositions for every principal ideal of strong compositions, including rectangles (Sagan, Question 3.6) | Pending submission |
+
+</details>
 
 ## Partial progress and related results
 
-New bounds, special cases and extensions. Some also give asymptotic results using theorems not formalized here.
+These projects give new bounds, special cases or extensions. Some asymptotic conclusions use additional theorems outside Lean.
+
+<details>
+<summary>Graphs, trees and tournaments</summary>
+
+| Folder | Result | Palomar ID |
+| --- | --- | --- |
+| [diameter-three-orientation-threshold](diameter-three-orientation-threshold/) | For n ≥ 10000, the least size forcing an orientation of diameter at most three among bridgeless graphs of order n is C(n−2,2) + 4, with a sharp example for every n ≥ 5 (the exact value at d = 3 for large n; Boriboon–Kittipassorn’s Conjecture 4 fails there) | Pending submission |
+| [directed-c4-packing](directed-c4-packing/) | Every Eulerian orientation of K_{r,c} has fractional directed-4-cycle packing number rc/4 and, for r ≤ c, at least (rc/4)(1 − √(2r/c)) arc-disjoint directed 4-cycles; every regular tournament on n vertices has a fractional directed-4-cycle packing of weight at least n(n − 3)/8 | [PALOMAR-2026-12-09-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000043&version=1) |
+| [erdos-rothschild-conditional](erdos-rothschild-conditional/) | Conditional on Theorem 5.2 and the perfect-colouring part of Theorem 2.12 of the same paper (published, not formalized here), Pikhurko and Staden’s Conjecture 1.14 on the Erdős–Rothschild problem for (k+1, k) holds for every k ≥ 3; the numerical comparison is proved unconditionally | Pending submission |
+| [fractional-tt3-packing](fractional-tt3-packing/) | Every n-vertex tournament has a fractional packing of transitive triples of weight at least ⌈n(n−3)/6⌉; hence n²/6 − o(n²) arc-disjoint transitive triples | [PALOMAR-2026-12-05-000016](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000016&version=3) |
+| [fractional-tt4-packing](fractional-tt4-packing/) | Every n-vertex tournament has fractional TT4 packing number at least (3/4)(C(n,2) − t₇(n)); for n ≤ 16 the minimum is C(n,2) − t₇(n). An informal transfer gives at least (3/56)n² − o(n²) arc-disjoint TT4s asymptotically | [PALOMAR-2026-12-14-000053](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000053&version=1) |
+| [pendant-wheel-bootstrap](pendant-wheel-bootstrap/) | For the six-spoke wheel with a pendant edge at its hub, the graph bootstrap running time is Θ(log n) (proved unconditionally); assuming Fabian–Morris–Szabó's Theorem 1.4 for the wheel (published, not formalized here), Conjecture 7.9 of the Fabian–Morris–Szabó survey is false and Question 8.6 of their second paper has a positive answer | Pending submission |
+| [tree-switching](tree-switching/) | Every finite tree admits a switching whose non-main eigenvalues lie in a fixed finite set and have bounded total multiplicity, independent of the tree. Whether every tree of order at least three admits zero misses remains open | Pending submission |
+| [weighted-directed-triangle-cover](weighted-directed-triangle-cover/) | In every finite loopless directed multigraph with nonnegative arc weights, the minimum weight of a directed-triangle cover is at most 7/4 times the maximum fractional packing of directed triangles with those weights as arc capacities (improving Cooper et al.’s 9/5 bound) | [PALOMAR-2026-12-08-000061](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000061&version=1) |
+
+</details>
+
+<details>
+<summary>Set families, sumsets and the discrete cube</summary>
+
+| Folder | Result | Palomar ID |
+| --- | --- | --- |
+| [erdos-kleitman-four](erdos-kleitman-four/) | Chi and Wang’s Conjecture 1.4 in the case s = 4, n = 4k + 1: the exact maximum size of a family of subsets of a (4k+1)-set with no four pairwise disjoint members, with every maximizer classified | Pending submission |
+| [fang-huang](fang-huang/) | Subcubes minimize every nonnegative nondecreasing concave Hamming cost at densities 1/2 and 1/4 (two of four cases of Fang–Huang, Question 3.2) | Pending submission |
+| [frankl-kupavskii-two](frankl-kupavskii-two/) | Frankl and Kupavskii’s Conjecture 2 at matching number two: the proposed bound, its exact value and attainment for families of k-sets with no three pairwise disjoint members that cannot be covered by two points, for all k and n | Pending submission |
+| [most-frequent-sumset-sizes](most-frequent-sumset-sizes/) | Questions 1 and 2 of Awan, Miller, Nguyen, Senger and Wong on the most frequent sizes of hA: for k ≥ 4 the h most frequent sizes are the expected list once q > c_k h^(2k−4) (improving the exponent 2k−1 of their Remark 4.2), the proportion of B_h-sets tends to 1 exactly when h = o(q^(1/(k−2))), and for h = 2, k = 4 the Question 2 quantity has a strict peak at every q = 12n+1 (n ≥ 3), so it is not eventually monotone | Pending submission |
+| [sidon-char3](sidon-char3/) | In 𝔽₃-space of order n², the missing differences of a Sidon set of size n form, with 0, a subgroup | [PALOMAR-2026-12-05-000060](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000060&version=1) |
+| [truncatedkatona](truncatedkatona/) | Leading asymptotic of the threshold for truncated Katona families for each fixed t ≥ 2, leaving the exact threshold open | Pending submission |
+
+</details>
+
+<details>
+<summary>Matrices and norm inequalities</summary>
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
 | [brualdi-interchange-diameter](brualdi-interchange-diameter/) | For r × c binary matrices with equal row and column sums, the interchange distance is at most rc/4 minus an agreement term plus o(rc), uniformly in the margins and the aspect ratio, and the agreement correction is sharp to leading order; for every size it is at most (2 − π²/6)rc < 0.3551rc. Brualdi's exact rc/4 conjecture remains open | Pending submission |
 | [cao](cao/) | Extending [the gauge bound](bourin-monotone-pair/), the constant 2 in Cao’s Question 6.4 holds directly for every two-sided unitarily invariant matrix norm, every monotone positive semidefinite pair and every normal middle matrix. | Pending submission |
-| [diameter-three-orientation-threshold](diameter-three-orientation-threshold/) | For n ≥ 10000, the least size forcing an orientation of diameter at most three among bridgeless graphs of order n is C(n−2,2) + 4, with a sharp example for every n ≥ 5 (the exact value at d = 3 for large n; Boriboon–Kittipassorn’s Conjecture 4 fails there) | Pending submission |
-| [directed-c4-packing](directed-c4-packing/) | Every Eulerian orientation of K_{r,c} has fractional directed-4-cycle packing number rc/4 and, for r ≤ c, at least (rc/4)(1 − √(2r/c)) arc-disjoint directed 4-cycles; every regular tournament on n vertices has a fractional directed-4-cycle packing of weight at least n(n − 3)/8 | [PALOMAR-2026-12-09-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000043&version=1) |
 | [duchi-expected-norm-amgm](duchi-expected-norm-amgm/) | Duchi’s expected operator norm comparison of sampling without and with replacement: for orthogonal projections it holds exactly when m ≤ 3 or (m = 4, n ≤ 7), with a sharp four-draw constant for n ≥ 96; the PSD case m ≤ 3 is Israel–Krahmer–Ward’s theorem | Pending submission |
-| [erdos-kleitman-four](erdos-kleitman-four/) | Chi and Wang’s Conjecture 1.4 in the case s = 4, n = 4k + 1: the exact maximum size of a family of subsets of a (4k+1)-set with no four pairwise disjoint members, with every maximizer classified | Pending submission |
-| [erdos-rothschild-conditional](erdos-rothschild-conditional/) | Conditional on Theorem 5.2 and the perfect-colouring part of Theorem 2.12 of the same paper (published, not formalized here), Pikhurko and Staden’s Conjecture 1.14 on the Erdős–Rothschild problem for (k+1, k) holds for every k ≥ 3; the numerical comparison is proved unconditionally | Pending submission |
-| [fang-huang](fang-huang/) | Subcubes minimize every nonnegative nondecreasing concave Hamming cost at densities 1/2 and 1/4 (two of four cases of Fang–Huang, Question 3.2) | Pending submission |
-| [fractional-tt3-packing](fractional-tt3-packing/) | Every n-vertex tournament has a fractional packing of transitive triples of weight at least ⌈n(n−3)/6⌉; hence n²/6 − o(n²) arc-disjoint transitive triples | [PALOMAR-2026-12-05-000016](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000016&version=3) |
-| [fractional-tt4-packing](fractional-tt4-packing/) | Every n-vertex tournament has fractional TT4 packing number at least (3/4)(C(n,2) − t₇(n)); for n ≤ 16 the minimum is C(n,2) − t₇(n). An informal transfer gives at least (3/56)n² − o(n²) arc-disjoint TT4s asymptotically | [PALOMAR-2026-12-14-000053](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000053&version=1) |
-| [frankl-kupavskii-two](frankl-kupavskii-two/) | Frankl and Kupavskii’s Conjecture 2 at matching number two: the proposed bound, its exact value and attainment for families of k-sets with no three pairwise disjoint members that cannot be covered by two points, for all k and n | Pending submission |
-| [most-frequent-sumset-sizes](most-frequent-sumset-sizes/) | Questions 1 and 2 of Awan, Miller, Nguyen, Senger and Wong on the most frequent sizes of hA: for k ≥ 4 the h most frequent sizes are the expected list once q > c_k h^(2k−4) (improving the exponent 2k−1 of their Remark 4.2), the proportion of B_h-sets tends to 1 exactly when h = o(q^(1/(k−2))), and for h = 2, k = 4 the Question 2 quantity has a strict peak at every q = 12n+1 (n ≥ 3), so it is not eventually monotone | Pending submission |
 | [noncommutative-amgm-four-factors](noncommutative-amgm-four-factors/) | Noncommutative AM–GM inequalities for two, three and four positive semidefinite factors across seven families, including four-factor cases of Recht and Ré’s conjecture | Pending submission |
-| [pendant-wheel-bootstrap](pendant-wheel-bootstrap/) | For the six-spoke wheel with a pendant edge at its hub, the graph bootstrap running time is Θ(log n) (proved unconditionally); assuming Fabian–Morris–Szabó's Theorem 1.4 for the wheel (published, not formalized here), Conjecture 7.9 of the Fabian–Morris–Szabó survey is false and Question 8.6 of their second paper has a positive answer | Pending submission |
 | [recht-re-gram-means](recht-re-gram-means/) | Two uniform rate estimates for the worst ratio in Recht and Ré’s expected Gram comparison, which De Sa disproved, and a six-label violation in dimension 16 | Pending submission |
-| [sidon-char3](sidon-char3/) | In 𝔽₃-space of order n², the missing differences of a Sidon set of size n form, with 0, a subgroup | [PALOMAR-2026-12-05-000060](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000060&version=1) |
 | [simultaneous-cubes](simultaneous-cubes/) | Square integer matrices with every entry at least 2 and determinant 1 both before and after entrywise cubing exist for every order n ≥ 4. There are infinitely many for each fixed n ≥ 6. Order 3 remains outside this result. | Pending submission |
-| [tree-switching](tree-switching/) | Every finite tree admits a switching whose non-main eigenvalues lie in a fixed finite set and have bounded total multiplicity, independent of the tree. Whether every tree of order at least three admits zero misses remains open | Pending submission |
-| [truncatedkatona](truncatedkatona/) | Leading asymptotic of the threshold for truncated Katona families for each fixed t ≥ 2, leaving the exact threshold open | Pending submission |
-| [weighted-directed-triangle-cover](weighted-directed-triangle-cover/) | In every finite loopless directed multigraph with nonnegative arc weights, the minimum weight of a directed-triangle cover is at most 7/4 times the maximum fractional packing of directed triangles with those weights as arc capacities (improving Cooper et al.’s 9/5 bound) | [PALOMAR-2026-12-08-000061](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000061&version=1) |
 | [weighted-freewan-hayajneh](weighted-freewan-hayajneh/) | Freewan–Hayajneh’s Conjecture 3 for s, r ≥ 1, every weight t in [0, 1] and every p > 0, in every unitarily invariant norm: ‖Σᵢ (Aᵢˢ #ₜ Bᵢˢ)ʳ‖ ≤ ‖(A^((1−t)srp/2) B^(tsrp) A^((1−t)srp/2))^(1/p)‖ | Pending submission |
+
+</details>
 
 ## Formalizations of known theorems
 
-Previously established results, formalized here, sometimes with a different proof (see each folder).
+Some of these proofs differ from the published arguments. Each folder explains the approach.
+
+<details>
+<summary>Graphs, set systems, subset sums and cube partitions</summary>
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
@@ -109,7 +198,15 @@ Previously established results, formalized here, sometimes with a different proo
 | [gkwsingletons](gkwsingletons/) | For partitions of the binary d-cube into edges and squares, allowing singletons increases the natural log of the count by asymptotically 2√(√3−1) · 2^(d−1)/√d (Guo–Kuang–Wang Problem 8.2, sharp constant previously derived by Agent 100) | Pending submission |
 | [rotation-distance](rotation-distance/) | For n ≥ 11, the largest rotation distance between two binary trees with n internal nodes is 2n − 6 (Sleator–Tarjan–Thurston, Pournin) | [PALOMAR-2026-12-05-000058](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000058&version=1) |
 
-The formalizations were written by AI agents under human direction; each folder's
-`formalization.yaml` and README say what is original and what is adapted from published work.
+</details>
 
-Licence: Apache-2.0 (`LICENSE`).
+## Reading a proof
+
+Each folder is a self-contained Lake project based on [PalomarTemplate](https://github.com/PalomarRegistry/PalomarTemplate).
+For example, start with the [matching problem](erdos-matching-three/README.md), compare the [formal statement](erdos-matching-three/Challenge.lean) with the [informal proof](erdos-matching-three/informal-proof.md), then read the formal proof in [Solution.lean](erdos-matching-three/Solution.lean).
+
+AI agents wrote the formalizations under human direction. Each project's README and `formalization.yaml` credit original work and adaptations. Each project also includes a Comparator configuration.
+
+The tables track submissions to the [Palomar registry](https://palomar-registry.org/) through its [submission form](https://submit.palomar-registry.org/). “Pending submission” means the proof has been checked locally and awaits submission to Palomar.
+
+[Apache-2.0 licence](LICENSE)
