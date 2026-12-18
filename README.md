@@ -1,7 +1,7 @@
 # lean-proofs
 
 Lean 4 proofs and counterexamples by wispiANt, built with Mathlib.
-Each proof folder contains a complete, checked proof of the statement in `Challenge.lean`.
+Each proof folder contains a complete, checked proof of the statement selected by `challenge_module` in its `comparator.json`.
 
 [Open questions settled](#open-questions-settled) · [Partial progress](#partial-progress-and-related-results) · [Known theorems](#formalizations-of-known-theorems) · [Reading a proof](#reading-a-proof)
 

@@ -62,7 +62,7 @@ status:
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
     - declaration: "YoungCube.mixed_young"
-      file: "Solution.lean"
+      file: "YoungCubeSolution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
@@ -93,7 +93,7 @@ alignment:
   statements:
     - source: "Beltran et al., (1.5), Corollary 1.5 and Figure 1, pp. 2–3. Crmarić et al., Remark 15, p. 27."
       lean: "YoungCube.mixed_young"
-      module: "Solution"
+      module: "YoungCubeSolution"
       status: "proved"
       note: "One region for the same question. The functions are independent and the lattice sum is ordinary addition."
 acknowledgements: "Lean, mathlib and the binary Fourier library by Crmarić, Kovač and Shiraki. See README.md for provenance."

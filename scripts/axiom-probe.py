@@ -58,8 +58,9 @@ def expected_names(folder: Path):
     if not isinstance(permitted, list) or not all(isinstance(a, str) for a in permitted):
         raise ProbeError("expected permitted_axioms array of strings")
     modules = [config.get("solution_module"), config.get("challenge_module")]
-    if modules != ["Solution", "Challenge"]:
-        raise ProbeError("expected Solution and Challenge")
+    if not all(isinstance(m, str) and re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", m)
+               for m in modules) or modules[0] == modules[1]:
+        raise ProbeError("expected distinct top-level solution and challenge modules")
     metadata = yaml.safe_load((folder / "formalization.yaml").read_text(encoding="utf-8"))
     if not isinstance(metadata, dict):
         raise ProbeError("expected metadata mapping")
