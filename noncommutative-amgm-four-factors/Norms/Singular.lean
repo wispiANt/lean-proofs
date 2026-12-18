@@ -1,5 +1,6 @@
 module
 
+public import Zhang.Numerals
 public import Norms.Trace
 public import Norms.Signed
 
@@ -72,6 +73,7 @@ lemma singular_scale (h : X.IsHermitian) {r : ℝ} (hr : 0 ≤ r) (k : ℕ) :
 lemma singular_eq (h : X.IsHermitian) (k : ℕ) : kyFanNorm X k = ky h k := by
   simpa using singular_scale h zero_le_one k
 
+open scoped AMGMNumerals in
 def negPart (X : Mat d K) := (1/2:ℝ) • (CFC.sqrt (Xᴴ * X) - X)
 
 lemma negative_eq (h : X.IsHermitian) (k : ℕ) :

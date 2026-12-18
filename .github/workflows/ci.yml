@@ -83,6 +83,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           cd -- "$GITHUB_WORKSPACE/$FOLDER"
           lake exe cache get
+          "$GITHUB_WORKSPACE/scripts/check-challenge.sh" .
           lake build
       - name: Check axioms of comparator targets and supporting results
         run: '"$RUNNER_TEMP/palomar-venv/bin/python" -I scripts/axiom-probe.py "$FOLDER"'

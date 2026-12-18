@@ -1,5 +1,6 @@
 module
 
+public import Zhang.Numerals
 public import Zhang.Sharp
 public import Mathlib.LinearAlgebra.Matrix.Rank
 
@@ -12,9 +13,13 @@ noncomputable section
 set_option maxHeartbeats 2000000
 
 abbrev Two := Mat (Fin 2) ℝ
+open scoped AMGMNumerals in
 def A : Two := ray (1/10) ![2,1]
+open scoped AMGMNumerals in
 def B : Two := ray (1/10) ![1,2]
+open scoped AMGMNumerals in
 def C : Two := ray (1/10) ![1,-2]
+open scoped AMGMNumerals in
 def D : Two := ray (1/10) ![2,-1]
 
 lemma good (v : Fin 2 → ℝ) (h : v 0 ≠ 0) :

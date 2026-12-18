@@ -1,5 +1,6 @@
 module
 
+public import Zhang.Numerals
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity
@@ -13,6 +14,7 @@ noncomputable section
 open Finset
 namespace Zhao
 
+open scoped AMGMNumerals in
 def endpoint (m : ℕ) : ℝ := (m - 1 : ℝ) / (4 * m)
 
 variable {n : ℕ}

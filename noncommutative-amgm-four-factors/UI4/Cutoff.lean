@@ -1,4 +1,5 @@
 module
+public import Zhang.Numerals
 public import UI4.Scalar
 public import Norms.Trace
 
@@ -57,6 +58,7 @@ theorem cutoff_cross (e : Proj E) (r : Proj R) (sum : E + R = 1)
     tr_sub,tr_sub,tr_sub,vanish,vanish,rotH,sym,mul_add,mul_smul_comm,tr_add,tr_smul]
   linarith only [cross,bound e r k,bound r e h]
 
+open scoped AMGMNumerals in
 def weight (x e : ℝ) :=
   let k := max (1-x) 0
   let h := max (x-1) 0

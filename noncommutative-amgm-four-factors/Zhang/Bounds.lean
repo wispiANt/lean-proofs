@@ -1,5 +1,6 @@
 module
 
+public import Zhang.Numerals
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import Mathlib.Tactic.Module
@@ -16,8 +17,11 @@ noncomputable section
 set_option linter.unusedSectionVars false
 set_option linter.unusedSimpArgs false
 
+open scoped AMGMNumerals in
 def k : ℝ := 4/27
+open scoped AMGMNumerals in
 def p : ℝ := 43/54
+open scoped AMGMNumerals in
 def c : ℝ := 1849/11664
 def f (t : ℝ) := t^3*(1-t)+k*t
 structure Root (r : ℝ) : Prop where

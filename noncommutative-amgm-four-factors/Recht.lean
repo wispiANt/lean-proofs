@@ -1,5 +1,6 @@
 module
 
+public import Zhang.Numerals
 public import Recht.Norm
 
 @[expose] public section
@@ -11,6 +12,7 @@ noncomputable section
 variable {n : ℕ} {m K : Type*} [Fintype m] [DecidableEq m] [RCLike K]
 variable {A : Fin n → Mat m K}
 
+open scoped AMGMNumerals in
 def count (n : ℕ) : ℝ := (n:ℝ)*(n-1 : ℝ)*(n-2 : ℝ)*(n-3 : ℝ)
 def withoutReplacement (A : Fin n → Mat m K) := (count n)⁻¹ • F₄ A
 def withReplacement (A : Fin n → Mat m K) := ((1/(n:ℝ)) • S A)^4

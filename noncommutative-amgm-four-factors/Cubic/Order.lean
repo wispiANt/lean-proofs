@@ -1,5 +1,6 @@
 module
 
+public import Zhang.Numerals
 public import Recht.Expansion
 
 /-!
@@ -16,6 +17,7 @@ noncomputable section
 set_option maxHeartbeats 1500000
 variable {n : ℕ} {d K : Type*} [Fintype d] [DecidableEq d] [RCLike K]
 
+open scoped AMGMNumerals in
 def coeff (n : ℕ) : ℝ := ((n : ℝ) - 1) * (n - 2 : ℝ) / (n : ℝ)^2
 
 variable (A : Fin n → Mat d K)

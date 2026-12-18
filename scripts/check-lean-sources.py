@@ -96,7 +96,12 @@ def main() -> int:
         if path.name != "lakefile.lean" and not has_module_header(text):
             print(f"{relative}: must use the module header keyword")
             failed = True
-        if physical_lines(text) > 10_000:
+        if relative.parts[1:] == ("Challenge.lean",) and (
+            physical_lines(text) > 1_000 or len(text.encode("utf-8")) > 100 * 1024
+        ):
+            print(f"{relative}: Challenge exceeds 1,000 lines or 100 KiB")
+            failed = True
+        elif physical_lines(text) > 10_000:
             print(f"{relative}: exceeds 10,000 lines; split into smaller modules")
             failed = True
     return int(failed)
