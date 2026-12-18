@@ -7,10 +7,21 @@ Each folder contains a complete, checked proof of the statement in `Challenge.le
 
 ## Selected results
 
-- [Erdős’s matching conjecture for three disjoint sets](erdos-matching-three/). The sharp bound holds for every k ≥ 1 and n ≥ 3k. The proof also classifies the families that attain it.
-- [Half-diameter subsets](half-diameter-subsets/). For every n ≥ 2, one can place n points in the plane with diameter 1 so that any subset of diameter at most ½ contains at most ⌈(n + 1)/7⌉ points.
-- [The square-difference graph](square-difference-graph/). Join two integers when their difference in absolute value is a nonzero square. Finite induced subgraphs can have arbitrarily large girth and chromatic number at the same time.
-- [Frucht’s theorem](frucht-cubic/). Every finite group occurs as the symmetry group of a finite connected simple graph with three neighbours at every vertex.
+### Research contributions
+
+- [Erdős’s matching conjecture for three disjoint sets](erdos-matching-three/). For every k ≥ 1 and n ≥ 3k, the proof classifies the largest families of k-subsets of an n-set with no three pairwise disjoint members.
+- [Gyárfás–Lehel biclique bound](biclique/). For all sufficiently large k, some spanning k-colourings of complete bipartite graphs require 2k − 1 monochromatic components to cover all vertices, exceeding the proposed 2k − 2.
+- [Fusible numbers](fusible-conjecture/). The proof settles Conjecture 7.1 of Erickson, Nivasch and Xu by showing that every fusible number in each of their intervals admits the prescribed fusion.
+- [Frankl–Tokushige cross-intersection conjecture](grassmann-cross-intersection/). The proof gives the sharp product bound for cross-intersecting families of subspaces over finite fields in the conjectured dimension range and classifies equality.
+- [Mixed Young inequality on the binary cube](youngcube/). The proof identifies exactly which pairs of input exponents give constant one at output exponent two, in every positive dimension.
+- [Bollobás–Scott bipartitions](bollobas-scott-mixed-partition/). The bound holds for simple hypergraphs with edges of size at most four, but fails for arbitrarily large examples with edges of sizes three and six.
+- [Tree switching and main eigenvalues](tree-switching/). A partial answer shows that every finite tree admits a switching for which the total multiplicity of non-main eigenvalues stays below a universal bound.
+- [Fisk’s adjacent minors](fiskminors/). A single polynomial with positive coefficients gives determinant −1 in both of Fisk’s questions as printed.
+
+### Two classical theorems in Lean
+
+- [Alspach’s cycle decomposition problem](alspach-cycle-decomposition/). The Bryant–Horsley–Pettersson theorem characterizes which cycle lengths can partition the edges of a complete graph, after removing a perfect matching when the number of vertices is even.
+- [Baranyai’s theorem](baranyai-general/). All k-subsets of an n-set can be split into classes of prescribed sizes so that within each class the numbers of appearances of any two elements differ by at most one.
 
 ## Open questions settled
 
