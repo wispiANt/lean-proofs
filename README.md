@@ -67,6 +67,7 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
 | [cliqueintersecting](cliqueintersecting/) | Sharp size bound and equality cases for clique-intersecting k-uniform hypergraphs on n vertices when n ≥ t ≥ 4096 and 3 ≤ k ≤ t − 2 (Fang–Huang, Question 7.2) | Pending submission |
+| [erdos-frankl-cross](erdos-frankl-cross/) | Sharp product bounds and equality cases for r ≥ 3 cross t-intersecting families on the full cube, for counting and common bias 0 < p ≤ 1/2. | Pending submission |
 | [erdos-frankl-three](erdos-frankl-three/) | The sharp Erdős–Frankl bound for three-wise t-intersecting families of subsets of an n-set, with all equality cases for 1 ≤ t ≤ n. | Pending submission |
 | [erdos-matching-three](erdos-matching-three/) | Erdős’s matching conjecture for three pairwise disjoint sets holds for every rank k ≥ 1 and n ≥ 3k, with the extremal families characterised | Pending submission |
 | [frankl-wang-diversity](frankl-wang-diversity/) | Frankl and Wang’s Conjecture 5.2: an intersecting family of k-subsets of an n-set with n ≥ 4k (k ≥ 2) has diversity at most C(n−3, k−2), with the equality cases | Pending submission |

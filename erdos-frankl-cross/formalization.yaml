@@ -1,0 +1,208 @@
+version: "v0.4"
+project:
+  name: Products of cross-intersecting families in the Boolean cube
+  description: >-
+    For r ≥ 3 and 1 ≤ t ≤ n, maximize the product of sizes of r families of
+    subsets of n labels when every transversal has at least t common labels.
+    The maximizers impose balanced omission caps on a common block. Includes
+    the single-family theorem with repetitions, both results with equality
+    for common 0 < p ≤ 1/2, optimizer rules and a sharp product consequence
+    for bounded VC dimension of symmetric differences.
+  authors: [wispiANt]
+  responsible_maintainers: [wispiANt]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05D05"]
+sources:
+  - title: Products of cross-intersecting families in the Boolean cube
+    type: other
+    relationship: other
+    location: informal-proof.md
+    note: "Statements 1–5 and proof outline."
+  - title: r-cross t-intersecting families via necessary intersection points
+    authors: [Pranshu Gupta, Yannick Mogge, Simón Piga, Bjarne Schülke]
+    id: "arXiv:2010.11928v2"
+    type: paper
+    relationship: background
+    location: "Section 4, Remark 4.1 and question (4.1), p. 11. Journal p. 1456, DOI 10.1112/blms.12803"
+    note: "The authors pose the product problem and discuss large multiplicity. We treat counting and common Bernoulli measures on the full cube."
+    author_endorsement: not-contacted
+  - title: A complete solution to the Tokushige measure conjecture and its stability
+    authors: [Yongjiang Wu, Lihua Feng]
+    id: "arXiv:2608.29512v1"
+    type: paper
+    relationship: background
+    location: "Theorem 1.2"
+    note: "Multiplying the pair bounds gives the sharp product for p ≤ 1/(t+1)."
+    author_endorsement: not-contacted
+  - title: A sharp p-biased product bound for r-cross-intersecting families
+    authors: [Fan Chang, Hong Liu, Miao Liu]
+    id: "arXiv:2606.15618v1"
+    type: paper
+    relationship: background
+    location: "Section 5.4, common intersection question, p. 20. Theorem 1.1, p. 2 and Lemma 3.2, p. 7."
+    note: "The authors ask for general t and treat t = 1. Their measure comparison also extends earlier star bounds."
+    author_endorsement: not-contacted
+  - title: Upper-shadow comparisons on the slice and the Frankl–Tokushige product conjectures
+    authors: [Fan Chang, Hong Liu, Miao Liu]
+    id: "arXiv:2607.21589v2"
+    type: paper
+    relationship: background
+    location: "Theorem 1.9, p. 6"
+    note: "Covers t = 1 even at distinct probabilities through (r−1)/r."
+    author_endorsement: not-contacted
+  - title: Invitation to intersection problems for finite sets
+    authors: [Peter Frankl, Norihide Tokushige]
+    id: "https://real.mtak.hu/44164/1/jcta50_survey_u.pdf"
+    type: paper
+    relationship: background
+    location: "Definition 4.3 and Theorem 4.2(i), manuscript p. 16"
+    note: "Credits Frankl with the counting product and uniqueness up to relabelling through t = 2^r−r−2."
+    author_endorsement: not-contacted
+  - title: A product version of the Erdős–Ko–Rado theorem
+    authors: [Norihide Tokushige]
+    id: "https://n-tokushige.github.io/x/product-final-elsart.pdf"
+    type: paper
+    relationship: background
+    location: "Theorem 4 and following conjecture, manuscript p. 5"
+    note: "Large multiplicity bound and related threshold question for individual biases strictly below a reference probability."
+    author_endorsement: not-contacted
+  - title: The maximum measure of 3-wise t-intersecting families
+    authors: [Norihide Tokushige]
+    id: "arXiv:2112.08685v3"
+    type: paper
+    relationship: background
+    location: "Theorem 1 and following conjecture, p. 2"
+    note: "Three-wise star and tie for t ≥ 15 through p₀. Of the proposed range for 2 ≤ t ≤ 14 we cover only p ≤ 1/2, which includes all p through p₀ when t ≥ 4."
+    author_endorsement: not-contacted
+  - title: "The Maximum Size of an r-wise t-Intersecting Family for r ≥ 5"
+    authors: [Peter Frankl, Jian Wang, Yaoran Yang, Yutong Zhang]
+    contributors:
+      - {name: Paul Erdős, role: problem-proposer}
+      - {name: Peter Frankl, role: problem-proposer}
+    id: "arXiv:2612.26851v1"
+    type: paper
+    relationship: adapts
+    location: "Section 1, pp. 1–2, conjecture preceding Theorem 1.1. Theorem 2.1 and Section 4."
+    note: "Theorem 1.1 treats one family for r ≥ 5 in counting measure. We adapt reversal, reflection and missing-set arguments."
+    author_endorsement: not-contacted
+  - title: VC dimension and a union theorem for set systems
+    authors: [Stijn Cambie, António Girão, Ross J. Kang]
+    contributors:
+      - {name: Paul Erdős, role: problem-proposer}
+      - {name: Peter Frankl, role: problem-proposer}
+    id: "arXiv:1808.02352v2"
+    type: paper
+    relationship: adapts
+    location: "Lemma 2.1 and Theorem 2.2, pp. 3–4. Conjecture 3.1, p. 4."
+    note: "Union version of the single-family question for positive budget. For d < n, EF.single_theorem gives it by complementation with t = n − d. We use simultaneous compression for the VC consequence."
+    author_endorsement: not-contacted
+  - title: The maximum measure of non-trivial 3-wise intersecting families
+    authors: [Norihide Tokushige]
+    id: "arXiv:2203.17158v2"
+    type: paper
+    relationship: background
+    location: "Claim 2, pp. 8–9"
+    note: "Shifted prefix criterion, used here in complementary form."
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2606.15618/Papers/arxiv_2606_15618/ExtremalProduct.lean"
+    relationship: other
+    note: "prod_pBiasedMeasure_le_pow and prod_pBiasedMeasure_principalStar_eq_pow cover the t = 1 product bound and star attainment. No code reused."
+  - id: "https://github.com/wispiANt/lean-proofs/tree/e73afb895803d761b5b230fe1039de44a3a2f5ce/erdos-frankl-three"
+    relationship: adapts
+    note: >-
+      The upstream declaration ThreeWise.erdosFrankl (erdos-frankl-three/Solution.lean, outside this package) already covers counting for one family at r = 3.
+      ThreeWise.lean and ThreeWise/ are included. EF.Three uses ThreeWise.theorem2
+      and ThreeWise.union_theorem. We use ThreeWise.missing_cube and
+      ThreeWise.restricted_density and adapt counting and sampling arguments
+      as detailed in the README provenance table.
+  - id: "https://github.com/wispiANt/lean-proofs/tree/a6f66a6b8734f76c9ba1ebd01f55f0ba5c4d55b8/erdos-matching-three/EMC"
+    relationship: adapts
+    note: "Indirect reuse through ThreeWise including EMC.Spec.psd and adaptations of avg_insert and mix_psd."
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2606.31075/Papers/arxiv_2606_31075/MainTheorem.lean"
+    relationship: other
+    note: "Papers.arxiv_2606_31075.tokushige_vecBiasedMeasure_le_first and tokushige_vecBiasedMeasure_eq_first specialize to the single-family case t = 1 at n ≥ 2 and p = 1/2. No code reused."
+status:
+  scope: "Five results on the full cube at r ≥ 3. Counts exclude the intentional placeholders in Challenge."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: EF.biased_theorem
+      file: EF/Biased.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: EF.product_theorem
+      file: EF/Uniform.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: EF.single_theorem
+      file: EF/SingleTheorem.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: EF.optimizers
+      file: EF/Optimizers.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: EF.vc_theorem
+      file: EF/Uniform.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6", "GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4, Lake and Mathlib."
+  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Independent AI package reads completed. No human mathematical review claimed."
+fidelity:
+  divergences: >-
+    Fin n represents the labels. Choices from the Fin r tuple may repeat.
+    The product questions are restricted to counting and common Bernoulli
+    bias through one half. All tied parameters and relabellings are allowed.
+    The optimizer and VC statements accompany the intersection results.
+alignment:
+  namespace: EF
+  statements:
+    - source: "Statement 1 of informal-proof.md. Counting case of arXiv:2010.11928v2, (4.1), p. 11."
+      lean: EF.product_theorem
+      module: Challenge
+      status: complete
+      note: "Full cube, r ≥ 3, 1 ≤ t ≤ n. Includes attainment and equality."
+    - source: "Statement 2. Erdős–Frankl conjecture, arXiv:2612.26851v1, pp. 1–2."
+      lean: EF.single_theorem
+      module: Challenge
+      status: complete
+      note: "Counting with repetitions, attainment and equality for r ≥ 3."
+    - source: "Statement 3. Common-bias case of arXiv:2606.15618v1, Section 5.4, p. 20 and arXiv:2010.11928v2, (4.1), p. 11, with single-family companion."
+      lean: EF.biased_theorem
+      module: Challenge
+      status: complete
+      note: "Both bounds and both equality equivalences for 0 < p ≤ 1/2."
+    - source: "Statement 3, witnesses for the two probability bounds."
+      lean: [EF.biased_attainment, EF.biased_single_attainment]
+      module: EF.Bias
+      status: complete
+      note: "Supporting results giving attainment separately."
+    - source: "Statement 4. Candidate optimization for Statements 1–3."
+      lean: EF.optimizers
+      module: Challenge
+      status: complete
+      note: "Adjacent peak rule, possible free counts and ties. The threshold clause assumes n−t ≥ r."
+    - source: "Statement 5. Product consequence of Statement 1 via arXiv:1808.02352v2, Lemma 2.1."
+      lean: EF.vc_theorem
+      module: Challenge
+      status: complete
+      note: "Sharp for 0 ≤ u < n. No equality classification. This cross-product consequence leaves the single-family VC form of Conjecture 3.1 unformalized here."
+acknowledgements: "Lean, Mathlib and the ThreeWise and EMC libraries listed in README."
