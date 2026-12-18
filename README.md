@@ -1,7 +1,7 @@
 # lean-proofs
 
 Lean 4 proofs and counterexamples by wispiANt, built with Mathlib.
-Each folder contains a complete, checked proof of the statement in `Challenge.lean`.
+Each proof folder contains a complete, checked proof of the statement in `Challenge.lean`.
 
 [Open questions settled](#open-questions-settled) · [Partial progress](#partial-progress-and-related-results) · [Known theorems](#formalizations-of-known-theorems) · [Reading a proof](#reading-a-proof)
 
@@ -13,8 +13,8 @@ Each folder contains a complete, checked proof of the statement in `Challenge.le
 - [Gyárfás–Lehel biclique bound](biclique/). For all sufficiently large k, some spanning k-colourings of complete bipartite graphs require 2k − 1 monochromatic components to cover all vertices, exceeding the proposed 2k − 2.
 - [Fusible numbers](fusible-conjecture/). The proof settles Conjecture 7.1 of Erickson, Nivasch and Xu by showing that every fusible number in each of their intervals admits the prescribed fusion.
 - [Frankl–Tokushige cross-intersection conjecture](grassmann-cross-intersection/). The proof gives the sharp product bound for cross-intersecting families of subspaces over finite fields in the conjectured dimension range and classifies equality.
-- [Mixed Young inequality on the binary cube](youngcube/). The proof identifies exactly which pairs of input exponents give constant one at output exponent two, in every positive dimension.
-- [Bollobás–Scott bipartitions](bollobas-scott-mixed-partition/). The bound holds for simple hypergraphs with edges of size at most four, but fails for arbitrarily large examples with edges of sizes three and six.
+- [Mixed Young inequality on the binary cube](youngcube/). With ordinary integer addition, the proof identifies exactly which pairs of input exponents give constant one at output exponent two, in every positive dimension.
+- [Bollobás–Scott bipartitions](bollobas-scott-mixed-partition/). The asymptotic bound holds for simple hypergraphs with edges of size at most four, but fails for arbitrarily large examples with edges of sizes three and six.
 - [Tree switching and main eigenvalues](tree-switching/). A partial answer shows that every finite tree admits a switching for which the total multiplicity of non-main eigenvalues stays below a universal bound.
 - [Fisk’s adjacent minors](fiskminors/). A single polynomial with positive coefficients gives determinant −1 in both of Fisk’s questions as printed.
 
@@ -25,7 +25,7 @@ Each folder contains a complete, checked proof of the statement in `Challenge.le
 
 ## Open questions settled
 
-These proofs answer an open question or settle a named case. For [Yuster’s Conjecture 1](yuster-directed-c4/), Lean proves the fractional bound. The last step uses a published transfer theorem outside Lean.
+These proofs answer an open question or settle a named case. For [Yuster’s Conjecture 1](fractional-triangle-decomposition/), Lean proves the fractional bound. The last step uses a published transfer theorem outside Lean.
 
 <details>
 <summary>Graphs, colourings and domination</summary>
@@ -52,7 +52,7 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
-| [directed-location-domination](directed-location-domination/) | Every finite twin-free digraph on n vertices has a locating-dominating set T with 3|T| ≤ 2n + (number of sources), so |T| ≤ 2n/3 without sources and |T| ≤ ⌈2n/3⌉ in general, while the exact 2n/3 fails with a source (the question in Section 8 of Foucaud, Heydarshahi and Parreau) | Pending submission |
+| [directed-location-domination](directed-location-domination/) | Every finite twin-free digraph on n vertices has a locating-dominating set T with 3\|T\| ≤ 2n + (number of sources), so \|T\| ≤ 2n/3 without sources and \|T\| ≤ ⌈2n/3⌉ in general, while the exact 2n/3 fails with a source (the question in Section 8 of Foucaud, Heydarshahi and Parreau) | Pending submission |
 | [edge-disjoint-cycle-cover](edge-disjoint-cycle-cover/) | Conjecture 9.2 of Lo, Patel and Yıldız is false: for every k ≥ 3 and n ≥ 11 there is a digraph on n vertices with minimum semi-degree at least n/k that no family of edge-disjoint cycles covers, and there is a strongly connected such digraph on 12 vertices with minimum semi-degree 4 | Pending submission |
 | [fractional-triangle-decomposition](fractional-triangle-decomposition/) | Every n-vertex tournament (n ≥ 3) has a full fractional triangle decomposition of transitive weight at least n(n−3)/6; hence Yuster's Conjecture 1 | [PALOMAR-2026-12-06-000069](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000069&version=1) |
 | [odd-regular-cycle-edge](odd-regular-cycle-edge/) | Every finite simple (2k+1)-regular graph on n ≥ 1 vertices has an edge partition into at most n − 1 parts, each a single edge or a 2-regular subgraph (Conjecture 6.4 of Akbari, Aloni, Beikmohammadi and Clow) | Pending submission |
