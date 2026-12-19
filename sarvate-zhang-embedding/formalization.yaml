@@ -17,6 +17,11 @@ classification:
 sources:
   - title: "An Open Problem in Embedding"
     authors: ["Dinesh G. Sarvate", "Li Zhang"]
+    contributors:
+      - name: "Dinesh G. Sarvate"
+        role: problem-proposer
+      - name: "Li Zhang"
+        role: problem-proposer
     id: "doi:10.61091/jcmcc121-05"
     type: paper
     location: "§6 and Table 1"
@@ -185,7 +190,7 @@ related_formalizations:
     relationship: adapts
     note: >-
       Traverso, Counting Steiner triple systems (version 2): Wilson (1974) and Linial–Luria
-      (2013). Adapts the STS definitions, existence construction and finite
+      (2013). Adapts the STS definitions, existence proof (STS.sts_exists_iff) and finite
       certificate support from the pinned revision
       https://github.com/jtraverso/counting-steiner-triple-systems/commit/52fda83038df7442c576e17edffba591db703cb8,
       under Apache-2.0. No counting or embedding theorem is ported as a
@@ -224,8 +229,8 @@ automation:
       prompting_notes: "Session prompts directing an attempt on an open problem."
   spend_usd: "subscription-based"
   notes: >-
-    The author (wispiANt) directed AI agent sessions; the agents produced the
-    proof and the formalization. No human mathematical review is claimed.
+    Claude Opus 5.5 and GPT-6.2 Sol collaborated on the constructions, proofs and Lean
+    formalization. No human mathematical review is claimed.
 
 fidelity:
   divergences: >-

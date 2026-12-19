@@ -12,8 +12,8 @@ With the paper's lower bound (Theorem 16, not formalized here) this gives g(n) =
 does not divide n, and g(n) ∈ {n/7, n/7 + 1} when it does. The lower bound ⌈n/7⌉ also follows
 from Theorem 3 of Bezdek and Henderschedt [2], since a disc of radius 1/4 has diameter 1/2.
 Bateman and Erdős [1] proved that no 7 points have all their distances in (1/2, 1], so g(7) = 2.
-For k ≥ 2 these bounds leave g(7k) ∈ {k, k + 1}. Shmalo's Theorem 1 [4] settles the related
-disc problem, N_{7k}(1/4) = k. An upper bound for points in a disc does not by itself bound the
+For k ≥ 2 these bounds leave g(7k) ∈ {k, k + 1}. Shmalo's Theorem A [4] settles the related
+disc problem, N_{7k}(1/4) = k for k ≥ 2. An upper bound for points in a disc does not by itself bound the
 size of every half-diameter subset.
 
 The construction is an elementary variant of known examples. At n = 6 (k = 1) it is the
@@ -90,4 +90,4 @@ review.
    [arXiv:2610.24803v2](https://arxiv.org/abs/2610.24803v2), Theorem 16 and Conjecture 21
    (Conjecture 22 in v1).
 4. Y. Shmalo, Exact values in a fractional Jung problem, Zenodo (2026),
-   [doi:10.5281/zenodo.24614847](https://doi.org/10.5281/zenodo.24614847), Theorem 1.
+   [doi:10.5281/zenodo.24614847](https://doi.org/10.5281/zenodo.24614847), Theorem A.

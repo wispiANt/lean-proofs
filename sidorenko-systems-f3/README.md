@@ -51,6 +51,8 @@ This covers every row basis and even redundant families of equations.
 
 ## Checking the proofs
 
+The shared verification scripts are in the [repository root](../).
+
 In `sidorenko-systems-f3`, use the [pinned Lean toolchain](lean-toolchain)
 and [Mathlib revision](lake-manifest.json). The cache download is optional.
 
@@ -104,7 +106,7 @@ many two-equation systems in five variables for sufficiently large primes.
 
 ## Credit
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation.
 
 ## Review
 

@@ -23,6 +23,16 @@ classification:
   arxiv: ["math.CO", "math.LO"]
 
 sources:
+  - title: "Survey on fusible numbers"
+    authors: ["Junyan Xu"]
+    contributors:
+      - name: "Junyan Xu"
+        role: problem-proposer
+    type: paper
+    id: "arXiv:1202.5614v1"
+    location: "Main Conjecture, p. 4"
+    relationship: background
+    note: "Xu proposed the construction later stated as Conjecture 7.1 by Erickson, Nivasch and Xu."
   - title: "Conjecture 7.1 on fusible numbers: the proof the Lean development follows"
     type: other
     relationship: other
@@ -77,13 +87,44 @@ sources:
       Challenge source. Challenge.lean copies the definition and the statement with
       the Apache-2.0 notice; it imports Mathlib instead of FormalConjecturesUtil and
       drops the category and AMS attributes and two test lemmas. The definition and
-      the statement are unchanged.
+      the statement are unchanged. Fusible/FusBase.lean reuses IsFusible and
+      Solution.lean reuses the statement of FusibleNumber.conj_7_1.
+    author_endorsement: not-contacted
+  - title: "Erickson, Nivasch, and Xu's Conjecture 41 Holds for All x < 1: Fusible Numbers Below 2 and the x<1 Case of Erickson–Nivasch–Xu's Conjecture 41"
+    authors: ["Yi Yu"]
+    type: paper
+    id: "doi:10.5281/zenodo.24772574"
+    location: "DataCite abstract for the version DOI"
+    relationship: background
+    note: "The abstract claims the partial range x < 1 under the name Conjecture 41. Proof unverified."
+    author_endorsement: not-contacted
+  - title: "Erickson–Nivasch–Xu Conjecture 41 Holds for Consecutive Pairs with Smaller Member at Most 1: Conjecture 41 for x=1 (y=9/8), completing the case x≤ 1 A partial result on Erickson–Nivasch–Xu's fusible-number conjecture"
+    authors: ["Yi Yu"]
+    type: paper
+    id: "doi:10.5281/zenodo.24802281"
+    location: "DataCite abstract for the version DOI"
+    relationship: background
+    note: "The abstract claims the partial range x ≤ 1 under the name Conjecture 41. Proof unverified."
+    author_endorsement: not-contacted
+  - title: "Erickson–Nivasch–Xu Conjecture 41 Holds for Consecutive Fusible Pairs Starting Below 5/4: Erickson–Nivasch–Xu Conjecture 41 for Fusible Pairs with Lower Endpoint Below 5/4"
+    authors: ["Yi Yu"]
+    type: paper
+    id: "doi:10.5281/zenodo.24802279"
+    location: "DataCite abstract for the version DOI"
+    relationship: background
+    note: "The abstract claims the partial range x < 5/4 under the name Conjecture 41. Proof unverified."
     author_endorsement: not-contacted
 
 related_formalizations:
+  - id: "https://github.com/lefttosolve2/open-math-agents/tree/ebe85fe0a757731705957084d5dfae1be0f1c563"
+    relationship: independent
+    note: >-
+      Cameron-Lyons, reductions/FusibleNumber.conj_7_1.R1.lean,
+      conj_7_1_zero and isFusible_left_endpoint_ladder, and OMA.solution in
+      proofs/FusibleNumber.conj_7_1.R1.H1.lean. The reduction still assumes H2.
   - id: "https://github.com/lpha-z/lean-fusible-numbers/commit/b6cb1d03438a77c71ae77feb4a3942ced55a8869"
     relationship: independent
-    note: "Proof commit 2026-12-12, reporting a Lean proof of ENX Conjecture 7.1 for the formal-conjectures statement. Found after this proof was complete (2026-12-14); not used."
+    note: "Proof commit 2026-12-12, reporting a Lean proof of ENX Conjecture 7.1 for the formal-conjectures statement FusibleNumber.conj_7_1. Found after this proof was complete (2026-12-14); not used."
   - id: "https://github.com/alonamit1729/fusible-numbers/tree/de5bd3982837cdaefede0103c5b0f18e0f279f8e"
     relationship: independent
     note: "Published 2026-12-13: a Lean proof of ENX Conjecture 7.1 in its own formulation, Pilot.conjecture71. Found after this proof was complete (2026-12-14); not used."
@@ -110,10 +151,10 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Astra", "GPT-6.3 Astra", "GPT-6.2 Sol"]
+      models: ["Claude Opus 5.5", "GPT-6.2 Astra", "GPT-6.3 Astra", "GPT-6.2 Sol", "Gemini"]
       framework: "Claude Code"
       tool_setup: >-
-        Claude Opus 5.5 coordinated other AI models (GPT-6.2 Astra, GPT-6.3 Astra, GPT-6.2 Sol).
+        Gemini supplied intermediate arguments during the research phase.
         AI agent sessions found the proof, wrote the informal write-up and the Lean 4 /
         Mathlib proof; separate agents reviewed the written argument and audited the Lean statement.
         Lean checked with the kernel and #print axioms.
@@ -124,15 +165,16 @@ automation:
       prompting_notes: "Session prompts directing an attempt on an open problem."
   spend_usd: "subscription-based"
   notes: >-
-    The author (wispiANt) directed AI agent sessions; the agents produced the proof, the
-    write-up and the formalization. Human review: none. Correctness rests on the
-    Lean kernel check and Comparator; the written argument was reviewed only by AI agents.
+    Claude Opus 5.5, GPT-6.2 Astra, GPT-6.3 Astra and GPT-6.2 Sol collaborated on the proof,
+    formalization and review. Gemini contributed intermediate mathematical arguments. Human
+    review: none. Correctness rests on the Lean kernel check and Comparator; the written
+    argument was reviewed only by AI agents.
 
 fidelity:
   divergences: >-
     None in mathematical content. The formal-conjectures statement differs from the
     paper's wording in four ways recorded in its docstring: the window index is
-    shifted by one (catalog n is ENX n + 1, which removes the condition n >= 1); the
+    shifted by one (catalog index n corresponds to ENX index n + 1, so every natural catalog index is allowed); the
     (n+1)-st successor is written as x + (2 - 1/2^n)(y - x); the successor y is given
     by adjacency (no fusible number strictly between x and y); and instead of asking
     for some z with q = s^(n+1)(x) ~ z it asserts that the unique such z,

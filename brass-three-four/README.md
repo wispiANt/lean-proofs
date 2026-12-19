@@ -34,8 +34,10 @@ The literature searches through 16 December 2026 found no earlier or concurrent 
 
 The challenge states the target with a placeholder. The solution independently proves `Br34.brass_three_four`. Its expected axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation.
 
 ## Reviews
 
 AI reviews comprised one formal proof review and two literature reviews. There was no human review.
+
+[Repository root](../)

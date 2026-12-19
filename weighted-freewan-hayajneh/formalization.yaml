@@ -39,9 +39,9 @@ sources:
       with its two unitary endpoints, and the cancellation of the T_i powers are not taken from
       the cited papers; the standard tools are Hadamard's three-lines theorem, the unitary
       factorization of the geometric mean, Ky Fan's variational principle and the Hahn-Banach
-      theorem. The column-mass computation and the Hahn-Banach dominance step adapt the
-      authors' own Lean package for Bourin's monotone-pair inequality, which is not yet
-      public. Zhao, Positivity 28 (2024), article 33 (doi:10.1007/s11117-024-01053-4), cites
+      theorem. FH/Volume.lean adapts the column masses of Bourin/Frames.lean to rectangular
+      matrices. FH/Dominance.lean adapts Bourin/Dominance.lean to positive spectra and invariant seminorms.
+      Zhao, Positivity 28 (2024), article 33 (doi:10.1007/s11117-024-01053-4), cites
       the 2023 paper (its reference 7); its full text is paywalled and was not checked. Two
       Lean4Human repositories created on 11 December 2026 register Conjectures 2 and 3 as Lean
       targets; neither README claims a proof for s, r >= 1. An AI literature and prior-work
@@ -53,6 +53,11 @@ sources:
       of priority.
   - title: "On a conjecture related to the geometric mean and norm inequalities"
     authors: ["Shaima'a Freewan", "Mostafa Hayajneh"]
+    contributors:
+      - name: "Shaima'a Freewan"
+        role: problem-proposer
+      - name: "Mostafa Hayajneh"
+        role: problem-proposer
     id: "doi:10.7153/mia-2024-27-15"
     type: paper
     location: "Math. Inequal. Appl. 27(1) (2024), 193-200, Conjecture 2 (p. 194) and Conjecture 3 (p. 195); https://files.ele-math.com/articles/mia-27-15.pdf#page=3"
@@ -169,17 +174,20 @@ sources:
     author_endorsement: not-contacted
 
 related_formalizations:
-  - id: "https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/matrix-inequalities-and-norms/MI-21"
+  - id: "https://github.com/wispiANt/lean-proofs/tree/3c9c45236276d1ed277e35fb9083cb11ceba0690/bourin-monotone-pair/Bourin"
+    relationship: adapts
+    note: "Bourin’s monotone-pair inequality (Apache-2.0). FH.mass and FH.dominance adapt the column masses and the Hahn–Banach argument."
+  - id: "https://github.com/sgstepaniants/OpenProblemsInNLA/blob/06ade659dee260a18b79ce638383bf0a49125ecf/matrix-inequalities-and-norms/MI-21/lean/Solution.lean"
     relationship: other
     note: >-
       Lean formalization by George Stepaniants of Colbrook's counterexample to Conjecture 3
-      (s = t = 1/2, r = 2), outside the region proved here. Only its README was read; this
-      package does not import it.
+      (s = t = 1/2, r = 2), outside the region proved here. The MI-21 README identifies
+      NLA.MI21.not_geometricMeanNormConjecture. This package does not import it.
   - id: "https://github.com/the-omega-institute/trureturing/blob/2d36357927d1d19934b649ad58ed6e28bddf58e2/D5/S3/Quantum/Matrix/FreewanHayajnehConjectureRefutation.lean"
     relationship: other
     note: >-
-      Lean file linked from Ma and Zhang's Zenodo record (counterexamples on sr = 1, outside the
-      region proved here). It was not read; this package does not import it.
+      Ma and Zhang’s D5.S3.Quantum.Matrix.FreewanHayajnehConjectureRefutation.result
+      gives counterexamples on sr = 1 outside the region proved here. This package does not import it.
 
 status:
   scope: >-
@@ -229,8 +237,10 @@ automation:
       prompting_notes: "Session prompts directing an attempt on an open problem."
   spend_usd: "subscription-based"
   notes: >-
-    AI: GPT-6.3 Astra and Claude Opus 5.5. Human mathematical review: none. The Lean kernel check and Comparator are the
-    checks of record.
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
+    double-checked the Lean formalisation against the mathematical statements and documentation.
+    Human mathematical review: none. The Lean kernel check and Comparator are the checks of
+    record.
 
 fidelity:
   divergences: >-

@@ -19,11 +19,19 @@ classification:
 
 sources:
   - title: "Two Sidorenko systems over F₃ answering Questions 5.4 and 5.5 of Kamčev, Liebenau and Morrison"
-    type: original-proof
+    type: other
+    location: "informal-proof.md"
     relationship: other
     note: "We prove the row and block obstructions for the 13 × 36 system and the forest exclusion for the alternating presentation of the standard cube."
   - title: "Towards a characterisation of Sidorenko systems"
     authors: ["N. Kamčev", "A. Liebenau", "N. Morrison"]
+    contributors:
+      - name: "N. Kamčev"
+        role: problem-proposer
+      - name: "A. Liebenau"
+        role: problem-proposer
+      - name: "N. Morrison"
+        role: problem-proposer
     id: "arXiv:2107.14413v3"
     type: paper
     location: "https://arxiv.org/pdf/2107.14413v3"
@@ -31,6 +39,21 @@ sources:
     note: >-
       Graph templates on pp. 2–3, Definition 1.6 on p. 4 and Questions
       5.4 and 5.5 on pp. 16–17. Journal DOI 10.1093/qmath/haad013.
+
+  - title: "On large subsets of F_q^n with no three-term arithmetic progression"
+    authors: ["Jordan S. Ellenberg", "Dion Gijswijt"]
+    id: "arXiv:1605.09223v1"
+    type: paper
+    location: "https://arxiv.org/pdf/1605.09223v1#page=2"
+    relationship: adapts
+    note: "We specialize Theorem 4 to q = 3 and n = 39a using Tao’s symmetric diagonal argument."
+  - title: "Vector space Ramsey numbers and weakly Sidorenko affine configurations"
+    authors: ["Bryce Frederickson", "Liana Yepremyan"]
+    id: "arXiv:2308.13489v1"
+    type: paper
+    location: "https://arxiv.org/pdf/2308.13489v1#page=5"
+    relationship: independently-proves
+    note: "We prove the cube count directly, a special case of Theorem 1.11. The forest obstruction is separate."
 
 related_formalizations: []
 
@@ -47,7 +70,7 @@ automation:
   methods:
     - method: agent
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-      framework: "n/a"
+      framework: "Claude Code"
       tool_setup: >-
         Lean v4.35.0-rc2, Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55,
         Lake and Lean Comparator.
@@ -57,7 +80,9 @@ automation:
         hardware: "Local CPU for verification"
       prompting_notes: "n/a"
   spend_usd: "not tracked"
-  notes: "AI-assisted mathematical proof and Lean formalization."
+  notes: >-
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
+    double-checked the Lean formalisation against the mathematical statements and documentation.
 
 fidelity:
   divergences: >-

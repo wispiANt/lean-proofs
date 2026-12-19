@@ -21,8 +21,8 @@ namespace Crim
 theorem conjecture1 {p} (h : Partition p) (loss : Losing p) : 2 ∣ dyson p := by
   exact conjecture_one h loss
 
-/-- The classification on boundary words: losing words have even length, and removing an even
-end block from an even word flips the outcome. -/
+/-- On valid words, losing implies even length. Removing an even-length initial F or final G
+from an even word flips the outcome when the remainder is valid. -/
 theorem losing_rules (w : Word) (h : Valid w) : Rules w := by
   exact classification w h
 

@@ -49,6 +49,9 @@ sources:
       not exhaustive. This is not a claim of priority.
   - title: "Disproof of Bourin's 1999 Norm Inequality Conjecture and Sharp Universal Constants"
     authors: ["Sen Cao"]
+    contributors:
+      - name: "Sen Cao"
+        role: problem-proposer
     id: "doi:10.5281/zenodo.24632884"
     type: paper
     location: "Zenodo (2026), CC BY 4.0; Theorem 3.2 and Corollary 3.3 (staircase lower bound), Theorem 6.1, Lemmas 6.2 and 6.3, Question 6.4 (p. 12)"
@@ -70,6 +73,9 @@ sources:
     author_endorsement: not-contacted
   - title: "A Journey into Matrix Analysis"
     authors: ["Jean-Christophe Bourin"]
+    contributors:
+      - name: "Jean-Christophe Bourin"
+        role: problem-proposer
     id: "arXiv:2307.03064v1"
     type: book
     location: "Section 1.1: monotone pair, printed p. 13 (https://arxiv.org/pdf/2307.03064v1#page=13); Conjecture A, printed p. 14 (https://arxiv.org/pdf/2307.03064v1#page=14)"
@@ -177,8 +183,10 @@ automation:
       prompting_notes: "Session prompts directing an attempt on an open problem."
   spend_usd: "subscription-based"
   notes: >-
-    AI: GPT-6.3 Astra and Claude Opus 5.5. Human mathematical review: none. The Lean kernel
-    check and Comparator are the checks of record.
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
+    double-checked the Lean formalisation against the mathematical statements and documentation.
+    Human mathematical review: none. The Lean kernel check and Comparator are the checks of
+    record.
 
 fidelity:
   divergences: >-

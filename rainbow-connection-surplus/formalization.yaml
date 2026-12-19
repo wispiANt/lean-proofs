@@ -50,6 +50,13 @@ sources:
       claim of priority.
   - title: "Rainbow connecting 2-colorings of super-Dirac graphs"
     authors: ["János Barát", "Simona Boyadzhiyska", "Andrea Freschi"]
+    contributors:
+      - name: "János Barát"
+        role: problem-proposer
+      - name: "Simona Boyadzhiyska"
+        role: problem-proposer
+      - name: "Andrea Freschi"
+        role: problem-proposer
     id: "arXiv:2609.11437"
     type: preprint
     location: "arXiv:2609.11437v1 (10 Sep 2026), Remark 1.2 (p. 2), Conjecture 6.1 and Question 6.3 (p. 11)"
@@ -74,6 +81,9 @@ sources:
       package does not determine.
   - title: "Open problems of the 32nd Workshop on Cycles and Colourings"
     authors: ["János Barát", "Stijn Cambie", "Geňa Hahn", "Davide Mattiolo", "Alfréd Onderko", "Ingo Schiermeyer", "Zsolt Tuza"]
+    contributors:
+      - name: "Geňa Hahn"
+        role: "problem-proposer (Problem 4.1)"
     id: "arXiv:2411.10046"
     type: preprint
     location: "Problem 4.1 (G. Hahn), p. 7"
@@ -84,6 +94,9 @@ sources:
       question with c = 512; the case c = 0 remains open.
   - title: "A conjecture on rainbow connectivity"
     authors: ["John Gimbel"]
+    contributors:
+      - name: "Xueliang Li"
+        role: "problem-proposer (as reported by Gimbel)"
     id: "https://iti.mff.cuni.cz/series/2024/687.pdf"
     type: technical report
     location: "ITI Series 2024-687, Charles University"
@@ -91,7 +104,7 @@ sources:
     note: >-
       Conjectures that a constant surplus over n/2 suffices for a rainbow-connecting
       2-colouring and proves a logarithmic surplus (n/2 + log2 n - 1, as recorded in Hahn's
-      problem).
+      problem). Gimbel (PDF p. 2) credits Xueliang Li with the constant-surplus question in a private communication and cites Chartrand. We interpret the question with two colors, as in Gimbel’s examples and theorem.
   - title: "Hardness and algorithms for rainbow connection"
     authors: ["Sourav Chakraborty", "Eldar Fischer", "Arie Matsliah", "Raphael Yuster"]
     id: "doi:10.1007/s10878-009-9250-9"
@@ -151,8 +164,10 @@ automation:
       prompting_notes: "Session prompts directing an attempt on an open problem."
   spend_usd: "subscription-based"
   notes: >-
-    AI: GPT-6.3 Astra and Claude Opus 5.5. Human mathematical review: none. The Lean kernel
-    check and Comparator are the checks of record.
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
+    double-checked the Lean formalisation against the mathematical statements and documentation.
+    Human mathematical review: none. The Lean kernel check and Comparator are the checks of
+    record.
 
 fidelity:
   divergences: >-

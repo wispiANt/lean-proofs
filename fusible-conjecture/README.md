@@ -1,5 +1,7 @@
 # Conjecture 7.1 on fusible numbers (Erickson–Nivasch–Xu)
 
+Junyan Xu proposed the construction in the Main Conjecture of [*Survey on fusible numbers* (2012), p. 4](https://arxiv.org/pdf/1202.5614v1#page=4).
+
 A Lean 4 / Mathlib proof of Conjecture 7.1 of Erickson, Nivasch and Xu. For a fusible
 number $x$ with successor $y$, partition $[x+1,y+1)$ into their windows indexed by $n\ge1$.
 Every fusible number in the $n$-th window is the fusion of the $n$-th successor of $x$ with
@@ -37,7 +39,18 @@ split is normalized and ruled out by following the walks of its operands under t
 canonical descent, with a calculus of left ranks and ordered derivatives. See
 [the informal proof](informal-proof.md) for the steps and the Lean module for each.
 
+## Partial results in the literature
+
+Yi Yu’s preprint abstracts report the cases
+[$x<1$](https://doi.org/10.5281/zenodo.24772574),
+[$x\le 1$](https://doi.org/10.5281/zenodo.24802281) and
+[$x<5/4$](https://doi.org/10.5281/zenodo.24802279)
+under the name “Conjecture 41”. These are claims in the abstracts.
+We have not verified the proofs. The theorem here ranges over all fusible bases.
+
 ## Other formalizations
+
+[Cameron-Lyons](https://github.com/lefttosolve2/open-math-agents/tree/ebe85fe0a757731705957084d5dfae1be0f1c563) proved the zero-base case and a ladder of left endpoints in Lean. The reflection result covers the lower endpoint of the first window for positive bases. The reduction still assumes an interior case. These are partial results. We checked the source statements without rebuilding that project.
 
 Two independent projects report Lean proofs of ENX Conjecture 7.1, published shortly
 before this proof was complete (2026-12-14):
@@ -54,7 +67,17 @@ was complete, and neither was used.
 - `Fusible.lean` and `Fusible/`: the proof library (365 modules). `Fusible/Main.lean` states
   the final theorem.
 
+## File provenance
+
+| File | Source and changes |
+| --- | --- |
+| `Challenge.lean` | [Formal Conjectures, Apache-2.0](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Paper/FusibleNumber.lean). The definition and statement are retained with a different import and without two attributes and two test lemmas. |
+| `Solution.lean` | Reuses the Formal Conjectures statement of `FusibleNumber.conj_7_1` and proves it via `FusibleNumber.Main.conj_7_1`. |
+| `Fusible/FusBase.lean` | Uses the same inductive definition of `IsFusible`. Section 10 of the informal proof describes the proof library. |
+
 ## Build and check
+
+Mathlib is pinned to `065356127b1dc0016f66b7283ce0ce2c4055aa55`.
 
 ```sh
 lake exe cache get
@@ -62,14 +85,12 @@ lake build
 ```
 
 `Challenge.lean` is the Comparator challenge and imports only Mathlib. `Solution.lean`
-proves the same declaration using `Fusible/`. From the containing repository, run
+proves the same declaration using `Fusible/`. From the [repository root](../), run
 `bash scripts/verify-comparator.sh fusible-conjecture` to check with Lean and the bundled
 NanoDa and con-ron kernels, using the supplied `comparator.json`. The permitted axioms
 are `propext`, `Classical.choice` and `Quot.sound`. The package pins Lean and Mathlib at
 `v4.35.0-rc2`.
 
-**AI disclosure.** AI agent sessions (Claude Opus 5.5 working with GPT-6.2 Astra, GPT-6.3 Astra
-and GPT-6.2 Sol) found the proof, wrote the informal write-up and wrote this formalization,
-under human direction. See `formalization.yaml`.
+**AI disclosure.** Claude Opus 5.5, GPT-6.2 Astra, GPT-6.3 Astra and GPT-6.2 Sol collaborated on the proof, formalization and review. Gemini contributed intermediate mathematical arguments. See `formalization.yaml`.
 
 Author and maintainer: `wispiANt`. License: [Apache-2.0](../LICENSE).

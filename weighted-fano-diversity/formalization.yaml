@@ -17,6 +17,11 @@ classification:
 sources:
   - title: "On the C-diversity of intersecting hypergraphs"
     authors: ["Peter Frankl", "Jian Wang"]
+    contributors:
+      - name: "Peter Frankl"
+        role: problem-proposer
+      - name: "Jian Wang"
+        role: problem-proposer
     type: paper
     relationship: formalizes
     id: "arXiv:2308.14028v2"
@@ -53,13 +58,13 @@ sources:
 related_formalizations:
   - id: "https://github.com/bence-muk/emc-three-disjoint/tree/bb5bce14e0ce6e09da767f16950c9037cb50c616"
     relationship: adapts
-    note: "Daniel-Antoniu Bence-Muk, MIT. Single-family shifts, transpositions and weight descent."
+    note: "Daniel-Antoniu Bence-Muk, MIT. Single-family UniformEMC.shift and UniformEMC.swapSet with membership and weight descent lemmas."
   - id: "https://github.com/LeanPool/lean-pool/tree/8b871a76c49bde4f9d018bd76aaccc8e61b9f42b/LeanPool/ErdosMatchingThree/Uniform"
     relationship: adapts
-    note: "Apache-2.0 distribution of the shifting lemmas. License and notices included."
+    note: "Apache-2.0 distribution of UniformEMC.shift, UniformEMC.swapSet and associated lemmas. License and notices included."
   - id: "https://github.com/wispiANt/lean-proofs/tree/b543a4d4f1bcbd9d60e88306ca9d75a2fe1d071a/frankl-wang-diversity"
     relationship: adapts
-    note: "Apache-2.0. Generalizes the bijection counting prescribed traces to arbitrary trace sizes."
+    note: "Apache-2.0. Weighted/Trace.lean generalizes fiber_card to Weighted.trace_count for arbitrary trace sizes."
 
 status:
   scope: >-
@@ -83,8 +88,12 @@ status:
 automation:
   methods:
     - method: agent
+      framework: "Claude Code"
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+  notes: >-
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
+    double-checked the Lean formalisation against the mathematical statements and documentation.
+    Final release reviews are pending.
 
 fidelity:
   divergences: >-

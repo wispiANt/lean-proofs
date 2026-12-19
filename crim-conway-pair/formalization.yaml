@@ -52,6 +52,13 @@ sources:
       work (informal-proof.md, section 10).
   - title: "CRIM: A Natural Game on Integer Partitions"
     authors: ["Ina Bašić", "Eric Gottlieb", "Matjaž Krnc"]
+    contributors:
+      - name: "Ina Bašić"
+        role: problem-proposer
+      - name: "Eric Gottlieb"
+        role: problem-proposer
+      - name: "Matjaž Krnc"
+        role: problem-proposer
     id: "arXiv:2606.16828v1"
     type: paper
     location: "arXiv:2606.16828v1 (15 June 2026): Question 4 (§5, p. 18); Conway pair (§2.3, p. 6); Conjecture 1 (§5, p. 17); rank (§2.1, p. 4); Theorems 17, 19 and 21 (pp. 14-16)"
@@ -81,46 +88,50 @@ sources:
 related_formalizations:
   - id: "doi:10.5281/zenodo.22070744"
     relationship: other
-    note: "Mehat (23 August 2026): classification of normal losing positions with at most six parts or largest part at most six, with a Lean 4 formalization through the even-rank corollary. Disclosed, not used. Not imported."
-  - id: "https://github.com/KalleNikula-Gill/math-results/tree/main/results/crim-conway-pair/lean"
+    note: "Mehat (23 August 2026): classification of normal losing positions with at most six parts or largest part at most six, with a Lean 4 formalization through the even-rank corollary. The revised account is at https://github.com/Bome2017/crim-partitions-six-parts/tree/c20f4f9a20ce62bae266ea00cd2503f8a650e8fa. Not imported."
+  - id: "https://github.com/KalleNikula-Gill/math-results/tree/65bcfa0ee3241fa2b6bf49f91cb9e7cecf21534b/results/crim-conway-pair/lean"
     relationship: other
-    note: "Nikula-Gill (November 2026): the pair (0,1) in its empty-inclusive form, with an unrefereed proof and a partial Lean formalization including an exact misère-zero classifier on boundary words, which overlaps our misère filter (Q4/Filter.lean). Disclosed, not used. Not imported."
-  - id: "https://github.com/jamesschreib/crim-even-rank-conjecture"
+    note: "Nikula-Gill (November 2026): the pair (0,1) in its empty-inclusive form, with an unrefereed proof and a partial Lean formalization including an exact misère-zero classifier on boundary words (CrimSix.exact_outcome), which overlaps our misère filter (Q4/Filter.lean). Disclosed, not used. Not imported."
+  - id: "https://github.com/jamesschreib/crim-even-rank-conjecture/blob/9f01dc63cd1a62a6d97d905bfc5f6d91add3018e/formalization.lean"
     relationship: other
-    note: "Earlier Lean 4 formalization of Conjecture 1 (September 2026, Apache-2.0). Not imported."
-  - id: "https://github.com/umaia1234/agentic-conjectures/pull/73"
+    note: "CRIMEvenRank.crim_even_rank formalizes Conjecture 1 on words (September 2026, Apache-2.0). Not imported."
+  - id: "https://github.com/umaia1234/agentic-conjectures/pull/73/commits/9d5bd0c9b98bb92bf08db30d571949e79538894c"
     relationship: other
-    note: "jomplox formalized Zeng's classification and Conjecture 1 in PR 73 (25 October 2026, unmerged). Not imported."
-  - id: "https://github.com/umaia1234/agentic-conjectures/pull/76"
+    note: "jomplox formalized Zeng's classification and Conjecture 1 in PR 73 (isP_ofPairs_iff and mainConjecture_holds, 25 October 2026, unmerged). Not imported."
+  - id: "https://github.com/umaia1234/agentic-conjectures/pull/76/commits/859301f5e3b7aefdfc15a2664c6bcd94f2150e21"
     relationship: other
-    note: "Stacked on PR 73 (25 October 2026, unmerged). Reports a Lean classification of all misère zeros (misereP_iff_isP), the even-by-even hook direction for pair (0,1), the necessary condition that pair (0,1) forces full peel coverage and even k (covered_of_conwayPair), and the empty exception; it does not give the full converse or identify normal value one. Not imported."
-  - id: "https://github.com/jrobert1430-cyber/crim-even-rank"
+    note: "PR 76, stacked on PR 73 (25 October 2026, unmerged). Reports a Lean classification of all misère zeros (misereP_iff_isP), the even-by-even hook direction for pair (0,1), the necessary condition that pair (0,1) forces full peel coverage and even k (covered_of_conwayPair), and the empty exception; it does not give the full converse or identify normal value one. Not imported."
+  - id: "https://github.com/jrobert1430-cyber/crim-even-rank/blob/f691202531e9bafda0d4e997c9d23a38d115715b/CrimEvenRank.lean"
     relationship: other
-    note: "J. Roberts, Lean 4 proof of Conjecture 1 with a linear-time characterization of P-positions (doi:10.5281/zenodo.25139048, December 2026, MIT). Not imported."
-  - id: "https://github.com/lean4human/L4H-20261210-071127-90DF-CrimConjectureOneEvenRank"
+    note: "J. Roberts, CrimEvenRank.crim_p_position_even_rank, Lean 4 proof of Conjecture 1 with a linear-time characterization of P-positions (doi:10.5281/zenodo.25139048, December 2026, MIT). Not imported."
+  - id: "https://github.com/the-omega-institute/trureturing/pull/26523/commits/27d9cf38039c1e163fbc2c1c246aba947a0a86c6"
+    relationship: other
+    note: "D5.S3.Combinatorics.Games.CrimFourPartClassification.result answers Question 1 of the paper (four-part partitions), November 2026. A different question."
+  - id: "https://github.com/Destopirow/crim-hook-conjectures/tree/d679234618756e321ebf0ad76ef5e07e45b32c21#existing-work-and-new-scope"
+    relationship: other
+    note: "Destopirow combines misère outcomes for all boards with normal values for boards with at most nine rows, at most nine columns or at most four boundary run pairs. This decides (1,0) in those families. The README credits Denyven for the general boundary score."
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/17107/commits/911508f094835e58cb367ee353cc982a6215b20c"
+    relationship: other
+    note: "Denyven’s general normal-play result and even rank (partition_even, OMA.solution), 28 November 2026."
+  - id: "https://github.com/KalleNikula-Gill/math-results/tree/65bcfa0ee3241fa2b6bf49f91cb9e7cecf21534b/results/crim-even-rank/lean"
+    relationship: other
+    note: "Normal outcomes and even rank in boundary coordinates (BoundaryGame.lean, exact_outcome and even_dyson_rank), 28 November 2026."
+  - id: "https://github.com/raghavs1729/Research-Math/blob/cfca75b8fbd5c68aa59b3b829548d6ecc308cdc5/2026-11-number-theory-q-series/07-other/conj-sweep/lean/ConjSweep.lean"
+    relationship: other
+    note: "R07 checks normal automaton closure in Lean (crim_trim and crim_closure), 27 November 2026."
+  - id: "https://github.com/lean4human/L4H-20261211-002507-968B-EvenRankOfLosingCRIMPositionsWithAtMostFourRowsOrColumns/pull/2/commits/3b5176782ed6ef9850823d16ad7723c30d964f1b"
+    relationship: other
+    note: "wishpool_solution proves even rank for at most four rows or at most four columns, 12 December 2026."
+  - id: "https://github.com/lean4human/L4H-20261211-025026-4BA4-CrimConjectureSixEvenByEvenHooks/pull/2/commits/33dfee9a34e5bb1706bbeaa13178074486fc4ba5"
+    relationship: other
+    note: "wishpool_disproof refutes the printed Conjecture 6 at the empty partition, 12 December 2026. The corrected nonempty statement is outside this package."
+  # Statement registrations only
+  - id: "https://github.com/lean4human/L4H-20261210-071127-90DF-CrimConjectureOneEvenRank/pull/1/commits/dca270b7c91185cac9d45a72863c86346acaffbe"
     relationship: other
     note: "Nonempty Conjecture 1 statement registered 10 December 2026. Only the statement admission was merged by the cutoff."
-  - id: "https://github.com/google-deepmind/formal-conjectures/issues/9843"
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/9844/commits/b49280086022cec511c96c9d60b8e5878232d21f"
     relationship: other
-    note: "Statement proposed in issue 9843 and PR 9844 (9 December 2026, closed unmerged on 13 December)."
-  - id: "https://github.com/the-omega-institute/trureturing/pull/26523"
-    relationship: other
-    note: "Lean answer to Question 1 of the paper (four-part partitions), November 2026. A different question."
-  - id: "https://github.com/Destopirow/crim-hook-conjectures#existing-work-and-new-scope"
-    relationship: other
-    note: "Secondary pointer to Denyven's Lean classification and even-rank result, 28 November 2026."
-  - id: "https://github.com/KalleNikula-Gill/math-results/tree/main/results/crim-even-rank/lean"
-    relationship: other
-    note: "Normal outcomes and even rank in boundary coordinates, 28 November 2026."
-  - id: "https://github.com/raghavs1729/Research-Math/blob/main/2026-11-number-theory-q-series/07-other/conj-sweep/RESULTS.md"
-    relationship: other
-    note: "R07 checks normal automaton closure in Lean, 27 November 2026."
-  - id: "https://github.com/lean4human/L4H-20261211-002507-968B-EvenRankOfLosingCRIMPositionsWithAtMostFourRowsOrColumns/pull/2"
-    relationship: other
-    note: "Lean proof of even rank for at most four rows or at most four columns, 12 December 2026."
-  - id: "https://github.com/lean4human/L4H-20261211-025026-4BA4-CrimConjectureSixEvenByEvenHooks/pull/2"
-    relationship: other
-    note: "Lean refutation of the printed Conjecture 6 at the empty partition, 12 December 2026. The corrected nonempty statement is outside this package."
+    note: "Statement only (crim_p_position_even_rank), proposed in issue 9843 and PR 9844 (9 December 2026, closed unmerged on 13 December)."
 
 status:
   scope: >-
@@ -185,8 +196,10 @@ automation:
       prompting_notes: "Session prompts directing an attempt on an open problem."
   spend_usd: "subscription-based"
   notes: >-
-    AI: GPT-6.3 Astra and Claude Opus 5.5. Human mathematical review: none. The Lean kernel
-    check and Comparator are the checks of record.
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
+    double-checked the Lean formalisation against the mathematical statements and documentation.
+    Human mathematical review: none. The Lean kernel check and Comparator are the checks of
+    record.
 
 fidelity:
   divergences: >-

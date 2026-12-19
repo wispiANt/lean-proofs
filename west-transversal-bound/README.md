@@ -99,7 +99,7 @@ The solution does not import it.
 
 ## Attribution and changes
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation.
 
 The formal proof was reviewed once and the literature twice. No human review.
 
@@ -182,3 +182,5 @@ applies the proved bound to that same statement.
 | `West/SyntheticMass.lean` | Weighted proof. |
 | `West/Trace.lean` | Weighted proof. |
 | `West/Weight.lean` | Weighted proof. |
+
+[Repository root](../)

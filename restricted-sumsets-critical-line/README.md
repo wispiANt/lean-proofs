@@ -1,6 +1,6 @@
 # Restricted sumsets near the critical line
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation.
 
 The AI reviewers conducted one formal proof review and two literature reviews. No human review.
 
@@ -82,6 +82,16 @@ We adapt this construction. On p. 9, Duan, Ouyang and Wang trace their periodic 
 
 **Scope.** The contribution to Question 4.1 is the logarithmic upper bound for every fixed positive degree, including equality. For Question 4.2 we extend the $2r$ bound to the stated sufficient logarithmic gap and determine the maximum there and above, including small totals. The window between the small-gap range and this cutoff remains open, as do the sharp threshold and monotonicity.
 
+## File provenance
+
+| Files | Origin and changes | License |
+| --- | --- | --- |
+| `Challenge.lean`, `Solution.lean`, `Dow/` | This project's statements and proofs. The lower bound adapts the ternary construction of Duan, Ouyang and Wang. The matching argument extends the [strict-surplus transport method](https://github.com/FlareZ123/sniper/blob/d78601d373c02b326de86e175e10f59acfecbb53/problems/ouyang-unbounded-avoiding-set/README.md#L45-L49). Neither adaptation copies an external Lean proof. | Apache-2.0 |
+| Project configuration | Adapted from [wispiANt/lean-proofs](https://github.com/wispiANt/lean-proofs/tree/28303139dde487a23077fb413623fc469acd1012), including the dependency manifest from `alspach-cycle-decomposition`. | Apache-2.0 |
+| Imported library | [Mathlib](https://github.com/leanprover-community/mathlib4/tree/065356127b1dc0016f66b7283ce0ce2c4055aa55) supplies, among other results, the prime-field Cauchy–Davenport theorem. | Apache-2.0 |
+
 ## Checking
 
 Build the default targets from this directory using the pinned versions. Compare the two theorem names in `comparator.json` in the challenge and solution modules. The challenge contains two deliberate proof holes. The solution and its support modules contain none. Inspect the axiom dependencies of both solution theorems against the three permitted axioms in the configuration. The mathematical argument is in [informal-proof.md](informal-proof.md).
+
+[Repository root](../)

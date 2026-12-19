@@ -208,7 +208,12 @@ the required base.
   four possible columns (bottom, edge with or without carry), each with its own list of
   possible tops. The walk gives either a visit from $r$ to the exit cell at time $d_0\ge0$
   or a head certificate at $Y=v$ with a one-step trace from that cell to $r$
-  ($d_0=-1$, $K\ge l+1$). Both satisfy
+  ($d_0=-1$, $K\ge l+1$). Write $p$ for the strict lag of $V$ to its first cell of index $i$ over $\alpha$.
+  In the exit witness, $\alpha$ is the $j_A$-th successor of the limit $a$.
+  Let $s$ be the first iteration at which $T^s(a)<2$ and set
+  $m_A=\max(0,l+1-p-\mathbf{1}_{i\ne0})$. For exit cell index $k$ over $Y$,
+  put $K=h(Y)+1+k$. The witness supplies nonnegative integer losses
+  $\delta_A,\delta_B$. Both cases satisfy
   $$K\ge m_A+1-\delta_A,\qquad K-s\ge\sigma-1+j_A-\delta_B,\qquad d_0+K\ge l-1,$$
   where $\sigma=H-l\ge6$ and $\delta_A+\delta_B\le1$
   (`IntegrationFinal.walk_of_leaves`, `LeafExitHead.WalkH`).
@@ -257,8 +262,21 @@ $h(F-\epsilon)=h(r-\epsilon)=t-2$ and $h(r)=t-1$, and fixes the exact finite ran
   leaves two visits, A and B.
 * **Common visit bound and comparison** (`BoundVisit`, `ColumnCompare`, `ComparisonEnds`,
   `Shifts`, `LeafShiftedWalk`, `LeafVisitAStage`, `LeafExactB`). Both visits satisfy one
-  lower bound on precision. A comparison at a variable column, applied twice (before and
-  after two shifts), forces the least grid of a point to equal two different values.
+  lower bound on precision. In `twiceW` (`LeafSplitWindow`), the first comparison
+  (`compare_columnW`) at column $l$ gives $\nu(R)=l$. Let $Z$ be the stage of $V$ and
+  $j$ the number of steps from the first pure cell of the walk from $R$ to the visited
+  cell over $Z$. Rigidity identifies the base of that first cell as $s^{(j)}(Z)$.
+  Put $E=\nu(U)$ and $e=\nu(V)$.
+  * If $e=E$, `Shifts.equalLiftN_proved` uses the legal split of $P-\theta/2$ into $V+b_E-b_l$
+    and $U-b_E$. The first arm retains stage at least $Z$ and the second has infinite
+    rank. Stage transfer thus puts $R$ in the ordered derivative at $s^{(j+1)}(Z)$.
+    But the strict walk to the first cell gives $R$ exact stage $s^{(j)}(Z)$
+    (`lag_stage`), excluding that next derivative.
+  * If $e\ne E$, put $J=\max(E,e)$. Then `Shifts.shift_proved` gives $J<l$ and
+    $\nu(R+b_l)=J$. Subtracting one tick $b_J$ from this odd multiple of $b_J$
+    puts $Y=R+b_l-b_J$ on a coarser grid. Since $U+V=c+Y+b_J$, the walk
+    supplied by `Shifts.newTrace_proved` allows a second comparison at column $J$ on the same
+    row. It forces $\nu(Y)=J$, contradicting $\nu(Y)<J$.
 
 Each branch contradicts $h(r)<t$. So `Integration.no_minimal_final` (module `IntegrationFinal`) shows that no
 minimal failure exists, `MinimalFailure.partner_of_no_minimal` gives `PartnerMembership`,

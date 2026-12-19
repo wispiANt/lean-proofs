@@ -1,6 +1,6 @@
 # Noncommutative AM–GM inequalities for two, three and four factors
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation.
 
 The seven families concern real symmetric and complex Hermitian positive semidefinite (PSD) matrices. Write $S=\sum_i A_i$ and $F_m$ for the sum of products over ordered, pairwise distinct indices. In the sampling inequalities the norm acts on the average. Recht–Ré (9) and averages of norms are separate questions.
 
@@ -8,8 +8,8 @@ Write $M=S/n$ and $W_m=F_m/(n)_m$, where $(n)_m=n!/(n-m)!$. [Recht and Ré, COLT
 
 | Family | Import | Targets | Selected declarations |
 |---|---|---:|---|
-| Zhang's four-matrix block | `Zhang` | 19 | `Zhang.block_sharp_bounds`, `Zhang.norm_equality_iff_frame`, `Zhang.upper_equality_dimension` |
-| Four-factor Recht–Ré | `Recht` | 4 | `Recht.four_factor`, `Recht.four_factor_lowner` |
+| Zhang's four-matrix block | `Solution` (library `Zhang`) | 19 | `Zhang.block_sharp_bounds`, `Zhang.norm_equality_iff_frame`, `Zhang.upper_equality_dimension` |
+| Four-factor Recht–Ré | `Solution` (library `Recht`) | 4 | `Recht.four_factor`, `Recht.four_factor_lowner` |
 | Ordered triples | `Cubic` | 11 | `Cubic.sandwich`, `Cubic.zhang`, `Cubic.sharp`, `Cubic.scale_obstruction` |
 | Fixed dimension and stability | `Zhao` | 16 | `Zhao.lower_attained`, `Zhao.matrix_reducing_block`, `Zhao.matrix_optimal_exponent` |
 | Two-factor invariant norms | `Norms` | 22 | `Recht.Two.recht_re`, `Recht.Two.trace_eq_iff`, `Recht.Two.negative_eq_iff` |
@@ -19,6 +19,8 @@ Write $M=S/n$ and $W_m=F_m/(n)_m$, where $(n)_m=n!/(n-m)!$. [Recht and Ré, COLT
 Import `Combined` for all seven libraries or `Solution` to include the publication names for the first two families. The other five families retain their library theorem names. [Challenge.lean](Challenge.lean) states all 123 targets (the original 72 followed by 51 additions) independently. The [statement guide](statements.md) gives the sources and conventions for each part. The challenge includes its own copies of the [support definitions](Challenge/). The solution never imports the challenge. [comparator.json](comparator.json) is the sole target list.
 
 ## Verification
+
+The shared verification scripts are in the [repository root](../).
 
 Comparator checks the names of auxiliary proofs inside definitions. Lean can reuse a proof across definitions in the single challenge file that it generates separately in different solution modules. To keep the names consistent, both sides give the same six numeral witnesses explicit names (see [Zhang/Numerals.lean](Zhang/Numerals.lean)) and define `Zhao.error` before `Zhao.proj` in the same module.
 
@@ -182,7 +184,7 @@ the majorant, interpolation, cutoff and restoration targets separately.
 
 [Zehua Lai and Lek-Heng Lim](https://proceedings.mlr.press/v119/lai20a.html), ICML 2020, Proposition 1 (p. 5610), give $N(AB+BA)\le N(A^2+B^2)$ and $2N(AB+BA)\le N((A+B)^2)$ for Hermitian inputs. The second holds for PSD inputs and fails in the stated generality, as the [scalar example](informal-proof.md#two-factor-invariant-norms-and-signed-equality) shows. Under $S\le nI$ for real symmetric PSD inputs, Theorems 1–2, (3)–(4), pp. 5610–5611, give $-I\le W_m\le I$ at lengths two and three. Theorem 4 (p. 5615) improves this to $W_2\ge-I/4$. These bounds overlap the $k=1$ cases here. The higher prefixes and their equality criteria also cover complex Hermitian inputs.
 
-At $m=n=5$, Lai–Lim report numerical results and a Farkas certificate (Table 1 and §4, pp. 5613–5614). [De Sa](https://papers.nips.cc/paper_files/paper/2020/file/42299f06ee419aa5d9d07798b56779e2-Paper.pdf), §§2.1–2.3, pp. 3–5, gives distinct counterexamples for the norm of the average, the Gram average and the average of norms, including eigenvalue $-19/16$ for $W_5$ on p. 4. [JD Jones](https://github.com/JD-Jones-ASES/rr-exact) reports exact five-factor counterexamples in real dimension three and complex dimension two (PALOMAR-2026-10-17-000006).
+At $m=n=5$, Lai–Lim report numerical results and a Farkas certificate (Table 1 and §4, pp. 5613–5614). [De Sa](https://papers.nips.cc/paper_files/paper/2020/file/42299f06ee419aa5d9d07798b56779e2-Paper.pdf), §§2.1–2.3, pp. 3–5, gives distinct counterexamples for the norm of the average, the Gram average and the average of norms, including eigenvalue $-19/16$ for $W_5$ on p. 4. [JD Jones](https://github.com/JD-Jones-ASES/rr-exact/tree/141bddb9f263aa99c0c6a8be4af469389d2afca2) reports exact five-factor counterexamples in real dimension three and complex dimension two (PALOMAR-2026-10-17-000006).
 
 [Duchi](https://proceedings.mlr.press/v23/duchi12/duchi12.pdf), p. 11.25, (2)–(3), and Lai–Lim, Conjecture 2 (p. 5616), consider averages of product norms. [Israel, Krahmer and Ward](https://arxiv.org/abs/1411.0333), Proposition 3.2 and Theorem 1.4 (pp. 5, 3), treat lengths two and three. [Patel](https://doi.org/10.37648/ijrst.v16i04.003), Theorem 1 (p. 23), treats four inputs of rank at most one. [Liu](https://arxiv.org/abs/2611.07649), Theorems 5.1, 5.3 and 6.1 (pp. 5–7), gives asymptotic ratio bounds and expected operator norm counterexamples for each fixed length at least six and arbitrarily large sample sizes. [Suvrit’s question](https://mathoverflow.net/q/126666) takes componentwise $n$th roots of the singular values of $W_n$ before weak majorization by those of $M$. Our comparisons with $M^n$ do not establish that stronger assertion.
 
@@ -198,18 +200,24 @@ After Theorem 4, Lai–Lim (p. 5616) write “We conjecture that this bound is s
 
 ### Four factors
 
-Lai–Lim, §6, p. 5616, write “An immediate open question is whether the conjecture is true for m = 4: Table 1 shows that it holds for (m, n) = (4, 4) and (4, 5); we suspect that it is true for all n ≥ 4.” Table 1 (p. 5613) is numerical. [lowrank/nagmc](https://github.com/lowrank/nagmc) reports 4, 5, 6 and multiples of four. [Zhong](https://doi.org/10.3934/fam.2026008), Theorem 1.2 (p. 27), gives $n\ge8$. Theorem 3.5 (p. 36) reaches $n\ge7$ since $n\sin^2(\pi/8)\ge1$. The [real formalization](https://github.com/lowrank/noncommutative-amgm-lean) includes the sine criterion (PALOMAR-2026-11-19-000002).
+Lai–Lim, §6, p. 5616, write “An immediate open question is whether the conjecture is true for m = 4: Table 1 shows that it holds for (m, n) = (4, 4) and (4, 5); we suspect that it is true for all n ≥ 4.” Table 1 (p. 5613) is numerical. [lowrank/nagmc](https://github.com/lowrank/nagmc) reports 4, 5, 6 and multiples of four. [Zhong](https://doi.org/10.3934/fam.2026008), Theorem 1.2 (p. 27), gives $n\ge8$. Theorem 3.5 (p. 36) reaches $n\ge7$ since $n\sin^2(\pi/8)\ge1$. The [real formalization](https://github.com/lowrank/noncommutative-amgm-lean/tree/26ecfa508fd375e3d8fae87a4526d0be5efd8b3f) includes the sine criterion (PALOMAR-2026-11-19-000002).
 
 Independent public statements cover all $n\ge4$.
 
-* The [anonymous repository releases](https://github.com/ipitchford/exact-low-length-recht-re-inequalities) claim the two-sided comparison for every $n\ge4$. The candidates are [v1.0.0, 30 July 2026](https://doi.org/10.5281/zenodo.21709239) and [v1.1.1, 21 August 2026](https://doi.org/10.5281/zenodo.22037371). [lskarada](https://github.com/lskarada/math-proofs/tree/main/results/recht-re-amgm) reports the two-sided operator result over both fields.
+* The [anonymous repository releases](https://github.com/ipitchford/exact-low-length-recht-re-inequalities) claim the two-sided comparison for every $n\ge4$. The candidates are [v1.0.0, 30 July 2026](https://doi.org/10.5281/zenodo.21709239) and [v1.1.1, 21 August 2026](https://doi.org/10.5281/zenodo.22037371). [lskarada](https://github.com/lskarada/math-proofs/tree/182da4031c1d292f509b96c3a74d85d091e907f9/results/recht-re-amgm) reports the two-sided operator result over both fields.
 * [Horizonfocus](https://github.com/Horizonfocus/recht-re-m4) reports sharp constants for $4\le n\le7$ and uses Zhong above that range.
-* Eriksson’s [threshold theorem](https://github.com/lluiseriksson/noncommutative-am-gm-sharp-threshold) includes $(4,7)$. The [phase diagram](https://github.com/lluiseriksson/recht-re-amgm-phase-diagram), Theorem A, and [certificates](https://github.com/lluiseriksson/recht-re-m4-m5-lean4), Theorems 1.1–1.2, report all sizes with a sufficient strict lower bound in the latter. The [degree four and five project](https://github.com/lluiseriksson/recht-re-degree-4-5-resolution) claims the sharp bound $W_4\ge -n^3(3n-4)^3 I/[108(n-1)^4(n-2)^2]$ under $S\le nI$.
+* Eriksson’s [threshold theorem](https://github.com/lluiseriksson/noncommutative-am-gm-sharp-threshold/tree/e6597b92f2b631fdf8c1b8c037bb24246fa00f12) includes $(4,7)$. The [phase diagram](https://github.com/lluiseriksson/recht-re-amgm-phase-diagram), Theorem A, and [certificates](https://github.com/lluiseriksson/recht-re-m4-m5-lean4/tree/d2a91c60577c87bf1cd1af08b98d8ef79ab3eebd), Theorems 1.1–1.2, report all sizes with a sufficient strict lower bound in the latter. The [degree four and five project](https://github.com/lluiseriksson/recht-re-degree-4-5-resolution/tree/4728c8e01717a51f9e8805cb8d60be58450fcb7e) claims the sharp bound $W_4\ge -n^3(3n-4)^3 I/[108(n-1)^4(n-2)^2]$ under $S\le nI$.
 
 The operator theorem here includes a common-eigenvector equality criterion. The $k=1$ comparison restates it. For projection sums, restricting to the support yields all prefix bounds, and the package characterizes equality. Bounds against the identity under a cap on $S$ leave the relative sandwich involving $\|S\|_{op}^3 S$ undecided. The sharpness tests rule out smaller relative constants on either side.
 
 ### Provenance and search scope
 
-The comparisons with the power inside the seminorm at lengths two, three and four use the same Ky Fan dominance argument. It adapts sorting and trace weights from [weighted-freewan-hayajneh](https://github.com/wispiANt/lean-proofs/tree/main/weighted-freewan-hayajneh) and the supporting functional from [bourin-monotone-pair](https://github.com/wispiANt/lean-proofs/tree/main/bourin-monotone-pair) in wispiANt/lean-proofs.
+The comparisons with the power inside the seminorm at lengths two, three and four use the same Ky Fan dominance argument. The table identifies corresponding files at [wispiANt/lean-proofs, revision 3c9c4523](https://github.com/wispiANt/lean-proofs/tree/3c9c45236276d1ed277e35fb9083cb11ceba0690) (Apache-2.0).
+
+| Source | Adaptation |
+|---|---|
+| weighted-freewan-hayajneh, [FH/Order.lean](https://github.com/wispiANt/lean-proofs/blob/3c9c45236276d1ed277e35fb9083cb11ceba0690/weighted-freewan-hayajneh/FH/Order.lean) (`sorted`) and [FH/Volume.lean](https://github.com/wispiANt/lean-proofs/blob/3c9c45236276d1ed277e35fb9083cb11ceba0690/weighted-freewan-hayajneh/FH/Volume.lean) (`Top.weight`) | [Norms/Spectral.lean](Norms/Spectral.lean) adapts sorting and trace weights to signed Hermitian inputs. |
+| weighted-freewan-hayajneh, [FH/Dominance.lean](https://github.com/wispiANt/lean-proofs/blob/3c9c45236276d1ed277e35fb9083cb11ceba0690/weighted-freewan-hayajneh/FH/Dominance.lean) (`dominance`) | [Norms/Dominance.lean](Norms/Dominance.lean) extends dominance to signed Hermitian matrices over either field. |
+| bourin-monotone-pair, [Bourin/Dominance.lean](https://github.com/wispiANt/lean-proofs/blob/3c9c45236276d1ed277e35fb9083cb11ceba0690/bourin-monotone-pair/Bourin/Dominance.lean) (`support`) | [Norms/Dominance.lean](Norms/Dominance.lean) adapts the supporting functional to finite index types in `Recht.Two.functional`. |
 
 The two literature reviews through 16 December 2026 covered arXiv, Crossref, OpenAlex, Semantic Scholar, DataCite (including Zenodo), MathOverflow, repository READMEs, the formal-conjectures and openai/math indexes and Palomar abstracts. Some queries were rate-limited or unavailable. The searches included author queries and found no matching target in those two indexes. They found no matching outside statement of the universal sharp block classification, fixed-dimension formula with optimal stability, full prefix equality results at lengths two and three, signed prefix classification or four-factor operator equality criterion. This limited search establishes no priority. Repository claims reflect their authors’ statements without independent proof verification.

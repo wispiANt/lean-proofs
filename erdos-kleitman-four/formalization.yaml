@@ -19,6 +19,11 @@ classification:
 sources:
   - title: "Extremal Families for the Erdős–Kleitman Problem: The Missing Constructions"
     authors: ["Cheng Chi", "Yan Wang"]
+    contributors:
+      - name: "Cheng Chi"
+        role: problem-proposer
+      - name: "Yan Wang"
+        role: problem-proposer
     type: paper
     relationship: formalizes
     id: "arXiv:2607.25611v2"
@@ -33,6 +38,20 @@ sources:
     location: "6 December 2026, pp. 2–3, (1.1)–(1.2) and Conjecture 1.2"
     note: "Candidate definitions and restatement of the numerical conjecture. No large-matching theorem is invoked."
     author_endorsement: not-contacted
+  - title: "Families with no s pairwise disjoint sets"
+    authors: ["Peter Frankl", "Andrey Kupavskii"]
+    type: paper
+    relationship: background
+    id: "arXiv:1607.06122v2"
+    location: "Definition 3, p. 2"
+    note: "Introduces the candidate P, which here uses two marked points."
+  - title: "A complete solution of the Erdős–Kleitman matching problem for n ≤ 3s"
+    authors: ["Andrey Kupavskii", "Georgy Sokolov"]
+    type: paper
+    relationship: background
+    id: "arXiv:2511.21628v1"
+    location: "Theorems 2 and 3, pp. 3–5"
+    note: "Theorem 2 recalls the earlier result giving 28 on five points. Theorem 3 gives 481 on nine points and classifies shifted maximizers there."
   - title: "The Erdős matching conjecture for large n"
     authors: ["E. Iarovikova", "M. Koshelev", "A. Kupavskii", "F. Noskov", "Y. Shubin", "G. Sokolov", "N. Terekhov", "A. Tian"]
     type: paper
@@ -46,17 +65,35 @@ sources:
     author_endorsement: not-contacted
 
 related_formalizations:
+  - id: "https://github.com/Svyable/500/tree/c5dec9f5d9b8540a6cee3c47b7d5dbe156863956/research/kleitman13"
+    relationship: independent
+    note: "Kleitman13.witness_noFour and Kleitman13.witness_card certify the lower bound at 13 points. The classification argument is computer-assisted and written."
+  - id: "https://github.com/Svyable/500/tree/347dbdfd163b10ee0a39bef3e2e827ad1fa4c4b0/research/kleitman13"
+    relationship: independent
+    note: "The report on PR 20 identifies the generated declarations Kleitman13.Data.upper and Kleitman13.Data.exact_value for the 13-point value. The generators build on PR 14."
+  - id: "https://github.com/Svyable/500/tree/b7eb2a71487ca7f45880030f4eadc31cfa0df29a/novel/e17-4-kleitman"
+    relationship: independent
+    note: "E17.e17 in E17Main.lean gives the 17-point value 128888, including attainment."
+  - id: "https://github.com/Svyable/500/tree/2ee14a59fbf76eb173bb16620a0f39e2297b6414/novel/kleitman-general-m"
+    relationship: independent
+    note: "KleitmanT5.fiveTriggerCut in T5FiveTriggerCut.lean proves a constraint on shifted families at 21 points."
+  - id: "https://github.com/Svyable/500/tree/589c04ec9f53cbc1b83ab22aba3fbb65ddcdbbc3/novel/e21-4-kleitman"
+    relationship: independent
+    note: "E21.row_ineq and E21.probe_valid in E21ChunkProbe.lean cover a row rule and a sample of the certificate at 21 points."
+  - id: "https://github.com/Svyable/500/tree/69d265b6b6550d98b3a9adae4089f944652fa72c/novel/e21-4-kleitman"
+    relationship: independent
+    note: "E21Coeff.checkTree_spec and E21Coeff.coeffChunk0_true in E21CoeffProbe.lean concern selected coefficient checks at 21 points."
   - id: "https://github.com/wispiANt/lean-proofs/tree/28303139dde487a23077fb413623fc469acd1012/erdos-matching-three"
     relationship: adapts
     note: >-
-      Reuses averaging, projections, moments, polynomial arithmetic and counting.
+      Reuses averaging (EMC/SwapAvg.lean, avg_disj_comm), projections, moments, polynomial arithmetic and counting.
       Adapts the spectral and shift arguments to the nonuniform problem. Apache-2.0.
   - id: "https://github.com/bence-muk/emc-three-disjoint/tree/bb5bce14e0ce6e09da767f16950c9037cb50c616"
     relationship: adapts
-    note: "D.-A. Bence-Muk, MIT. Shifting and two-point counts via the distribution below."
+    note: "Daniel-Antoniu Bence-Muk, MIT. The LeanPool distribution below supplies card_shift and card_bookkeeping."
   - id: "https://github.com/LeanPool/lean-pool/tree/8b871a76c49bde4f9d018bd76aaccc8e61b9f42b/LeanPool/ErdosMatchingThree/Uniform"
     relationship: adapts
-    note: "Apache-2.0. The original headers, license and notice accompany the reused code."
+    note: "Apache-2.0. EMC/Upstream/Families.lean (card_shift) and Bookkeeping.lean (card_bookkeeping) retain the MIT headers. EK/Shift.lean (exists_shifted_layers) adapts shifting to four members. The original license and notice accompany the code."
 
 status:
   scope: >-
@@ -85,8 +122,11 @@ status:
 automation:
   methods:
     - method: agent
+      framework: "Claude Code"
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+  notes: >-
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
+    double-checked the Lean formalisation against the mathematical statements and documentation.
 
 fidelity:
   divergences: >-

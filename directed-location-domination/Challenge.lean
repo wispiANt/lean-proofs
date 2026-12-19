@@ -34,7 +34,7 @@ digraph), which is `2n/3` for source-free digraphs.
 
 namespace DirectedLD
 
-/-- The directed triangle `0 → 1 → 2 → 0` on `Fin n`, with any remaining vertices isolated:
+/-- For `n ≥ 3`, the directed triangle `0 → 1 → 2 → 0` on `Fin n`, with any remaining vertices isolated:
 `u ∈ cycleRows v` means there is an arc from `u` to `v`. -/
 def cycleRows {n : ℕ} (v : Fin n) : Set (Fin n) :=
   {u | u.val < 3 ∧ v.val = (u.val + 1) % 3}

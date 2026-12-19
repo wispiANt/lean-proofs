@@ -22,6 +22,11 @@ sources:
   - title: "Toward a Noncommutative Arithmetic-geometric Mean Inequality: Conjectures, Case-studies, and Consequences"
     type: paper
     authors: [Benjamin Recht, Christopher Ré]
+    contributors:
+      - name: "Benjamin Recht"
+        role: problem-proposer
+      - name: "Christopher Ré"
+        role: problem-proposer
     id: "arXiv:1202.4184"
     location: "https://proceedings.mlr.press/v23/recht12/recht12.pdf#page=6"
     relationship: background
@@ -29,8 +34,15 @@ sources:
       COLT 2012, p. 11.6, Conjecture 1, display (9).
       The preprint has Conjecture 3.1, display (3.2), p. 6.
 
+  - title: "Random Reshuffling is Not Always Better"
+    authors: ["Christopher De Sa"]
+    type: paper
+    relationship: background
+    location: "https://papers.nips.cc/paper_files/paper/2020/file/42299f06ee419aa5d9d07798b56779e2-Paper.pdf#page=4"
+    note: "NeurIPS 2020, §2.2, p. 4 already refutes (9) at ten labels. The six-label proof uses a different construction."
+
 related_formalizations:
-  - id: "https://github.com/lean4human/L4H-20261211-202305-0BBF-RechtReQuadraticMatrixProductMean/blob/47afa25f7acf6607feb362a0ebaf614c5311f6cb/lean/targets/proposition/Target.lean"
+  - id: "https://github.com/lean4human/L4H-20261211-202305-0BBF-RechtReQuadraticMatrixProductMean/blob/47afa25f7acf6607feb362a0ebaf614c5311f6cb/lean/targets/proposition/Target.lean#L5-L21"
     relationship: independent
     note: >-
       Lean4Human independently states the real PSD Gram comparison (9)
@@ -49,6 +61,7 @@ status:
 automation:
   methods:
     - method: agent
+      framework: "Claude Code"
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
       cost:
         wall_time: "not tracked"
@@ -57,17 +70,16 @@ automation:
       prompting_notes: "n/a"
   spend_usd: "not tracked"
   notes: >-
-    The kernel checks the integer certificate and the uniform estimates.
-    Challenge.lean contains the six statement placeholders. Solution.lean
-    supplies the proofs.
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
+    double-checked the Lean formalisation against the mathematical statements and documentation.
+    The kernel checks the integer certificate and the uniform estimates. Challenge.lean contains
+    the six statement placeholders. Solution.lean supplies the proofs.
 
 fidelity:
   divergences: >-
     We specialize to real matrices, write m for k and reverse the word
-    by a bijection. The supremum and rates extend the question. De Sa,
-    Random Reshuffling is Not Always Better (2020), §2.2, p. 4, already disproved
-    (9) with ten labels. That example is related prior work and is unused
-    in these proofs.
+    by a bijection. The supremum and rates extend the question. The six-label
+    construction is independent of De Sa’s ten-label example.
 
 review:
   status: AI-reviewed

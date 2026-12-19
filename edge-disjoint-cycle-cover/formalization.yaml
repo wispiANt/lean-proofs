@@ -11,9 +11,9 @@ project:
     hypothesis. For every k >= 3 and n >= 11, a vertex with arcs from one complete digraph and
     to another, with no arc back, lies on no cycle, so no family of edge-disjoint cycles of any
     size covers the vertices. A 12-vertex strongly connected example (k = 3), with vertex
-    connectivity one, shows that strong connectivity alone does not repair the statement; an
+    connectivity one (proved informally), shows that strong connectivity alone does not repair the statement; an
     elementary extension (informal-proof.md, Section 3; not formalized) gives vertex
-    connectivity t for every t. Cycles have at least two vertices, as in the paper; under the
+    connectivity t for every integer t >= 1. Cycles have at least two vertices, as in the paper; under the
     convention of Kouider and Lonc's theorem for graphs, where a single vertex counts as a
     cycle, the family refutes only k = 3. A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package. GPT-6.3 Astra agents found
     the counterexample and wrote the first Lean proof; Claude Opus 5.5 agents generalized and
@@ -39,6 +39,13 @@ sources:
       formalization; this is not a claim of priority.
   - title: "Cycle Partitions in Dense Regular Digraphs and Oriented Graphs"
     authors: ["Allan Lo", "Viresh Patel", "Mehmet Akif Yıldız"]
+    contributors:
+      - name: "Allan Lo"
+        role: problem-proposer
+      - name: "Viresh Patel"
+        role: problem-proposer
+      - name: "Mehmet Akif Yıldız"
+        role: problem-proposer
     id: "doi:10.1017/fms.2025.28"
     type: paper
     location: "Forum of Mathematics, Sigma 13 (2025), e79, pp. 1-31, Section 9.2, Conjecture 9.2, p. 30; arXiv:2309.11677v3, Section 9.2, p. 30"
@@ -130,10 +137,11 @@ automation:
       prompting_notes: "Session prompts directing an attempt on an open problem."
   spend_usd: "subscription-based"
   notes: >-
-    A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package. The agents produced the counterexamples, the write-up and
-    the formalization. Human review: none. The
-    Lean kernel check and Comparator are the checks of record; the informal proof was reviewed
-    only by AI agents.
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra found the counterexample and wrote the
+    first Lean proof. Claude Opus 5.5 checked the statement, generalized the proof to every k ≥
+    3, added strong connectivity and prepared the package. Human review: none. The Lean kernel
+    check and Comparator are the checks of record; the informal proof was reviewed only by AI
+    agents.
 
 fidelity:
   divergences: >-

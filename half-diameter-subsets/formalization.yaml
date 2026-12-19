@@ -44,6 +44,11 @@ sources:
       earlier counterexample; this is not a claim of priority.
   - title: "Avoiding Distances"
     authors: ["Adrian Dumitrescu", "Zsolt Lángi"]
+    contributors:
+      - name: "Adrian Dumitrescu"
+        role: problem-proposer
+      - name: "Zsolt Lángi"
+        role: problem-proposer
     id: "arXiv:2610.24803v2"
     type: article
     location: "23 November 2026, https://arxiv.org/abs/2610.24803v2"
@@ -82,10 +87,10 @@ sources:
     authors: ["Yitzchak Shmalo"]
     id: "doi:10.5281/zenodo.24614847"
     type: paper
-    location: "Zenodo (2026), Theorem 1"
+    location: "Zenodo (2026), Theorem A"
     relationship: background
     note: >-
-      Theorem 1 settles the related disc problem, N_7k(1/4) = k for k >= 2. An upper bound for
+      Theorem A settles the related disc problem, N_7k(1/4) = k for k >= 2. An upper bound for
       points in a disc does not by itself bound the size of every half-diameter subset, so for
       k >= 2 the bounds here leave g(7k) in {k, k + 1}.
 
@@ -124,9 +129,10 @@ automation:
       prompting_notes: "Session prompts directing an attempt on an open problem."
   spend_usd: "subscription-based"
   notes: >-
-    A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package. GPT-6.3 Astra agents produced the proof and the Lean
-    formalization; Claude Opus 5.5 agents wrote the informal write-up. Human review: none. Correctness rests on the
-    Lean kernel check and Comparator; the informal proof was reviewed only by AI agents.
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra developed the construction and wrote
+    the Lean proof. Claude Opus 5.5 checked the statement against the paper, rebuilt the proof
+    and wrote the informal argument. Human review: none. Correctness rests on the Lean kernel
+    check and Comparator; the informal proof was reviewed only by AI agents.
 
 fidelity:
   divergences: >-
@@ -159,6 +165,16 @@ alignment:
       module: "Challenge"
       status: "complete"
       note: "Refutes every eventual lower bound n/6 − C, hence the conjecture g(n) = n/6 − O(1)."
+    - source: "informal-proof.md, Sections 1–2, construction and diameter bound"
+      lean: "DL21.construction"
+      module: "Challenge"
+      status: "complete"
+      note: "For k ≥ 1, there are 7k − 1 points satisfying Cap with bound k."
+    - source: "informal-proof.md, Section 3, thinning to arbitrary size"
+      lean: "DL21.all_sizes"
+      module: "Challenge"
+      status: "complete"
+      note: "For every natural n, there are n points satisfying Cap with bound ⌈(n+1)/7⌉."
     - source: "Original proof (informal-proof.md, Theorem): upper bound for g(n)"
       lean: "DL21.upper_bound"
       module: "Challenge"

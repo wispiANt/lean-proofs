@@ -58,6 +58,8 @@ Here the exact four-draw coefficient for projections in operator norm over all f
 
 ## Checking the package
 
+The shared verification scripts are in the [repository root](../).
+
 In `duchi-expected-norm-amgm` with the pinned Lean and Mathlib versions, run
 
 ```sh
@@ -75,7 +77,7 @@ scripts/verify-comparator.sh duchi-expected-norm-amgm
 
 ## Credit
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation.
 
 ## Review
 

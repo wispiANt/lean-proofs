@@ -43,3 +43,5 @@ The solution theorem `ErdosRothschild.conjecture_1_14_conditional` depends only 
 - Claude Opus 5.5 sessions reviewed that proof, wrote this formalization and wrote the write-up.
 
 See `formalization.yaml`.
+
+[Repository root](../)

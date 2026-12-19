@@ -45,7 +45,7 @@ The survey's heuristic for Conjecture 7.9 treats the process between pendant rou
 
 ## 6. What is assumed
 
-- **Assumed, not formalized:** M_W(n) = Ω(n) (`WheelLower`). This is Theorem 1.4 of arXiv:2311.18786 applied to W. Lean proves that Theorem 1.4 as stated (`Theorem14`) implies it (`theorem14_wheel`), using W connected, δ(W) ≥ 2 and Δ(W) ≥ 3.
+- **Assumed, not formalized:** M_W(n) = Ω(n) (`WheelLower`). This is Theorem 1.4 of arXiv:2311.18786 applied to W. Lean proves that the first conclusion of Theorem 1.4 (`Theorem14`) implies it (`theorem14_wheel`), using W connected, δ(W) ≥ 2 and Δ(W) ≥ 3.
 - **Formalized:** the C₆ upper bound M_C(n) = O(log n). The ported library `FMS1/` (from A. J. Lizardi's repository github.com/alejlizardi/prove2me-missions, commit 228e0b1, Apache-2.0) proves the even-k upper bound of Theorem 1.2 of arXiv:2308.00498. `PendantWheel.Cycle` shows that its C₆ round equals the one here and specialises the bound to k = 6.
 
 ## 7. Relation to the sources

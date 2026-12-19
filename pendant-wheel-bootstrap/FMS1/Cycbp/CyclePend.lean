@@ -5,7 +5,8 @@ import all FMS1.Cycbp.OrderK
 
 /- Ported from github.com/alejlizardi/prove2me-missions (commit 228e0b1), fms1/FMS1/Cycbp/CyclePend.lean,
    licensed under the Apache License, Version 2.0 (see LICENSE-prove2me).
-   Changes: module header and public imports added; adapted to Lean 4.35.0-rc2 and Mathlib v4.35.0-rc2. -/
+   Changes: module header and public imports added; adapted to Lean 4.35.0-rc2 and Mathlib v4.35.0-rc2.
+   Two landing-path docstrings also correct the indexing to a₀ through a_{ℓ−1}. -/
 
 @[expose] public section
 

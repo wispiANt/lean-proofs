@@ -4,7 +4,7 @@ This note is the informal proof behind the Lean package. Each step names the Lea
 
 ## 0. Setting and statement
 
-**The game** [1, §1 and §2.1]. CRIM (Column-Row Impartial Merge) is played on integer partitions λ = [λ₁, …, λᵣ], λ₁ ≥ ⋯ ≥ λᵣ > 0, drawn as Young diagrams. A move removes one row or one column of the diagram; the remaining cells close up into a partition. The empty partition [ ] is the only terminal position. The (Dyson) rank of λ is |r − λ₁| [1, §2.1, p. 4].
+**The game** [1, §1 and §2.1]. CRIM (Column-Row Impartial Merge) is played on integer partitions λ = [λ₁, …, λᵣ], λ₁ ≥ ⋯ ≥ λᵣ > 0, drawn as Young diagrams. A move removes one row or one column of the diagram; the remaining cells close up into a partition. The empty partition [ ] is the only terminal position. We set width([]) = 0. For nonempty λ the paper’s rank is |r − λ₁| [1, §2.1, p. 4].
 
 **Conway pair** [1, §2.3, p. 6]. The authors define the misère value by the same mex recursion with terminal value one. Suppressing the game subscript as permitted in §2.3, the Conway pair is CP(λ) = (G(λ), G⁻(λ)).
 
@@ -46,7 +46,7 @@ Every live word admits a decomposition as box(i, u, j) = F(i) u G(j) with u vali
 * a valid losing word has even length (`Rules.even`);
 * if w and v are valid, w has even length and w = F(i) v with i odd (an end block of even length i+1), then w loses iff v wins; the same for w = v G(j) with j odd (`Rules.left`, `Rules.right`).
 
-In a live even word, interior deletions leave odd words, which win; only the two end peels can reach a losing option (`endpoints`). With both indices i, j even and neither peel to the empty word, the word loses (`blocked`, `blocked_even`); with both odd, the word has the outcome of its middle u (`paired`). For odd words, `oddBox` builds a losing option. `isLosing_iff` proves the executable scan correct, and `conjecture_one` gives Conjecture 1: a losing partition has λ₁ + r even (`length_boundary`), so its rank λ₁ − r is even. The targets `conjecture1`, `losing_rules` and `isLosing_correct` restate these three theorems.
+In a live even word, interior deletions leave odd words, which win; only the two end peels can reach a losing option (`endpoints`). With both indices i, j even and neither peel to the empty word, the word loses (`blocked`, `blocked_even`); with both odd, the word has the outcome of its middle u (`paired`). For odd words, `oddBox` builds a losing option. `isLosing_iff` proves the executable scan correct, and `conjecture_one` gives Conjecture 1: a losing partition has λ₁ + r even (`length_boundary`), so width minus height, the signed rank, is even. Hence the absolute rank is even too. The targets `conjecture1`, `losing_rules` and `isLosing_correct` restate these three theorems.
 
 This is the boundary-word classification of Zeng [2]; we use it in the proof of Question 4, and do not claim it as new.
 

@@ -24,6 +24,9 @@ sources:
   - title: "On Diameter Graphs Problems: A proof of Brass’s Conjecture"
     type: paper
     authors: ["Gyivan Lopez-Campos"]
+    contributors:
+      - name: "Gyivan Lopez-Campos"
+        role: problem-proposer
     id: "arXiv:2611.05631v1"
     location: "arXiv v1 submitted 3 November 2026 (title page dated 5 November 2026), §4 p. 12, §4.1 p. 13 and Table 1 p. 14"
     relationship: other
@@ -47,8 +50,11 @@ status:
 automation:
   methods:
     - method: agent
+      framework: "Claude Code"
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+  notes: >-
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
+    double-checked the Lean formalisation against the mathematical statements and documentation.
 
 fidelity:
   divergences: >-

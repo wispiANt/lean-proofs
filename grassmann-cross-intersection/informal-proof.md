@@ -4,10 +4,7 @@ We prove Frankl–Tokushige Conjecture 8.1 and determine equality. For two
 families the proof is in Appendix B, including the second construction at
 half rank. Sections 1–9 handle three or more families. Section 9 gives
 the order of induction and the small boundary cases. All applications of
-induction allow a new ambient dimension. Appendix A supplies the finite
-geometry used in the proof.
-
-Appendix A gives the equal-rank arguments, Appendix B the mixed two-family argument and Appendix C the one-step shadow estimate.
+induction allow a new ambient dimension. Appendix A covers finite geometry and equal-rank equality. Appendix C gives the one-step shadow estimate and Appendix D the Gaussian normalization.
 
 A dual member is the annihilator of a chosen primal member. The annihilator
 of an intersection is the sum of the annihilators. Thus the hypothesis says
@@ -290,6 +287,8 @@ Equations (12) and (16) would now force $1\ge y^{1-\sum\eta_i}>1$. This rules ou
 
 **Order of induction.** First handle deletions as in §4. Equality implies all $x_i=1$. For $r\ge4$, the deletion tuples are full common stars by induction, whose unique centers agree by overlap. For $r=3$ take rank-$d$ dual shadows as in §1. Every pair of resulting primal families has equal rank $k=n-d$ and ratios at least one. By Appendix A §3, all three families coincide and are either a full star or all $k$-spaces of a common hyperplane in dimension $n=2k$. For $k\ge2$ the latter contradicts triple intersection by Appendix A §4, and for $k=1$ it is already a star. Recover the original full stars since each original dual member is spanned by its rank-$d$ subspaces. Next treat $d=1$ by §4, independently of the ratios.
 
+The formal proof in `FT/Delete.lean` works directly with the mixed ranks. Deleting a slot of ratio at most one leaves product at least one, so induction forces all surviving ratios to equal one. If a ratio exceeded one, every other ratio would be at least one. Deleting the exceptional slot would then force all the others to equal one. Deleting one of those slots contradicts the exceptional ratio. Thus every deletion is extremal. After excluding the hyperplane exception, the overlapping stars identify the same center even when their levels differ.
+
 **All ratios at least one in the narrow interval.** Let $d\ge2$, $md<n\le(m+1)d$, and $H=n-2d\ge1$. Take rank-$d$ dual shadows of all slots. By (2) all their densities are at least $u=u_d$. Scale each shadow indicator to have mean exactly $u$. Apply §6 with $s=\delta_i=u$, $b_i=d$, $h_i=H$, $B_i=B=[H]/[n-d]$. No estimates from (10), §7 or §8 are needed. Indeed
 $$
   L_i=l_i=1-B/u\in(0,1),\qquad
@@ -443,7 +442,7 @@ For $k=1$, any nonempty cross-intersecting pair is the same singleton, a full st
 
 ## 4. Removing the repeated-family theorem in the induction
 
-**Deleting one slot.** If $n\le(r-1)d$, equality in the product of deletion bounds forces equality in every deletion. For $r\ge4$, each deletion gives a common star and the overlaps identify a single family. For $r=3$, equality in each pair makes all three families identical. The only extra case is $n=2k$ with all $k$-spaces in a fixed hyperplane $H$. For $k=1$ this is already a star. For $k\ge2$ decompose $H=U\oplus W\oplus L$ with dimensions $k-1,k-1,1$. The members $U+L,W+L$ intersect in $L$, and an arbitrary $k$-space inside $U+W$ avoids it. This contradicts triple intersection.
+**Deleting one slot at equal ranks.** If $n\le(r-1)d$, equality in the product of deletion bounds forces equality in every deletion. For $r\ge4$, each deletion gives a common star and the overlaps identify a single family. For $r=3$, equality in each pair makes all three families identical. The only extra case is $n=2k$ with all $k$-spaces in a fixed hyperplane $H$. For $k=1$ this is already a star. For $k\ge2$ decompose $H=U\oplus W\oplus L$ with dimensions $k-1,k-1,1$. The members $U+L,W+L$ intersect in $L$, and an arbitrary $k$-space inside $U+W$ avoids it. This contradicts triple intersection.
 
 ## 5. The independent transversal step for $d=1$
 

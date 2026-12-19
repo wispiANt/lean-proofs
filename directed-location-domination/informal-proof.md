@@ -107,7 +107,7 @@ Not formalized: for $m$ disjoint directed triangles plus one isolated vertex ($n
 Foucaud, Heydarshahi and Parreau ask whether every twin-free digraph of order $n$ admits a locating-dominating set of size $2n/3$ [1, Section 8, second paragraph, beginning “The main question”].
 
 - **Source-free twin-free digraphs:** yes, $|T|\le 2n/3$ (`two_thirds_source_free`).
-- **Twin-free digraphs with a source** ($\sigma=1$): $|T|\le\lfloor(2n+1)/3\rfloor\le\lceil 2n/3\rceil$ (`two_thirds`), so the answer is yes if $2n/3$ is read as $\lceil 2n/3\rceil$. The bound $2n/3$ read exactly fails: for $G_4$ (`isolated_hyp`, `source_obstruction`), and trivially for the one-vertex digraph, whose only vertex is a source.
+- **Twin-free digraphs with a source** ($\sigma=1$): $|T|\le\lfloor(2n+1)/3\rfloor\le\lceil 2n/3\rceil$ (`two_thirds`), so the answer is yes if $2n/3$ is read as $\lceil 2n/3\rceil$. The bound $2n/3$ without rounding up fails: for $G_4$ (`isolated_hyp`, `source_obstruction`), and trivially for the one-vertex digraph, whose only vertex is a source.
 
 [1] observes that every source lies in every dominating set and that a twin-free digraph has at most one source ([1, Section 1] and the remark before Corollary 11); it does not discuss the source case of the question.
 

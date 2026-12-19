@@ -18,6 +18,11 @@ sources:
   - title: "Transversals in regular uniform hypergraphs"
     type: paper
     authors: ["Michael A. Henning", "Anders Yeo"]
+    contributors:
+      - name: "Michael A. Henning"
+        role: problem-proposer
+      - name: "Anders Yeo"
+        role: problem-proposer
     id: "doi:10.1002/jgt.23051"
     location: "Journal of Graph Theory 105 (3), 468–485, March 2024, online 5 November 2023. Accepted manuscript pp. 1–2 (definitions), p. 7 (Conjecture 12)."
     relationship: background
@@ -40,24 +45,18 @@ sources:
       The argument uses the ordered-edge covering lemma and adapts the
       minimum-counterexample and matching reductions. The weighted threshold,
       the deficiency-two analysis and the final substitution extend the result.
-  - title: "Google DeepMind, formal-papers-2026, arxiv/2606.16921"
-    type: other
-    id: "https://github.com/google-deepmind/formal-papers-2026/tree/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2606.16921"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2026/tree/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2606.16921"
     relationship: adapts
-    license: "Apache-2.0"
-    note: "Includes the ordered-edge theorem, matching theory and cover definitions. Further arguments are adapted in West."
-  - title: "Google DeepMind, formal-papers, PaperLib"
-    type: other
-    id: "https://github.com/google-deepmind/formal-papers/tree/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib"
+    note: "Google DeepMind, formal-papers-2026, arxiv/2606.16921 (Apache-2.0). Papers.arxiv_2606_16921.exists_ghCoverable_of_edgeOrder. Includes the ordered-edge theorem, matching theory and cover definitions. Further arguments are adapted in West."
+  - id: "https://github.com/google-deepmind/formal-papers/tree/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib"
     relationship: adapts
-    license: "Apache-2.0"
-    note: "Local hypergraph, factor-criticality, and Gallai–Edmonds dependencies."
-  - title: "TauCetiProject, TauCeti"
-    type: other
-    id: "https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti"
-    relationship: adapts
-    license: "Apache-2.0"
-    note: "Transitive dependencies for hypergraphs and Hall deficiency."
+    note: "Google DeepMind, formal-papers, PaperLib (Apache-2.0). SimpleGraph.gallai_edmonds_structure. Local hypergraph, factor-criticality, and Gallai–Edmonds dependencies."
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti"
+    relationship: builds-on
+    note: "TauCetiProject, TauCeti (Apache-2.0). Finset.hallDeficiency_eq_zero_iff. Both transitive dependencies for hypergraphs and Hall deficiency are unchanged."
+
 status:
   scope: "Conjecture 12, all uniformities k ≥ 2. Counts refer to the solution."
   sorry_count: 0
@@ -72,8 +71,11 @@ status:
 automation:
   methods:
     - method: agent
+      framework: "Claude Code"
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+  notes: >-
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
+    double-checked the Lean formalisation against the mathematical statements and documentation.
 fidelity:
   divergences: >-
     Edge indices implement a finite multiset. The statement expands the

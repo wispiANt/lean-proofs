@@ -22,38 +22,86 @@ classification:
   msc2020: ["15A45", "15A60", "15B48"]
 
 sources:
-  - title: "The weighted Freewan–Hayajneh norm inequality for s, r ≥ 1"
-    id: "https://github.com/wispiANt/lean-proofs/tree/main/weighted-freewan-hayajneh"
-    type: other
-    relationship: adapts
-    location: "Sorting, trace weights and Ky Fan dominance"
-    note: "Extended to signed Hermitian matrices over both scalar fields."
-  - title: "Sharp constant 2 in Bourin's monotone-pair inequality for normal matrices"
-    id: "https://github.com/wispiANt/lean-proofs/tree/main/bourin-monotone-pair"
-    type: other
-    relationship: adapts
-    location: "Supporting functional argument"
-    note: "Adapted to arbitrary finite index types in Norms/Dominance.lean."
+  - title: "Proof guide to noncommutative AM–GM inequalities"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md"
+    note: "Companion exposition of the seven families of results and their scope."
+  - title: "Toward a noncommutative arithmetic-geometric mean inequality: conjectures, case-studies, and consequences"
+    authors: ["Benjamin Recht", "Christopher Ré"]
+    contributors:
+      - name: "Benjamin Recht"
+        role: problem-proposer
+      - name: "Christopher Ré"
+        role: problem-proposer
+    id: "https://proceedings.mlr.press/v23/recht12.html"
+    type: paper
+    relationship: background
+    location: "COLT 2012, Conjecture 1 (8), p. 11.6, four factors"
+  - title: "Recht–Ré noncommutative arithmetic-geometric mean conjecture is false"
+    authors: ["Zehua Lai", "Lek-Heng Lim"]
+    contributors:
+      - name: "Zehua Lai"
+        role: problem-proposer
+      - name: "Lek-Heng Lim"
+        role: problem-proposer
+    id: "https://proceedings.mlr.press/v119/lai20a.html"
+    type: paper
+    relationship: background
+    location: "ICML 2020, §1 after (1), Theorem 4 and §6, pp. 5609, 5615–5616. Invariant norms, lower bound sharpness and four factors"
+  - title: "A note on the matrix arithmetic-geometric mean inequality"
+    authors: ["Teng Zhang"]
+    contributors:
+      - name: "Teng Zhang"
+        role: problem-proposer
+    id: "doi:10.13001/1081-3810.3555"
+    type: paper
+    relationship: background
+    location: "ELA 34 (2018), §4, p. 287, Conjecture 1 and the final cubic question"
+  - title: "A Rank-One Counterexample to a Four-Matrix Operator-Norm Conjecture"
+    authors: ["Jinze Zhao"]
+    contributors:
+      - name: "Jinze Zhao"
+        role: problem-proposer
+    id: "arXiv:2612.13728v1"
+    type: preprint
+    relationship: background
+    location: "Theorem 2.1, Proposition 3.1, Remark 3.2 and §6, pp. 2–5. Extension beyond the four rays"
+  - title: "Sharpness and Rigidity of the Two-Factor Recht–Ré Lower Bound"
+    authors: ["Jinze Zhao"]
+    contributors:
+      - name: "Jinze Zhao"
+        role: problem-proposer
+    id: "arXiv:2610.00155v1"
+    type: preprint
+    relationship: background
+    location: "Theorems 2.2 and 5.1, Corollary 6.1 and §8, pp. 3, 6, 10, 13. Fixed dimension and stability"
 
 related_formalizations:
+  - id: "https://github.com/wispiANt/lean-proofs/blob/3c9c45236276d1ed277e35fb9083cb11ceba0690/weighted-freewan-hayajneh/FH/Dominance.lean"
+    relationship: adapts
+    note: "weighted-freewan-hayajneh (Apache-2.0). FH/Order.lean (sorted), FH/Volume.lean (Top.weight) and FH/Dominance.lean (dominance) supply sorting, trace weights and dominance for the signed Hermitian versions in Norms/Spectral.lean and Norms/Dominance.lean."
+  - id: "https://github.com/wispiANt/lean-proofs/blob/3c9c45236276d1ed277e35fb9083cb11ceba0690/bourin-monotone-pair/Bourin/Dominance.lean"
+    relationship: adapts
+    note: "bourin-monotone-pair (Apache-2.0). Bourin/Dominance.lean (support) supplies the supporting functional adapted to finite index types in Norms/Dominance.lean (Recht.Two.functional)."
   - id: "PALOMAR-2026-11-19-000002"
     relationship: independent
-    note: "Yimin Zhong, real PSD quadratic and sine bounds"
-  - id: "https://github.com/lskarada/math-proofs/tree/main/results/recht-re-amgm"
+    note: "Yimin Zhong, AMGMSubmission.quadratic_bounds and AMGMSubmission.sine_bounds for real inputs. https://github.com/lowrank/noncommutative-amgm-lean/blob/26ecfa508fd375e3d8fae87a4526d0be5efd8b3f/Solution.lean"
+  - id: "https://github.com/lskarada/math-proofs/blob/182da4031c1d292f509b96c3a74d85d091e907f9/results/recht-re-amgm/Challenge.lean"
     relationship: independent
-    note: "README claims the real and complex four-factor bound for every n ≥ 4"
-  - id: "https://github.com/lluiseriksson/recht-re-m4-m5-lean4"
+    note: "RechtReAMGM.recht_re_deg4_all_n states the real and complex bound for every n ≥ 4."
+  - id: "https://github.com/lluiseriksson/recht-re-m4-m5-lean4/blob/d2a91c60577c87bf1cd1af08b98d8ef79ab3eebd/lean/RechtReCerts.lean"
     relationship: independent
-    note: "Degree four and five certificate claims"
-  - id: "https://github.com/lluiseriksson/recht-re-degree-4-5-resolution"
+    note: "Theorems 1.1–1.2 in the README concern degree four. RechtRe.Certs.m4_n5p_upper_Bt_denom_pos checks a denominator for the upper certificate."
+  - id: "https://github.com/lluiseriksson/recht-re-degree-4-5-resolution/blob/4728c8e01717a51f9e8805cb8d60be58450fcb7e/lean/RechtReComplete45.lean"
     relationship: independent
-    note: "Sharp identity bounds claimed at degree four"
-  - id: "https://github.com/lluiseriksson/noncommutative-am-gm-sharp-threshold"
+    note: "The README claims sharp degree-four bounds. RechtReComplete45.sharp4_sym2_den_pos checks a denominator."
+  - id: "https://github.com/lluiseriksson/noncommutative-am-gm-sharp-threshold/blob/e6597b92f2b631fdf8c1b8c037bb24246fa00f12/lean/RechtReSharpThreshold.lean"
     relationship: independent
-    note: "Threshold certificate claims including (4,7)"
+    note: "The README includes (4,7). RechtReSharp.k2_threshold_sufficient gives an algebraic sufficiency test."
   - id: "PALOMAR-2026-10-17-000006"
     relationship: independent
-    note: "JD Jones, five-factor counterexamples outside our target lengths"
+    note: "JD Jones, RRExact.real_counterexample and RRExact.complex_counterexample at length five, outside our target lengths. https://github.com/JD-Jones-ASES/rr-exact/blob/141bddb9f263aa99c0c6a8be4af469389d2afca2/RRExact/Canonical.lean"
 
 status:
   scope: >-
@@ -112,8 +160,11 @@ status:
 automation:
   methods:
     - method: agent
+      framework: "Claude Code"
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+  notes: >-
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
+    double-checked the Lean formalisation against the mathematical statements and documentation.
 
 fidelity:
   divergences: >-

@@ -38,6 +38,11 @@ sources:
       disproof or formalization of Conjecture 1.14 for all k beyond the paper's Theorem 1.15.
   - title: "Exact solutions to the Erdos-Rothschild problem"
     authors: ["Oleg Pikhurko", "Katherine Staden"]
+    contributors:
+      - name: "Oleg Pikhurko"
+        role: problem-proposer
+      - name: "Katherine Staden"
+        role: problem-proposer
     id: "doi:10.1017/fms.2023.117"
     type: paper
     location: "Forum of Mathematics, Sigma 12 (2024) e8 (arXiv:2108.12789): Conjecture 1.14, Theorem 1.15, Definition 2.10, Theorem 2.12, Definition 5.1, Theorem 5.2, Proposition 5.3, bound (5.6)"
@@ -132,10 +137,10 @@ automation:
       prompting_notes: "Session prompts directing an attempt on an open problem."
   spend_usd: "subscription-based"
   notes: >-
-    The author (wispiANt) directed AI agent sessions; the agents produced the proof, the
-    write-up and the formalization. The author decided to publish the result as conditional.
-    Human mathematical review: none. The Lean kernel check and Comparator are the checks of
-    record for the implication.
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra developed the conditional argument.
+    Claude Opus 5.5 reviewed it, formalized the implication in Lean and checked the two
+    hypotheses against the paper. The result is conditional. Human mathematical review: none.
+    The Lean kernel check and Comparator are the checks of record for the implication.
 
 fidelity:
   divergences: >-

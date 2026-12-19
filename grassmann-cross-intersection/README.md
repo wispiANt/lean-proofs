@@ -1,6 +1,6 @@
 # Cross-intersection and width on Grassmannians
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation.
 
 We prove the mixed-rank inequality, classify equality, verify both constructions and derive width and weighted product bounds.
 
@@ -37,11 +37,13 @@ the bound is then zero too. The separate zero-rank statement proves vanishing di
 
 [Shimizu and Tokushige, v1, p. 2](https://arxiv.org/pdf/2608.28013v1#page=2) state “Conjecture 2. Let $n,k,r$ be positive integers with $r\ge2$ and $(r-1)n\ge rk$. If $\mathcal F_1,\ldots,\mathcal F_r\subset {V_n\brack k}$ are $r$-cross intersecting families, then $\prod_{i=1}^r|\mathcal F_i|\le {n-1\brack k-1}^{r}$. Moreover, equality holds if and only if $\mathcal F_1=\cdots=\mathcal F_r=\{F\in {V_n\brack k}:L\le F\}$ for some line $L\in {V_n\brack 1}$, or $r=2$, $n=2k$, and $\mathcal F_1=\mathcal F_2={H\brack k}$ for some $H\in {V_n\brack n-1}$.” Set $k_i=k$ without identifying the families to obtain this corollary.
 
-The threshold is sharp for equal ranks. If $r(n-k)<n$,
+The threshold is sharp for equal ranks with $1\le k<n$. If $r(n-k)<n$,
 even the full levels satisfy the intersection condition by subadditivity
 of codimension, and they exceed the star bound.
 
 ## Mixed-rank width
+
+The width and weighted product results below extend earlier theorems. They are supplementary to the two conjectures above. The Gaussian identities and the existence and uniqueness of width are supporting lemmas.
 
 We use [Shimizu–Tokushige’s cross-union condition and width convention, p. 3](https://arxiv.org/pdf/2608.28013v1#page=3), allowing rank $j_i$ in slot $i$. No choice of one member from each family spans $V$.
 For positive rank j and a nonempty family F, `Width.width` is the unique
@@ -59,10 +61,12 @@ The real Gaussian agrees with the subspace count at integer dimensions. Width is
   Equality forces every width to be n−1. The two alternatives in
   `Extremal` are the full families in a common hyperplane and, only
   for r = 2 and both ranks n/2, both full stars through a common line.
-  For n = 2 these descriptions coincide. See also `extremal_cross`
+  For n = 2 and r = 2 these descriptions coincide. See also `extremal_cross`
   and `extremal_ne` for admissibility.
 * **`empty_slot`** gives the exact bound (r−1)n with a specified slot
-  empty. Equality requires all other slots full. Thus an empty slot is
+  empty and $1\le j_i<n$ in every slot. Equality requires all other slots full.
+  For `including_empty`, assume cross-union, $2\le r\le n$ and
+  $n\le r j_i$ in every slot as well. Thus an empty slot is
   strict for n > r and gives this additional equality case for n = r
   (`including_empty`). For n < r, `empty_counterexample` constructs a
   violation. Shimizu–Tokushige already note the estimate and strictness
@@ -147,6 +151,10 @@ is exactly $n\le rd$. Each member counts once. A line is a one-dimensional subsp
 
 The survey and both Conjecture 1 restatements ask only for the inequality. Shimizu–Tokushige Conjecture 2 additionally asks for equality at equal ranks.
 
+### Product bounds and equality
+
+[Wan and Wang, Theorem 2, p. 2](https://arxiv.org/pdf/2612.27169v1#page=2) prove the same positive-rank product bound and common-line equality classification for $r\ge3$. Sort the ranks in decreasing order to identify their hypothesis $(r-1)n\ge rk_1$ with ours. Together with Suda–Tanaka for two families this covers the product conjectures, including the equal-rank equality cases. Wan and Wang’s theorem does not state the width or weighted extensions proved here. Their [preprint](https://arxiv.org/abs/2612.27169v1) and the [original Lean commit](https://github.com/wispiANt/lean-proofs/commit/78bbc0e855d795eb6ad084809955e2db161d9809) are both dated 16 December 2026. We make no priority claim.
+
 ### Earlier results and their scope
 
 | Source | Scope and consequence |
@@ -160,11 +168,11 @@ The survey and both Conjecture 1 restatements ask only for the inequality. Shimi
 
 * **Independent finite claim.** The [AI Has Taste README](https://github.com/ArtificialZeng/AI-Has-Taste/blob/572809f57aca1ff5c9cfc781db1a0d71a574abfc/README.md) lists [BW2-L260905848-P01](https://github.com/ArtificialZeng/AI-Has-Taste/blob/572809f57aca1ff5c9cfc781db1a0d71a574abfc/reproducible_source_code/BigWIN2/BW2-L260905848-P01/source/problem.md) as proved. The claim covers $q=2,n=5,r=3,k_1=k_2=k_3=3$, including the common-star classification at $35^3$. We checked only the catalog and statement. We did not verify the proof.
 
-### Scope beyond the results compared here
+### Comparison with earlier parameter ranges
 
 For $r\ge3$ and $t=1$, Li–Lv–Wen require $rd-n\ge2r-1$. For fixed $r,K$, the least admissible integer is $n_0=K+\lceil K/(r-1)\rceil$ and their least covered integer is $n_1=K+2+\lceil(K+1)/(r-1)\rceil$. Thus $n_1-n_0=3$ when $r-1$ divides $K$, and $2$ otherwise. Other prior results cover some of these cases. In particular Wen–Lv apply for $m\le d-1$ over $q\ge3$, or $m\le d-2$ over $q=2$.
 
-**An infinite mixed-rank gap.** For every $r\ge3$, prime power $q$, integer $a\ge2r-2$ and $j\in\{0,1,2\}$, take
+**Examples outside the Li–Lv–Wen range.** For every $r\ge3$, prime power $q$, integer $a\ge2r-2$ and $j\in\{0,1,2\}$, take
 $$
  K=(r-1)a,\qquad (k_1,\ldots,k_r)=(K,\ldots,K,K-1),\qquad n=ra+j .
 $$
@@ -180,6 +188,28 @@ Raising all ranks to $K$ by upper shadows preserves cross-intersection but can d
 * [He, 10 December 2026](https://doi.org/10.5281/zenodo.25026728) weights individual subspaces in one family across levels. [The q-EKR deposit](https://doi.org/10.5281/zenodo.23073077) records a one-family statement with a proof gap. The [formalized equal-bias product result](https://github.com/google-deepmind/formal-papers-2026/blob/main/arxiv/2606.15618/README.md) concerns ordinary sets.
 * [Tanaka–Tokushige, Theorem 3](https://arxiv.org/pdf/2404.17385v2#page=5) give the limiting $n$th root of the maximum product of two measures across ranks. [Shimizu–Tokushige, Theorem 2](https://arxiv.org/pdf/2609.33187v1#page=1) concern biased measures on ordinary sets. Neither is the finite product with rank-dependent exponents here.
 
+## Related Lean results
+
+[TauCeti](https://github.com/TauCetiProject/TauCeti/blob/0e9d92a3853f25ee45d1b1d8c857c001e078f638/TauCeti/LinearAlgebra/Submodule/CardFinrank.lean#L62) and
+[GrassmannMinSupport](https://github.com/linh-math-proofs/filmus-ihringer-2612-11396-ia8ac0632/blob/3fa0fd54a8e2603b568426684abfef35b2773d09/SubspaceCounting.lean#L397)
+also count subspaces and stars. These declarations overlap the counting steps in
+`FT.gaussian_product` and `FT.star_attains`. Neither count by itself bounds
+the product for arbitrary cross-intersecting families. This comparison is based
+on the source statements. We did not rebuild the external projects.
+
+## File provenance
+
+| Files | Role and source |
+| --- | --- |
+| `FT/`, `FT.lean` | Mixed-rank proof of the Frankl–Tokushige inequality and equality cases |
+| `Width/`, `Width.lean` | Width and weighted product arguments using the intersection proof |
+| `Challenge.lean`, `Solution.lean`, `Audit.lean` | Statement interface, exports and axiom checks for this package |
+| `scripts/check-lean-sources.py` | The wrapper changes the imports and file reporting. Scanner helpers are adapted from [PalomarSubmission](https://github.com/PalomarRegistry/PalomarSubmission/blob/371b10270cd842146ac1d535cfa756092da526ff/scripts/source_requirements.py), [MIT notice](scripts/PALOMAR-NOTICE.txt) |
+
 ## Verification
+
+Use Lean v4.35.0-rc2 and Mathlib `065356127b1dc0016f66b7283ce0ce2c4055aa55`. From this directory run `lake build` and `lake env lean Audit.lean`.
+
+From the [repository root](../), run `bash scripts/verify-comparator.sh grassmann-cross-intersection`.
 
 The 21 placeholders are confined to the challenge statements. [Audit.lean](Audit.lean) checks the solution declarations and their axiom dependencies. See the [verification scripts](scripts/).

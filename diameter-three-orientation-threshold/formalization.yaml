@@ -55,6 +55,11 @@ sources:
       priority.
   - title: "A Size Condition for Small Diameter Orientable Graphs"
     authors: ["Sopon Boriboon", "Teeradej Kittipassorn"]
+    contributors:
+      - name: "Sopon Boriboon"
+        role: problem-proposer
+      - name: "Teeradej Kittipassorn"
+        role: problem-proposer
     id: "arXiv:2508.17569v1"
     type: paper
     location: "arXiv:2508.17569v1 (2025), p. 2 (definition of m(n,d), Theorems 2 and 3, Conjecture 4) and p. 10 (Problems 7 and 8)"
@@ -66,7 +71,7 @@ sources:
       construct a graph of order n and size C(n-d,2) + n + 1 without an orientation of
       diameter at most d. Problem 8: for 3 <= d <= n - 3, prove that every bridgeless graph of
       order n and size at least C(n-d,2) + n + 2 has an orientation of diameter at most d. The
-      paper proves the conjecture for d = n - 2 (so m(5,3) = 8) and the lower bound for
+      paper proves the conjecture for d = n - 2 and n >= 5 (so m(5,3) = 8) and the lower bound for
       5 <= d <= n - 2; the case 3 <= d <= n - 3 is left open. This package refutes Conjecture 4
       at d = 3 for n >= 10000 and determines m(n,3) there.
     author_endorsement: not-contacted
@@ -98,17 +103,20 @@ sources:
     author_endorsement: n/a
 
 related_formalizations:
-  - id: "https://github.com/derekblair/math-proofs/pull/58"
+  - id: "https://github.com/derekblair/math-proofs/blob/3e404e229a3ffe04057f84d7379e3bb9d34b19f8/research/graph-conjecture-results-2026-11-25/boriboon-kittipassorn-conj4/BK73Answer.lean"
     relationship: other
     note: >-
-      derekblair/math-proofs, research/graph-conjecture-results-2026-11-25 (merged
+      PR #58, Arxiv2508_17569.conjecture_4, seven_three and seven_four (merged
       2026-11-26, repository license Apache-2.0 added 2026-11-29): a computer-assisted Lean proof (decide +kernel over graphs on
       Fin 7) of m(7,3) = 14 and m(7,4) = 11, refuting Conjecture 4 at n = 7. It proves the
       n = 7 case of the formula here, including its upper bound, which this package does not
-      cover. This package does not import it, and its proof files were not consulted.
-  - id: "https://github.com/google-deepmind/formal-conjectures/pull/8302"
+      cover. This package does not import it.
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/ce09212fcd3b44a9b5aa7f9f4818e2edc7f05034/proofs/arxiv-2508.17569.lean#L449-L481"
     relationship: other
-    note: "Lean statements of the negated conjecture, m(7,3) = 14 and m(7,4) = 11, with placeholder proofs and links to PR #58, closed unmerged on 2026-12-09."
+    note: "A later proof of the upper bound at seven vertices, OMA.Disproof_arxiv_2508_17569.forces (SizeForces 7 3 14) and OMA.disproof."
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/8302/commits/4894be6f9ba7bfa2995ace55596dc511b328a8c8"
+    relationship: other
+    note: "PR #8302, Arxiv.«2508.17569».conjecture_4 and its variants.seven_three and variants.seven_four. Lean statements of the negated conjecture, m(7,3) = 14 and m(7,4) = 11, with placeholder proofs and links to PR #58, closed unmerged on 2026-12-09."
 
 status:
   scope: >-
@@ -150,8 +158,10 @@ automation:
       prompting_notes: "Session prompts asked for a solution to the general problem."
   spend_usd: "subscription-based"
   notes: >-
-    AI: GPT-6.3 Astra and Claude Opus 5.5. Human mathematical review: none. The Lean kernel
-    check and Comparator are the checks of record.
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
+    double-checked the Lean formalisation against the mathematical statements and documentation.
+    Human mathematical review: none. The Lean kernel check and Comparator are the checks of
+    record.
 
 fidelity:
   divergences: >-

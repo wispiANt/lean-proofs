@@ -38,6 +38,15 @@ sources:
       for the parts others had.
   - title: "Tight bounds for cycle-edge decompositions and covers"
     authors: ["Saieed Akbari", "Jonny Aloni", "Arash Beikmohammadi", "Alexander Clow"]
+    contributors:
+      - name: "Saieed Akbari"
+        role: problem-proposer
+      - name: "Jonny Aloni"
+        role: problem-proposer
+      - name: "Arash Beikmohammadi"
+        role: problem-proposer
+      - name: "Alexander Clow"
+        role: problem-proposer
     id: "arXiv:2509.01901v2"
     type: paper
     location: "https://arxiv.org/abs/2509.01901v2, section 1 (definitions), Theorem 1.5 (section 4), Conjecture 6.4 (section 6)"
@@ -49,12 +58,26 @@ sources:
       matching to a 2-regular part); the balanced orientation comes from Hall's theorem
       instead of an Eulerian circuit, so disconnected remainders need no separate case.
     author_endorsement: not-contacted
+  - title: "Largest 2-regular subgraphs in 3-regular graphs"
+    authors: ["I. Choi", "R. Kim", "A. V. Kostochka", "B. Park", "D. B. West"]
+    id: "doi:10.1007/s00373-019-02021-6"
+    type: paper
+    location: "Graphs and Combinatorics 35 (2019), 805–813, Corollary 1.2"
+    relationship: background
+    note: "The bound on the largest 2-regular subgraph gives the cubic case."
+  - title: "erdos184-ai-campaign"
+    authors: ["xiaoyuyu6420"]
+    id: "https://github.com/xiaoyuyu6420/erdos184-ai-campaign/blob/d44657b9d78786cb00ea5e66f347327d38ea1cc3/front_tre/attack_tre.md"
+    type: report
+    location: "front_tre/attack_tre.md, 16 September 2026"
+    relationship: background
+    note: "States the parity reduction and proves the cubic case. We learned of this report after completing our proof."
 
 related_formalizations:
-  - id: "https://github.com/shijc25/cycle-edge-decomposition"
+  - id: "https://github.com/shijc25/cycle-edge-decomposition/blob/69dcd8ae56da3d5f853d70c41a0e6d1cabdaa6b4/Cycle12/Coefficient12Complete.lean"
     relationship: other
     note: >-
-      J. Shi, version 1.0.0 (commit 69dcd8ae56da3d5f853d70c41a0e6d1cabdaa6b4). A Lean proof
+      Jiacheng Shi, Cycle12.coefficient12, version 1.0.0 (commit 69dcd8ae56da3d5f853d70c41a0e6d1cabdaa6b4). A Lean proof
       that every finite simple graph decomposes into at most 12(n - c) simple cycles and
       single edges, where c counts connected components, including isolated vertices. A
       different, weaker bound for a wider class of graphs; it does not give n - 1 for odd
@@ -102,9 +125,9 @@ automation:
       prompting_notes: "Session prompts directing an attempt on an open problem."
   spend_usd: "subscription-based"
   notes: >-
-    The author (wispiANt) directed AI agent sessions; the agents produced the proof, the
-    write-up and the formalization. Human mathematical review: none. The Lean kernel check
-    and Comparator are the checks of record.
+    GPT-6.3 Astra and Claude Opus 5.5 collaborated on the mathematical proof and Lean
+    formalization. GPT-6.2 Sol contributed literature review. Human mathematical review: none.
+    The Lean kernel check and Comparator are the checks of record.
 
 fidelity:
   divergences: >-

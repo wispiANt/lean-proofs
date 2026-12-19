@@ -17,6 +17,9 @@ classification:
 sources:
   - title: "A 100 € Problem"
     authors: ["Siegfried M. Rump"]
+    contributors:
+      - name: "Florian Bünger"
+        role: problem-proposer
     type: other
     location: "Conjecture 2, p. 1, sharpness, pp. 1–2, PDF metadata dated 2026-09-09, https://www.tuhh.de/ti3/rump/100EuroProblem.pdf"
     relationship: independently-proves
@@ -27,15 +30,14 @@ sources:
       6 August 2026 and awarding €100. No published version was located as of
       16 December 2026. This proof is independent and makes no priority claim.
     author_endorsement: not-contacted
-  - title: "[Formalization of Brouwer’s fixed-point theorem maintained by The-Anh Vu-Le]"
-    authors: ["The-Anh Vu-Le"]
-    type: other
-    location: "https://github.com/vltanh/lean4-fixed-point/tree/5f650f00b1db63837a452696331a98ca886b94a8"
-    relationship: adapts
+
+related_formalizations:
+  - id: "https://github.com/vltanh/lean4-fixed-point/tree/5f650f00b1db63837a452696331a98ca886b94a8"
+    relationship: builds-on
     note: >-
-      The equilibrium argument uses Brouwer.exists_fixedPoint. The required
-      eight modules are included unchanged under Apache-2.0.
-    author_endorsement: not-contacted
+      Bunger/Equilibrium.lean uses Brouwer.exists_fixedPoint from The-Anh Vu-Le’s
+      lean4-fixed-point. The eight modules in FixedPoint/Brouwer and FixedPoint/Common
+      are included unchanged under Apache-2.0.
 
 status:
   scope: >-
@@ -50,8 +52,11 @@ status:
 automation:
   methods:
     - method: agent
+      framework: "Claude Code"
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+  notes: >-
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
+    double-checked the Lean formalisation against the mathematical statements and documentation.
 
 fidelity:
   divergences: >-

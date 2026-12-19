@@ -15,6 +15,9 @@ sources:
   - title: 'Commentary on “Towards a Noncommutative Arithmetic-Geometric Mean Inequality” by B. Recht and C. Ré'
     type: paper
     authors: [J. C. Duchi]
+    contributors:
+      - name: "J. C. Duchi"
+        role: problem-proposer
     id: https://proceedings.mlr.press/v23/duchi12/duchi12.pdf
     location: "COLT 2012, JMLR W&CP 23, 11.25–11.27, p. 11.25, (2) with (3)"
     relationship: background
@@ -26,6 +29,16 @@ sources:
     location: "COLT 2012, p. 11.6, Conjecture 1 (8)"
     relationship: background
     note: The norm of the average motivates Duchi’s question.
+  - title: "An arithmetic-geometric mean inequality for products of three matrices"
+    type: paper
+    authors: ["Arie Israel", "Felix Krahmer", "Rachel Ward"]
+    id: "arXiv:1411.0333v4"
+    location: "Theorem 1.4, p. 3"
+    relationship: independently-proves
+    note: >-
+      The package proves the operator-norm case for three draws using paired
+      singular vectors. The paper also discusses equality for one draw and
+      the two-draw consequence of Kosaki's inequality.
   - title: Random Reshuffling is Not Always Better
     type: paper
     authors: [C. De Sa]
@@ -50,7 +63,7 @@ automation:
   methods:
     - method: agent
       models: [GPT-6.3 Astra, Claude Opus 5.5]
-      framework: Lean 4
+      framework: "Claude Code"
       tool_setup: Lean 4.35.0-rc2 with Mathlib, Lake and Comparator
       cost:
         wall_time: not tracked
@@ -58,7 +71,9 @@ automation:
         hardware: not tracked
       prompting_notes: n/a
   spend_usd: not tracked
-  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+  notes: >-
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
+    double-checked the Lean formalisation against the mathematical statements and documentation.
 fidelity:
   divergences: >-
     Finite-dimensional operators represent matrices. Distinct labels can

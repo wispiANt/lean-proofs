@@ -52,4 +52,15 @@ lake build
 
 The three Solution theorems depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The deliberate `sorry`s are confined to `Challenge.lean`. [Comparator](https://github.com/leanprover/comparator), run with `comparator.json`, checks that `Solution.lean` proves exactly the three Challenge statements with these axioms and replays the proofs with the Lean kernel, NanoDa and con-ron.
 
-**AI disclosure.** AI: GPT-6.3 Astra and Claude Opus 5.5. AI agents reviewed the whole Lean package and conducted two literature reviews. The package was revised following these reviews. There has been no human mathematical review. See `formalization.yaml`.
+**AI disclosure.** AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation. AI agents reviewed the whole Lean package and conducted two literature reviews. The package was revised following these reviews. There has been no human mathematical review. See `formalization.yaml`.
+
+## Reused Lean arguments
+
+Both modules adapt the [Bourin package](https://github.com/wispiANt/lean-proofs/tree/3c9c45236276d1ed277e35fb9083cb11ceba0690/bourin-monotone-pair/Bourin) under Apache-2.0.
+
+| Local file | Source | Changes |
+| --- | --- | --- |
+| `FH/Volume.lean` | `Bourin/Frames.lean` | `FH.mass` extends the column masses to rectangular matrices. |
+| `FH/Dominance.lean` | `Bourin/Dominance.lean` | `FH.dominance` treats positive spectra and invariant seminorms. |
+
+[Repository root](../)

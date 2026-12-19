@@ -137,7 +137,8 @@ def Question86 := ∃ (A : Type) (_ : Fintype A) (H : SimpleGraph A) (v : A),
 (`M_{C₆}(n) = ⌈log₅(2n + 6)⌉` for large `n`); survey Theorem 6.6. -/
 def CycleUpper := BigO (M C) (Nat.log 5)
 
-/-- Fabian–Morris–Szabó, arXiv:2311.18786, Theorem 1.4 (survey Theorem 7.1), as stated: if `H`
+/-- Fabian–Morris–Szabó, arXiv:2311.18786, pp. 3–4, first conclusion of Theorem 1.4
+(survey Theorem 7.1). If `H`
 is connected with `δ(H) ≥ 2` and `Δ(H) ≥ 3` then `M_H(n) = Ω(n)`. -/
 def Theorem14 := ∀ (A : Type) [Fintype A] (H : SimpleGraph A) [DecidableRel H.Adj],
   H.Connected → 2 ≤ H.minDegree → 3 ≤ H.maxDegree → BigO id (M H)

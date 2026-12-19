@@ -44,14 +44,16 @@ sources:
       (OpenAlex and Semantic Scholar citation lists, arXiv full text, the authors' pages,
       MathOverflow, GitHub code search, formal-conjectures and the Palomar registry, as of
       2026-12-15) found no earlier counterexample or disproof of (19) and no formalization;
-      this is not a claim of priority. For Hu and Xu (2027) only the zbMATH summary (08274563)
-      was available; it reports an unspecified special case of a mixed question of Bollobás
-      and Scott. Only abstracts were
-      available for Tang, Xu and Wang (2016) and Wu and Hou (2018); the latter prove the uniform
-      bound for fixed r >= 3, k >= 2 and m = Omega(n^(r-3+eps)) for fixed eps > 0. We make no
+      this is not a claim of priority. The bisection and uniform bounds below overlap restricted
+      inputs and leave the unrestricted simple rank-four result distinct. We make no
       novelty claim for positive, dense_threshold, positive_four or published_four.
   - title: "Problems and results on judicious partitions"
     authors: ["B. Bollobás", "A. D. Scott"]
+    contributors:
+      - name: "B. Bollobás"
+        role: problem-proposer
+      - name: "A. D. Scott"
+        role: problem-proposer
     id: "doi:10.1002/rsa.10062"
     type: paper
     location: "Random Structures & Algorithms 21(3-4) (2002), 414-430; display (19), p. 16, and display (14), p. 11, of the author's version https://people.maths.ox.ac.uk/scott/Papers/judprob.pdf"
@@ -121,6 +123,30 @@ sources:
     relationship: background
     note: "States that the bipartition form m/2^r + o(m) of the uniform conjecture remains open in general."
     author_endorsement: not-contacted
+  - title: "A note on judicious partition of hypergraphs"
+    authors: ["Qiming Hu", "Baogang Xu"]
+    id: "doi:10.1016/j.disc.2026.115349"
+    type: paper
+    location: "Theorem 1.4 and Remark 1"
+    relationship: background
+    note: "Mixed bisection with internal bounds β₂ and β₂ + Δ/2. This gives (19) for Δ = o(m), allowing linear loss at a heavy vertex."
+    author_endorsement: not-contacted
+  - title: "Judicious Bisection of Hypergraphs"
+    authors: ["Yu Cong Tang", "Xin Xu", "Guang Hui Wang"]
+    id: "doi:10.1007/s10114-016-4736-8"
+    type: paper
+    location: "Theorem 1.2"
+    relationship: background
+    note: "Both classes span at most β₂ + εm edges for sufficiently large n under layerwise density conditions or a degree bound with no isolated vertices."
+    author_endorsement: not-contacted
+  - title: "Partitioning dense uniform hypergraphs"
+    authors: ["Shufei Wu", "Jianfeng Hou"]
+    id: "doi:10.1007/s10878-017-0153-x"
+    type: paper
+    location: "Theorem 1.3"
+    relationship: background
+    note: "Uniform internal bound m/k^r + o(m) for fixed r ≥ 3, k ≥ 2 and m = Ω(n^(r−3+ε)) for fixed ε > 0."
+    author_endorsement: not-contacted
 
 related_formalizations:
   - id: "https://github.com/harfe/fixed-point-theorems-lean4/tree/93a3eed3364281a9dbf9652bb52356a8db65057c"
@@ -128,8 +154,8 @@ related_formalizations:
     note: >-
       The three files in BollobasScott/RankFourFull/Box (the cubical Sperner lemma and the
       fixed-point theorem for the unit cube, by harfe) are copied under the MIT license, with
-      the license and copyright notice kept in Box/LICENSE; only the module headers and imports
-      were changed.
+      the license and copyright notice kept in Box/LICENSE. Only imports changed. The main declarations are
+      strong_cubical_sperner and fixed_point_unit_cube.
 
 status:
   scope: >-
@@ -214,8 +240,10 @@ automation:
       prompting_notes: "Session prompts directing an attempt on an open problem."
   spend_usd: "subscription-based"
   notes: >-
-    AI: GPT-6.3 Astra and Claude Opus 5.5. Human mathematical review: none. The Lean
-    kernel check and Comparator are the checks of record.
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
+    double-checked the Lean formalisation against the mathematical statements and documentation.
+    Human mathematical review: none. The Lean kernel check and Comparator are the checks of
+    record.
 
 fidelity:
   divergences: >-

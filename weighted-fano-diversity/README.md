@@ -56,6 +56,15 @@ Zhang proves the ordinary-diversity bound and classifies equality for $k\ge2$, $
 
 [Huang, Liu, Lu and Wu](https://arxiv.org/abs/2607.02589v2) show that no fixed multiple of $k$ suffices to force $\Delta(F)/|F|\ge3/7$ even when $|F|>\binom{n-3}{k-3}$. This concerns the excluded endpoint $C=7/3$. Our linear coefficient depends on $C$. Through 16 December 2026 we found no earlier or concurrent public result giving the proposed maximum under a linear constraint throughout $3/2\le C<7/3$. The equality statement requires the rank-three correction above.
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation.
 
-Reviews: pending.
+Final release reviews are pending.
+
+## Code provenance
+
+| File | Source and changes |
+| --- | --- |
+| Weighted/Families.lean | [Daniel-Antoniu Bence-Muk’s shifting lemmas](https://github.com/bence-muk/emc-three-disjoint/tree/bb5bce14e0ce6e09da767f16950c9037cb50c616) (MIT), via [LeanPool](https://github.com/LeanPool/lean-pool/tree/8b871a76c49bde4f9d018bd76aaccc8e61b9f42b/LeanPool/ErdosMatchingThree/Uniform) (Apache-2.0) and the EMC port. Retains `shift`, `swapSet` and related weight and membership lemmas. See Weighted/LICENSE and Weighted/NOTICE. |
+| Weighted/Trace.lean | [Frankl–Wang diversity](https://github.com/wispiANt/lean-proofs/tree/b543a4d4f1bcbd9d60e88306ca9d75a2fe1d071a/frankl-wang-diversity) (Apache-2.0). The proof of `trace_count` extends the prescribed pair bijection in `fiber_card` to arbitrary trace sizes. |
+
+[Repository root](../)

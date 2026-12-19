@@ -5,9 +5,9 @@
 In particular:
 
 - **Without a source**, |T| ≤ 2n/3.
-- **With a source**, |T| ≤ ⌊(2n+1)/3⌋ ≤ ⌈2n/3⌉, and the exact bound 2n/3 fails. The directed triangle plus one isolated vertex is twin-free, and every dominating set of it has at least 3 vertices, more than 2n/3 = 8/3. The exact bound also fails trivially for the one-vertex digraph.
+- **With a source**, |T| ≤ ⌊(2n+1)/3⌋ ≤ ⌈2n/3⌉, and the unrounded bound 2n/3 can fail. The directed triangle plus one isolated vertex is twin-free, and every dominating set of it has at least 3 vertices, more than 2n/3 = 8/3. The exact bound also fails trivially for the one-vertex digraph.
 
-**Source.** This answers, in the form above, the question in Section 8 (Conclusion) of F. Foucaud, S. Heydarshahi and A. Parreau, [*Domination and location in twin-free digraphs*](https://doi.org/10.1016/j.dam.2020.03.025), Discrete Appl. Math. 284 (2020), 42–52 (arXiv:1910.05311): does every twin-free digraph of order n admit a locating-dominating set of size 2n/3? Read with a ceiling, ⌈2n/3⌉, the answer is yes for all twin-free digraphs. Read exactly, the answer is yes for source-free twin-free digraphs and no in general. Foucaud, Heydarshahi and Parreau proved the bounds 4n/5 for source-free twin-free digraphs and 4n/5 + 1 for twin-free digraphs of order at least 3 (Corollaries 10 and 11 of arXiv:1910.05311v2). T. Bellitto, C. Brosse, B. Lévêque and A. Parreau, [*Locating-dominating sets in local tournaments*](https://doi.org/10.1016/j.dam.2023.04.010), Discrete Appl. Math. 337 (2023), 14–24, record the question as open and give the 2n/3 bound for quasi-twin-free digraphs of order at least 2 with a supervising vertex (arXiv:2109.03102v1, Theorem 18). Our literature search found no earlier answer; this is not a claim of priority. See section 9 of [the informal proof](informal-proof.md).
+**Source.** This answers, in the form above, the question in Section 8 (Conclusion) of F. Foucaud, S. Heydarshahi and A. Parreau, [*Domination and location in twin-free digraphs*](https://doi.org/10.1016/j.dam.2020.03.025), Discrete Appl. Math. 284 (2020), 42–52 (arXiv:1910.05311): does every twin-free digraph of order n admit a locating-dominating set of size 2n/3? Read with a ceiling, ⌈2n/3⌉, the answer is yes for all twin-free digraphs. As an upper bound without rounding up, 2n/3 holds for source-free twin-free digraphs and fails in general. Foucaud, Heydarshahi and Parreau proved the bounds 4n/5 for source-free twin-free digraphs and 4n/5 + 1 for twin-free digraphs of order at least 3 (Corollaries 10 and 11 of arXiv:1910.05311v2). T. Bellitto, C. Brosse, B. Lévêque and A. Parreau, [*Locating-dominating sets in local tournaments*](https://doi.org/10.1016/j.dam.2023.04.010), Discrete Appl. Math. 337 (2023), 14–24, record the question as open and give the 2n/3 bound for quasi-twin-free digraphs of order at least 2 with a supervising vertex (arXiv:2109.03102v1, Theorem 18). Our literature search found no earlier answer; this is not a claim of priority. See section 9 of [the informal proof](informal-proof.md).
 
 **Proof idea.** The proof uses the partition of the outside vertices by their in-neighbours in a set D, from the method of Theorem 8 of Foucaud, Heydarshahi and Parreau (arXiv:1910.05311v2).
 
@@ -35,6 +35,10 @@ The four Comparator targets, all in the namespace `DirectedLD`:
 
 The Lean statements place no condition on the digraph beyond looplessness and the two twin exclusions: no connectivity, no positive order, no exclusion of quasi-twins and no decidability assumptions. Domination and location are required only outside T, as in the paper. The library also proves sharpness for the source-free directed triangle (`triangle_hyp`, `triangle_lower` in `DirectedLD/Examples.lean`), which is not a Comparator target. The infinite sharpness families are informal.
 
+## Code provenance
+
+The [FoucaudHenning library](https://github.com/wispiANt/lean-proofs/tree/3c9c45236276d1ed277e35fb9083cb11ceba0690/locating-total-domination/FoucaudHenning) in `locating-total-domination` is licensed under Apache-2.0. In `DirectedLD/Basic.lean` we adapt its `restrict_tr` and `shrink` to predecessor traces and reuse `growth`. In `DirectedLD/Projection.lean` we reuse its `project_family` from `Projection.lean`. This package does not import that library.
+
 ## Verify
 
 From this folder, using the pinned toolchain (`leanprover/lean4:v4.35.0-rc2`, Mathlib tag `v4.35.0-rc2`, commit `065356127b1d`, pinned in `lake-manifest.json`):
@@ -46,4 +50,8 @@ lake build
 
 `two_thirds`, `two_thirds_source_free` and `source_obstruction` depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`; `isolated_hyp` uses only `propext` and `Quot.sound`. The finite example is checked by kernel `decide`. The deliberate `sorry`s are confined to `Challenge.lean`. [Comparator](https://github.com/leanprover/comparator), run with `comparator.json`, checks that `Solution.lean` proves exactly the four Challenge statements with these axioms and replays the proofs with the Lean kernel, NanoDa and con-ron.
 
-**AI disclosure.** The paper proof and the Lean formalization were done by a GPT-6.3 Astra orchestrator directing GPT-6.3 Astra agents, and double-checked by Claude Opus 5.5, under the direction of wispiANt. Claude Opus 5.5 sessions also ported the package to this template and edited the documents. All reviews were done by AI agents; there was no human mathematical review. See `formalization.yaml`.
+AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation. Claude Opus 5.5 also prepared the package.
+
+All mathematical reviews were by AI. See [formalization.yaml](formalization.yaml) for individual roles.
+
+[Repository root](../)

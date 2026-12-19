@@ -107,7 +107,7 @@ theorem frankl_tokushige (hr : 2 ≤ r)
   exact ⟨Nat.cast_le.mp hb, he⟩
 
 omit [Fintype K] in
-/-- Degenerate extension from the referee report. If a zero rank is allowed,
+/-- Degenerate extension. If a zero rank is allowed,
 some family is empty. Taking the corresponding star size to be zero then
 gives equality automatically, without the positive-rank classification. -/
 theorem zero_rank (hc : CrossIntersecting F) {j : Fin r} (hj : k j = 0) :

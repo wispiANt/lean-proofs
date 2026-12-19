@@ -47,6 +47,13 @@ sources:
       formalization of the question; this is not a claim of priority.
   - title: "Domination and location in twin-free digraphs"
     authors: ["Florent Foucaud", "Shahrzad Heydarshahi", "Aline Parreau"]
+    contributors:
+      - name: "Florent Foucaud"
+        role: problem-proposer
+      - name: "Shahrzad Heydarshahi"
+        role: problem-proposer
+      - name: "Aline Parreau"
+        role: problem-proposer
     id: "doi:10.1016/j.dam.2020.03.025"
     type: paper
     location: "Discrete Appl. Math. 284 (2020), 42-52; arXiv:1910.05311v2, Section 1 (definitions), Theorem 8, Section 8 (the question)"
@@ -65,13 +72,24 @@ sources:
       n <= 3k + sigma directly instead of comparing two sets.
     author_endorsement: not-contacted
 
+  - title: "Locating-dominating sets in local tournaments"
+    authors: ["T. Bellitto", "C. Brosse", "B. Lévêque", "A. Parreau"]
+    id: "doi:10.1016/j.dam.2023.04.010"
+    type: paper
+    location: "arXiv:2109.03102v1, Theorem 18, p. 14"
+    relationship: background
+    note: >-
+      For twin-free digraphs with a supervising vertex, the bound is 3n/4,
+      improving to 2n/3 if quasi-twins are also excluded. Both bounds require
+      n ≥ 2, since the single vertex must belong to every dominating set.
+
 related_formalizations:
-  - id: "https://github.com/wispiANt/lean-proofs/tree/main/locating-total-domination"
+  - id: "https://github.com/wispiANt/lean-proofs/tree/3c9c45236276d1ed277e35fb9083cb11ceba0690/locating-total-domination"
     relationship: adapts
     note: >-
       Lean proof of the Foucaud-Henning locating-total domination conjecture, in the same proofs
-      repository. The finite-set lemmas restrict_tr, shrink, growth and project_family are
-      adapted from it; this package does not import it.
+      repository. DirectedLD adapts restrict_tr and shrink to predecessor traces and reuses
+      growth and project_family without importing the package.
 
 status:
   scope: >-
@@ -132,11 +150,10 @@ automation:
       prompting_notes: "Session prompts directing an attempt on an open problem."
   spend_usd: "subscription-based"
   notes: >-
-    The author (wispiANt) directed the AI agent sessions. A GPT-6.3 Astra orchestrator
-    directing GPT-6.3 Astra agents produced the paper proof and the Lean formalization; Claude
-    Opus 5.5 double-checked them, and Claude Opus 5.5 sessions also ported the package to this
-    template. Human mathematical review: none. The Lean kernel check and Comparator are
-    the checks of record.
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
+    double-checked the Lean formalisation against the mathematical statements and documentation.
+    Claude Opus 5.5 also prepared the package. Human mathematical review: none. The Lean kernel
+    check and Comparator are the checks of record.
 
 fidelity:
   divergences: >-

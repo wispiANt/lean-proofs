@@ -4,9 +4,8 @@ How much larger can the expected Gram matrix be in operator norm when
 sampling **without** replacement? De Sa (2020) settled the yes/no question
 by disproving the proposed inequality. Here we prove two uniform estimates
 for the worst possible ratio and give an exact certificate with six labels
-in dimension 16. In our literature search,
-we found no earlier statement of either rate for this supremum or of a
-six-label violation of the Gram inequality.
+in dimension 16. Our December 2026 review of the works discussed below
+found neither rate for this supremum nor a six-label violation of (9).
 
 ## The question
 
@@ -148,6 +147,8 @@ an explicit spectral condition.
 
 ## Checking the proofs
 
+The shared verification scripts are in the [repository root](../).
+
 Use the [pinned compiler version](lean-toolchain) and
 [dependency manifest](lake-manifest.json). From this directory run
 
@@ -187,6 +188,6 @@ the import public and open an `@[expose] public section`.
 
 ## Credit
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation.
 
 AI reviewed the formal proofs, conducted two literature reviews and reread the revised package. No human review.

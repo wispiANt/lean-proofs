@@ -1,6 +1,6 @@
 # Symmetric differences of intersecting families
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation.
 
 ## Reviews
 
@@ -35,10 +35,18 @@ The literature reviews through 16 December 2026 found no separate resolution of 
 
 Feng et al. (§§3–4, pp. 5–6 and 12) partition top differences avoiding a fixed member of an auxiliary family by an assigned point. Distinct classes cross-intersect, and grouping classes yields a large class. We apply this strategy to all top differences, coloring each by the unique common point of a chosen witnessing pair. Disjoint top differences must have the same color. A shadow estimate and a double count over all differences containing one point then force a star. See the [informal proof](informal-proof.md).
 
-The two modules retain `fullStar` and `symmDiffSet` from [google-deepmind/formal-papers-2026, commit 704d409a167f1834d9c4b31e8c03bba27373ed83](https://github.com/google-deepmind/formal-papers-2026/tree/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2606.20043), `Papers/arxiv_2606_20043/Defs.lean`. That project formalizes Feng et al.’s Theorem 1.2. Under Apache-2.0 we adapt its statement of `fkkConjecture` (lines 300–305), weakening $10k<n$ to $10k\le n$, and state equality separately. The solution also reuses `levelSlice`, the unfolding, membership, monotonicity and size lemmas, the full-star count with its padding proof, the even-size argument, the decomposition into even levels and the level bound. These excerpts were regrouped and their imports reduced. The [Apache 2.0 license](LICENSE) accompanies them. The project configuration adapts [wispiANt/lean-proofs at 887d2d58d2833728642036324a6c688a1ec9da48](https://github.com/wispiANt/lean-proofs/tree/887d2d58d2833728642036324a6c688a1ec9da48/erdos-matching-three), also Apache 2.0.
+[Formal Papers 2026](https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2606.20043/Papers/arxiv_2606_20043/Defs.lean) formalizes Feng et al.’s Theorem 1.2. The [Apache 2.0 license](LICENSE) accompanies the reused code.
+
+| Files | Source and changes | License |
+| --- | --- | --- |
+| `Challenge.lean`, `Solution.lean` | Retain `fullStar` and `symmDiffSet` from [`Defs.lean`](https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2606.20043/Papers/arxiv_2606_20043/Defs.lean). We extend [`fkkConjecture`](https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2606.20043/Papers/arxiv_2606_20043/Defs.lean#L300-L305) from $10k<n$ to $10k\le n$ and state equality separately. | Apache-2.0 |
+| `Solution.lean` | Also reuses `levelSlice`, unfolding, membership, monotonicity and size lemmas, the full-star count with its padding proof, the even-size argument, the decomposition into even levels and the level bound from the same file. We regrouped the excerpts and reduced the imports. | Apache-2.0 |
+| Project configuration | Adapted from [wispiANt/lean-proofs, `erdos-matching-three`](https://github.com/wispiANt/lean-proofs/tree/887d2d58d2833728642036324a6c688a1ec9da48/erdos-matching-three) for this package. | Apache-2.0 |
 
 Both cited preprints are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The quotation is re-typeset. The earlier formalization translates statements and proofs from Feng et al. No endorsement is implied.
 
 ## Checking
 
 Build the default targets in this directory and compare the two declarations listed in `comparator.json`. Both are in `Papers.arxiv_2606_20043`. The challenge has two intentional placeholders. The solution has none. Inspect each solution declaration's axiom dependencies against `propext`, `Classical.choice` and `Quot.sound`.
+
+[Repository root](../)

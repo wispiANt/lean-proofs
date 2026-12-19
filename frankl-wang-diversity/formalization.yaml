@@ -17,6 +17,11 @@ classification:
 sources:
   - title: "On the C-diversity of intersecting hypergraphs"
     authors: ["Peter Frankl", "Jian Wang"]
+    contributors:
+      - name: "Peter Frankl"
+        role: problem-proposer
+      - name: "Jian Wang"
+        role: problem-proposer
     type: paper
     location: "https://arxiv.org/abs/2308.14028v2"
     relationship: formalizes
@@ -48,8 +53,11 @@ status:
 automation:
   methods:
     - method: agent
+      framework: "Claude Code"
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+  notes: >-
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
+    double-checked the Lean formalisation against the mathematical statements and documentation.
 fidelity:
   divergences: >-
     Fin n labels the ground set from zero. Both targets assume k ≥ 2. For k = 1
@@ -70,4 +78,8 @@ alignment:
       lean: "FranklWang.franklWang_equality"
       module: "Challenge"
       status: "complete"
-acknowledgements: "The pinned dependency supplies the count of fixed-size subsets meeting a set in a prescribed number of points."
+acknowledgements: >-
+  TauCetiProject/TauCeti (https://github.com/TauCetiProject/TauCeti/tree/9344511afb6d204327e2433f80dda28741d554a7)
+  supplies card_filter_powersetCard_card_inter via TauCeti.Data.Finset.Powerset.
+  OrdinaryDiversity/Disjoint.lean uses it to count fixed-size subsets with a prescribed intersection size.
+  The containment count in OrdinaryDiversity/Spectrum.lean uses Mathlib’s card_filter_powersetCard_subset.

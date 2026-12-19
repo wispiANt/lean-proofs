@@ -76,6 +76,8 @@ Three modules in `EMC/Upstream` include [D.-A. Bence-Muk's MIT code](https://git
 
 The two statement placeholders are in `Challenge.lean`. The completed declarations are in `Solution.lean`. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation.
 
 Reviews: One Lean read and two literature reads. No human review.
+
+[Repository root](../)

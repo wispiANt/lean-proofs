@@ -42,14 +42,16 @@ The [8 September 2026 SCOPE statement](https://github.com/SCOPE-Science/SCOPE202
 
 ## Proof in this package
 
-The [proof](informal-proof.md) adapts Zhang's spectral argument. It strengthens the shadow estimate by projecting away the next indicator before bounding the residual. It verifies finite recurrences below 200 and a polynomial induction from 200 onwards. It does not assume Zhang's large-size theorem. It proves the required special case of [Frankl and Kupavskii, Theorem 3, p. 2](https://arxiv.org/pdf/1811.01111v1#page=2) for cross-intersecting links. The pinned dependency supplies the fixed-intersection count. This package derives the containment filtration, disjointness spectrum and adjacent-layer norm identity locally.
+The [proof](informal-proof.md) adapts Zhang's spectral argument. It strengthens the shadow estimate by projecting away the next indicator before bounding the residual. It verifies finite recurrences below 200 and a polynomial induction from 200 onwards. It does not assume Zhang's large-size theorem. It proves the common-point and avoidance consequence of [Frankl and Kupavskii, Theorem 3, p. 2](https://arxiv.org/pdf/1811.01111v1#page=2) for cross-intersecting links. In `OrdinaryDiversity/Spectrum.lean`, Mathlib’s `card_filter_powersetCard_subset` counts fixed-size subsets containing a prescribed subset. In `OrdinaryDiversity/Disjoint.lean`, the count of fixed-size subsets with a prescribed intersection size comes from `card_filter_powersetCard_card_inter` in [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti/tree/9344511afb6d204327e2433f80dda28741d554a7), imported via `TauCeti.Data.Finset.Powerset`. This package derives the containment filtration, disjointness spectrum and adjacent-layer norm identity locally.
 
 ## Checking the proof
 
 Use the recorded versions and committed manifest. Build the project, check the axioms of both declarations and compare them with the two targets in [Challenge.lean](Challenge.lean). [Solution.lean](Solution.lean) imports the proof independently. The only allowed axioms are `propext`, `Quot.sound` and `Classical.choice`. The integer witnesses and subdivision trees are included.
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation.
 
 ## Review
 
 AI reviewers completed one review of the formal proof and two literature reviews. There was no human review.
+
+[Repository root](../)

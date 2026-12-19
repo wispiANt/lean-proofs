@@ -7,7 +7,7 @@ public import DirectedLD.Main
 namespace DirectedLD
 open Finset
 
-/-- The directed cycle 0 → 1 → 2 → 0, with any remaining vertices isolated. -/
+/-- For `n ≥ 3`, the directed cycle 0 → 1 → 2 → 0, with any remaining vertices isolated. -/
 def cycleRows {n : ℕ} (v : Fin n) : Set (Fin n) :=
   {u | u.val < 3 ∧ v.val = (u.val + 1) % 3}
 

@@ -18,6 +18,11 @@ classification:
 sources:
   - title: "Two problems on matchings in set families – in the footsteps of Erdős and Kleitman"
     authors: ["P. Frankl", "A. Kupavskii"]
+    contributors:
+      - name: "Peter Frankl"
+        role: problem-proposer
+      - name: "Andrey Kupavskii"
+        role: problem-proposer
     type: paper
     relationship: formalizes
     location: "15 October 2018, p. 3 (6), p. 4 (9), Conjecture 2 (10) and Theorem 3"
@@ -94,8 +99,11 @@ status:
 automation:
   methods:
     - method: agent
+      framework: "Claude Code"
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+  notes: >-
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
+    double-checked the Lean formalisation against the mathematical statements and documentation.
 
 fidelity:
   divergences: >-

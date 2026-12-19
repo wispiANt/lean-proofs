@@ -9,7 +9,7 @@ project:
     attached at its hub. Lean proves, without hypotheses, that floor(log_5(n-1)) <= M_F(n+1) <=
     5(M_C6(n)+2)+1 for n >= 7, and that M_C6(n) = O(log n) (the upper bound of Theorem 1.2 of
     Slow graph bootstrap percolation I, through a ported formalization), so M_F(n) =
-    Theta(log n). Assuming M_W(n) = Omega(n), which is Theorem 1.4 of Slow graph bootstrap
+    Theta(log n). Assuming M_W(n) = Omega(n), which follows from the first conclusion of Theorem 1.4 of Slow graph bootstrap
     percolation II applied to W, Lean proves that Conjecture 7.9 of the survey arXiv:2602.12736
     is false (M_F is neither O(1) nor Theta(M_W)) and that Question 8.6 of arXiv:2311.18786 has
     a positive answer (H = F, v its leaf). This is a conditional result: Theorem 1.4 is not
@@ -26,7 +26,7 @@ classification:
 
 sources:
   - title: "The pendant wheel: Conjecture 7.9 fails and Question 8.6 has a positive answer, conditional on FMS II Theorem 1.4"
-    type: original-proof
+    type: other
     relationship: other
     location: "informal-proof.md (in the submitted package)"
     note: >-
@@ -39,6 +39,13 @@ sources:
       are listed below as background. This entry makes no claim of publication priority.
   - title: "Graph Bootstrap Percolation – A Discovery of Slowness"
     authors: ["David Fabian", "Patrick Morris", "Tibor Szabó"]
+    contributors:
+      - name: "David Fabian"
+        role: problem-proposer
+      - name: "Patrick Morris"
+        role: problem-proposer
+      - name: "Tibor Szabó"
+        role: problem-proposer
     id: "doi:10.1017/9781009766012.006"
     type: paper
     location: "Surveys in Combinatorics 2026, London Mathematical Society Lecture Note Series 505 (Cambridge University Press, 2026), pp. 141-188; numbering from arXiv:2602.12736v2: Section 7.3, Conjecture 7.9 (p. 32)"
@@ -51,22 +58,29 @@ sources:
     author_endorsement: not-contacted
   - title: "Slow graph bootstrap percolation II: Accelerating properties"
     authors: ["David Fabian", "Patrick Morris", "Tibor Szabó"]
+    contributors:
+      - name: "David Fabian"
+        role: problem-proposer
+      - name: "Patrick Morris"
+        role: problem-proposer
+      - name: "Tibor Szabó"
+        role: problem-proposer
     id: "doi:10.1016/j.jctb.2024.12.006"
     type: paper
-    location: "Journal of Combinatorial Theory, Series B 172 (2025) 44-79; arXiv:2311.18786: Theorem 1.4 (arXiv p. 3), Question 8.6 (arXiv p. 25)"
+    location: "Journal of Combinatorial Theory, Series B 172 (2025) 44-79; arXiv:2311.18786: Theorem 1.4 (arXiv pp. 3–4), Question 8.6 (arXiv p. 25)"
     relationship: other
     note: >-
-      Question 8.6 is formalized (PendantWheel.Question86) and answered, conditionally. Theorem 1.4 (H
+      Question 8.6 is formalized (PendantWheel.Question86) and answered, conditionally. The first conclusion of Theorem 1.4 (H
       connected, minimum degree >= 2, maximum degree >= 3 implies M_H(n) = Omega(n)) is
       stated as PendantWheel.Theorem14 and assumed for the wheel only (PendantWheel.WheelLower);
-      it is not formalized.
+      its proof and the additional conclusion for bipartite graphs are outside this formalization.
     author_endorsement: not-contacted
   - title: "Slow graph bootstrap percolation I: Cycles"
     authors: ["David Fabian", "Patrick Morris", "Tibor Szabó"]
     id: "doi:10.5802/igt.19"
     type: paper
     location: "Innovations in Graph Theory 3 (2026) 89-126, Theorem 1.2; arXiv:2308.00498"
-    relationship: other
+    relationship: formalizes
     note: >-
       The upper bound of Theorem 1.2 for even k gives M_C6(n) = O(log n). It is used through
       the ported formalization of prove2me-missions (see related_formalizations), not reproved.
@@ -110,13 +124,13 @@ sources:
     note: "Cites arXiv:2311.18786; its full text treats neither Conjecture 7.9, Question 8.6 nor pendant edges."
 
 related_formalizations:
-  - id: "https://github.com/alejlizardi/prove2me-missions (commit 228e0b104f40, fms1/)"
+  - id: "https://github.com/alejlizardi/prove2me-missions/tree/228e0b104f406f183ef24d108e6052d5e54a9675/fms1/FMS1"
     relationship: adapts
     note: >-
       Lean 4 formalization of Theorem 1.2 of arXiv:2308.00498 in the prove2me-missions repository of A. J. Lizardi (alejlizardi), Apache-2.0; its README says the Lean code was written by AI agents under the repository owner's direction.
       The 47 modules behind Cycbp.runTime_le_rE (the even-k upper bound) are copied into FMS1/
       with module headers and public imports added, built on Lean v4.35.0-rc2 instead of
-      v4.33.1; the proofs are unchanged. Each file carries a notice of the change; the licence
+      v4.33.1. Two landing-path docstrings in FMS1/Cycbp/CyclePend.lean correct the indexing to a₀ through a_{ℓ−1}. The proofs are unchanged. Each file carries a notice of the change; the licence
       is LICENSE-prove2me. PendantWheel.Cycle shows that its C6 round equals the round used here.
 
 status:
@@ -182,15 +196,15 @@ automation:
       prompting_notes: "Session prompts directing an attempt on an open problem."
   spend_usd: "subscription-based"
   notes: >-
-    A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package. The agents produced the proof, the write-up and the
-    formalization. The author decided to publish the result as conditional. Human review:
-    none. The Lean kernel check and Comparator are the checks of
-    record.
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra found the proof and wrote the initial
+    Lean formalization. Claude Opus 5.5 reviewed it, adapted the six-cycle bound, proved the
+    bridge and added the Question 8.6 theorem. The result is conditional. Human review: none.
+    The Lean kernel check and Comparator are the checks of record.
 
 fidelity:
   divergences: >-
     The result is conditional on WheelLower, the instance of Theorem 1.4 of arXiv:2311.18786 at
-    the wheel; Theorem14 states Theorem 1.4 for graphs on a finite type in Type 0, and
+    the wheel; Theorem14 states the first conclusion of Theorem 1.4 (pp. 3–4) for graphs on a finite type in Type 0, and
     theorem14_wheel proves that it implies WheelLower. Copies of H are injective maps, not
     necessarily induced, into G + xy that use xy; old edges are kept. M_H(n) is the maximum of
     the running time over all simple graphs on Fin n. Asymptotic notation is over natural
@@ -247,6 +261,6 @@ alignment:
       lean: "PendantWheel.theorem14_wheel"
       module: "Challenge"
       status: "complete"
-      note: "Theorem14 is Theorem 1.4 as stated; WheelLower is its instance at W."
+      note: "Theorem14 is the first conclusion of Theorem 1.4; WheelLower is its instance at W."
 
 acknowledgements: "Mathlib; Lean 4; the prove2me-missions formalization of Slow graph bootstrap percolation I (github.com/alejlizardi/prove2me-missions)."

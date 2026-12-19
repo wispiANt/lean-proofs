@@ -19,9 +19,70 @@ classification:
 
 sources:
   - title: "Cross-intersection on Grassmannians"
-    type: original-proof
+    type: other
     relationship: other
     location: "informal-proof.md"
+    note: >-
+      The companion proof classifies equality for mixed ranks, verifies both
+      constructions and outlines the Lean proof of the width and weighted product bounds.
+  - title: "Invitation to intersection problems for finite sets"
+    authors: ["Peter Frankl", "Norihide Tokushige"]
+    contributors:
+      - name: "Peter Frankl"
+        role: problem-proposer
+      - name: "Norihide Tokushige"
+        role: problem-proposer
+    type: paper
+    id: "doi:10.1016/j.jcta.2016.06.017"
+    location: "JCTA 144 (2016), §8, Conjecture 8.1, manuscript p. 25, https://real.mtak.hu/44164/1/jcta50_survey_u.pdf#page=25"
+    relationship: background
+    note: >-
+      Frankl and Tokushige pose the mixed-rank product inequality proved in
+      FT.mixed_bound. FT.mixed_equality adds the equality classification.
+  - title: "A product theorem for r-cross intersecting families of subspaces"
+    authors: ["Toshihiro Shimizu", "Norihide Tokushige"]
+    contributors:
+      - name: "Toshihiro Shimizu"
+        role: problem-proposer
+      - name: "Norihide Tokushige"
+        role: problem-proposer
+    type: paper
+    id: "arXiv:2608.28013v1"
+    location: "Conjecture 2 and Theorem 4, p. 2, Theorems 5 and 7, p. 3, https://arxiv.org/pdf/2608.28013v1#page=2"
+    relationship: independently-proves
+    note: >-
+      Shimizu and Tokushige pose the equal-rank bound and both equality cases
+      in Conjecture 2 and prove a large-codimension case in Theorem 4.
+      FT.shimizu_tokushige and FT.shimizu_tokushige_equality settle the
+      conjecture by specializing the mixed-rank result. Using the paper's
+      width convention, Width.shimizu_tokushige proves Theorem 5 and its
+      equality criterion for r ≥ 3, d ≥ r and d + 1 ≤ n ≤ rd without any
+      further size threshold. The proof uses the mixed product bound in a
+      quotient and on annihilators. Theorem 7 covers two families for d ≥ 2.
+  - title: "A proof of the Frankl–Tokushige product conjecture for r-cross-intersecting families of subspaces"
+    authors: ["Jiang-Chao Wan", "Yi Wang"]
+    type: paper
+    id: "arXiv:2612.27169v1"
+    location: "Theorem 2, p. 2, proof concluding on p. 17"
+    relationship: background
+    note: >-
+      Parallel proof of the mixed product and common-line equality case for r ≥ 3,
+      including the boundary. The width and weighted statements are separate.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/0e9d92a3853f25ee45d1b1d8c857c001e078f638"
+    relationship: independent
+    note: >-
+      TauCeti.card_submodule_finrank_eq_gaussianBinomial and
+      TauCeti.card_submodule_le_finrank_eq_gaussianBinomial count subspaces and stars.
+      This overlaps the counting in FT.gaussian_product and FT.star_attains.
+  - id: "https://github.com/linh-math-proofs/filmus-ihringer-2612-11396-ia8ac0632/tree/3fa0fd54a8e2603b568426684abfef35b2773d09"
+    relationship: independent
+    note: >-
+      GrassmannMinSupport.card_subspaceOfDim, GrassmannMinSupport.card_star
+      and GrassmannMinSupport.gaussBinom_mul_prod cover coordinate-space counting,
+      star cardinality and the natural-number product identity.
 
 status:
   scope: >-
@@ -65,8 +126,11 @@ status:
 automation:
   methods:
     - method: agent
+      framework: "Claude Code"
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+  notes: >-
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
+    double-checked the Lean formalisation against the mathematical statements and documentation.
 
 fidelity:
   divergences: >-
@@ -79,7 +143,15 @@ fidelity:
 
 review:
   status: "self-assessed"
-  notes: "One Lean read and two literature reads. No human review."
+  notes: >-
+    Two literature reviews checked the conjecture statements and the scope
+    of earlier results. One Lean review compared the 21 formal statements
+    with the sources and the package documentation. No human review.
+
+acknowledgements: >-
+  The scanner helpers in scripts/check-lean-sources.py are adapted from
+  https://github.com/PalomarRegistry/PalomarSubmission/blob/371b10270cd842146ac1d535cfa756092da526ff/scripts/source_requirements.py
+  (MIT). The local wrapper changes the imports and file reporting. See scripts/PALOMAR-NOTICE.txt.
 
 alignment:
   module: Challenge

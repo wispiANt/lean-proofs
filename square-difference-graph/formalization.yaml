@@ -30,13 +30,16 @@ sources:
     location: "informal-proof.md (in the submitted package)"
     note: >-
       Companion informal proof, written for this package; each step names the Lean
-      declarations that prove it. An AI literature and prior-work search (arXiv and the works
+      declarations that prove it. A December 2026 AI literature and prior-work search (arXiv and the works
       citing the source paper, OpenAlex, formal-conjectures, the Palomar registry, GitHub code
       search, erdosproblems.com, MathOverflow) found no earlier proof, disproof or formalization;
       this is not a claim of priority. Section 9 relates the proof to Erdős's random-graph
       argument and to Nguyen's theorem.
   - title: "Monochromatic Sums and Products over Q"
     authors: ["Ryan Alweiss"]
+    contributors:
+      - name: "Ryan Alweiss"
+        role: problem-proposer
     id: "arXiv:2307.08901v6"
     type: paper
     location: "https://arxiv.org/abs/2307.08901v6, section 6, Conjecture 6.4 (p. 14)"
@@ -145,8 +148,9 @@ automation:
       prompting_notes: "Session prompts directing an attempt on an open problem."
   spend_usd: "subscription-based"
   notes: >-
-    The author (wispiANt) directed AI agent sessions; the agents produced the proof, the
-    write-up and the formalization. Human mathematical review: none. The Lean kernel check and
+    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra directed the research and developed the
+    counting argument. Claude Opus 5.5 audited the argument, wrote the Lean proof and checked
+    its statement against the paper. Human mathematical review: none. The Lean kernel check and
     Comparator are the checks of record.
 
 fidelity:
@@ -157,7 +161,8 @@ fidelity:
     for all natural k and g, one induced subgraph with chromatic number greater than k and girth
     greater than g. Both are Mathlib's ENat-valued chromaticNumber and extended girth egirth,
     which is infinite for an acyclic graph. The witness is the subgraph induced on a finite set
-    (Finset Z), which is stronger than the paper asks.
+    (Finset Z). This formulation is equivalent by compactness of finite colorings,
+    since taking an induced subgraph cannot decrease girth.
 
 review:
   status: "agent-reviewed"

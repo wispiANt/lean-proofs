@@ -33,7 +33,7 @@ The four Comparator targets, all in the namespace `MatchingDiameter`:
 | `diameter_strict` | for n ≥ 5 and μ ≠ [1ⁿ], [2,1ⁿ⁻²]: diam `X μ` ≤ n − 2 |
 | `diameter_maximizers` | diam `X μ` = n − 1 iff μ is the switch, or n = 3 and μ = [3], or n = 4 and μ = [2,2] |
 
-The points are the perfect matchings of the complete graph on `Fin n ⊕ Fin n` (2n labels; the two summands carry no structure), each given by its partner map; `perfectEquiv` in `MatchingDiameter/Fidelity.lean` is a bijection with Mathlib's perfect matchings of the complete graph, and `related_iff` shows that the relation is the paper's: the cycle type of the product of the two partner maps is μ doubled. Mathlib's `SimpleGraph.diam` is 0 for a disconnected graph, so connectivity is part of `conjecture30`. The library also proves `diameter_scale` (n ≤ 2·D_μ·r and D_μ ≤ 4⌈n/r⌉), which is not a Comparator target.
+The points are the perfect matchings of the complete graph on `Fin n ⊕ Fin n` (2n labels; the two summands carry no structure), each given by its partner map; `perfectEquiv` in `MatchingDiameter/Fidelity.lean` is a bijection with Mathlib's perfect matchings of the complete graph, and `related_iff` shows that the relation is the paper's: the cycle partition of the product of the two partner maps contains two copies of every part of μ, including ones. Mathlib's `SimpleGraph.diam` is 0 for a disconnected graph, so connectivity is part of `conjecture30`. The library also proves `diameter_scale` (n ≤ 2·D_μ·r and D_μ ≤ 4⌈n/r⌉), which is not a Comparator target.
 
 ## Verify
 
@@ -47,3 +47,5 @@ lake build
 The four Solution theorems depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The deliberate `sorry`s are confined to `Challenge.lean`. [Comparator](https://github.com/leanprover/comparator), run with `comparator.json`, checks that `Solution.lean` proves exactly the four Challenge statements with these axioms and replays the proofs with the Lean kernel, NanoDa and con-ron.
 
 **AI disclosure.** The paper proof and the Lean formalization were done by a GPT-6.3 Astra orchestrator directing GPT-6.3 Astra agents, under the direction of wispiANt. Claude Opus 5.5 sessions ported the package to this template, double-checked it (the Lean definitions against the paper, the build, axioms and Comparator, and the Lean proof against the informal proof) and edited the documents. All reviews were done by AI agents: a Claude Opus 5.5 read of the Lean package found it ready, and two GPT-6.3 Astra literature reads checked the sources and attribution. There was no human mathematical review. See `formalization.yaml`.
+
+[Repository root](../)

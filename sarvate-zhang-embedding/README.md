@@ -8,11 +8,23 @@ We determine the least number of added points for every case left by Sarvate and
 
 **Build and check.** The Lean toolchain and Mathlib revision are pinned by `lean-toolchain` and `lake-manifest.json`. Run `lake build` to build both entries. To check statement agreement and replay the solution proofs, use the separate Lean Comparator with the supplied `comparator.json`. Lean reports the twelve expected proof placeholders when building the challenge entry.
 
-**Vendored code.** `SarvateZhang/Vendor/{Basic,Construction,Core,Defs,Explicit,ExplicitData,NatBits,STSKernel,UpperBound}.lean` is adapted from Traverso’s Steiner triple system code at commit `52fda83`, under Apache-2.0. See `SarvateZhang/Vendor/LICENSE` and `SarvateZhang/Vendor/NOTICE` for the license and attribution.
+**Vendored code.** The files below come from [Traverso’s Steiner triple system code](https://github.com/jtraverso/counting-steiner-triple-systems/commit/52fda83038df7442c576e17edffba591db703cb8) under Apache-2.0. We extracted the dependencies of `STS.sts_exists_iff` and adjusted imports to use local modules. In `Construction.lean`, modular addition on `Fin n` supplies a Latin square in place of the counting bound. See [LICENSE](SarvateZhang/Vendor/LICENSE) and [NOTICE](SarvateZhang/Vendor/NOTICE).
+
+| Upstream file | Local file |
+| --- | --- |
+| `RequestProject/Basic.lean` | `SarvateZhang/Vendor/Basic.lean` |
+| `RequestProject/Construction.lean` | `SarvateZhang/Vendor/Construction.lean` |
+| `RequestProject/Core.lean` | `SarvateZhang/Vendor/Core.lean` |
+| `RequestProject/Defs.lean` | `SarvateZhang/Vendor/Defs.lean` |
+| `RequestProject/Explicit.lean` | `SarvateZhang/Vendor/Explicit.lean` |
+| `RequestProject/ExplicitData.lean` | `SarvateZhang/Vendor/ExplicitData.lean` |
+| `RequestProject/NatBits.lean` | `SarvateZhang/Vendor/NatBits.lean` |
+| `RequestProject/STSKernel.lean` | `SarvateZhang/Vendor/STSKernel.lean` |
+| `RequestProject/UpperBound.lean` | `SarvateZhang/Vendor/UpperBound.lean` |
 
 **Related formalizations.** [`PALOMAR-2026-10-22-000017`, v2](https://palomar-registry.org/entry?id=PALOMAR-2026-10-22-000017&version=2) (Traverso, *Counting Steiner triple systems*): the vendored code is adapted from it. [`PALOMAR-2026-10-28-000003`](https://palomar-registry.org/entry?id=PALOMAR-2026-10-28-000003&version=1) (Traverso, *Kirkman’s theorem on Steiner triple systems*): the same existence statement, formalized separately; not reused.
 
-**Author:** wispiANt. **AI disclosure:** Claude Opus 5.5 coordinated GPT-6.2 Sol on the proof and its Lean formalization, under human direction. See `formalization.yaml` for the formalization metadata.
+**Author:** wispiANt. **AI disclosure:** Claude Opus 5.5 and GPT-6.2 Sol collaborated on the constructions, proofs and Lean formalization. See `formalization.yaml`.
 
 ## References
 
@@ -31,3 +43,5 @@ We determine the least number of added points for every case left by Sarvate and
 - Gerhard Stern, “Tripelsysteme mit Untersystemen,” *Arch. Math.* **33** (1979), 204–208. [10.1007/BF01222747](https://doi.org/10.1007/BF01222747).
 - J. Wang and L. Yin, “A class of group divisible designs with block size three and index λ,” *Australas. J. Combin.* **46** (2010), 51–66. [Full text](https://ajc.maths.uq.edu.au/pdf/46/ajc_v46_p051.pdf).
 - Darryn Bryant and Geoffrey Martin, “Small embeddings for partial triple systems of odd index,” *J. Combin. Theory Ser. A* **119**(2) (2012), 283–309. [10.1016/j.jcta.2011.09.008](https://doi.org/10.1016/j.jcta.2011.09.008).
+
+[Repository root](../)
