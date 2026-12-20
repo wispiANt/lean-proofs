@@ -93,7 +93,14 @@ jobs:
           sudo apt-get install -y -qq bubblewrap >/dev/null
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Run lake comparator
-        run: ./scripts/verify-comparator.sh "$FOLDER"
+        run: |
+          if [ "$FOLDER" = multipartite-gap ]; then
+            # Limit peak memory during replay, including in the independent kernels.
+            cpu=$(python3 -I -c 'import os; print(min(os.sched_getaffinity(0)))')
+            LEAN_NUM_THREADS=1 taskset -c "$cpu" ./scripts/verify-comparator.sh "$FOLDER"
+          else
+            ./scripts/verify-comparator.sh "$FOLDER"
+          fi
       - name: Record that every check ran for this folder
         run: |
           mkdir -p "$RUNNER_TEMP/evidence"
