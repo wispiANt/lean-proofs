@@ -93,8 +93,12 @@ jobs:
         run: '"$RUNNER_TEMP/palomar-venv/bin/python" -I scripts/axiom-probe.py "$FOLDER"'
       - name: Install bubblewrap for lake comparator's sandbox
         run: |
-          sudo apt-get update -qq >/dev/null
-          sudo apt-get install -y -qq bubblewrap >/dev/null
+          # Ignore unrelated third-party feeds on the runner for both APT calls.
+          ubuntu_sources=/etc/apt/sources.list.d/ubuntu.sources
+          test -s "$ubuntu_sources"
+          apt_options=(-o "Dir::Etc::sourcelist=$ubuntu_sources" -o Dir::Etc::sourceparts=-)
+          sudo apt-get "${apt_options[@]}" update -qq >/dev/null
+          sudo apt-get "${apt_options[@]}" install -y -qq bubblewrap >/dev/null
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Run lake comparator
         run: |
