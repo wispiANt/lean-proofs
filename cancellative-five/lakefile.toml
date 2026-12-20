@@ -1,0 +1,130 @@
+name = "cancellableFive"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Analysis"
+
+[[lean_lib]]
+name = "Bounds"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "Cauchy"
+
+[[lean_lib]]
+name = "Charge16"
+
+[[lean_lib]]
+name = "Close"
+
+[[lean_lib]]
+name = "Cost"
+
+[[lean_lib]]
+name = "CostReal"
+
+[[lean_lib]]
+name = "CostTree"
+
+[[lean_lib]]
+name = "Cover"
+
+[[lean_lib]]
+name = "Density"
+
+[[lean_lib]]
+name = "EqChar"
+
+[[lean_lib]]
+name = "Eventual"
+
+[[lean_lib]]
+name = "Expansion"
+
+[[lean_lib]]
+name = "Foundation"
+
+[[lean_lib]]
+name = "Gap"
+
+[[lean_lib]]
+name = "Hessian"
+
+[[lean_lib]]
+name = "Incidence"
+
+[[lean_lib]]
+name = "Incidence16"
+
+[[lean_lib]]
+name = "Light"
+
+[[lean_lib]]
+name = "Light16"
+
+[[lean_lib]]
+name = "LightReal"
+
+[[lean_lib]]
+name = "LightTriple"
+
+[[lean_lib]]
+name = "Links"
+
+[[lean_lib]]
+name = "Maclaurin"
+
+[[lean_lib]]
+name = "Midpoint"
+
+[[lean_lib]]
+name = "Moment"
+
+[[lean_lib]]
+name = "Near"
+
+[[lean_lib]]
+name = "Newton"
+
+[[lean_lib]]
+name = "Residual"
+
+[[lean_lib]]
+name = "Shadow"
+
+[[lean_lib]]
+name = "Sharp"
+
+[[lean_lib]]
+name = "Small"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Stationary"
+
+[[lean_lib]]
+name = "Support"
+
+[[lean_lib]]
+name = "Tables"
+
+[[lean_lib]]
+name = "Triples"
+
+[[lean_lib]]
+name = "Variation"
+
+[[lean_lib]]
+name = "Weighted"
+
+[[lean_lib]]
+name = "Challenge"

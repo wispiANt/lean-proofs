@@ -1,0 +1,137 @@
+version: "v0.4"
+project:
+  name: "Cancellative five-uniform hypergraphs: sharp bound and eventual exact maximum"
+  description: >-
+    A five-uniform family in which A ∪ B = A ∪ C forces B = C has at most
+    n⁵/3125 edges on n vertices. The balanced five-partite family is optimal
+    when five divides n and for all sufficiently large n, and the maximum edge density
+    tends to 120/3125.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05C65", "05C35"]
+sources:
+  - title: "Three-graphs without two triples whose symmetric difference is contained in a third"
+    authors: ["Béla Bollobás"]
+    contributors:
+      - name: "Béla Bollobás"
+        role: problem-proposer
+    type: paper
+    id: "doi:10.1016/0012-365X(74)90105-8"
+    location: "Discrete Mathematics 8 (1974), conjecture on p. 24"
+    relationship: background
+    note: "Conjectures the balanced product bound for every rank and proves rank three. Here rank five is treated for multiples of five and for large n."
+    author_endorsement: not-contacted
+  - title: "2-cancellative hypergraphs and codes"
+    authors: ["Zoltán Füredi"]
+    type: paper
+    id: "arXiv:1103.1934v1"
+    location: "§11, equation (17), pp. 15–16"
+    relationship: background
+    note: "Surveys the balanced product and the rank-four theorem. See Shearer for the distinction between a finite and an asymptotic counterexample."
+    author_endorsement: not-contacted
+  - title: "Asymptotically sharp bounds for cancellative and union-free hypergraphs"
+    authors: ["Miao Liu", "Chong Shangguan", "Chenyang Zhang"]
+    type: paper
+    id: "arXiv:2411.07908v1"
+    location: "pp. 2 and 16"
+    relationship: background
+    note: "Credits Frankl and Füredi for the balanced product when r ≤ n ≤ 2r. Records that the Turán density of cancellative r-graphs (their 1-cancellative case) was unknown for every r ≥ 5."
+    author_endorsement: not-contacted
+  - title: "A New Construction for Cancellative Families of Sets"
+    authors: ["James B. Shearer"]
+    type: paper
+    id: "doi:10.37236/1239"
+    location: "pp. 2–3, equation (4)"
+    relationship: background
+    note: "The construction beats the floor product at rank ten and the real bound at rank eleven."
+  - title: "The feasible region of hypergraphs"
+    authors: ["Xizhi Liu", "Dhruv Mubayi"]
+    type: paper
+    id: "arXiv:1911.02090v2"
+    location: "Theorem 4.4"
+    relationship: background
+    note: "Bounds the edge count in terms of shadow size. The rank-five bound here requires no shadow-size hypothesis."
+  - title: "Cancellative five-uniform families"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md"
+    note: "Weighted inequality by support reduction, moment tables and light-vertex charging, then compactness and integer weightings for eventual exactness."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/ExtremalGraphTheory/CancellativeTuran.lean"
+    relationship: other
+    note: "TauCeti.UniformHypergraph.IsCancellative.card_edges_le_balancedTripartiteCount proves the balanced bound in rank three. This rank-three result served as an interface reference only. No code was copied."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/SetFamily/CancellativePairs.lean"
+    relationship: other
+    note: "Finset.IsCancellativePair specializes to the cancellation condition when both families coincide. Finset.IsCancellativePair.card_le_pow_sub gives the small-order bound on the diagonal."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Hypergraph/PositiveCodegree/Families.lean"
+    relationship: other
+    note: "TauCeti.UniformHypergraph.isFree_sigmaFamily_iff excludes a cancellation obstruction for two edges overlapping in all but one vertex. Cancellation excludes this obstruction for any two distinct edges."
+status:
+  scope: "Rank five only. Sharp bound and exactness for multiples of five, exactness for all sufficiently large n without an explicit threshold, and the density. Uniqueness of extremal families is not claimed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "CancellativeFive.sharp"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "CancellativeFive.multiples"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "CancellativeFive.eventual"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "CancellativeFive.density"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5", "Sol", "Neon"]
+      framework: "Claude Code"
+      tool_setup: "Lean 4.36.0 with Lake and Mathlib."
+      prompting_notes: "Freeze the targets, check the finite certificates in the kernel and prove their real readings."
+  notes: "Astra, Opus, Sol and Neon collaborated on the mathematical research, formalization and verification. Opus contributed Lean proofs, integrated the development and ported the package using Claude Code. Astra reviewed the literature and related formalizations and edited the package."
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Astra and Opus independently reviewed the Lean formalization against the mathematical statements and documentation. Both reviews covered the original package and identified documentation issues. No human review is claimed."
+fidelity:
+  divergences: >-
+    Families are finsets of finsets of Fin n with every member of size five.
+    The condition is required for all A, B, C in the family, which for
+    distinct members is the source condition that no two edges have symmetric
+    difference inside a third; the cases A = B or A = C hold automatically.
+    ex₅ is a finite supremum including the empty family. The eventual
+    statement gives no threshold.
+alignment:
+  namespace: CancellativeFive
+  statements:
+    - source: "Bollobás (1974), p. 24, proposes the floor product. AM–GM gives its relaxation n⁵/3125 at rank five. The source does not state this constant."
+      lean: CancellativeFive.sharp
+      module: Challenge
+      status: complete
+    - source: "Bollobás 1974, p. 24, rank five, bound attained by the balanced product when 5 divides n."
+      lean: CancellativeFive.multiples
+      module: Challenge
+      status: complete
+    - source: "Bollobás 1974, p. 24, rank five, for all sufficiently large n."
+      lean: CancellativeFive.eventual
+      module: Challenge
+      status: complete
+    - source: "Liu, Shangguan and Zhang, p. 16, density for rank five."
+      lean: CancellativeFive.density
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib are dependencies. All Lean files in this folder are project code. See README.md for licenses."

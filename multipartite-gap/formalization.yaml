@@ -1,0 +1,197 @@
+version: "v0.4"
+project:
+  name: "Monochromatic component covers of complete multipartite graphs"
+  description: >-
+    The worst cover number divided by the number r of colors tends to two
+    exactly when log k is o(r), where k counts nonempty parts. The same
+    equivalence holds for spanning colorings. The unrestricted four-color
+    maxima are six, five and four for two, three and at least four parts.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C70"]
+sources:
+  - title: "Generalizations and strengthenings of Ryser’s conjecture"
+    authors: ["Louis DeBiasio", "Yigal Kamel", "Grace McCourt", "Hannah Sheats"]
+    contributors:
+      - {name: "Louis DeBiasio", role: problem-proposer}
+      - {name: "Yigal Kamel", role: problem-proposer}
+      - {name: "Grace McCourt", role: problem-proposer}
+      - {name: "Hannah Sheats", role: problem-proposer}
+    id: "doi:10.37236/9914"
+    type: paper
+    relationship: adapts
+    location: "Problem 20 p. 9, Conjectures 9 and 10. Preprint arXiv:2009.07239v3, Problem 2.13 p. 8."
+    note: >-
+      Poses the uniform bound question and singles out three parts and four colors.
+      We extend the two-endpoint argument on p. 9, determine when its leading
+      constant is sharp, and determine the four-color row.
+    author_endorsement: not-contacted
+  - title: "Around a biclique cover conjecture"
+    authors: ["Guantao Chen", "Shinya Fujita", "András Gyárfás", "Jenő Lehel", "Ágnes Tóth"]
+    type: paper
+    id: "arXiv:1212.6861v1"
+    relationship: adapts
+    location: "Conjecture 2 and permutation example pp. 2–3, Theorem 1 p. 3"
+    note: "Includes the known two-part case. Proposition 1 attributes the permutation example to Gyárfás (1977). The local proof checks the permutation example and proves the six-component upper bound."
+    author_endorsement: not-contacted
+  - title: "Balanced counterexamples to Ryser’s conjecture at prime orders"
+    authors: ["OpenAI"]
+    type: paper
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Balanced-Counterexamples-to-Rysers-Conjecture-at-Prime-Orders-September-27-2026/paper.pdf"
+    relationship: background
+    location: "Theorem 1.1 and Corollary 1.2"
+    note: "The balanced examples already imply qualitative counterexamples for both multipartite diagonals."
+  - title: "A counterexample to Ryser’s covering conjecture"
+    authors: ["OpenAI"]
+    type: paper
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/A-Counterexample-to-Rysers-Covering-Conjecture-September-23-2026/paper.pdf"
+    relationship: background
+    location: "Theorem 1.1"
+    note: "Earlier intersecting counterexamples give a qualitative obstruction by the coordinate transfer."
+  - title: "Monochromatic component covers of complete multipartite graphs"
+    type: other
+    relationship: other
+    location: "informal-proof.md (in this package)"
+    note: "Companion proof with the finite certificate method and uniform statements."
+related_formalizations:
+  - id: "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/BalancedRyser/Results.lean"
+    relationship: other
+    note: "OAI.Balanced.main_result gives balanced intersecting examples at large prime orders. The coordinate argument in the write-up explains the overlap."
+  - id: "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/Ryser/Construction/Main.lean"
+    relationship: other
+    note: "OAI.RyserCoveringCounterexample.exists_prime_eventually_counterexampleRank gives intersecting examples at a subsequence of ranks. Neither hypergraph proof is used here."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Hypergraph/IntersectingFourPartite.lean"
+    relationship: other
+    note: "Hypergraph.ryserConjectureFor_four_of_matchingNum_le_one assumes matching number at most one. Words in one part can be disjoint here."
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2609.14281/Papers/arxiv_2609_14281/MainTheorem.lean"
+    relationship: other
+    note: "Papers.arxiv_2609_14281.ryser_four_of_matchingNum_le_two assumes matching number at most two. The three position vertices in the permutation example already give three disjoint words."
+  - id: "https://github.com/wispiANt/lean-proofs/blob/aa5d9c9edc738d66d935960a5584619fcf32fb82/biclique/Solution.lean"
+    relationship: other
+    note: "Biclique.universal bounds all two-part colorings. Biclique.eventual gives eventual equality for finite spanning colorings. Here the number of parts varies."
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2609.17567/Papers/arxiv_2609_17567/MonochromaticCover.lean"
+    relationship: other
+    note: "Papers.arxiv_2609_17567.HasMonochromaticCover gives a related two-color component cover predicate for Liu and Yang's random bipartite graph problem. No Lean code reused."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Hypergraph/IntersectingRyser.lean"
+    relationship: other
+    note: "Hypergraph.intersectingRyserConjectureFor_four treats pairwise intersecting hyperedges. Here only words in different parts have to intersect."
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/1489af9118deb10da88704a949cd1d50634b9ee0/TauCeti/Combinatorics/SimpleGraph/CompleteMultipartite.lean"
+    relationship: other
+    note: "TauCeti.commonNeighbors_comap_top studies the same graph host via fibers. No proof code reused."
+  - id: "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Combinatorics/SimpleGraph/CompleteMultipartite.lean"
+    relationship: other
+    note: "SimpleGraph.IsCompleteMultipartite.iso describes a host graph representation. Here a surjection records the prescribed nonempty parts."
+status:
+  scope: >-
+    The counts refer to the solution. Challenge contains eight statement stubs.
+    The transition and four-color row address part of Problem 20. No general
+    exact formula or claim about complete graphs. The negations concern only
+    the multipartite statements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Gap.Answer.spanningLower"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Gap.Answer.exponentialUpper"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Gap.Answer.endpointCover"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Gap.Answer.sharpTransition"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Gap.Answer.bothDiagonals"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Gap.Answer.shiftedNegations"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Gap.Answer.threeParts"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Gap.Answer.fourColors"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5", "Sol", "Neon"]
+      framework: "Claude Code (Opus), Lean 4 and Lake"
+      tool_setup: "Finite probability, affine planes and a kernel checker for Python-generated data."
+      prompting_notes: "Resolve the asymptotic threshold and four-color case for complete multipartite hosts."
+  notes: "Astra, Opus, Sol and Neon collaborated on the mathematical research, formalization and verification. Opus also prepared the isolated Challenge for this package using Claude Code."
+fidelity:
+  divergences: >-
+    The Lean host is finite and all parts are nonempty. The problem asks for a uniform bound. The transition characterizes sharpness
+    to leading order. Spanning means each vertex has an incident edge of every
+    color. The finite four-color result allows arbitrary colorings.
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  notes: "Astra and Opus independently reviewed the Lean formalization against the mathematical statements and documentation."
+alignment:
+  namespace: "Gap.Answer"
+  statements:
+    - source: "DeBiasio et al., Problem 20, p. 9"
+      lean: "Gap.Answer.spanningLower"
+      module: "Challenge"
+      status: complete
+      note: "Spanning examples throughout the small part range."
+    - source: "DeBiasio et al., Problem 20, p. 9"
+      lean: "Gap.Answer.exponentialUpper"
+      module: "Challenge"
+      status: complete
+      note: "Saving for all colorings at every positive exponential rate."
+    - source: "DeBiasio et al., Problem 20, p. 9"
+      lean: "Gap.Answer.endpointCover"
+      module: "Challenge"
+      status: complete
+      note: "Two endpoints suffice with one duplicated component."
+    - source: "DeBiasio et al., Problem 20, p. 9"
+      lean: "Gap.Answer.sharpTransition"
+      module: "Challenge"
+      status: complete
+      note: "Both maxima and arbitrary sequences."
+    - source: "DeBiasio et al., Conjectures 9 and 10, multipartite clauses"
+      lean: "Gap.Answer.bothDiagonals"
+      module: "Challenge"
+      status: complete
+      note: "Both diagonal asymptotics."
+    - source: "DeBiasio et al., Conjectures 9 and 10, multipartite clauses"
+      lean: "Gap.Answer.shiftedNegations"
+      module: "Challenge"
+      status: complete
+      note: "Eventual counterexamples to both multipartite statements."
+    - source: "DeBiasio et al., Problem 20, p. 9"
+      lean: "Gap.Answer.threeParts"
+      module: "Challenge"
+      status: complete
+      note: "The highlighted three-part maximum is five."
+    - source: "DeBiasio et al., Problem 20, p. 9"
+      lean: "Gap.Answer.fourColors"
+      module: "Challenge"
+      status: complete
+      note: "Exact unrestricted four-color row."
+acknowledgements: "Lean 4 and Mathlib. No external Lean proof files vendored."

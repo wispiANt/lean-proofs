@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Gap.Answer.spanningLower",
+    "Gap.Answer.exponentialUpper",
+    "Gap.Answer.endpointCover",
+    "Gap.Answer.sharpTransition",
+    "Gap.Answer.bothDiagonals",
+    "Gap.Answer.shiftedNegations",
+    "Gap.Answer.threeParts",
+    "Gap.Answer.fourColors"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

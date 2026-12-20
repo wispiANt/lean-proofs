@@ -1,0 +1,93 @@
+name = "nik335"
+defaultTargets = ["Challenge", "Solution"]
+
+[[lean_lib]]
+name = "Solution"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Foundation"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+
+[[lean_lib]]
+name = "Spectrum335"
+
+[[lean_lib]]
+name = "Odd335"
+
+[[lean_lib]]
+name = "Forest335"
+
+[[lean_lib]]
+name = "Even335"
+
+[[lean_lib]]
+name = "Construct335"
+
+[[lean_lib]]
+name = "Build335"
+
+[[lean_lib]]
+name = "Finish335"
+
+[[lean_lib]]
+name = "Iso335"
+
+[[lean_lib]]
+name = "Bounds335"
+
+[[lean_lib]]
+name = "Center335"
+
+[[lean_lib]]
+name = "Round335"
+
+[[lean_lib]]
+name = "Balanced335"
+
+[[lean_lib]]
+name = "Relabel335"
+
+[[lean_lib]]
+name = "Low335"
+
+[[lean_lib]]
+name = "Reduce335"
+
+[[lean_lib]]
+name = "Score335"
+
+[[lean_lib]]
+name = "Gap335"
+
+[[lean_lib]]
+name = "OddPattern335"
+
+[[lean_lib]]
+name = "Endpoint335"
+
+[[lean_lib]]
+name = "Shift335"
+
+[[lean_lib]]
+name = "High335"
+
+[[lean_lib]]
+name = "Limit335"
+
+[[lean_lib]]
+name = "Reference335"
+
+[[lean_lib]]
+name = "FinalOdd335"
