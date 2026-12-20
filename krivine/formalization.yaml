@@ -25,13 +25,17 @@ sources:
     type: paper
     id: "arXiv:1804.03644v2"
     location: "§2.4 (printed p. 10), Theorem 3.18 and unnumbered conjecture at the opening of §4 (printed p. 18)"
-    relationship: background
-    note: "The authors pose the lower bound and discuss special cases and an approximate estimate in §4. See README.md for a numerical caveat about Theorem 4.2. We take the normalized coefficient formula as the definition and prove the scalar bound and its equality case."
+    relationship: adapts
+    note: >-
+      Bhattiprolu et al. pose the lower bound in §4 and give special cases and
+      an approximate estimate. We use their normalized coefficient formula
+      and independently prove the conjectured bound. We also characterize
+      equality (exactly a = b = 0), prove uniqueness of the formal inverse
+      with zero constant term and of the nonnegative radius where its
+      absolute series sums to one, and give a uniform quantitative saving.
+      See informal-proof.md for our proof and README.md for the numerical
+      caveat about Theorem 4.2.
     author_endorsement: not-contacted
-  - title: "A single circle and a finite coefficient estimate"
-    type: original-proof
-    location: "informal-proof.md"
-    relationship: other
 related_formalizations:
   - id: "https://github.com/facebookresearch/atlas-lean/blob/67f2f4431126d3494d4b5dbd40240dbebf47b57b/MathlibExt/RingTheory/PowerSeries/HermiteLagrangeSeries.lean"
     relationship: other
