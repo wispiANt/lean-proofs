@@ -91,7 +91,7 @@ review:
   reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
   notes: "Independent AI reviews by GPT-6.3 Astra and Claude Opus 5.5. No human review claimed."
 fidelity:
-  divergences: "Both substitution identities and convergence at the level are explicit. Equality and uniqueness strengthen the source."
+  divergences: "Both substitution identities and convergence at the level are explicit. The equality characterization and uniform saving strengthen the conjecture. The formalization makes both uniqueness statements explicit."
 alignment:
   namespace: Krivine
   statements:
