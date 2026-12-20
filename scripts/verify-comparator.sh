@@ -58,5 +58,9 @@ config["external_kernels"] = {
 pathlib.Path(destination).write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
 PY
 
-lake exe cache get
+# A project without dependencies has no Mathlib cache executable.
+packages=$(python3 -I -c 'import json; print(len(json.load(open("lake-manifest.json"))["packages"]))')
+if (( packages > 0 )); then
+  lake exe cache get
+fi
 lake comparator --config "$config"

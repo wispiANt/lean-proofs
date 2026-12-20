@@ -82,7 +82,11 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           cd -- "$GITHUB_WORKSPACE/$FOLDER"
-          lake exe cache get
+          # A project without dependencies has no Mathlib cache executable.
+          packages=$(python3 -I -c 'import json; print(len(json.load(open("lake-manifest.json"))["packages"]))')
+          if (( packages > 0 )); then
+            lake exe cache get
+          fi
           "$GITHUB_WORKSPACE/scripts/check-challenge.sh" .
           lake build
       - name: Check axioms of comparator targets and supporting results

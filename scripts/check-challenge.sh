@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run after "lake exe cache get". Lake's project path can hide local imports
+# Run after fetching the Mathlib cache where applicable. Lake's project path can hide local imports
 # that Palomar cannot resolve when compiling the Challenge independently.
 set -euo pipefail
 cd -- "${1:?usage: check-challenge.sh <project directory>}"
