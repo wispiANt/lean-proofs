@@ -102,7 +102,22 @@ jobs:
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Run lake comparator
         run: |
-          if [ "$FOLDER" = multipartite-gap ]; then
+          if [ "$FOLDER" = fractional-tt4-packing ]; then
+            # Bound the independent kernels too. con-ron sizes its worker pool from CPU affinity.
+            cpus=$(python3 -I -c 'import os; print(",".join(map(str, sorted(os.sched_getaffinity(0))[:2])))')
+            echo "TT4 replay CPUs: $cpus"
+            (
+              while true; do
+                date -u
+                grep -E '^(MemAvailable|SwapFree):' /proc/meminfo
+                ps -C con-ron,nanoda_bin,leanchecker -o comm,nlwp,rss,etime || true
+                sleep 30 >/dev/null 2>&1
+              done
+            ) &
+            monitor=$!
+            trap 'kill "$monitor" 2>/dev/null || true' EXIT
+            LEAN_NUM_THREADS=2 taskset -c "$cpus" ./scripts/verify-comparator.sh "$FOLDER"
+          elif [ "$FOLDER" = multipartite-gap ]; then
             # Limit peak memory during replay, including in the independent kernels.
             cpu=$(python3 -I -c 'import os; print(min(os.sched_getaffinity(0)))')
             LEAN_NUM_THREADS=1 taskset -c "$cpu" ./scripts/verify-comparator.sh "$FOLDER"
@@ -112,15 +127,18 @@ jobs:
       - name: Record that every check ran for this folder
         run: |
           mkdir -p "$RUNNER_TEMP/evidence"
-          printf '%s %s %s %s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$FOLDER" > "$RUNNER_TEMP/evidence/$FOLDER"
+          printf '%s %s %s %s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$FOLDER" > "$RUNNER_TEMP/evidence/evidence-$GITHUB_RUN_ATTEMPT-$FOLDER"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: evidence-${{ github.run_attempt }}-${{ matrix.folder }}
-          path: ${{ runner.temp }}/evidence/${{ matrix.folder }}
+          path: ${{ runner.temp }}/evidence/evidence-${{ github.run_attempt }}-${{ matrix.folder }}
           retention-days: 30
           if-no-files-found: error
 
   checked:
+    permissions:
+      contents: read
+      actions: read
     name: Every selected folder was checked
     needs: [list, proof]
     if: always()
@@ -130,15 +148,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - if: needs.proof.result == 'success' && !fromJSON(needs.list.outputs.folders)[1]
+      # Failed-job retries keep successful markers from this run's earlier attempts.
+      - if: needs.proof.result == 'success'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: evidence-${{ github.run_attempt }}-${{ fromJSON(needs.list.outputs.folders)[0] }}
-          path: ${{ runner.temp }}/evidence/evidence-${{ github.run_attempt }}-${{ fromJSON(needs.list.outputs.folders)[0] }}
-      - if: needs.proof.result == 'success' && fromJSON(needs.list.outputs.folders)[1]
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          pattern: evidence-${{ github.run_attempt }}-*
+          github-token: ${{ github.token }}
+          run-id: ${{ github.run_id }}
+          pattern: evidence-*
           merge-multiple: false
           path: ${{ runner.temp }}/evidence
       - name: Compare selection with the per-folder markers
