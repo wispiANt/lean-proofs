@@ -42,6 +42,36 @@ sources:
       method to positive gaps by bounding the external slack. No external
       formal proof is imported.
     author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/n1stal/conjecture-lab/tree/d727033b29d0ef82b321ff59592e17416562b6ec/PalomarPackages/OuyangAvoidance"
+    relationship: independent
+    note: >-
+      OuyangAvoidance.logarithmic_avoidance uses a separate ternary
+      construction to give a logarithmic lower bound for
+      matching deletion. Our lower bound adapts Duan, Ouyang and Wang.
+  - id: "https://github.com/cslib-community/cslib-frontier/pull/16014"
+    relationship: independent
+    note: >-
+      At 29f01de9971715ccce3cafd9d4f5e817a75c12a3,
+      Cslib.haar_represented_degree_cube and Cslib.haar_represented_degree_bound
+      bound represented sums lost under bounded-degree deletion in finite
+      abelian groups at and above the critical size. Its logarithmic bound
+      depends on an annihilating exponent, at least p in the prime field.
+  - id: "https://github.com/cslib-community/cslib-frontier/pull/16083"
+    relationship: independent
+    note: >-
+      At 221d0a2d86b15e84b174b64801a3bfd110cb8a05, Cslib.haar_stability
+      gives a finite-group stability bound below the critical size that
+      depends on an annihilating exponent. We determine the exact maximum
+      loss in the prime field above a sufficient gap cutoff.
+  - id: "https://github.com/xiao-qiu-qiu/restricted-sumsets-three-lean/tree/214b77ff3f978fc00106a0affae39afc1e435c0e"
+    relationship: independent
+    note: >-
+      The project includes RestrictedThree.three_missing_upper and
+      RestrictedThree.Critical.repeated_difference. It optimizes summand density for a prescribed number of missing sums
+      under matching deletion and classifies missing sets with a repeated
+      difference at the critical size. We vary the number of missing sums
+      and allow any fixed positive degree bound.
 status:
   scope: "Question 4.1 in full and Question 4.2 at or above the specified cutoff. The intervening window remains open."
   sorry_count: 0
