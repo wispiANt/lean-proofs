@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EF.feasible",
+    "EF.overlong",
+    "EF.witnessSix",
+    "EF.witnessEleven",
+    "EF.refutation",
+    "EF.sixValue",
+    "EF.fixedBias",
+    "EF.rigidity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
