@@ -30,9 +30,9 @@ sources:
     type: paper
     id: "https://arxiv.org/abs/2411.18743v1"
     location: "Conjecture 5.5 on p. 11 and the stronger suggestion on p. 12"
-    relationship: other
+    relationship: background
     license: "CC BY 4.0"
-    note: "Supplies the conjecture and the proposed strengthening."
+    note: "The questions and page references follow arXiv v1."
     author_endorsement: not-contacted
   - title: "Colour diversity in spanning structures under Dirac-type conditions"
     authors: ["Xinbu Cheng", "Xinqi Huang", "Hong Liu", "Bin Wang", "Zhifei Yan"]
@@ -58,11 +58,11 @@ sources:
     id: "https://doi.org/10.1016/0012-365X(84)90073-6"
     location: "Discrete Mathematics 51 (1984), pp. 213–214"
     relationship: adapts
-    note: "Uses the binary-vector construction for the Hamilton path obstruction and directly verifies the cycle obstruction by summing colours. Akbari et al. record the cycle consequence in Australasian Journal of Combinatorics 37 (2007), p. 34."
+    note: "Adapts the path obstruction attributed to Maamoun and Meyniel by Peng and Yan (arXiv v1, p. 1). We verify the binary-vector cycle obstruction directly by summing colours. Akbari et al. record the cycle consequence in Australasian Journal of Combinatorics 37 (2007), p. 34."
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-papers-2026/tree/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2602.23801"
     relationship: builds-on
-    note: "Reuses PengYanConjecture, PathForest.predColor_ne_of_isColorMaximal, definitions, forest initialization, surgery and rigidity results under Apache-2.0."
+    note: "Reuses PengYanConjecture, PathForest.predColor_ne_of_isColorMaximal, definitions, forest initialization, surgery and rigidity results under Apache-2.0. The upstream theorems exists_isHamiltonianCycle_colorCount_ge and exists_isPerfectMatching_colorCount_ge require a fixed c > 1/2."
   - id: "https://github.com/google-deepmind/formal-papers/tree/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib"
     relationship: adapts
     note: "Reuses SimpleGraph.IsProperEdgeColoring, SimpleGraph.bondyChvatalClosure and Hamiltonian closure and adapts the closure construction to count lost edges under Apache-2.0."
@@ -74,11 +74,19 @@ status:
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "hamiltonSqrt"
+      file: "PengYan.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "perfectMatchingSqrt"
+      file: "Perfect.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
 automation:
   methods:
     - method: agent
       models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
   notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
 fidelity:
   divergences: >-
@@ -89,7 +97,7 @@ fidelity:
 review:
   notes: "The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra."
   status: "agent-reviewed"
-  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+  reviewers: ["Claude Opus 5.5", "GPT-6.3 Astra"]
 alignment:
   namespace: "Papers.arxiv_2602_23801"
   statements:
@@ -105,4 +113,3 @@ alignment:
       lean: "matchingEndpoint"
       module: "Challenge"
       status: "complete"
-acknowledgements: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."

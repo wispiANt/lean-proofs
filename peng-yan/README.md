@@ -8,7 +8,7 @@ The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3
 
 ## The questions
 
-[Danni Peng and Zhifei Yan, *Near rainbow Hamilton cycles in dense graphs*](https://arxiv.org/abs/2411.18743v1), 27 November 2024, [Conjecture 5.5, p. 11](https://arxiv.org/pdf/2411.18743v1#page=11). The [Journal of Graph Theory version](https://doi.org/10.1002/jgt.70136) appeared online on 13 September 2026. Quotations and pagination here follow v1.
+[Danni Peng and Zhifei Yan, *Near rainbow Hamilton cycles in dense graphs*](https://arxiv.org/abs/2411.18743v1), 27 November 2024, [Conjecture 5.5, p. 11](https://arxiv.org/pdf/2411.18743v1#page=11). The [Journal of Graph Theory version](https://doi.org/10.1002/jgt.70136) appeared online on 13 September 2026. The statements, numbering and pagination here follow arXiv v1. We have not checked the journal text for changes.
 
 > Every proper edge-colouring of a Dirac graph on $n$ vertices contains a Hamilton cycle with at least $n/2 - o(n)$ distinct colours.
 
@@ -54,13 +54,13 @@ In both settings one can therefore attain $H\ge D+1-\sqrt{8(D+1)}$. The supporti
 
 Peng and Yan's [Corollary 1.3 (p. 2)](https://arxiv.org/pdf/2411.18743v1#page=2) gives $n/4-o(n)$ under a fixed positive degree margin. They also observe on [p. 12](https://arxiv.org/pdf/2411.18743v1#page=12) that the conjecture holds for minimum degree at least $7n/8$. Their result requiring an upper bound on each colour class is a different hypothesis. Cheng et al. establish the two strict-margin estimates quoted above. For cycles we retain [their rigidity argument](https://arxiv.org/pdf/2602.23801v1#page=5) and sum [their recurrence](https://arxiv.org/pdf/2602.23801v1#page=6) with the actual colour deficit, then repair a cyclic order without a degree margin. For matchings they also maximize colour diversity in a [partial matching](https://arxiv.org/pdf/2602.23801v1#page=9) and complete it [by swaps](https://arxiv.org/pdf/2602.23801v1#page=12). Here we fix the active rows, track which colours can be omitted and allow swaps through inactive rows, so completion works at equality. The packing question in [Conjecture 5.1](https://arxiv.org/pdf/2602.23801v1#page=13) remains outside these results.
 
-Peng and Yan [recall on p. 1](https://arxiv.org/pdf/2411.18743v1#page=1) the obstruction that rules out their [p. 12 suggestion](https://arxiv.org/pdf/2411.18743v1#page=12). [Maamoun and Meyniel (1984), pp. 213–214](https://doi.org/10.1016/0012-365X%2884%2990073-6) gave properly coloured complete graphs without a rainbow Hamilton path. A Hamilton cycle using at least $n-1$ colours would yield such a path by deleting one edge of the repeated colour, or any edge of a rainbow cycle. [Akbari, Etesami, Mahini and Mahmoody (2007), p. 34](https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p033.pdf#page=2) explicitly record the exclusion of both $n-1$ and $n$ colours and discuss the binary-vector colouring in [Lemma 1, p. 40](https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p033.pdf#page=8). We verify Maamoun and Meyniel’s [endpoint-sum construction](https://arxiv.org/pdf/2608.06369v1#page=1) directly. No priority is claimed.
+In arXiv v1, Peng and Yan [recall on p. 1](https://arxiv.org/pdf/2411.18743v1#page=1) a path obstruction that also rules out their [p. 12 suggestion](https://arxiv.org/pdf/2411.18743v1#page=12). They credit [Maamoun and Meyniel (1984), pp. 213–214](https://doi.org/10.1016/0012-365X%2884%2990073-6) with properly coloured complete graphs without a rainbow Hamilton path. We have not checked the original 1984 text. A Hamilton cycle using at least $n-1$ colours would yield such a path by deleting one edge of the repeated colour, or any edge of a rainbow cycle. [Akbari, Etesami, Mahini and Mahmoody (2007), p. 34](https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p033.pdf#page=2) explicitly record the exclusion of both $n-1$ and $n$ colours and discuss the binary-vector colouring in [Lemma 1, p. 40](https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p033.pdf#page=8). We verify Maamoun and Meyniel’s [endpoint-sum construction](https://arxiv.org/pdf/2608.06369v1#page=1) directly. The novelty of the two positive endpoint results and of their formalizations is unknown.
 
 For sufficiently large complete hosts, [Bowtell, Montgomery, Müyesser and Pokrovskiy](https://arxiv.org/pdf/2608.06369v1#page=2) obtain at least $n-2$ colours on a Hamilton cycle in $K_n$, and [Montgomery’s Latin array theorem](https://arxiv.org/pdf/2310.19779v1#page=3) gives at least $n-1$ colours on a perfect matching in $K_{n,n}$ by filling the last pair. The obstruction above makes the cycle guarantee sharp in general. Both independent results concern complete hosts.
 
-[Luyi Li and Xueliang Li (2022)](https://doi.org/10.1016/j.tcs.2022.01.012) study rainbow edge-pancyclicity under strong edge colouring. [Ding, Hu and Jiang](https://arxiv.org/pdf/2601.16084v1#page=1) characterize the exceptions to rainbow Hamiltonicity at minimum degree $n/2$ under the same assumption. Strong colouring requires each colour class to be an induced matching. Here each colour class need only be a matching. For example, a four-cycle with two alternating colours satisfies the latter condition alone.
+In [Section 4, p. 9](https://arxiv.org/pdf/2601.16084v1#page=9), Ding, Hu and Jiang cite [Luyi Li and Xueliang Li (2022)](https://doi.org/10.1016/j.tcs.2022.01.012) on rainbow edge-pancyclicity under strong edge colouring. For sufficiently large $n$, [Ding, Hu and Jiang, Theorem 1.4](https://arxiv.org/pdf/2601.16084v1#page=2) characterize the exceptions to rainbow Hamiltonicity at minimum degree at least $n/2$ under the same assumption. Strong colouring requires each colour class to be an induced matching. Here each colour class need only be a matching. For example, a four-cycle with two alternating colours satisfies the latter condition alone.
 
-Coulson and Perarnau prove rainbow results at the degree threshold for [cycles](https://doi.org/10.1137/18M1218881) and [perfect matchings](https://doi.org/10.1002/rsa.20835) with a small global bound on each colour class. Properness alone allows an entire perfect matching to have one colour.
+Coulson and Perarnau prove rainbow results at the degree threshold for [cycles](https://arxiv.org/abs/1809.06392v1) and [perfect matchings](https://arxiv.org/abs/1711.02916v2) with a small global bound on each colour class. Properness alone allows an entire perfect matching to have one colour.
 
 ## Prior formal work
 
@@ -99,7 +99,7 @@ The following files implement the proofs and statements in this package. The tab
 | `Bridge.lean` | The telescoping and partner-swap lemmas. |
 | `Optimize.lean` | The rounding argument choosing the parameter t. |
 | `Matching.lean`, `Perfect.lean` | The permutation exchange and its transfer to graph matchings. |
-| `Counterexample.lean` | The binary-vector proof, named `counterexampleCore`. |
+| `Counterexample.lean` | The binary-vector proof, named `Obstruction.counterexampleCore`. |
 
 ## Verify
 
@@ -110,11 +110,12 @@ lake exe cache get
 lake build
 ```
 
-From the [repository root](https://github.com/wispiANt/lean-proofs), run
+From the [repository root](https://github.com/wispiANt/lean-proofs), run the following checks. The axiom probe covers all three targets and both supporting lemmas.
 
 ```sh
 python3 -I scripts/check-lean-sources.py
 ruby scripts/validate-formalization.rb peng-yan/formalization.yaml
+bash scripts/check-challenge.sh peng-yan
 python3 -I scripts/axiom-probe.py peng-yan
 bash scripts/verify-comparator.sh peng-yan
 ```

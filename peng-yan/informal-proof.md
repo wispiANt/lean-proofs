@@ -1,6 +1,6 @@
 # Colour diversity at equality
 
-A proper edge-colouring gives different colours to edges with a common endpoint. We count distinct colours, ignoring multiplicity. For cycles let $n$ be the number of vertices, with $n\ge3$. For matchings let $n\ge1$ be the number of vertices on each side. Let $D$ be the minimum degree and assume $2D\ge n$.
+A proper edge-colouring gives different colours to edges with a common endpoint. We count distinct colours, ignoring multiplicity. For cycles let $n$ be the number of vertices, with $n\ge3$. For matchings let $n\ge1$ be the number of vertices on each side. Let $D$ be an integer lower bound on every degree and assume $2D\ge n$.
 
 Fix $1\le t\le n$. We first find a partial structure with $m$ colours for which
 
@@ -12,15 +12,15 @@ Completion will cost at most $t$ colours. The two proofs use different partial s
 
 ### Orders and repairs
 
-An order lists every vertex exactly once, cyclically. Think of it as a cycle in the complete graph. A gap is a consecutive pair missing from the input graph. Pick a gap and write the order as $u,v,\ldots,u$. Let $\sigma$ be its successor permutation. Both $\sigma(N(u))$ and $N(v)$ avoid $v$. The former avoids it because its only possible preimage is $u$, and the latter by looplessness. Their cardinalities sum to at least $n$, so they intersect. Write a common member as $y=\sigma(x)$. Then $ux$ and $vy$ are genuine edges. The four endpoints are distinct. Indeed $x$ is neither $u$ nor $v$, and $y$ is neither $v$ nor $u$, by looplessness and the gap.
+An order lists every vertex once, cyclically. A gap is a consecutive pair missing from the graph. Cut a gap $uv$ to obtain an ordered path from $u$ to $v$ in the complete graph. Mark steps whose heads are adjacent to $u$ and separately those whose tails are adjacent to $v$. At least $2D\ge n$ marks among $n-1$ steps give a doubly marked step $xy$.
 
-Reverse the segment from $v$ through $x$. The old pairs $uv,xy$ are replaced by $ux,vy$. Every other unordered pair survives. Thus at least one gap disappears, and at most one genuine old edge disappears. This works even if $xy$ was a gap. Equivalently, cut the gap to obtain a path from $u$ to $v$. Among its $n-1$ directed steps, mark a step if its head is adjacent to $u$, and mark it separately if its tail is adjacent to $v$. There are at least $n$ marks, so a doubly marked step supplies the same switch. This is the form used in the formal proof.
+Replace $uv,xy$ by $uy,xv$. Traverse $u$ to $y$, follow the suffix through $v$, cross to $x$ and follow the reversed prefix back to $u$. The gap and looplessness ensure the four endpoints are distinct. Both new edges are genuine and all other unordered pairs survive. The number of gaps falls and at most one genuine edge is lost.
 
-If $F$ is any protected set of genuine edges, the number of its edges absent from the order increases by at most one per switch. Starting with $g$ gaps, we therefore obtain a Hamilton cycle missing at most $g$ more edges of $F$ than the initial order did. In particular, starting from any order proves the uncoloured existence needed next.
+If $F$ is any protected set of genuine edges, the number of its edges absent from the order increases by at most one per switch. Starting with $g$ gaps, we therefore obtain a Hamilton cycle missing at most $g$ more edges of $F$ than the initial order did.
 
 ### A maximizing forest
 
-Cut $t$ distinct edges of a Hamilton cycle. This gives $t$ paths covering the vertices, with singletons allowed. This shows that the family of all spanning linear forests in the graph with exactly $t$ components is nonempty. Among all members of this family choose $F$ maximizing its number $m$ of colours. Orient the paths and enumerate their starts as $u_0,\ldots,u_{t-1}$. Let $U$ be the set of starts. Write $f(x)$ for the colour of the edge entering $x$ for each $x\notin U$.
+Lean applies Dirac’s theorem through Ore’s condition. Each nonadjacent pair has degree sum at least $n$, so the Bondy–Chvátal closure is complete. Hamiltonicity transfers back to the original graph. Drop the first edge of the resulting Hamilton cycle to obtain a spanning path, then take the first $t-1$ vertices as singletons and the remaining nonempty suffix as the last path. This shows that the family of all spanning linear forests in the graph with exactly $t$ components is nonempty. Among all members of this family choose $F$ maximizing its number $m$ of colours. Orient the paths and enumerate their starts as $u_0,\ldots,u_{t-1}$. Let $U$ be the set of starts. Write $f(x)$ for the colour of the edge entering $x$ for each $x\notin U$.
 
 Let $R_0$ consist of the colours of the graph absent from $F$. Recursively set
 
@@ -29,9 +29,9 @@ R_{i+1}=R_i\cup f(X_i).$$
 
 **Rigidity.** For each $x\in X_i$, the entering colour $f(x)$ occurs at no other non-start. This is the maximizing forest argument of Cheng et al. in its formalized form. We include the exchange to explain why it survives the exact degree threshold.
 
-Suppose $i$ is the earliest failure, witnessed by $x_0\in X_i$ and a different non-start $y$ with $f(y)=f(x_0)$. Put $i_0=i$. Given $x_j\in X_{i_j}$, look at $c_j=\chi(u_{i_j}x_j)$. If $c_j\in R_0$, stop. Otherwise choose the first step $i_{j+1}$ that added $c_j$, and a witness $x_{j+1}\in X_{i_{j+1}}$ with $f(x_{j+1})=c_j$. The indices strictly decrease, so this ends at some $k$. The colours entering $x_1,\ldots,x_k$ have distinct first addition times. Each occurs uniquely by the minimality of $i$, so none equals $f(x_0)$. Thus all cut vertices are distinct and avoid $y$.
+Suppose $x_0\in X_i$ has the same entering colour as another non-start $y$. For the colour of $u_i x_0$ in $R_i$, build a replacement chain by induction on the reachability stage. A colour in $R_0$ needs no replacements. At each successive stage retain a chain for an already reachable colour. For a new colour choose its witness, whose entering edge has that colour, and prepend its start and vertex to the chain for the edge from that start. If the vertex already occurs, use the suffix beginning at that occurrence. Its entering colour is unchanged. This keeps indices strictly decreasing and vertices distinct. Separately, by strong induction on $i$, each witness in this earlier chain has unique entering colour among non-starts. Neither $x_0$ nor $y$ can occur since they share a colour. Prepend $(i,x_0)$, giving pairs $(i_j,x_j)$ for $0\le j\le k$.
 
-Remove the edges entering $x_0,\ldots,x_k$. The resulting oriented pieces start at the original starts and the cut vertices, one piece for each such start. Add all the edges $u_{i_j}x_j$. They join disjoint pairs of pieces at their starts, since the $u_{i_j}$ are distinct, the $x_j$ are distinct and the two sets are disjoint. The result consists of exactly $t$ paths. The entering edge at $y$ preserves the colour lost at $x_0$, and each later cut colour is restored by the preceding new edge. The last new edge brings in a colour absent from $F$. This contradicts maximality.
+Remove the edges entering $x_0,\ldots,x_k$. The resulting oriented pieces start at the original starts and the cut vertices, one piece for each such start. Add all the edges $u_{i_j}x_j$. They join disjoint pairs of pieces at their starts, since the $u_{i_j}$ are distinct, the $x_j$ are distinct and the two sets are disjoint. Each added edge is a bridge joining two pieces and the degrees stay at most two. The forest identity gives exactly $t$ components because equally many edges were deleted and added. The entering edge at $y$ preserves the colour lost at $x_0$, and each later cut colour is restored by the preceding new edge. The last new edge brings in a colour absent from $F$. This contradicts maximality.
 
 ### Counting and closing
 
@@ -72,7 +72,7 @@ At least $D$ rows are adjacent to $P(i)$. At most $|B_i|$ use blocked colours by
 
 $$D+|B_{i+1}|\le m+t+|B_i|.$$
 
-Summing and using $|B_0|=m$ and $|B_t|\ge0$ gives (1). Completion yields $m\le H+t$. The bijection gives a spanning matching because each row has one partner and each column one preimage. Its colours are exactly the colours of those undirected edges.
+Summing and using $|B_0|=m$ and $|B_t|\ge0$ gives (1). Completion yields $m\le H+t$. The bijection gives a spanning matching because each row has one partner and each column one preimage. Every permutation colour occurs in the matching, which suffices for the lower bound.
 
 ## Error bounds
 
@@ -81,14 +81,14 @@ In either proof, (1) and $m\le H+t$ imply
 $$tD\le(t+1)H+2t^2+t,\qquad
 H\ge D+1-2t-\frac{D+1}{t+1}.$$
 
-Set $s=\sqrt{(D+1)/2}$ and $t=\lfloor s\rfloor$. Since $1\le D\le n$, we have $1\le t\le n$. The difference between $4s$ and the loss in the last bound is
+Set $s=\sqrt{(D+1)/2}$ and $t=\lfloor s\rfloor$. Since $1\le D\le n$, we have $1\le t\le n$. Multiply the slack in the loss estimate by $t+1>0$. Since $t\le s<t+1$,
 
-$$4s-2t-\frac{2s^2}{t+1}=2-\frac{2(t+1-s)^2}{t+1}\ge0.$$
+$$ (t+1)(4s-2t)-2s^2=2[(s-t)(t+1-s)+s]\ge0.$$
 
-Thus $H\ge D+1-\sqrt{8(D+1)}$. For cycles $D+1\le n$, so $n\ge8/\varepsilon^2$ makes the error at most $\varepsilon n$. For matchings $D+1\le2n$, and $4\sqrt n\le4n^{2/3}$. These inequalities give the two asymptotic statements. The same counting proofs work for any integer lower bound $D$ on the degrees with $2D\ge n$.
+Thus $H\ge D+1-\sqrt{8(D+1)}$. For cycles $D+1\le n$, so $n\ge8/\varepsilon^2$ makes the error at most $\varepsilon n$. For matchings $D+1\le2n$, and $4\sqrt n\le4n^{2/3}$. For $\varepsilon>0$ take the cycle threshold $\max(3,\lceil8/\varepsilon^2\rceil)$. For matchings use $C=4$ and $n_0=1$. Both endpoint applications take $D=\lceil n/2\rceil$.
 
 ## Why the full minimum degree fails
 
-We check the Maamoun–Meyniel construction recalled by [Bowtell et al., p. 1](https://arxiv.org/pdf/2608.06369v1#page=1). Take the complete graph on $V=\mathbb F_2^2\times\mathbb F_2^r$, of order $n=4\cdot2^r$. Colour $xy$ by $x+y$. Each vertex sees every nonzero vector exactly once, so this is proper and there are $n-1=\delta(G)$ available colours. The colours along a walk sum to the sum of the endpoints because each intermediate occurrence contributes twice. Hence a closed walk has colour sum zero.
+We check the Maamoun–Meyniel construction recalled by [Bowtell et al., p. 1](https://arxiv.org/pdf/2608.06369v1#page=1). Take the complete graph on $V=\mathbb F_2^2\times\mathbb F_2^r$, of order $n=4\cdot2^r$. Colour $xy$ by $x+y$. Cancellation makes incident colours distinct, and distinct endpoints exclude zero. Thus the palette has at most $n-1=\delta(G)$ available colours. The colours along a walk sum to the sum of the endpoints because each intermediate occurrence contributes twice. Hence a closed walk has colour sum zero.
 
 The nonzero vectors also sum to zero. For each fixed last block the four possible first blocks sum to zero and the last block occurs four times. Removing the zero vector changes nothing. If a Hamilton cycle used all $n-1$ colours, its $n$ edge occurrences would consist of those vectors once each and a single extra nonzero vector. Its sum would be that extra vector, a contradiction. The orders are unbounded, so imposing any sufficiently-large condition cannot rescue the suggestion.
