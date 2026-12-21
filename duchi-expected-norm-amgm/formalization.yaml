@@ -1,6 +1,6 @@
 version: "v0.4"
 project:
-  name: "Duchi's expected operator norm comparison: classification for orthogonal projections and a sharp four-draw constant for n ≥ 96"
+  name: "Duchi's expected operator norm comparison: PSD counterexamples, classification for orthogonal projections and a sharp four-draw constant for n ≥ 96"
   description: >-
     Classifies the expected product norm comparison for orthogonal projections,
     determines the sharp four-draw coefficient for n ≥ 96 and gives PSD
@@ -33,12 +33,12 @@ sources:
     type: paper
     authors: ["Arie Israel", "Felix Krahmer", "Rachel Ward"]
     id: "arXiv:1411.0333v4"
-    location: "Theorem 1.4, p. 3"
+    location: "Proposition 3.2, p. 5 and Theorem 1.4 (2), p. 3"
     relationship: independently-proves
     note: >-
-      The package proves the operator-norm case for three draws using paired
-      singular vectors. The paper also discusses equality for one draw and
-      the two-draw consequence of Kosaki's inequality.
+      IKW prove the two- and three-draw inequalities for every unitarily
+      invariant norm. We prove the operator-norm cases using submultiplicativity
+      for two draws and paired singular vectors for three.
   - title: Random Reshuffling is Not Always Better
     type: paper
     authors: [C. De Sa]
@@ -46,7 +46,69 @@ sources:
     location: "NeurIPS 33 (2020), Section 2.3, PDF p. 5"
     relationship: adapts
     note: We adapt the permutation direct sum from the (6,6) example to weighted planar operators.
-related_formalizations: []
+  - title: Expected norms of ordered products
+    type: other
+    authors: [wispiANt]
+    location: duchi-expected-norm-amgm/informal-proof.md
+    relationship: other
+    note: Account of the formal proof, including strict examples and the sharp four-draw projection coefficient.
+  - title: Recht–Ré Noncommutative Arithmetic-Geometric Mean Conjecture is False
+    type: paper
+    authors: [Zehua Lai, Lek-Heng Lim]
+    id: https://proceedings.mlr.press/v119/lai20a/lai20a.pdf
+    location: "ICML 2020, PMLR 119, PDF p. 2"
+    relationship: background
+    note: Counterexample at m = n = 5 for the norm taken after averaging.
+  - title: An exact rank one certificate for four matrix products
+    type: paper
+    authors: [Mantra Patel]
+    id: https://doi.org/10.37648/ijrst.v16i04.003
+    location: "Theorem 1, p. 23"
+    relationship: background
+    note: Covers rank at most one at m = n = 4 for all unitarily invariant norms, including the projection subcase.
+  - title: "A Graph-Theoretic Approach to Matrix AM–GM: Counterexamples and Sharp Exponential Bounds"
+    type: paper
+    authors: [Zehua Liu]
+    id: "arXiv:2611.07649v1"
+    location: "§4.2 (6), Theorems 5.1, 5.3 and 6.1, Corollaries 5.4 and 6.3, Proposition 8.2"
+    relationship: background
+    note: >-
+      Path projections in dimension n·n! give overlapping failures including
+      m = 6 for n ≥ 11 and exponential decay along m = n. Here the witnesses
+      use dimension 2·n! and the sharp coefficient concerns four draws.
+  - title: "Duchi’s matrix sampling inequality: four factors suffice for failure"
+    type: other
+    id: https://github.com/mxym/math/blob/ea6dd93dda8bdeb4490f6b7868b98a2b1ef4fdf9/research/duchi-four-factor-sampling/README.md
+    location: "lines 3–5"
+    relationship: background
+    note: Independent statement of the four-draw PSD contraction failures for n ≥ 5.
+  - title: Critical prefactors for path-supported projection words
+    type: preprint
+    authors: [Zixuan He]
+    id: https://doi.org/10.5281/zenodo.25143023
+    location: "DataCite abstract, version DOI 10.5281/zenodo.25143024"
+    relationship: background
+    note: The abstract describes a critical-overlap refinement for the path construction.
+  - title: Mathematical exploration and discovery at scale
+    type: paper
+    authors: [Bogdan Georgiev, Javier Gómez-Serrano, Terence Tao, Adam Zsolt Wagner]
+    id: "arXiv:2511.02864"
+    location: "§28, Problem 6.47, p. 56"
+    relationship: background
+    note: Wider optimization question for PSD matrices and unitarily invariant norms in fixed dimension.
+related_formalizations:
+  - id: https://github.com/TauCetiProject/TauCeti/blob/0325f1d96e0a2e63a9b1b5d55c3a775363d3398a/TauCeti/Probability/PopulationSampling/Finite.lean#L133-L142
+    relationship: other
+    note: >-
+      TauCeti.Probability.sampleWithoutReplacement_dirac and
+      TauCeti.Probability.sampleWithoutReplacement_dirac_apply express
+      sampling probabilities via counts of injections.
+  - id: https://github.com/google-deepmind/formal-papers/blob/7b664f60433b2251dcf2a08c1247a30110d89a99/PaperLib/Optimization/FirstOrder/MiniBatchVariance.lean#L52
+    relationship: other
+    note: >-
+      Optimization.withoutReplacementBatchLaw_eq_uniformOn identifies the
+      uniform distribution on injections. Here distinctWords derives the
+      injection average of a score from a permutation sum.
 status:
   scope: >-
     Expected operator norm in finite dimension. Real projection classification,
@@ -54,8 +116,8 @@ status:
     PSD inputs satisfy the comparison through three draws and admit strict
     failures for 5 ≤ m ≤ n or m = 4 and n ≥ 5. An independent mxym/math draft states
     the full four-draw PSD contraction range n ≥ 5. Patel (2026) proves the
-    rank-at-most-one case at m = n = 4. We found no operator-norm resolution
-    for arbitrary PSD inputs at m = n = 4. Complex statements cover the universal bounds only.
+    rank-at-most-one case at m = n = 4. This package leaves the arbitrary
+    PSD case at m = n = 4 undecided. Complex statements cover the universal bounds only.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -74,7 +136,7 @@ automation:
         hardware: not tracked
       prompting_notes: n/a
   spend_usd: not tracked
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation."
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. GPT-6.3 Astra led this work. Claude Opus 5.5 checked the Lean formalization of an earlier version."
 fidelity:
   divergences: >-
     Finite-dimensional operators represent matrices. Distinct labels can
@@ -88,9 +150,9 @@ fidelity:
     Complex PSD means self-adjoint with nonnegative real part of the quadratic
     form. Complex projections use IsStarProjection.
 review:
-  status: AI-reviewed
-  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "One Lean review, two literature reviews and a follow-up review of the revised package. No human review."
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5, GPT-6.3 Astra]
+  notes: "The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. No human review."
 alignment:
   namespace: Duchi
   statements:
@@ -149,4 +211,7 @@ alignment:
       module: Duchi.Sampling
       status: proved
       note: "Without-replacement mean over injections"
-acknowledgements: Lean, Mathlib and Comparator.
+acknowledgements: >-
+  This revision continues the Duchi development in wispiANt/lean-proofs
+  at 3c9c45236276d1ed277e35fb9083cb11ceba0690. The sampling projects
+  above are related work. The package uses Lean, Mathlib and Comparator.

@@ -1,4 +1,4 @@
-# Duchi's expected operator norm comparison: classification for orthogonal projections and a sharp four-draw constant for n ≥ 96
+# Duchi's expected operator norm comparison: PSD counterexamples, classification for orthogonal projections and a sharp four-draw constant for n ≥ 96
 
 ## The question
 
@@ -17,22 +17,24 @@ D=\mathbb E_{\rm wo}\|A_{i_1}\cdots A_{i_m}\|
 \ \le\ W=\mathbb E_{\rm wr}\|A_{i_1}\cdots A_{i_m}\|\,?
 $$
 
+No. PSD contractions already violate the inequality for four draws from five labels.
+
 The draws are uniform, without and with replacement respectively. Distinct labels may carry identical matrices. The norm is the operator norm. [Recht and Ré](https://proceedings.mlr.press/v23/recht12/recht12.pdf#page=6), COLT 2012, *JMLR W&CP* **23**, p. 11.6, Conjecture 1 (8), put the operator norm **after** averaging the product. Duchi takes it **before** averaging. Jensen’s inequality bounds each norm of an average by the corresponding average norm. These two bounds alone give no ordering between sampling schemes. [Lai and Lim](https://proceedings.mlr.press/v119/lai20a/lai20a.pdf#page=2), ICML 2020, *PMLR* **119**, PDF p. 2, disproved the Recht–Ré comparison at $m=n=5$.
 
 ## Results and prior work
 
 The [statements](Challenge.lean) use finite-dimensional real inner product spaces of arbitrary dimension unless specified otherwise. All names below belong to `Duchi`. See the [informal proof](informal-proof.md) for the constructions and estimates.
 
-* **`psd_short`** proves $D\le W$ through three draws. This theorem and `complex_psd_short` formalize a known operator-norm result for one through three draws and include the empty word. [Israel, Krahmer and Ward (IKW)](https://doi.org/10.1016/j.laa.2015.09.013), *Linear Algebra Appl.* **488** (2016), 1–12, discuss equality for one draw and cite Kosaki for two. Their [Theorem 1.4](https://arxiv.org/pdf/1411.0333#page=3) (preprint, p. 3) covers three draws for complex PSD matrices and every unitarily invariant norm. The proof here uses paired singular vectors for three draws.
-* **`projection_classification`** proves that for $n>0$ and $0\le m\le n$, the inequality $D\le W$ holds for every family of orthogonal projections exactly when $m\le3$ or $m=4$ and $n\le7$. The short cases follow from IKW. At $m=n=4$, [Mantra Patel](https://doi.org/10.37648/ijrst.v16i04.003) (2026, Theorem 1, p. 23) proves the comparison for complex PSD matrices of rank at most one with arbitrary nonnegative scales and every unitarily invariant norm. This includes rank-one projections. The projection bounds here and in `complex_positive` allow arbitrary ranks. We found no earlier statement of the full projection classification or the arbitrary-rank four-draw bounds for $4\le n\le7$.
+* **`psd_short`** proves $D\le W$ through three draws. This theorem and `complex_psd_short` formalize a known operator-norm result for one through three draws and include the empty word. [Israel, Krahmer and Ward (IKW)](https://doi.org/10.1016/j.laa.2015.09.013), *Linear Algebra Appl.* **488** (2016), 1–12, discuss equality for one draw. Their [Proposition 3.2 and Theorem 1.4](https://arxiv.org/pdf/1411.0333v4) prove the two- and three-draw inequalities respectively for complex PSD matrices and every unitarily invariant norm. They also note that the two-draw case follows from Kosaki’s inequality. The proof here uses paired singular vectors for three draws.
+* **`projection_classification`** proves that for $n>0$ and $0\le m\le n$, the inequality $D\le W$ holds for every family of orthogonal projections exactly when $m\le3$ or $m=4$ and $n\le7$. The short cases follow from IKW. At $m=n=4$, [Mantra Patel](https://doi.org/10.37648/ijrst.v16i04.003) (2026, Theorem 1, p. 23) proves the comparison for complex PSD matrices of rank at most one with arbitrary nonnegative scales and every unitarily invariant norm. This includes rank-one projections. The projection bounds here and in `complex_positive` allow arbitrary ranks.
 * **`proj_negative`** gives equal-rank projections with $W<D$ for $5\le m\le n$ and for $m=4,\ n\ge8$.
-* **`psd_negative`** gives PSD contractions with $W<D$ for $5\le m\le n$ and for $m=4,\ n\ge5$. Thus for five through seven labels the four-draw answer changes when projections are replaced by PSD contractions. We found no resolution of the expected operator norm comparison for arbitrary PSD matrices at $m=n=4$.
+* **`psd_negative`** gives PSD contractions with $W<D$ for $5\le m\le n$ and for $m=4,\ n\ge5$. Thus for five through seven labels the four-draw answer changes when projections are replaced by PSD contractions. The results here leave the comparison for arbitrary PSD matrices at $m=n=4$ undecided.
 
-[De Sa](https://proceedings.neurips.cc/paper_files/paper/2020/file/42299f06ee419aa5d9d07798b56779e2-Paper.pdf#page=5), *Random Reshuffling is Not Always Better*, NeurIPS **33** (2020), Section 2.3, p. 5, gives a counterexample at $(m,n)=(6,6)$. We adapt his permutation direct sum, using $n!$ real planes. [Zehua Liu](https://arxiv.org/pdf/2611.07649#page=6) (2026, pp. 6–8, Theorems 5.3 and 6.1, Corollary 6.3) gives failures for $m=6$ and every $n\ge11$, for each fixed $m\ge6$ and sufficiently large $n$, and an exponentially small ratio $W/D$ along $m=n\to\infty$. Liu also takes a direct sum over permutations (p. 4, (6)). Both authors use equal-rank projections, which are also PSD contractions. Liu’s Proposition 8.2 (p. 11) gives positive-definite perturbations.
+[De Sa](https://proceedings.neurips.cc/paper_files/paper/2020/file/42299f06ee419aa5d9d07798b56779e2-Paper.pdf#page=5), *Random Reshuffling is Not Always Better*, NeurIPS **33** (2020), Section 2.3, p. 5, disproves the universal comparison at $m=n=6$ using equal-rank projections in dimension $2\cdot 6!$. We adapt his permutation direct sum of planar tight-frame projections, using $n!$ real planes. [Zehua Liu](https://arxiv.org/pdf/2611.07649v1#page=6) (2026, pp. 6–8, Theorems 5.3 and 6.1, Corollary 6.3) gives failures for $m=6$ and every $n\ge11$, for each fixed $m\ge6$ and sufficiently large $n$, and an exponentially small ratio $W/D$ along $m=n\to\infty$. Liu’s permutation sum (p. 4, (6)) uses dimension $n\cdot n!$. Both authors use equal-rank projections, which are also PSD contractions. Liu’s Proposition 8.2 (p. 11) gives positive-definite perturbations.
 
 An independent [mxym/math draft](https://github.com/mxym/math/blob/ea6dd93dda8bdeb4490f6b7868b98a2b1ef4fdf9/research/duchi-four-factor-sampling/README.md#L3-L5) dated 18 November 2026 states the entire four-draw PSD contraction range $n\ge5$, with rational entries and dimension 120 at $n=5$. Its README also describes symmetrization with a weighted planar template, the approach used here for four-draw PSD failures. Its statement does not cover orthogonal projections.
 
-We found no earlier statement of four-draw projection failure for $n\ge8$, or of failure for either class at $m=5$ for every $n\ge5$ or at $m=6$ for $7\le n\le10$. For $7\le m\le n$ the contribution for both classes is uniform coverage of the full range, including finite cases beyond Liu’s asymptotic results.
+The proofs here cover every $5\le m\le n$ for both classes, including $m=5$ and the finite range $m=6$, $7\le n\le10$.
 
 ### Best four-draw coefficient
 
@@ -46,9 +48,9 @@ $$
 
 where $t=\sqrt{1-s^2}$, $a=1/(n-2)$, $c=1/((n-1)(n-2))$ and $(n)_j=n!/(n-j)!$. The minimum exists and equal-rank projections attain the bound with $D>0$.
 
-[Liu’s Theorem 5.1, p. 5](https://arxiv.org/pdf/2611.07649#page=5) gives the general bound $W\ge (n)_mD/n^m$ by retaining only distinct words. Corollary 5.4 (p. 7) shows that its leading exponential rate is sharp for PSD matrices over all dimensions along $m=n$. [Zixuan He](https://doi.org/10.5281/zenodo.25143024) refines the transition at critical overlap for Liu’s path projections in this regime. [Georgiev, Gómez-Serrano, Tao and Wagner](https://arxiv.org/pdf/2511.02864#page=56), Problem 6.47 (p. 56), ask for the infimum of $W/D$ over PSD matrices and unitarily invariant norms in fixed dimension.
+[Liu’s Theorem 5.1, p. 5](https://arxiv.org/pdf/2611.07649v1#page=5) gives the general bound $W\ge (n)_mD/n^m$ by retaining only distinct words. Corollary 5.4 (p. 7) shows that its leading exponential rate is sharp for PSD matrices over all dimensions along $m=n$. The [abstract by Zixuan He](https://doi.org/10.5281/zenodo.25143023) reports a refinement of the transition at critical overlap for path projections in this regime. [Georgiev, Gómez-Serrano, Tao and Wagner](https://arxiv.org/pdf/2511.02864#page=56), Problem 6.47 (p. 56), ask for the infimum of $W/D$ over PSD matrices and unitarily invariant norms in fixed dimension.
 
-Here the exact four-draw coefficient for projections in operator norm over all finite dimensions accounts for repetitions. We found no earlier statement of this optimum. The theorem leaves the optimum for $8\le n<96$ undetermined and makes no minimality claim for 96.
+Here the exact four-draw coefficient for projections in operator norm over all finite dimensions accounts for repetitions. The theorem leaves the optimum for $8\le n<96$ undetermined and makes no minimality claim for 96.
 
 ### Other targets
 
@@ -56,11 +58,11 @@ Here the exact four-draw coefficient for projections in operator norm over all f
 * `projection_iff` identifies `Proj` with Mathlib’s `IsStarProjection`.
 * `complex_positive`, `complex_psd_short` and `complex_sharp_lower` transfer the positive projection cases, the known short PSD bound and the sharp lower bound respectively by restriction of scalars. The formal counterexamples and equality witnesses are real.
 
-## Checking the package
+## Verify
 
 The shared verification scripts are in the [repository root](../).
 
-In `duchi-expected-norm-amgm` with the pinned Lean and Mathlib versions, run
+In `duchi-expected-norm-amgm`, use Lean 4.35.0-rc2 and Mathlib commit `065356127b1dc0016f66b7283ce0ce2c4055aa55`. Run
 
 ```sh
 lake exe cache get
@@ -75,10 +77,23 @@ scripts/verify-comparator.sh duchi-expected-norm-amgm
 
 [Comparator](comparator.json) checks the 11 targets against [Solution.lean](Solution.lean). The deliberate `sorry` placeholders belong to `Challenge.lean`. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
+## Provenance
+
+This package revises the [existing Lean development](https://github.com/wispiANt/lean-proofs/tree/3c9c45236276d1ed277e35fb9083cb11ceba0690/duchi-expected-norm-amgm).
+
+| Files | Provenance |
+| --- | --- |
+| `Challenge.lean` | Duchi’s question on p. 11.25, (2) with (3), and the statements proved here |
+| `Duchi/Base.lean`, `Duchi/Counts.lean`, `Duchi/Sampling.lean` | Ordered sampling and counting identities for Duchi’s two expectations |
+| `Duchi/Short.lean` | Operator-norm cases of IKW’s Proposition 3.2 and Theorem 1.4 |
+| `Duchi/Blocks.lean` | Mathematical adaptation of De Sa’s permutation direct sum (§2.3) |
+| Other `Duchi` modules | Operator estimates, constructions and optimality arguments in the [informal proof](informal-proof.md) |
+| `Duchi.lean`, `Solution.lean` | Module entry points |
+
 ## Credit
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation.
+Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. GPT-6.3 Astra led this work. Claude Opus 5.5 checked the Lean formalization of an earlier version.
 
 ## Review
 
-AI completed one Lean review, two literature reviews and a follow-up review of the revised package. No human review.
+The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. No human review.

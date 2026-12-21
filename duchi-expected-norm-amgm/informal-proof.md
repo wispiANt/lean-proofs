@@ -4,31 +4,31 @@
 
 Fix $n>0$, $0\le m\le n$ and self-adjoint positive semidefinite operators on a finite-dimensional real inner product space. A word has score equal to the operator norm of its product in written order. Denote its uniform mean over all words by $W$ and over ordered distinct labels by $D$. Repeated operators at different labels are allowed.
 
-The recursion `iid` sums over a head label and then the remaining positions. Splitting a function at its initial value proves by induction that it sums over all $n^m$ functions (`allWords`). For a fixed distinct word, each injection of the $m$ positions into the $n$ labels is realized by $(n-m)!$ permutations of the labels. This explains the uniform sampling convention.
+The recursion `iid` sums over a head label and then the remaining positions. Splitting a function at its initial value proves by induction that it sums over all $n^m$ functions (`allWords`). For a fixed distinct word, each injection of the $m$ positions into the $n$ labels is realized by $(n-m)!$ permutations of the labels. This explains the uniform sampling convention. The multiplicity also follows by applying the double-sum identity below to the indicator of one injection.
 
-In [Sampling.lean](Duchi/Sampling.lean), `distinctWords` proves the identity by summing in two orders. Let $f$ be the score and $S$ the sum of $f$ over all $n!$ relabellings of a fixed distinct word. Every injective word $w$ has the same shuffle sum $S$, since a permutation carries the fixed word to $w$ and composition reindexes the permutations. Summing over the $(n)_m=n!/(n-m)!$ injections and then reversing the order gives
+In [Sampling.lean](Duchi/Sampling.lean), `distinctWords` proves the identity by summing in two orders. Let $f$ be any real-valued function on words, for example the score, and $S$ the sum of $f$ over all $n!$ relabellings of a fixed distinct word. Every injective word $w$ has the same shuffle sum $S$, since a permutation carries the fixed word to $w$ and composition reindexes the permutations. Summing over the $(n)_m=n!/(n-m)!$ injections and then reversing the order gives
 
 $$
 (n)_m S=\sum_w\sum_\sigma f(\sigma\circ w)
 =\sum_\sigma\sum_w f(\sigma\circ w)=n!\sum_w f(w).
 $$
 
-For each fixed permutation $\sigma$, the map $w\mapsto\sigma\circ w$ is a bijection on injections. Dividing gives $D=S/n!=\sum_w f(w)/(n)_m$.
+For each fixed permutation $\sigma$, the map $w\mapsto\sigma\circ w$ is a bijection on injections. Dividing gives $S/n!=\sum_w f(w)/(n)_m$. For the product norm score this is $D$.
 
-More generally each equality pattern with $j$ letters occurs $(n)_j$ times. We name letters in order of appearance and average them over distinct labels. This gives the counts of [Counts.lean](Duchi/Counts.lean).
+More generally each equality pattern with $j$ letters occurs $(n)_j$ times. We name letters in order of appearance and average them over distinct labels. This gives the counts of [Counts.lean](Duchi/Counts.lean). In the recursion, swapping two unused labels pairs their fresh branches.
 
 Empty products and single draws give equality. For two draws,
 $2\|AB\|\le\|A\|^2+\|B\|^2=\|A^2\|+\|B^2\|$.
 Thus the mean on repeated labels dominates the distinct mean.
 
-For three draws write $L=\|ABC\|$. If $L>0$, choose unit singular vectors $x,y$ with $ABCy=Lx$ and $CBAx=Ly$. These exist by maximizing the quadratic form of $(ABC)^*ABC$ on the unit sphere. Applying $A^2B$ to $Cy$ and $C^2B$ to $Ax$ gives
+For three draws write $L=\|ABC\|$. If $L>0$, choose unit singular vectors $x,y$ with $ABCy=Lx$ and $CBAx=Ly$. For $T=ABC$ take a unit $y$ maximizing $\|Ty\|$ and normalize $Ty$ to get $x$. Expanding $\|T^*x-Ly\|^2$ gives at most $L^2-2L^2+L^2=0$, proving the adjoint relation. Applying $A^2B$ to $Cy$ and $C^2B$ to $Ax$ gives
 
 $$
 \|A^2B\|\|Cy\|\ge L\|Ax\|,\qquad
 \|C^2B\|\|Ax\|\ge L\|Cy\|.
 $$
 
-Both vector norms are positive. Multiplication and AM–GM give $2L\le\|A^2B\|+\|C^2B\|$. Positivity of $B$ on $Ax-Cy$ gives $2L\le\|ABA\|+\|CBC\|$. Finally $3L\le\|A^3\|+\|B^3\|+\|C^3\|$ by submultiplicativity, scalar AM–GM and the spectral theorem. All three inequalities also hold for $L=0$. Average over distinct triples. By relabelling and reversal (taking adjoints), each of the four collision patterns `aab`, `abb`, `aba`, `aaa` has mean at least $D$. Their mixture with the distinct pattern proves `psd_short` ([Short.lean](Duchi/Short.lean)).
+Both vector norms are positive. Multiplication and AM–GM give $2L\le\|A^2B\|+\|C^2B\|$. Positivity of $B$ on $Ax-Cy$ gives $2L\le\|ABA\|+\|CBC\|$. Finally $3L\le\|A^3\|+\|B^3\|+\|C^3\|$ by submultiplicativity, scalar AM–GM and the cube identity. For self-adjoint $A$ the C*-identity applied to $A$ and $A^2$ gives $\|A^4\|=\|A^2\|^2=\|A\|^4$. Submultiplicativity bounds $\|A^3\|$ above by $\|A\|^3$ and $\|A^4\|$ above by $\|A^3\|\|A\|$. Cancel for $A\ne0$. The zero case is immediate. All three inequalities also hold for $L=0$. Average over distinct triples. By relabelling and reversal (taking adjoints), the means for aab and abb sum to at least $2D$, while aba and aaa each have mean at least $D$. Combining these bounds with the distinct pattern gives `three_draws` in [Short.lean](Duchi/Short.lean). The theorem `psd_short` in [Results.lean](Duchi/Results.lean) combines the cases of zero through three draws.
 
 ## Four draws and the cost of repetitions
 
@@ -51,7 +51,7 @@ $$
 Q(A,B,C)=3\|ABC\|+\|ABCA\|+2\|BABC\|+aH(\|AB\|)+c\|A\|.
 $$
 
-Then $\mathbb E Q=R+aP+cJ$. Indeed idempotence collapses adjacent repeats. The pair scores with one, two and three switches are $\|AB\|,\|AB\|^2,\|AB\|^3$, with multiplicities $3,3,1$. The last two identities follow from $ABA=(AB)(AB)^*$ and $ABAB=(AB)(AB)^*(AB)$. For triples, `abac` and `abcb` both give the mean of $\|BABC\|$ by reversal and relabelling.
+Then $\mathbb E Q=R+aP+cJ$. Indeed idempotence collapses adjacent repeats. The pair scores with one, two and three switches are $\|AB\|,\|AB\|^2,\|AB\|^3$, with multiplicities $3,3,1$. The last two identities follow from $ABA=(AB)(AB)^*$ and $ABAB=(AB)(AB)^*(AB)$. Indeed the squared norm of $ABAB$ is the norm of $(ABA)^3$, so the cube identity applies. For triples, `abac` and `abcb` both give the mean of $\|BABC\|$ by reversal and relabelling.
 
 ### Pairing the two orientations
 
@@ -100,7 +100,7 @@ $$
 A_i=\bigoplus_{\sigma\in S_n}T_{\sigma(i)}.
 $$
 
-These PSD contractions act in dimension $2n!$. Binary weights give orthogonal projections. Permuting blocks identifies all the ranges up to isometry, so the ranks agree. A block diagonal operator has norm equal to the largest block norm by summing squared vector norms and testing one block. Multiplying rank-one factors thus gives the score of any nonempty word as the maximum, over assignments of different letters to different slots, of
+These PSD contractions act in dimension $2n!$. Binary weights give orthogonal projections. Permuting blocks linearly identifies the ranges, so the ranks agree. A block diagonal operator has norm equal to the largest block norm by summing squared vector norms and testing one block. Multiplying rank-one factors thus gives the score of any nonempty word as the maximum, over assignments of different letters to different slots, of
 
 $$
 q(i_1,\ldots,i_m)=\prod_{j=1}^m w_{i_j}
@@ -142,32 +142,23 @@ $$
 (6n^2-11n+6)d-(n-1)(n-2)R_*-(n-1)P_*-1>0.
 $$
 
-Indeed the coefficient of $D$ after moving the distinct term to the other side and dividing by $n$ is $6n^2-11n+6>0$. Multiplying the displayed difference by $10^7$ gives $954z^2+7195z+2739$ for projections with $z=n-8$, and $394z^2+1751z+380$ for PSD with $z=n-5$. Each is positive throughout the stated range.
+Indeed the coefficient of $D$ after moving the distinct term to the other side and dividing by $n$ is $6n^2-11n+6>0$. Multiplying the displayed difference by $10^7$ gives $954z^2+7195z+2739$ for projections with $z=n-8$, and $394z^2+1751z+380$ for PSD with $z=n-5$. The projection polynomial is positive for $n\ge8$ and the PSD polynomial for $n\ge5$.
 
 ## Five or more draws
 
-Take $k=m-1\ge4$ edges and $n\ge k+1$. Assign different letters to distinct integer slots in $\{0,\ldots,n-1\}$. Charge each edge between slots $i,j$ the energy $\min(9,(i-j)^2)$. Let $e$ be the minimum total charge over assignments. A distinct word has energy $k$ by using consecutive slots. We show that **the independent mean energy exceeds $k$**.
+Take $k=m-1\ge4$ edges and $n\ge k+1$. Assign different letters to distinct integer slots in $\{0,\ldots,n-1\}$. Charge each edge between slots $i,j$ the energy $\min(9,(i-j)^2)$. Let $e$ be the minimum total charge over assignments. Every change of letter costs at least one unit. We show that **the independent mean energy exceeds $k$**.
 
 For a five-letter word the following table groups the 52 patterns by their number of letters.
 
 | Different letters $j$ | 1 | 2 | 3 | 4 | 5 |
 |---|---:|---:|---:|---:|---:|
 | Patterns | 1 | 15 | 25 | 10 | 1 |
-| Sum of minima | 0 | 32 | 97 | 51 | 4 |
+| Sum of lower bounds | 0 | 32 | 97 | 51 | 4 |
 
-[Five.lean](Duchi/Five.lean) bounds each pattern directly for arbitrary distinct positions. To verify the same numbers by hand, compress gaps in the sorted occupied slots. No distance increases, so it suffices to try the permutations of $0,\ldots,j-1$. Here is the complete enumeration rule.
+[Five.lean](Duchi/Five.lean) proves a lower bound for each pattern with arbitrary distinct integer positions. For each of the four jumps, [jump_cases](Duchi/Energy.lean) gives cost zero with equal endpoints, one at distance at most one, four at distance at most two, or nine. In each combination, integer linear arithmetic uses these distance constraints and distinctness to rule out a smaller total. The last row sums the resulting bounds by number of letters.
 
-```text
-start with the one-letter word [0]
-until length five, extend each word by each of 0,...,1+max(word)
-for each resulting word p:
-    j = 1 + max(p)
-    for each permutation s of 0,...,j-1:
-        sum min(9,(s[p[i]] - s[p[i+1]])^2) over i = 0,...,3
-    add the smallest sum to column j
-```
+Each pattern on $j$ letters has $(n)_j$ labellings. Weighting the last row by these counts and expanding shows that the five-letter energy sum is at least
 
-Weighting the last row by $(n)_j$ gives the five-letter sum
 $4n^5+nB(n)$, where
 
 $$
@@ -176,16 +167,16 @@ $$
 
 For $0\le r\le3$ and $n\ge5+r$, we have $B(n)>rn^3$. Check $n=5,6$ directly. For $n\ge7$ the difference $B(n)-3n^3$ equals $8z^3+99z^2+312z+29$ with $z=n-7$.
 
-Split the $k$ edges into groups of four and $r$ leftover edges. Adjacent groups share an endpoint. The full minimum is at least the sum of the separate minima since every assignment restricts to each group. Each four-edge window has mean greater than $4+r/n$, and a single edge has mean $1-1/n$. There is at least one full window, so linearity gives $\mathbb E e>k$ ([Windows.lean](Duchi/Windows.lean)).
+Split the $k$ edges into groups of four and $r$ leftover edges. Adjacent groups share an endpoint. The full minimum is at least the sum of the separate minima since every assignment restricts to each group. Earlier full windows use the estimate with zero remainder, giving mean greater than four. The final full window gives more than $4+r/n$. Each leftover edge contributes at least the indicator of distinct endpoints, of mean $1-1/n$. Adding pays the entire deficit and gives $\mathbb E e>k$ ([Windows.lean](Duchi/Windows.lean)).
 
-Now use (4) with all weights one and $u_i=u(\delta i)$ for small $\delta>0$ with $\delta n<1/2$. Put $b=(1+(\delta n)^2)^2$. Each dot product is positive and at most $1-2\delta^2 j/b$ for edge charge $j$. Since $1-x\le1/(1+x)$ for $x\ge0$, multiplication for an assignment of total charge $J'$ gives
+Now use (4) with all weights one and $u_i=u(\delta i)$ for small $\delta>0$ with $\delta n<1/2$. Put $b=(1+(\delta n)^2)^2$. Each dot product is nonnegative and at most $1-2\delta^2 j/b$ for edge charge $j$. Since $1-x\le1/(1+x)$ for $x\ge0$, multiplication for an assignment of total charge $J'$ gives
 
 $$
 q\le\frac{b}{b+2\delta^2 J'}
 \le 1-\frac{2\delta^2 e}{b+2\delta^2(9k)}.
 $$
 
-This holds also for the maximum. Consecutive slots give $D\ge(1-2\delta^2)^k\ge1-2\delta^2 k$. By continuity at zero choose $\delta$ so that $\mathbb E e>k(b+18\delta^2 k)$. Averaging the upper bound gives $W<D$ ([Long.lean](Duchi/Long.lean)). These projections are PSD contractions. Together with the four-slot examples and the positive cases this proves `proj_negative`, `psd_negative` and both directions of `projection_classification`.
+This holds also for the maximum. Consecutive slots give $D\ge1-2\delta^2 k$ by induction. Prepend an edge of absolute overlap $u$ to a tail of $j$ edges with product $P$. We have $0\le u\le1$ and $u\ge1-2\delta^2$. Thus $uP\ge u(1-2\delta^2j)\ge1-2\delta^2(j+1)$. By continuity at zero choose $\delta$ so that $\mathbb E e>k(b+18\delta^2 k)$. Averaging the upper bound gives $W<D$ ([Long.lean](Duchi/Long.lean)). These projections are PSD contractions. Together with the four-slot examples and the positive cases this proves `proj_negative`, `psd_negative` and the classification for $0<n$ and $m\le n$. The universal projection inequality holds exactly for $m\le3$ or for $m=4$ with $n\le7$.
 
 ## Sharp four-draw coefficient for $n\ge96$
 
@@ -259,8 +250,8 @@ $$
 \le (n+2+M)D.
 $$
 
-The last inequality uses $5+M\ge0$, which follows from the nonnegative cycle cost and $d>0$. The universal bound `sharp_lower` applied to this same family gives the reverse inequality. Hence equality holds for this equal-rank family with $D>0$, proving `sharp_attained` and completing `sharp_optimum`.
+The last inequality uses $5+M\ge0$, since $5+M=2+3/t+U(t)/s$ and $U(t)\ge7a>0$ by the earlier lower bound. The universal bound `sharp_lower` applied to this same family gives the reverse inequality. Hence equality holds for this equal-rank family with $D>0$, proving `sharp_attained` and completing `sharp_optimum`.
 
 ## Complex spaces
 
-On real endomorphisms the star is the adjoint, so self-adjointness and idempotence are exactly `IsStarProjection` (`projection_iff`). A finite-dimensional complex space becomes a finite-dimensional real space with inner product the real part of the complex one. Restriction of scalars preserves products, identity and the operator norm because the unit ball and the action are unchanged. Self-adjoint maps remain self-adjoint, nonnegative real quadratic forms remain nonnegative, and projections remain projections. Thus each word has the same score over both fields. Applying the real inequalities to their averages gives `complex_positive`, `complex_psd_short` and `complex_sharp_lower`. Any two attained minima have the same value by mutual comparison.
+On real endomorphisms the star is the adjoint, so self-adjointness and idempotence are exactly `IsStarProjection` (`projection_iff`). A finite-dimensional complex space becomes a finite-dimensional real space with inner product the real part of the complex one. Restriction of scalars preserves products, identity and the operator norm because the unit ball and the action are unchanged. Self-adjoint maps remain self-adjoint, nonnegative real quadratic forms remain nonnegative, and projections remain projections. Thus each word has the same score over both fields. Applying the real inequalities to their averages gives `complex_positive`, `complex_psd_short` and `complex_sharp_lower`.
