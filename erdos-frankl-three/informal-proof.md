@@ -2,8 +2,9 @@
 
 Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
 
-Theorem 1 answers the [Erdős–Frankl question](https://arxiv.org/pdf/2612.26851v1#page=2) at multiplicity three. Theorem 2 supports the proof. In Lean, the second argument of `D` is t. Here it is u = n − t. In Section 5 the formal proof uses a finite unequal-layer contraction. [Charge.lean](ThreeWise/Charge.lean) bounds δ_j³ + δ_b³ by (δ_j + δ_b)³ and obtains the rational coefficient 10/27 in the analogue of (9) using wᵢq/(1−q) ≤ 5/18 and (4/3)³ ≥ 11/5. The final comparison is 2·10/27 < 3/4. In Section 6 only weak monotonicity of the three ratios is needed.
+Theorem 1 answers the [Erdős–Frankl question](https://arxiv.org/pdf/2612.26851v1#page=2) at multiplicity three. Theorem 2 supports the proof. In Lean, the second argument of `D` is t. Here it is u = n − t. Section 3 follows Lean's greedy proof of the suffix bound.
 
+In Section 5 the formal proof uses a finite unequal-layer contraction. [Charge.lean](ThreeWise/Charge.lean) bounds δ_j³ + δ_b³ by (δ_j + δ_b)³ and obtains the rational coefficient 10/27 in (9) using wᵢq/(1−q) ≤ 5/18 and (4/3)³ ≥ 11/5. The final comparison is 2·10/27 < 3/4. In Section 6 weak comparisons of successive ratios bound the two intermediate products by the larger endpoint. For equality we apply the shifted product classification to three identical families and recover equal caps from their common ball.
 
 ## 1. Statement and strategy
 
@@ -18,7 +19,7 @@ $$
 
 where $a$ ranges over integers. Equality holds precisely for the families of all sets omitting at most $a$ points from a fixed block of size $t+3a$, for a maximizing $a$.
 
-The equivalent union question appears in Cambie, Girão and Kang [Conjecture 3.1](https://arxiv.org/pdf/1808.02352v2#page=4). Frankl, Wang, Yang and Zhang [in their paper](https://arxiv.org/abs/2612.26851v1) prove the intersection theorem for multiplicity at least five. Their reflection and missing-set arguments in Section 4 motivate the estimates below. We include the arguments needed here.
+For $u>0$ the equivalent union question appears in Cambie, Girão and Kang [Conjecture 3.1](https://arxiv.org/pdf/1808.02352v2#page=4). Frankl, Wang, Yang and Zhang [in their paper](https://arxiv.org/abs/2612.26851v1) prove the intersection theorem for multiplicity at least five. Their reflection and missing-set arguments in Section 4 motivate the estimates below. We include the arguments needed here.
 
 Taking complements gives the condition that every three members have union size at most $u$. The claimed examples become balls on the block with all remaining points free. They plainly work. For the upper bound call three nonempty families $\mathcal G_i\subseteq 2^{[n]}$ admissible if
 
@@ -37,7 +38,7 @@ using nonnegative integer caps. Each term is attained by giving all three famili
 **Theorem 2.**
 For $0\le u<n$ every admissible triple satisfies $\prod_i|\mathcal G_i|\le M(n,u)$. Equality holds precisely for the triples just described with a maximizing $l$. For right-shifted families the free labels are the last $l$ labels.
 
-The product accommodates asymmetric sections in an induction. For $3\mid u$ we will show that its maximizers have equal caps. For the two other residues we use a separate deletion argument.
+The product accommodates asymmetric sections in an induction. For $3\mid u$ we will bound the product by $D(n,u)^3$ and analyze equality for three copies of one family. For the two other residues we use a separate deletion argument.
 
 ## 2. Reduction to a small coordinate frequency
 Taking downward closures preserves admissibility. Shift all three families simultaneously from $i$ to $j>i$, moving a set containing $i$ and missing $j$ only when its replacement is absent. This preserves size and downclosure. Indeed the two singleton sections on $\{i,j\}$ become their intersection at $i$ and union at $j$, between the unchanged double and empty sections. A new violating union using moved sets can be pulled back by undoing the moves. The size could drop only if $i$ is present in an unchanged set and $j$ is present only via moves. In that case the unchanged set containing $i$ also had its replacement available, so use that replacement. This recovers the size. Iteration terminates by the increase in total label sum. We first prove Theorem 2 for right-shifted downsets. We undo the shifts for equality in Section 7.
@@ -48,7 +49,7 @@ $$
  z_{m,a}=\frac{S_{m-1}(a-1)}{S_m(a)},\qquad \beta_{m,a}=a-mz_{m,a}.
 $$
 
-These are the frequency of a given label and the mean distance below the cap. We record a few facts. Frequency increases strictly with $a\le m$ since mean size does. Also
+These are the frequency of a given label and the mean distance below the cap. We record a few facts. Frequency is nondecreasing in $a$ because the added layer has rank at least the old mean. Also
 
 $$
 \tag{1}
@@ -57,7 +58,7 @@ $$
  \beta_{m,a}\le\frac{a}{m-2a+3}\quad(2a\le m).
 $$
 
-The ratio identity follows by conditioning on one label. In particular $S_m$ is strictly log concave, so any caps summing to at most $u-l$ give a product bounded by the balanced one after increasing and balancing.
+The ratio identity follows by conditioning on one label. For strict balancing, [Balance.lean](ThreeWise/Balance.lean) compares successive binomial increments with their partial sums. The ratios $\binom m{i+1}/S_m(i)$ strictly decrease for $0\le i<m$ by induction after cross multiplication, using the recurrence for consecutive binomial coefficients. Consequently $S_m(i+1)/S_m(i)$ strictly decreases, so any caps summing to at most $u-l$ give a product bounded by the balanced one after increasing and balancing.
 
 For the last bound let $R$ be the distance below the cap. Using consecutive binomial coefficients to shift the sum by one gives
 
@@ -75,17 +76,17 @@ $$
 
 The decreasing multiplier can only decrease the mean relative to the ball of radius $a$, proving the assertion.
 
-Among right-shifted downsets take a violation of Theorem 2 with least $n$, counting a wrong equality case as a violation. Write $N_i=|\mathcal G_i|$ and $N=\prod N_i\ge M(n,u)$. Clearly $u>0$. Let $p_i$ be the frequency of $n$ in family $i$, its most frequent coordinate by shifting. Put $p=\max p_i\le1/2$ by downclosure. If $p=0$ all three sizes are one, impossible. Use the section containing $n$ in a maximizing family $i$ and the sections avoiding $n$ in the other two, erasing $n$. These form an admissible triple at $(n-1,u-1)$. Since adding a common free label gives $M(n,u)\ge8M(n-1,u-1)$, we obtain
+Among right-shifted downsets take a violation of Theorem 2 with least $u$, counting a wrong equality case as a violation. Write $N_i=|\mathcal G_i|$ and $N=\prod N_i\ge M(n,u)$. Clearly $u>0$. Let $p_i$ be the frequency of $n$ in family $i$, its most frequent coordinate by shifting. Put $p=\max p_i\le1/2$ by downclosure. Use the section containing $n$ in a maximizing family $i$ and the sections avoiding $n$ in the other two, erasing $n$. If the upper section is empty the product is zero. Otherwise apply induction to this admissible triple at $(n-1,u-1)$. Since adding a common free label gives $M(n,u)\ge8M(n-1,u-1)$, we obtain
 
 $$
  p(1-p)^2\le p\prod_{j\ne i}(1-p_j)\le M(n-1,u-1)/N\le1/8.
 $$
 
-If $p=1/2$, equality throughout makes $n$ free in every family by downclosure. The smaller triple has equality, giving the required form here as well. The other root of $p(1-p)^2=1/8$ in $[0,1/2]$ is irrational. Thus
+If $p=1/2$, equality throughout makes $n$ free in every family by downclosure. The smaller triple has equality, giving the required form here as well. For $p<1/2$, factor $8p(1-p)^2-1=(1-2p)(6p-4p^2-1)$. The second factor is positive at $.191$ and increasing up to $1/2$. Thus
 
 $$
 \tag{2}
- p<(3-\sqrt5)/4<\rho:=.191 .
+ p<\rho:=.191 .
 $$
 
 All terminating decimals in this proof denote exact rationals.
@@ -99,7 +100,17 @@ $$
  h+\sum_i |G_i\setminus I_h|\le u.
 $$
 
-Indeed match individual occurrences of labels in the three sets to distinct labels at least as large. By the bipartite matching and vertex cover theorem the maximum matching size is the minimum of the left side over $h$. Each $h$ gives a cover, and if a cover omits any occurrence, its smallest omitted label forces all labels from there onward into the cover. If none is omitted use $h=0$. Delete unmatched occurrences and move matched ones to their assigned labels, in decreasing order of the original labels within each set. The resulting union has the matching size, proving (3).
+We follow the greedy induction in [Prefix.lean](ThreeWise/Prefix.lean). Write $U=G_1\cup G_2\cup G_3$ and let $c(h)$ denote the left side of (3). Induct on the nonnegative deficit $u-|U|$. If the union fills $[n]$, take $h=n$. Otherwise let $p$ be the largest label missing from $U$. The suffix strictly above $p$ is full. If the three sets are pairwise disjoint outside that suffix, then $c(n-p)=|U|\le u$.
+
+Otherwise some label $i<p$ occurs in at least two sets. Let $j$ be the least vacant label above $i$, which exists since $p$ is vacant. Replace $i$ by $j$ in just one of the sets containing $i$. Right-shifting permits this move. Another set still contains $i$, so the new union is $U'=U\cup\{j\}$. Admissibility gives $|U'|\le u$, and the deficit has decreased by one. Thus this case cannot arise at deficit zero. By induction some cut $h$ has new cost $c'(h)\le u$.
+
+If $i,j$ are both inside $I_h$ or both outside it, then $c(h)=c'(h)$. The only other possibility is $i\notin I_h$ and $j\in I_h$. Extend the suffix leftwards through $i$, to length $r=n-i+1$. Every label in $I_r\setminus I_h$ belongs to $U'$ because $i$ is still present and every label strictly between $i$ and $j$ was occupied. The extension adds $r-h$ to the suffix length but removes at least $r-h$ occurrences from the outside count. Both $i$ and $j$ now lie inside the suffix, so
+
+$$
+ c(r)=c'(r)\le c'(h)\le u.
+$$
+
+This proves (3) for the original triple.
 
 Call a set $b$-sparse if $|G\cap I_h|<h/b$ for every $1\le h\le n$. Write $K_i,J_i$ for the maximum ranks of $4$-sparse and $3$-sparse members of $\mathcal G_i$, respectively. Both exist since the empty set qualifies. Thus $K_i\le J_i$, $4K_i<n$, $3J_i<n$ and, applying (3) to three witnesses,
 
@@ -111,7 +122,7 @@ We show that both inequalities are equalities.
 
 ### The last-coordinate count.
 
-In any nonempty layer without a $b$-sparse member, $b\in\{2,3,4\}$, the frequency of $n$ is at least $1/b$. Partition by the largest $l\ge1$ with $|G\cap I_{bl}|\ge l$. Such an $l$ exists by failure of sparsity. There are exactly $l$ points in this interval by maximality. If $n$ is absent, moving any of those points to $n$ stays in the same class. Each resulting set has at most $(b-1)l$ preimages. This proves the count.
+In any nonempty layer without a $b$-sparse member, $b\in\{2,3,4\}$, the frequency of $n$ is at least $1/b$. Partition by the largest $l\ge1$ with $|G\cap I_{bl}|\ge l$. Such an $l$ exists by failure of sparsity. There are at least $l$ points in this interval by definition. Within a class, shifting a member to the right inside the window preserves the class. The smaller suffixes do not affect maximality and larger suffix counts stay fixed. Thus the last coordinate has maximum degree in the window. The degrees sum to at least $l$ times the class size, so their maximum is at least the class size divided by $b$. Sum over the classes.
 
 Suppose all ranks above $k$ in family $i$ lack a $b$-sparse member, with $bk<n$. Write $z_k=z_{n,k}$ and $S_k=S_n(k)$ for this section. At rank $r\le k$ the frequency of $n$ is at least $r/n$ by shifting. Summing size minus $b$ times the number containing $n$ over all layers gives
 
@@ -120,7 +131,7 @@ $$
  N_i\le S_k W_b(z_k),\qquad W_b(x)=\frac{1-bx}{1-b\rho}.
 $$
 
-Indeed the upper layers contribute at most zero and the lower ones at most $\sum_{r\le k}(1-br/n)\binom nr$. For $k=0$ we have $N_i\le 1/.236<5$, so $N_i=1$, since any nonempty member forces the singleton $\{n\}$, contradicting (2).
+Indeed the upper layers contribute at most zero and the lower ones at most $\sum_{r\le k}(1-br/n)\binom nr$. For $k=0$ we have $N_i\le 1/.236<5$, so the frequency bound forces the integer degree of $n$ to vanish. By shifting, the total degree is at most $n$ times this degree, hence zero. Only the empty set can belong to the family. Nonemptiness gives $N_i=1$.
 
 ### A numerical inequality.
 
@@ -131,14 +142,7 @@ $$
  f_{33}(x)<1/2,\qquad f_{43}(x)<4/5,\qquad f_{42}(x)<1/2
 $$
 
-on the respective domains. To see this, bound $(1-bx)/(1-x)$ by its tangent $A-Dx$ at $v=.08$, where $D=(b-1)/(1-v)^2$ and $A=1+Dv^2$. By AM–GM,
-
-$$
- x(A-Dx)(1-cx)^2\le x\left(\frac{A+2-(D+2c)x}3\right)^3
- \le\frac{(A+2)^4}{256(D+2c)}.
-$$
-
-Dividing by $(1-b\rho)(1-c\rho)^2$ gives bounds below $.496,.795,.481$, respectively.
+on the respective domains. [Scalars.lean](ThreeWise/Scalars.lean) clears the positive denominators and verifies the three resulting quartic inequalities by square certificates. In each case subtract the scaled numerator from $1-x$. The difference is a positive constant plus nonnegative multiples of a squared quadratic and a squared linear polynomial. For instance, for $2f_{33}$ the two squares use $(x-447/5000)(x-2053/5000)$ and $x-447/5000+4952731/44631240000$. The declarations scalar43 and scalar42 give the other two pairs.
 
 ### Excluding a deficit.
 
@@ -150,11 +154,7 @@ $$
  \frac{z_{a+1}}{1-x}\prod_i\frac{N_i}{S_{a_i}} .
 $$
 
-If $a=0$, a zero cap contributes one. If all caps vanish then $N=1<M(n,u)$. Otherwise choose a positive cap with $b=3$ in the first case or the first cap with $b=4$ in the second. With $y=z_1=1/(n+1)$ the right side is at most
-
-$$
- \frac{y(1-by)}{(1-b\rho)(1-3\rho)}\le\frac1{4b(1-b\rho)(1-3\rho)}<1.
-$$
+If $a=0$, set $y=z_1=1/(n+1)$. A zero cap has relative size one, and for positive caps we can bound the relative size by $W_b(y)$ using monotonicity. Thus use $\max(1,W_b(y))$ for each factor. If $y\le\rho$, the first factor is at most $W_4(y)$ and the others at most $W_3(y)$. Now (6) would give $1\le yW_4(y)W_3(y)^2$, whereas scalar43 gives an upper bound strictly below one. If $y>\rho$, every maximum is one and (6) would give $1\le y<1$.
 
 Hence $a>0$. By the slot deletion estimate $z_{a+1}\le(1+1/a)x$. If $J<u$, the bound in (6) is at most $2f_{33}(x)<1$. If $J=u$ and $a\ge4$, it is at most $(5/4)f_{43}(x)<1$.
 
@@ -166,11 +166,10 @@ After dividing the numerator by $1-x$ we get at most
 
 $$
  y\frac{1-2y}{1-y/2}(1-3y)^2
- \le y(1-1.5y)(1-3y)^2
- \le y(1-2.5y)^3\le\frac{27}{640}.
+ < .236\cdot.427^2.
 $$
 
-This is below $.236\cdot.427^2$, a contradiction. We have proved
+The last inequality follows after multiplying by $1-y/2>0$. The square certificate raw23 in [Scalars.lean](ThreeWise/Scalars.lean) uses the squares of $(y-241/2500)(y-913/1875)$ and $y-241/2500-4420327/23143320000$. This contradicts (6). We have proved
 
 $$
 \tag{7}
@@ -188,31 +187,24 @@ $$
 
 with negative lower indices interpreted as zero.
 
-Put $K=\max K_i\ge1$ and
+Put $K=\max K_i\ge1$. Suppose $n<5K$ and write $r=5K-n$, so $1\le r<K$ by sparsity. Use a common lower bound $d$ for both denominators in the two downward binomial ratios. Choose
 
 $$
- V=\frac{K(K-1)}{(n-K+1)(n-K+2)}.
+(d,v)=
+\begin{cases}
+(4K,(K-1)/(16K))&r=1,\\
+(3K,1/9)&r\ge2.
+\end{cases}
 $$
 
-Each $N_i/S_n(K_i)\le1+V$ by two downward binomial ratios, so each is at least $(1+V)^{-2}$ since their product is at least one. In a family attaining $K$, the mean rank is at most $np$. Sum $K-|G|$ over it, discard negative terms and include every set of rank at most $K$. This gives
+In either case $d\le n+1-K$ and $K(K-1)\le vd^2$. Applying the two ratios to the reflected layers in (8) bounds each relative size by $1+v$. The product of the three relative sizes is at least one. Thus the family attaining $K$ has relative size at least $(1+v)^{-2}$. Its mean rank is at most $np$. Sum $K-|G|$ over it, discard negative terms and include all sets of rank at most $K$. Using (1) and (2) gives
 
 $$
- K-.191n<\beta_{n,K}(1+V)^2 .
+ K-.191n<\beta_{n,K}(1+v)^2,\qquad
+ (.045K+.191r)(3K-r+3)<K(1+v)^2.
 $$
 
-In fact $n\ge5K$. Otherwise write $r=5K-n$, so $1\le r<K$ by sparsity. By (1),
-
-$$
- (.045K+.191r)(3K-r+3)/K<(1+V)^2.
-$$
-
-The left side increases on $1\le r\le K$. For $r\ge2$ it is at least $(.045K+.382)(3+1/K)>(10/9)^2$, impossible since $V<1/9$. For $r=1$ we have $V\le(1-1/K)/16$. Subtracting $1+3V\ge(1+V)^2$ from the left side gives at least
-
-$$
- .135K+.5695/K-.5245>0
-$$
-
-by AM–GM. This proves $K\le n/5$.
+The obstruction inequality in [Rank.lean](ThreeWise/Rank.lean) gives the reverse weak inequality by separating $r=1$ and $r\ge2$ and substituting the respective bounds on $v$. For $r=1$, use $(1+v)^2\le1+3v$ and $16Kv\le K-1$. The remaining difference is bounded below by $.135K^2-.5245K+.5695$, positive by completing the square. For $r\ge2$, use $(1+v)^2\le(10/9)^2$. The right side exceeds or equals its value at $2$ because the difference is $(r-2)(528K-191r+191)/1000\ge0$, and the value at $2$ bounds $K(10/9)^2$ from above. This contradicts the strict estimate above, so $5K\le n$.
 
 ## 5. Paying for extra sets with missing sets
 
@@ -221,11 +213,11 @@ Let $C_i=\binom n{K_i}$, $w_i=C_i/S_n(K_i)$, and let $\delta_i$ be the missing f
 $$
 \tag{9}
  \frac{\sum_{s\ge1} E_{i,s}}{S_n(K_i)}
- \le \frac3{11}(11/5)^{1/3}(\delta_j+\delta_b),
+ \le \frac{10}{27}(\delta_j+\delta_b),
  \qquad \{i,j,b\}=\{1,2,3\}.
 $$
 
-Fix $k=K_i$. By (8) it suffices to consider $k\ge2$ and $1\le s<k$. Put $q=k/(n-k)\le1/4$, $c=1-1/k$ and $B=11/5$. From (8), retaining the numerator $k-1$ in the second downward ratio,
+Fix $k=K_i$. By (8) it suffices to consider $k\ge2$ and $1\le s<k$. Put $q=k/(n-k)\le1/4$, $c=1-1/k$ and $B=11/5$. In the comparison from (8), bound the first $s$ downward binomial ratios by $q$ and the last by $(k-s)/(n-k+s+1)\le(k-1)/(n-k)=cq$. Thus
 
 $$
 \tag{10}
@@ -247,9 +239,9 @@ $$
  fg\le r^2(1-f)(1-g).
 $$
 
-If $a=0$ at least one layer is empty. Otherwise take all $a$-supersets of the smaller rank sets. This preserves intersection and cannot reduce density by uniform sampling of a subset. Thus it suffices to prove the inequality at equal rank $a$.
+Work directly on the two uniform layers, even when their ranks differ. Let $T$ average over disjoint sets in the second layer for a fixed set in the first. Reversing the two roles gives its adjoint by counting disjoint pairs. Filter each space by the spans of the indicators $\mathbf1_{D\subseteq X}$ with $|D|\le h$. On the degree-$h$ part modulo lower degrees, disjoint averaging acts by a signed binomial ratio, since expanding $\mathbf1_{D\cap X=\varnothing}$ leaves the sign $(-1)^h$ on the top term. For input rank $K_b$ and output rank $K_j$ the coefficient is $(-1)^h(K_b)_h/(v-K_j)_h$ in falling factorials for $h\le K_b$. Each factor in absolute value is at most one and the first is at most $r$. Reverse the ranks for the adjoint. Above the smaller rank the corresponding degree contributes zero. For $h\ge1$ their product is at most $r^2$ because both ranks are at most $a$.
 
-On the uniform $a$-sets, let $T$ average over disjoint $a$-sets. This operator is self-adjoint and has norm at most $r$ on mean-zero functions. Indeed filter by the spans of the indicators $\mathbf1_{D\subseteq X}$ with $|D|\le d$, from constants to the whole space. For $|D|=d$ the image is $\binom{v-a-d}{a-d}/\binom{v-a}a$ times $\mathbf1_{D\cap X=\varnothing}$. Expanding this last indicator gives the scalar $(-1)^d\binom{v-a-d}{a-d}/\binom{v-a}a$ modulo the preceding span. The orthogonal differences are invariant, and these scalars have magnitude at most $r$ for $d\ge1$. Apply the norm bound to the centered indicators of the two layers. Their disjoint-pair probability is zero, so $fg\le r\sqrt{f(1-f)g(1-g)}$, giving (11).
+The self-adjoint composition $T^*T$ preserves each filtered subspace and hence the orthogonal difference from the preceding one. Its action there is determined by the quotient. The finite orthogonal projections in [Filtration.lean](ThreeWise/Filtration.lean) therefore give a nonnegative quadratic form for $r^2I-T^*T$ on mean-zero functions. Apply this contraction to the centered second indicator and pair with the centered first indicator. Their disjoint-pair probability before centering is zero by cross-intersection. Cauchy–Schwarz gives $(fg)^2\le r^2 f(1-f)g(1-g)$. If $fg=0$ the claim is immediate. Otherwise divide by $fg$ to get (11).
 
 Truncate both densities at $1/3$, obtaining $F,G$ still satisfying (11). Since $(1-3F)(1-3G)\ge0$,
 
@@ -267,50 +259,41 @@ $$
 
 ### Three independent draws.
 
-First sample three independent uniform $K_j$-sets on $[n]$. Then choose a uniform $(k+s)$-set $H$ outside their union, possible since $v>3a$. By symmetry $H$ is uniform and, conditional on $H$, each sampled set is marginally uniform outside $H$. For $H$ extra, the conditional probability that all three sets are missing from $\mathcal G_j$ is at least $(1-3f)_+$ by the union bound. The unconditional probability is $\delta_j^3$. Repeat the experiment using $b$ instead of $j$. The two laws of $H$ coincide, so summing over extra $H$ and using (12) yields
+First sample three independent uniform $K_j$-sets on $[n]$. Then choose a uniform $(k+s)$-set $H$ outside their union, possible since $v>3a$. In [Sampling.lean](ThreeWise/Sampling.lean), `avoid_marginal` shows that averaging a uniform draw from a fixed pool after excluding a random set leaves the draw uniform on that pool. Induct on the ambient set, splitting according to whether the excluded set contains a chosen label outside the pool. When the pool is the entire ambient set, count disjoint pairs. Fix the first sample and apply this identity twice, averaging out the third sample and then the second. Reverse the order of averaging over the disjoint first sample and $H$. Thus $H$ is uniform and the first sample is conditionally uniform outside it. Swapping the samples gives the other two marginals. For $H$ extra, the conditional probability that all three sets are missing from $\mathcal G_j$ is at least $(1-3f)_+$ by the union bound. The unconditional probability is $\delta_j^3$. Repeat the experiment using $b$ instead of $j$. The two laws of $H$ coincide, so summing over extra $H$ and using (12) yields
 
 $$
  \delta_j^3+\delta_b^3\ge \frac{E_{i,s}}{\binom n{k+s}}\frac{1-s/k}{B}.
 $$
 
-Using the upward binomial ratios we obtain
+Put $d=\delta_j+\delta_b$. Bound the sum of cubes above by $d^3$. Using the upward binomial ratios we obtain
 
 $$
 \tag{13}
- E_{i,s}/C_i\le (B/c)(\delta_j^3+\delta_b^3)q^{-s}.
+ E_{i,s}/C_i\le (B/c)d^3 q^{-s}.
 $$
 
-Here we used $(1-s/k)\prod_{h=1}^s(1+h/k)\ge c$. To check this, the expression is nondecreasing from $s=1$ through $k-2$ since $(s+1)(k-s-1)\ge k$ for $1\le s\le k-3$. At $s=1$ it is $1-1/k^2$. For $k\ge3$ the last step, from $k-2$ to $k-1$, multiplies by $1-1/(2k)$. Thus every value is at least $(1-1/k^2)(1-1/(2k))\ge c$.
+Here is the upward ratio estimate in [Ratios.lean](ThreeWise/Ratios.lean). Write $U_s=\binom n{k+s}q^s/C_i$. The binomial recurrence gives $(k+s+1)U_{s+1}\le kU_s$. Through $s=k-2$ induction yields $(k-1/2)U_s\le k-s$. Check $s=0,1$ when in range, then use $k(k-s)\le(k-s-1)(k+s+1)$ for $1\le s\le k-3$. For the last step $(2k-1)U_{k-1}\le kU_{k-2}$. Since $k(k-1)\le(k-1/2)^2$, this gives $(k-1)U_{k-1}\le1$. Thus $cU_s\le1-s/k$ throughout the required range.
 
 ### Summation.
 
-For $d\ge0$ we have
+Only finitely many ranks contribute. For $s=h+1$, put $e_h=E_{i,s}/C_i$. By (10) and (13), $e_h\le Aq^h$ and $e_h\le B'q^{-h}$ with
+
+$$
+ A=cq^2,\qquad B'=Bd^3/(cq),\qquad C=(4/3)dq.
+$$
+
+Then $A^2B'\le C^3$ since $cB\le (4/3)^3$. For every finite length $m$, [Geometric.lean](ThreeWise/Geometric.lean) proves
 
 $$
 \tag{14}
- \sum_{s\ge1}\min\{cq^{s+1},(B/c)d^3 q^{-s}\}
- \le d(cB)^{1/3}\frac q{1-q}.
+ (1-q)\sum_{h=0}^{m-1} e_h\le C.
 $$
 
-For $d>0$ divide by $d$. Between successive breakpoints $d_m=(c^2q^{2m+1}/B)^{1/3}$, $m\ge1$, the quotient has the form $Ad^2+D/d$ with nonnegative coefficients, hence is convex. It decreases above $d_1$. At $d_m$, summing the two geometric series gives the ratio of the left side to the right side as
+Induct on $m$, starting with the empty sum. If $A\le C$, sum the descending bound. If $C<A\le2C$, bound the first term by $B'$ and the tail by the descending series. The result follows from $(1-q)B'+Aq\le C$, using $A^2B'\le C^3$ and $q\le1/4$. For $A>2C$ we have $B'\le C/4$. Apply induction to the tail with $Aq,B'/q,2C/3$, which satisfy the same cubic constraint since $q\le1/4<(2/3)^3$. The first term and tail together cost at most $C/4+2C/3\le C$.
 
-$$
- q^{(m-1)/3}(1+q-q^m).
-$$
+For normalization keep the top two layers, so $S_n(k)\ge C_i(1+4q/5)$. Since $q\le1/4$, this gives $w_iq/(1-q)\le5/18$. Multiplying (14) by $w_i/(1-q)$ now proves (9), with coefficient $(4/3)(5/18)=10/27$.
 
-This is one at $m=1$ and at most $4^{-1/3}(1+1/4)<1$ for $m\ge2$. The case $d=0$ is immediate.
-
-Split the minimum of (10) and (13) using $\min(X,Y+Z)\le\min(X,Y)+\min(X,Z)$ and use (14) for each missing fraction. To normalize, note that
-
-$$
- \frac{w_i}{1-q}\le
- \frac{1}{(1-q)(1+k/(n-k+1))}
- \le\frac{1}{(1-q)(1+8q/9)}\le\frac{12}{11},
-$$
-
-since $n-k\ge4k\ge8$. With $q\le1/4$ this proves (9).
-
-Finally $w_i\ge1-K_i/(n-K_i)\ge3/4$ for every $i$ by geometric decay, and $(6/11)(11/5)^{1/3}<3/4$. Thus
+For each $k=K_i$, induction gives $(3/4)S_n(k)\le\binom nk$. The case $k=0$ is immediate. For $k>0$, use the induction hypothesis and $\binom n{k-1}\le\binom nk/4$ since $5k\le n$. Thus $w_i\ge3/4$, and $2(10/27)<3/4$. Hence
 
 $$
  \sum_i\frac{N_i}{S_n(K_i)}
@@ -318,13 +301,13 @@ $$
  \le3,
 $$
 
-strictly if any $\delta_i>0$. By AM–GM and $N\ge M(n,u)\ge\prod_i S_n(K_i)$ there must be equality. Downclosure fills each ball and (9) forbids extras. Strict log concavity forces balanced radii, contradicting the supposed violation. This proves Theorem 2 for right-shifted downsets.
+strictly if any $\delta_i>0$. Write the relative sizes as $x,y,z$. Their product is at least one because $N\ge M(n,u)\ge\prod_i S_n(K_i)$. Thus $4\le4xyz\le(x+y)^2z\le(3-z)^2z$, giving $(z-1)^2(4-z)\le0$. Since $z\le3$, we have $z=1$, and then $xy\ge1$ and $x+y\le2$ force $x=y=1$. With all deficits zero, (9) rules out extras. Inclusion in the ball and equality of cardinalities give the full ball. Strict log concavity forces balanced radii, contradicting the supposed violation. This proves Theorem 2 for right-shifted downsets.
 
 ## 6. Returning to one family
 
 ### When $3\mid u$.
 
-We prove $M(n,u)=D(n,u)^3$, with only equal caps maximizing. Consider three successive increments of $l$, beginning with caps $a,a,a$ on $m=t+3a$ labels, $a\ge1$. At each step lower one of the largest caps by one. By conditioning on the newly free label, the three ratios of successive products, each divided by eight, are
+We first prove $M(n,u)\le D(n,u)^3$. Consider three successive increments of $l$, beginning with caps $a,a,a$ on $m=t+3a$ labels, $a\ge1$. At each step lower one of the largest caps by one. By conditioning on the newly free label, the three ratios of successive products, each divided by eight, are
 
 $$
 \begin{aligned}
@@ -334,24 +317,40 @@ $$
 \end{aligned}
 $$
 
-They increase strictly. Indeed $z_{m,a}$ is a strict mixture of $z_{m-1,a}$ and $z_{m-1,a-1}$ by conditioning on another label. This proves the first comparison because $z(1-z)$ increases on $[0,1/2]$.
+The comparisons in [Successive.lean](ThreeWise/Successive.lean) are weak. Put $T=z_{m,a}$, $E=z_{m-1,a}$ and $F=z_{m-1,a-1}$. Conditioning on another label gives $F\le T\le E\le 1/2$. Since $z(1-z)$ increases on $[0,1/2]$ and $1-T\le 1-F$, we have
 
-For the second put $d=m-2\ge3a-1$, $A=z_{d,a}$, $B=z_{d,a-1}$, $C=z_{d,a-2}$, with $C=0$ if $a=1$. Conditioning again gives
+$$
+ T(1-T)^2\le E(1-E)(1-F).
+$$
+
+For the second comparison put $d=m-2\ge3a-1$, $A=z_{d,a}$, $B=z_{d,a-1}$, $C=z_{d,a-2}$, with $C=0$ if $a=1$. Conditioning again gives
 
 $$
  E=z_{m-1,a}=\frac A{1+A-B},\qquad
  F=z_{m-1,a-1}=\frac B{1+B-C}.
 $$
 
-For $1\le j\le a$ we have $1/2\le d(z_{d,j}-z_{d,j-1})\le1$. The lower bound holds because adding rank $j$ raises the mean by its new weight times at least one. This weight is at least $1/2$ since $j/(d-j+1)\le1/2$. The upper bound follows from slot deletion and $z_{d,j}\le j/d$, directly also for $j=1$. Thus $B-C\le2(A-B)$ and $B<1/2$ give
+For $1\le j\le a$ we have $1/2\le d(z_{d,j}-z_{d,j-1})\le1$. The lower bound holds because adding rank $j$ raises the mean by its new weight times at least one. This weight is at least $1/2$ since $j/(d-j+1)\le1/2$. The upper bound follows from slot deletion and $z_{d,j}\le j/d$, directly also for $j=1$. Thus $B-C\le 2(A-B)$, also when $a=1$ since then $B=C=0$. Using $F\le B\le 1/2$ gives
 
 $$
- B-F\le 2B(A-B)<(1-B)((1+A-B)^2-1).
+ B-F=F(B-C)\le 2B(A-B)\le (1-B)((1+A-B)^2-1).
 $$
 
-Equivalently $E(1-E)(1-F)<A(1-B)^2$, as required. In each group of three steps neither internal value can maximize. This proves the claim, including the trivial case $u=0$.
+Hence $1-F\le (1-B)(1+A-B)^2$. Since $1-E=(1-B)/(1+A-B)$, this gives the second comparison
 
-Apply Theorem 2 with three copies of a right-shifted downset. We obtain the asserted size and all shifted equality cases for these $u$.
+$$
+ E(1-E)(1-F)\le A(1-B)^2.
+$$
+
+Write $P_0,P_1,P_2,P_3$ for the four products and $r_i=P_i/P_{i-1}$ for the actual ratios, restoring the common factor eight. We have $r_1\le r_2\le r_3$. If $r_2\le1$, then $P_2\le P_1\le P_0$. Otherwise $P_1\le P_2\le P_3$. Thus each intermediate product is at most $\max(P_0,P_3)$, as in [Divisible.lean](ThreeWise/Divisible.lean). Since $3\mid u$, these groups cover all balanced choices up to permutation. The endpoints are cubes of the single-family values at radii $a$ and $a-1$. All these cubes are bounded above by $D(n,u)^3$. For $u=0$ there is just the radius-zero term.
+
+The empty family satisfies the bound strictly. For a nonempty family apply the shifted case of Theorem 2 to three copies of a right-shifted downset $\mathcal G$ satisfying the union condition. Then
+
+$$
+ |\mathcal G|^3\le M(n,u)\le D(n,u)^3.
+$$
+
+If $|\mathcal G|=D(n,u)$, both inequalities are equalities. The shifted product classification expresses the three copies as balls on the same initial block of size $n-l$ with caps $a_1,a_2,a_3$ summing to $u-l$. Each cap is less than $n-l$ since $u<n$. The balls coincide because the families are identical. If one cap were larger than another, a subset of the block of that larger size would belong to only one of those two balls. Thus the caps are equal, say to $a$. The block has size $n-l=t+3a$, and $|\mathcal G|=2^{u-3a}S_{t+3a}(a)=D(n,u)$ shows that $a$ maximizes the single-family value.
 
 ### The remaining residues.
 
