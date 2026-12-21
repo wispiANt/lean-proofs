@@ -61,7 +61,7 @@ automation:
       notes: "Collective credit across research, formalization and verification."
     - method: agent
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-      notes: "The original method record uses the label GPT-6 without a more specific model identifier."
+      notes: "The original method record also lists GPT-6 separately, without a specific model identifier."
       framework: "OpenAI agent environment"
       tool_setup: "Lean 4.36.0, Lake, Mathlib, kernel reduction and exact arithmetic."
       prompting_notes: "Formalize two witnesses and independently review the statements and proofs."
