@@ -8,7 +8,8 @@ alignment.statements[].lean (text or list) and status.main_results[].declaration
 They are passed to scripts/AxiomProbe.lean as data, looked up exactly in the
 environment of the solution module, and each must be a theorem or definition
 declared in the package's own source and depend on no axiom outside
-both comparator.json permitted_axioms and propext, Classical.choice, Quot.sound.
+both comparator.json permitted_axioms and propext, Classical.choice, Quot.sound. Compare the observed union with
+status.axioms and any per-result axiom lists.
 """
 import json
 import re
@@ -18,6 +19,9 @@ import tempfile
 from pathlib import Path
 
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from metadata_checks import axiom_errors  # noqa: E402
 
 CEILING = {"propext", "Classical.choice", "Quot.sound"}
 FOLDER = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
@@ -83,7 +87,7 @@ def expected_names(folder: Path):
         if not isinstance(entry, dict) or "declaration" not in entry:
             raise ProbeError(f"status.main_results[{index}] has no declaration")
         names += name_list(entry["declaration"], f"status.main_results[{index}].declaration")
-    return sorted(set(names)), CEILING & set(permitted), modules
+    return sorted(set(names)), CEILING & set(permitted), modules, metadata.get("status", {})
 
 
 def main() -> int:
@@ -95,7 +99,7 @@ def main() -> int:
         print(f"error: {sys.argv[1]} is not a proof folder", file=sys.stderr)
         return 2
     try:
-        names, allowed, (solution, challenge) = expected_names(folder)
+        names, allowed, (solution, challenge), status = expected_names(folder)
     except (OSError, ValueError, yaml.YAMLError, ProbeError) as error:
         print(f"error: {sys.argv[1]}: {error}", file=sys.stderr)
         return 1
@@ -115,10 +119,11 @@ def main() -> int:
     problems = []
     if sorted(found) != names:
         problems.append(f"probe reported {sorted(found)}, expected {names}")
+    else:
+        problems.extend(axiom_errors(status, found))
     for name in names:
         entry = found.get(name)
         if entry is None:
-            problems.append(f"{name}: not declared in {solution} or its imports")
             continue
         axioms = entry["axioms"]
         print(f"{name} ({entry['kind']}): axioms {axioms}")
