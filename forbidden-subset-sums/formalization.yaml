@@ -109,6 +109,9 @@ status:
 automation:
   methods:
     - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      notes: "Collective credit across research, formalization and verification."
+    - method: agent
       models: ["Claude Opus 5.5", "GPT-6.2 Sol"]
       framework: "Claude Code"
       tool_setup: >-
@@ -123,12 +126,7 @@ automation:
         hardware: "API-only agents; local Lean checks on a desktop machine"
       prompting_notes: "Session prompts directing the formalization of a known proof."
   spend_usd: "subscription-based"
-  notes: >-
-    The author (wispiANt) directed AI agent sessions; the agents produced the new
-    Lean proofs and the write-up. The quarter-limit argument follows the cited
-    preprint and uses the cited classical results. Human
-    review: none. Correctness rests on the Lean kernel check and Comparator.
-
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. The author (wispiANt) directed AI agent sessions; the agents produced the new Lean proofs and the write-up. The quarter-limit argument follows the cited preprint and uses the cited classical results. Human review: none. Correctness rests on the Lean kernel check and Comparator."
 fidelity:
   divergences: >-
     F(M, n) is the maximum size of a finite set A ⊆ {1, …, M} for which every

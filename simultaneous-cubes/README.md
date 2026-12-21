@@ -37,6 +37,6 @@ Only the two independent Challenge stubs use `sorry`. The solution permits only 
 
 ## Review
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
 
-Independent AI reviews of the Lean proof are complete. No human review is claimed.
+The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. No human review is claimed.

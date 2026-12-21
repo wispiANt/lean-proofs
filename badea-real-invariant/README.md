@@ -47,6 +47,6 @@ python3 -I scripts/axiom-probe.py badea-real-invariant
 
 The two deliberate placeholders are in Challenge. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
 
-Two independent AI reviews of the Lean statements and proofs are complete. No human mathematical review.
+The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. No human mathematical review.

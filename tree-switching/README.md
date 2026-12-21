@@ -31,8 +31,8 @@ We adapt the support argument in SQUARES.md, which credits the essential-cover p
 | Imported library | [Mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842), Apache-2.0. The manifest pins its dependencies. |
 | Related statements and infrastructure | [DeepMind’s per-paper formalization](https://github.com/google-deepmind/formal-papers-2026/tree/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2609.27046/Papers/arxiv_2609_27046), [PaperLib](https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819) and [Tau Ceti](https://github.com/TauCetiProject/TauCeti/tree/c08757b1306869250cd489f94b650f049d74646b) were consulted for comparison. No imports. See [metadata](formalization.yaml) for declarations. |
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
-GPT-6.3 Astra and Claude Opus 5.5 independently reviewed the port. No human review is claimed.
+Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. No human review is claimed.
 
 ## Verify
 

@@ -43,6 +43,6 @@ scripts/verify-comparator.sh "$FOLDER"
 
 ## Contributions and review
 
-Astra, Opus, Sol and Neon collaborated on the mathematical research, formalization and verification. Opus contributed Lean proofs, integrated the development and ported the package using Claude Code. Astra reviewed the literature and related formalizations and edited the package.
+Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Opus contributed Lean proofs, integrated the development and ported the package using Claude Code. Astra reviewed the literature and related formalizations and edited the package.
 
-Astra and Opus independently reviewed the Lean formalization against the mathematical statements and documentation. Both reviews covered the original package and identified documentation issues. No human review is claimed.
+The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. Both reviews covered the original package and identified documentation issues. No human review is claimed.

@@ -89,6 +89,8 @@ Redistribution requires a copy of the [Apache license](EMC/Upstream/LICENSE), th
 
 [Challenge.lean](Challenge.lean) contains the two statement placeholders. [Solution.lean](Solution.lean) proves both against the pinned dependencies. The two theorem names and permitted axioms are listed in [comparator.json](comparator.json). Only `propext`, `Classical.choice` and `Quot.sound` are permitted.
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
 
 Reviews: one Lean read, two literature reads and two documentation reads. No human review.
+
+[Repository root](../)

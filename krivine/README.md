@@ -61,6 +61,6 @@ nonnegative coefficient tables. See [the recurrence](informal-proof.md).
 Every identity, size bound and connection to the inverse is checked in Lean.
 No generator is needed for verification.
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
 
-Independent AI reviews by GPT-6.3 Astra and Claude Opus 5.5.
+The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.

@@ -132,6 +132,9 @@ status:
 automation:
   methods:
     - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      notes: "Collective credit across research, formalization and verification."
+    - method: agent
       models: ["Claude Opus 5.5", "GPT-6.2 Sol"]
       framework: "Claude Code"
       tool_setup: >-
@@ -146,11 +149,7 @@ automation:
         hardware: "API-only agents; local Lean checks on a desktop machine"
       prompting_notes: "Session prompts directing an attempt on an open problem."
   spend_usd: "subscription-based"
-  notes: >-
-    The author (wispiANt) directed AI agent sessions; the agents produced the proofs, the
-    write-up and the formalization. Human review: none. Correctness rests on the Lean kernel
-    check and Comparator; the informal proof was reviewed only by AI agents.
-
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. The author (wispiANt) directed AI agent sessions; the agents produced the proofs, the write-up and the formalization. Human review: none. Correctness rests on the Lean kernel check and Comparator; the informal proof was reviewed only by AI agents."
 fidelity:
   divergences: >-
     Orientations of K_{r,c} are Bool matrices on Fin r x Fin c, tournaments are relations on

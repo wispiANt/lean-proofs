@@ -5,7 +5,7 @@ project:
     Two uniform estimates for the supremum of the without-replacement to
     with-replacement norm ratio for expected product Grams, and a six-label
     counterexample in dimension 16.
-  authors: ["AI: GPT-6.3 Astra and Claude Opus 5.5."]
+  authors: ["wispiANt"]
   license: Apache-2.0
   responsible_maintainers: ["wispiANt"]
 
@@ -61,6 +61,9 @@ status:
 automation:
   methods:
     - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      notes: "Collective credit across research, formalization and verification."
+    - method: agent
       framework: "Claude Code"
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
       cost:
@@ -69,12 +72,7 @@ automation:
         hardware: "not recorded"
       prompting_notes: "n/a"
   spend_usd: "not tracked"
-  notes: >-
-    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
-    double-checked the Lean formalisation against the mathematical statements and documentation.
-    The kernel checks the integer certificate and the uniform estimates. Challenge.lean contains
-    the six statement placeholders. Solution.lean supplies the proofs.
-
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation. The kernel checks the integer certificate and the uniform estimates. Challenge.lean contains the six statement placeholders. Solution.lean supplies the proofs."
 fidelity:
   divergences: >-
     We specialize to real matrices, write m for k and reverse the word
@@ -120,4 +118,4 @@ alignment:
       status: proved
       note: One positive absolute constant works for both estimates.
 
-acknowledgements: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+acknowledgements: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."

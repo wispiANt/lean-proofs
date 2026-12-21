@@ -34,7 +34,11 @@ therefore the exact value. It is a formalization of published results, not a new
 - `RotDist/Basic.lean`: the two bounds, on rotation paths.
 - `RotDist/Graph.lean`: from rotation paths to the rotation graph.
 
-**AI disclosure.** AI agents wrote the Lean under the author's direction: GPT-6.2 Sol (through
+**AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+
+AI agents wrote the Lean under the author's direction: GPT-6.2 Sol (through
 Codex) wrote the proof of the two bounds, and Claude Opus 5.5 (through Claude Code) wrote the
 statement and the graph bridge.
 See `formalization.yaml`.
+
+[Repository root](../)

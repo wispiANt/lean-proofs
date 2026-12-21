@@ -56,6 +56,6 @@ The finite duality statement is mathematically equivalent to `Hypergraph.HasNone
 
 [Yoo’s Bruck–Ryser formalization](https://github.com/yooeonwoo/bruck-ryser-lean/tree/acbe03d03b9212a90d2c12a8a34092c57cf3e569) gives another route to the order-six obstruction after completing an affine plane to a projective plane. Here the proof constructs two orthogonal Latin squares directly from the parallel classes and applies the formal Tarry theorem.
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
 
-GPT-6.3 Astra and Claude Opus 5.5 independently reviewed the Lean statements and proofs. Separate AI reviews examined the mathematical literature and related formalizations. No human review is claimed.
+The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. Separate AI reviews examined the mathematical literature and related formalizations. No human review is claimed.

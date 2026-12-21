@@ -94,14 +94,14 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5", "Sol", "Neon"]
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5", "GPT-6.2 Sol", "Gemini 4 Neon"]
       tool_setup: "Lean 4.36.0 with Lake, Mathlib and Tau Ceti."
       prompting_notes: "Freeze the targets and prove exact selection for both parities."
-  notes: "Astra, Opus, Sol and Neon collaborated on the mathematical research, formalization and verification."
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
 review:
   status: agent-reviewed
   reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "Astra and Opus independently reviewed the Lean formalization against the mathematical statements and documentation. No human review is claimed."
+  notes: "The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. No human review is claimed."
 fidelity:
   divergences: >-
     Uses simple trees on Fin n and sorted multiset roots of the real Gram polynomial.

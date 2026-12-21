@@ -195,16 +195,19 @@ status:
 automation:
   methods:
   - method: agent
+    models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+    notes: "Collective credit across research, formalization and verification."
+  - method: agent
     models:
     - GPT-6.3 Astra
     framework: OpenAI agent environment
     tool_setup: Lean 4.36.0, Mathlib, Lake, integer witness generation and kernel reduction.
     prompting_notes: Combine the two small cases with the general common-bias theorem and verify the endpoint classification.
-  notes: 'AI: GPT-6.3 Astra and Claude Opus 5.5.'
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
 review:
   status: agent-reviewed
   reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: Independent AI package reads completed. No human review claimed.
+  notes: "The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. No human review claimed."
 fidelity:
   divergences: The diagonal conjecture is stated directly. The product extends it to three rows. Choices may repeat.
     The second model needs t+3 labels. Only the supporting sums assume nonempty rows for convenience.

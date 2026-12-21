@@ -85,6 +85,9 @@ status:
 automation:
   methods:
     - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      notes: "Collective credit across research, formalization and verification."
+    - method: agent
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
       framework: "Claude Code"
       tool_setup: "Lean 4 and Mathlib with Lake. Independent AI reviews completed."
@@ -94,7 +97,7 @@ automation:
         hardware: "Cloud CPU"
       prompting_notes: "Prove and formalize a partial answer to the minimum saturation question."
   spend_usd: "Unrecorded"
-  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
 fidelity:
   divergences: >-
     Use s=r+1 with Conjecture 3's exponent. A nonempty omitted set must have r disjoint
@@ -103,7 +106,7 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "No human mathematical review claimed."
+  notes: "The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. No human mathematical review claimed."
 alignment:
   namespace: EK
   statements:

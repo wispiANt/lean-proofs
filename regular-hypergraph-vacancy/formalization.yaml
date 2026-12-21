@@ -17,7 +17,7 @@ project:
     that fixes the uncovered set) with deterministic counting in place of the random greedy
     process and the entropy step: an energy drift count of good endpoints, grid completions,
     a one-block induction for perfect matchings, and a Holder inequality over uncovered sets.
-    AI: GPT-6.3 Astra and Claude Opus 5.5.
+    Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]
@@ -162,11 +162,14 @@ status:
 automation:
   methods:
     - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      notes: "Collective credit across research, formalization and verification."
+    - method: agent
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
       tool_setup: "Lean 4 / Mathlib"
       prompting_notes: "Session prompts directing an attempt on an open problem."
   spend_usd: "subscription-based"
-  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
 
 fidelity:
   divergences: >-

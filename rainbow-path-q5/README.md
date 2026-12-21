@@ -13,7 +13,11 @@
 
 The Lean theorem allows colours from any type and puts no restriction on the number of colours. The sharpness construction is given in the informal proof, not in Lean. Use `lake exe cache get` and `lake build` to build with the pinned toolchain and Mathlib.
 
-**AI disclosure.** AI agent sessions (Claude Opus 5.5 working with GPT-6.2 Astra
+**AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+
+AI agent sessions (Claude Opus 5.5 working with GPT-6.2 Astra
 and GPT-6.2 Sol) found the proof, wrote the informal write-up
 and wrote this formalization, under human direction. A separate AI agent reviewed the
 informal proof. See `formalization.yaml`.
+
+[Repository root](../)

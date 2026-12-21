@@ -213,6 +213,9 @@ status:
 automation:
   methods:
     - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      notes: "Collective credit across research, formalization and verification."
+    - method: agent
       models: ["Claude Opus 5.5", "GPT-6.2 Sol"]
       framework: "Claude Code"
       tool_setup: >-
@@ -228,11 +231,7 @@ automation:
         hardware: "API-only agents; Lean builds and certificate searches on Linux compute nodes (up to 16 cores, 16 GB)"
       prompting_notes: "Session prompts directing a formalization of a known theorem."
   spend_usd: "subscription-based"
-  notes: >-
-    The author (wispiANt) directed AI agent sessions; the agents produced the proof, the
-    write-up and the formalization. Human review: none. Correctness rests on the Lean
-    kernel check and Comparator; the Lean proof and statement were reviewed only by AI agents.
-
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. The author (wispiANt) directed AI agent sessions; the agents produced the proof, the write-up and the formalization. Human review: none. Correctness rests on the Lean kernel check and Comparator; the Lean proof and statement were reviewed only by AI agents."
 fidelity:
   divergences: >-
     Parity is a hypothesis of each theorem, rather than a conclusion of one unrestricted

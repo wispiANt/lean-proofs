@@ -80,10 +80,13 @@ status:
 automation:
   methods:
     - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      notes: "Collective credit across research, formalization and verification."
+    - method: agent
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
       framework: "Claude Code"
       tool_setup: >-
-        The whole research was done by a GPT-6.3 Astra orchestrator directing GPT-6.3 Astra
+        The research was coordinated by a GPT-6.3 Astra orchestrator directing GPT-6.3 Astra
         agents, and double-checked by Claude Opus 5.5. The Astra agents ran the literature
         screen, wrote the paper proof, audited it by reconstruction and wrote the Lean 4 /
         Mathlib proof, adjusting three choices of the earlier paper proof (the tie-breaker,
@@ -100,12 +103,7 @@ automation:
         hardware: "API-only agents; Lean builds and the finite search on local machines"
       prompting_notes: "Session prompts directing an attempt on an open problem."
   spend_usd: "subscription-based"
-  notes: >-
-    The author (wispiANt) directed the AI agent sessions. A GPT-6.3 Astra orchestrator
-    directing GPT-6.3 Astra agents produced the proof, the write-up and the formalization;
-    Claude Opus 5.5 double-checked them. Human mathematical review: none. The Lean kernel check
-    and Comparator are the checks of record.
-
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. The author (wispiANt) directed the AI agent sessions. A GPT-6.3 Astra orchestrator directing GPT-6.3 Astra agents produced the proof, the write-up and the formalization; Claude Opus 5.5 double-checked them. Human mathematical review: none. The Lean kernel check and Comparator are the checks of record."
 fidelity:
   divergences: >-
     The graph is a Mathlib SimpleGraph on a finite type. "No isolated vertex" is stated as

@@ -25,9 +25,9 @@ Erdős and Kleitman asked the minimum question in [1970](https://users.renyi.hu/
 | lakefile.toml, lake-manifest.json, lean-toolchain, comparator.json | [Repository configuration](https://github.com/wispiANt/lean-proofs/tree/2b570e5911b9a1867135bd22fbdf597f0b06a04a/loomplanes) with package, library and target names changed. | Apache-2.0 |
 | Imported library | [Mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842), unmodified Lake dependency | Apache-2.0 |
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
 
-GPT-6.3 Astra and Claude Opus 5.5 independently reviewed the formalization. No human mathematical review is claimed.
+The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. No human mathematical review is claimed.
 
 ## Verify
 

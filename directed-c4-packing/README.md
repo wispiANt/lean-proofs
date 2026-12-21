@@ -28,6 +28,10 @@ Section 5). We found no independent proof of the square case; we do not claim it
 - `FracC4/Defs.lean`: the definitions of `Challenge.lean`; `FracC4/Eulerian.lean`,
   `FracC4/Packing.lean`, `FracC4/Tournament.lean`: the proofs.
 
-**AI disclosure.** AI agent sessions (Claude Opus 5.5 coordinated GPT-6.2 Sol) found the proofs,
+**AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+
+AI agent sessions (Claude Opus 5.5 coordinated GPT-6.2 Sol) found the proofs,
 wrote the informal write-up and wrote this formalization, under human direction. Separate AI agents
 reviewed the informal proof and the Lean statements. See `formalization.yaml`.
+
+[Repository root](../)

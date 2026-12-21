@@ -40,6 +40,10 @@ changes (assembly, omitted parts, the namespace renamed from `Contrib.MaxFlowMin
 `Baranyai.MaxFlowMinCut`, and the port). It is under Apache-2.0, the same licence as this repository (root `LICENSE`). `Baranyai/Step.lean` follows the shape of Traverso's
 k | n induction but is new code.
 
-**AI disclosure.** AI agent sessions (Claude Opus 5.5 coordinating GPT-6.2 Sol)
+**AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+
+AI agent sessions (Claude Opus 5.5 coordinating GPT-6.2 Sol)
 planned the proof and wrote this formalization, under human direction. Separate AI agents reviewed the
 statement and the Lean proof. See `formalization.yaml`.
+
+[Repository root](../)

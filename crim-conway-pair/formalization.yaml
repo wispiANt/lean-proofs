@@ -19,8 +19,7 @@ project:
     explicit automata proved correct as fixed points; value one on even words follows by
     strong induction from four inclusions between regular languages, each checked by a finite
     automaton certificate replayed in the Lean kernel; the counts follow from a
-    fourth-difference recurrence of the automata's path counts. AI: GPT-6.3 Astra and Claude
-    Opus 5.5.
+    fourth-difference recurrence of the automata's path counts. Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]
@@ -183,10 +182,13 @@ status:
 automation:
   methods:
     - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      notes: "Collective credit across research, formalization and verification."
+    - method: agent
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
       framework: "Claude Code"
       tool_setup: >-
-        AI: GPT-6.3 Astra and Claude Opus 5.5. AI agent sessions found and checked the proof,
+        AI agent sessions found and checked the proof,
         wrote the Lean 4 formalization and its certificate generator, ran the build, the axiom
         check and Comparator, checked the literature and wrote this package's documents.
       cost:
@@ -195,12 +197,7 @@ automation:
         hardware: "API-only agents; Lean builds on local machines"
       prompting_notes: "Session prompts directing an attempt on an open problem."
   spend_usd: "subscription-based"
-  notes: >-
-    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
-    double-checked the Lean formalisation against the mathematical statements and documentation.
-    Human mathematical review: none. The Lean kernel check and Comparator are the checks of
-    record.
-
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation. Human mathematical review: none. The Lean kernel check and Comparator are the checks of record."
 fidelity:
   divergences: >-
     A partition is a list of row lengths, positive and weakly decreasing (Partition); the
