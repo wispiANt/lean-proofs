@@ -8,6 +8,8 @@ $$
 |B_s|=\sum_{i=0}^s \binom di\binom{n-d}{n-k-i}.
 $$
 
+Write $S=\binom{n-t}{k-t}$ for the size of a star. Assume $r\ge2$ and $1\le t\le k\le n$. The Frankl–Wang assertion also assumes $t+r\le n$, $(r-1)(n-k)>k-t$ and $|B_1|\le S$. It would bound every $r$-wise $t$-intersecting uniform family by $S$. Tokushige’s product assertion instead assumes $0<p=k/n\le(r-1)/r$ and $t\le(p^{1-r}-p)/(1-p)-r$. It would bound the product for $r$ cross-$t$-intersecting uniform families by $S^r$.
+
 ## A margin of one set
 
 For $(n,k,r,t)=(13,10,4,2)$ the strict hypothesis is $3\cdot3>8$. The formula gives
@@ -28,7 +30,7 @@ $$
 \binom{x+y-h}{x-i}(x+y)_h=\binom{x+y}y (x)_i(y)_{h-i}.
 $$
 
-Both sides reduce to $(x+y)!/((x-i)!(y-h+i)!)$. Thus $|B_s|/S$ equals the sum of $\binom{4+h}i(x)_i(y)_{h-i}$ over these indices divided by the positive $(1022)_h$. Substitution gives
+Both sides reduce to $(x+y)!/((x-i)!(y-h+i)!)$. Thus $|B_s|/S$ equals the sum of $\binom{4+h}i(x)_i(y)_{h-i}$ over these indices divided by the positive $(1022)_h$. For reference, reducing the fractions by hand gives
 
 $$
 \frac{|B_1|}S=\frac{74211425901756}{74262220940203}<1,
