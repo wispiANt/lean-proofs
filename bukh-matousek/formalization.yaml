@@ -1,0 +1,110 @@
+version: "v0.4"
+project:
+  name: "Deciding the Erdős–Szekeres property of semialgebraic predicates"
+  description: >-
+    We give a terminating Boolean algorithm for Question 2 of Bukh and Matoušek.
+    Given a finite family of rational semialgebraic predicates on real vectors,
+    it decides whether for each n some N forces every N-term sequence to have
+    an n-term subsequence on which one family member holds on every increasing
+    tuple of its arity. The dimension is part of the input. Positive arities
+    may differ and point values may repeat. The proof uses a Ramsey reduction,
+    a common monomial frame, valued-field elimination and finite tests of
+    ordered linear directions.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: Apache-2.0
+classification:
+  arxiv: ["math.CO", "math.LO"]
+  msc2020: ["05D10", "03C64"]
+sources:
+  - title: "Deciding the Erdős–Szekeres property in arbitrary dimension"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md and Solution.lean, BM.Rational.decidability"
+    note: >-
+      This project supplies the general decision procedure. Its mathematical
+      argument and Lean implementation were developed together with AI assistance.
+      This describes the origin of the proof and makes no priority claim.
+  - title: "Erdős–Szekeres-type statements: Ramsey function and decidability in dimension 1"
+    authors: ["Boris Bukh", "Jiří Matoušek"]
+    contributors:
+      - name: "Boris Bukh"
+        role: problem-proposer
+      - name: "Jiří Matoušek"
+        role: problem-proposer
+    id: "arXiv:1207.0705v2"
+    type: paper
+    location: "Definition 1.3 and Question 2, pp. 3–4"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Source of the question and the one-dimensional result (Theorem 1.7).
+      We use the finite Ramsey thinning idea in arbitrary dimension.
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2602.18316/Papers/arxiv_2602_18316/ExponentialSeq.lean"
+    relationship: other
+    note: >-
+      The related extraction lemma exists_simultaneous_shiftedExponential
+      allows separate shifts. Our test requires compatible directions for
+      all slot forms. No code from this project is used.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/7b664f60433b2251dcf2a08c1247a30110d89a99/PaperLib/Combinatorics/Hypergraph/SemiAlgebraicRamsey.lean"
+    relationship: other
+    note: >-
+      TauCeti.UniformHypergraph.exists_isMulticolorSemiAlgRamsey gives a
+      monochromatic clique for semialgebraic covering colorings of fixed
+      uniformity. Our decision problem allows different arities and imposes
+      no covering assumption.
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/323bbda9bfb64f20e1ae0644f2d8414d417c4d35/arxiv/2602.18316/Papers/arxiv_2602_18316/MainTheorem.lean"
+    relationship: other
+    note: >-
+      Papers.arxiv_2602_18316.exists_isHomogeneous_semialgebraic gives a
+      tower bound for homogeneous sets in uniform semialgebraic hypergraphs
+      of bounded complexity. Homogeneity allows an independent set. The
+      Erdős–Szekeres property requires one family member to hold throughout.
+status:
+  scope: >-
+    Entire finite-sequence decision problem for rational coefficients and
+    positive arities. Includes the empty family and dimension zero.
+    No assertion about infinite cliques or practical running time.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      framework: "OpenAI coding agent, Claude Code (Opus), Lean 4 and Lake"
+      tool_setup: >-
+        Lean and Std implement the finite decision procedure and its correctness proof.
+        Comparator matches the solution to the program fixed in the standalone challenge.
+  notes: >-
+    Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+    The project includes its own Ramsey, ordered field and valuation developments in EH25 and EH26.
+fidelity:
+  divergences: >-
+    Points are represented by rational Cauchy sequences with equality and order
+    taken at the limit. A finite list presents the family. Length zero is
+    included and follows by restriction from length one. The theorem establishes
+    correctness of the concrete Lean program in Challenge. There is no separate
+    theorem of computability in an abstract machine model. Predicates have
+    positive arity. A nullary predicate is constant. Replacing it with the
+    unary predicate 0 = 0 or 0 < 0 according to its truth value preserves the
+    property for positive lengths. Length zero follows as above.
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus 5.5", "GPT-6.3 Astra"]
+  notes: >-
+    The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
+    Both reviews covered the statement, proof and original documentation.
+    The detailed informal proof was added afterward and awaits independent verification.
+alignment:
+  namespace: "BM.Rational"
+  statements:
+    - source: "Bukh and Matoušek, arXiv:1207.0705v2, Question 2, p. 4"
+      lean: "BM.Rational.decidability"
+      module: "Challenge"
+      status: complete
+      note: "Correctness for every input of the fixed finite search BM.Rational.decideES and its short branch."
+acknowledgements: >-
+  Lean 4 and its standard library. The authors' existing Ramsey, ordered
+  field and valuation libraries are included directly under EH25 and EH26.

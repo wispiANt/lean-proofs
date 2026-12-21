@@ -123,6 +123,7 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
 | [brass-three-four](brass-three-four/) | Lopez-Campos’s prediction that the Brass number Br(3,4) is infinite: for every m there is a finite set in ℝ⁴ whose diameter graph stays non-3-colourable after deleting any set of at most m points | [PALOMAR-2026-12-20-000085](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000085&version=1) |
+| [bukh-matousek](bukh-matousek/) | Bukh and Matoušek’s Question 2. A terminating algorithm decides the Erdős–Szekeres property for finite families of rational semialgebraic predicates on real vectors, with dimension supplied as input and possibly different positive arities | Pending submission |
 | [evans](evans/) | Evans and Saeedi’s Conjecture 4 fails for both fixed and reoptimized paths. The ratio of positive optima across starting levels is unbounded. | Pending submission |
 | [evenhulls](evenhulls/) | Exact maximum convex hull area, in units of one cell, for n regular congruent k-gons connected along full edges with disjoint interiors, for every n ≥ 1 and even k ≥ 8 | Pending submission |
 | [half-diameter-subsets](half-diameter-subsets/) | For every n ≥ 2 there is an n-point planar set of diameter 1 in which every subset of diameter at most 1/2 has at most ⌈(n + 1)/7⌉ points, so Conjecture 21 of Dumitrescu and Lángi, g(n) = n/6 − O(1), is false; the construction is close to Bezdek and Henderschedt's Example 2 | Pending submission |
