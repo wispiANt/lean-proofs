@@ -33,8 +33,8 @@ sources:
     type: paper
     id: "doi:10.1007/s10801-012-0419-4"
     location: "J. Algebraic Combin. 38 (2013), p. 655, Conjecture 3"
-    relationship: background
-    note: "Poses the common-level product inequality refuted here."
+    relationship: adapts
+    note: "Tokushige poses the common-level product inequality in Conjecture 3. We translate it into Lean and give a counterexample using six equal families."
     author_endorsement: not-contacted
   - title: "Counting missing points"
     type: other
