@@ -1,0 +1,138 @@
+version: "v0.4"
+project:
+  name: "Higher-order Eulerian triangles through minor size four"
+  description: >-
+    For every real r at least one, all minors of size at most four of the
+    higher-order Eulerian triangle and its shifted reversal are nonnegative.
+    The Lean proof characterizes strict positivity at arbitrary row and column
+    indices, including two conventions for the initial row of the reversal.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A05", "05A20", "15B48"]
+sources:
+  - title: "Higher-order Stirling cycle and subset triangles: Total positivity, continued fractions and real-rootedness"
+    authors: ["Bishal Deb", "Alan D. Sokal"]
+    contributors:
+      - {name: "Bishal Deb", role: problem-proposer}
+      - {name: "Alexander Dyachenko", role: problem-proposer}
+      - {name: "Alan D. Sokal", role: problem-proposer}
+    id: "arXiv:2507.18959v1"
+    type: paper
+    location: "Section 1.2, pp. 8–9, equation (1.25) and Section 1.4, Conjecture 1.7(a,b), pp. 12–13"
+    relationship: background
+    note: >-
+      The source poses the all-orders question arising from discussions with Dyachenko.
+      This project proves a restricted result and extends the recurrence to real r.
+    author_endorsement: not-contacted
+  - title: "Eulerian triangle is totally positive of order 3"
+    authors: ["Jianxi Mao"]
+    id: "arXiv:2608.29224v1"
+    type: paper
+    location: "Remark 1.2, Lemma 2.6, Sections 3–4, Theorem 4.1 and Corollary 4.2"
+    relationship: adapts
+    note: >-
+      We adapt the expansion over roots. Mao's B(n,k) is row n+1 here.
+      Application (ii) treats integer parameters. For real r ≥ 1, Theorem 4.1
+      gives the forward result through size three on positive rows with
+      beta one and alpha(n) = r + (r-1)n. Restore row zero separately by expansion.
+      The two orientations require separate size-four sign arguments.
+    author_endorsement: not-contacted
+  - title: "The applications of total positivity to combinatorics, and conversely"
+    authors: ["Francesco Brenti"]
+    contributors:
+      - {name: "Francesco Brenti", role: problem-proposer}
+    type: other
+    id: "https://doi.org/10.1007/978-94-015-8674-0_22"
+    location: "Total Positivity and its Applications (1996), pp. 451–473"
+    relationship: background
+    note: "Ordinary case (r = 1) attributed to Brenti by Deb and Sokal, p. 13 and reference [9]. The chapter text was unavailable."
+  - title: "Some Combinatorial Problems Involving Total Non-Negativity and Unimodality"
+    authors: ["Yufei Zhang"]
+    type: other
+    id: "https://doi.org/10.7274/28786115.v1"
+    location: "Notre Dame dissertation, Chapter 3, Theorem 3.2.1, pp. 30–31"
+    relationship: background
+    note: "Strict positivity for ordinary initial-column minors on consecutive rows with sufficiently large starting index."
+  - title: "Total positivity of order four for the Eulerian triangle: an exact computer-assisted proof"
+    authors: ["Xiaojian Zeng"]
+    type: other
+    id: "https://github.com/ArtificialZeng/AI-Has-Taste/blob/ff1f8cbf2c19cdcc8f8f53630181478bb9acd125/reproducible_source_code/BigWIN2/BW2-B42-P01/source/manuscript/main.tex"
+    location: "Section 1, main theorem, lines 68–77"
+    relationship: background
+    note: "Computer-assisted claim for the ordinary triangle, r = 1."
+  - title: "Order four for the ordinary Eulerian triangle"
+    type: other
+    id: "https://github.com/g4nesh/math-commons/blob/bfc98d27a8782243dc0bf76abfb41b6b7d76a447/research/brenti-eulerian/order-four.md"
+    location: "Opening assertion of the manuscript associated with PR 192"
+    relationship: background
+    note: "Unrefereed ordinary-case claim accompanied by Python checks."
+  - title: "Higher-order Eulerian triangles through minor size four"
+    type: other
+    relationship: other
+    location: "informal-proof.md (in this package)"
+    note: "Proof of the two compared statements with links to the Lean modules."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/323bbda9bfb64f20e1ae0644f2d8414d417c4d35/arxiv/2608.29224/Papers/arxiv_2608_29224/UniformExtensions.lean#L517"
+    relationship: other
+    note: "Papers.arxiv_2608_29224.theorem_4_1_uniform_tp3 covers Mao’s criterion. In the same file corollary_4_2_stirling_tp3 treats the integer family. No source code reused."
+  - id: "https://github.com/pengzhang91/learn-to-lean/blob/2f29b1e03f1af0254a72050d9b0bfddd511a35bf/LeanCo/EulerianTP3/EndToEnd.lean#L96"
+    relationship: other
+    note: "LeanCo.EulerianTP3.mao_theorem_4_1 formalizes the size-three criterion. No source code reused."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Analysis/TotalPositivity/LowerTriangularFekete.lean"
+    relationship: other
+    note: >-
+      Matrix.IsAdmissibleMinor, Matrix.IsLowerTriangular.det_submatrix_eq_zero_of_not_admissible
+      and Matrix.IsLowerTriangular.admissible_minor_pos_nat_of_contiguous_pos
+      give related structural tests. The reduction still requires signs of
+      contiguous minors. No source code reused.
+status:
+  scope: >-
+    Complete for the stated size restriction. Larger minors are outside the scope of these results. Deliberate Challenge holes are excluded.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "EulerianMinors.both_four"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "EulerianMinors.zero_row"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      framework: "AI coding agents with Lean 4 and Lake"
+      tool_setup: "Lean 4.37.1, Mathlib and integer certificates checked by the Lean kernel."
+      prompting_notes: "Formalize positivity through size four and the exact support criterion in both orientations."
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus 5.5", "GPT-6.3 Astra"]
+  notes: "The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. Both reviews covered the statements and proof. The expanded explanation and updated citations await a separate check. No human review is claimed."
+fidelity:
+  divergences: >-
+    Conjecture 1.7 asks for all sizes. The two results stop at four and
+    add real parameters and strictness. The unit initial row specified for
+    r = 2 is extended by analogy. A second theorem uses the literal zero row.
+alignment:
+  namespace: "EulerianMinors"
+  statements:
+    - source: "Conjecture 1.7(a,b) of arXiv:2507.18959v1 restricted to size at most four with strictness"
+      lean: "EulerianMinors.both_four"
+      module: "Challenge"
+      status: complete
+      note: "The paired theorem uses the unit row at zero for both triangles."
+    - source: "Literal shifted reversal in Conjecture 1.7(b) through size four, without modifying row zero"
+      lean: "EulerianMinors.zero_row"
+      module: "Challenge"
+      status: complete
+      note: "The all-zero first row changes the criterion for strictness."
+acknowledgements: "Mathlib supplies real arithmetic, finite sums and determinants. All project-specific Lean source and certificate data were developed for this formalization."
