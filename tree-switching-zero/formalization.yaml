@@ -1,0 +1,204 @@
+version: v0.4
+project:
+  name: One switching for all eigenvalues of a tree
+  description: Every tree on at least three vertices admits a vertex signing that makes every distinct adjacency
+    eigenvalue main simultaneously.
+  authors:
+  - wispiANt
+  responsible_maintainers:
+  - wispiANt
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C50
+  - 05C05
+  - 05C22
+sources:
+- title: The switching conjecture for main eigenvalues is asymptotically true
+  authors:
+  - Saieed Akbari
+  - Hitesh Kumar
+  - Bojan Mohar
+  - Shivaramakrishna Pragada
+  contributors:
+  - name: Saieed Akbari
+    role: problem-proposer
+  - name: Hitesh Kumar
+    role: problem-proposer
+  - name: Bojan Mohar
+    role: problem-proposer
+  - name: Shivaramakrishna Pragada
+    role: problem-proposer
+  type: paper
+  id: arXiv:2609.27046v1
+  relationship: background
+  location: Sections 1.1–1.3 including Theorems 1.4 and 1.5, plus Section 1.4, Problem 1.6, p. 5
+  note: Problem 1.6 asks about trees and connected regular graphs. Theorems 1.4 and 1.5 give asymptotic bounds
+    on missed multiplicity and missed distinct values, respectively. This package settles the tree clause.
+  author_endorsement: not-contacted
+- title: The main eigenvalues of signed graphs
+  authors:
+  - S. Akbari
+  - F. A. M. França
+  - E. Ghasemian
+  - M. Javarsineh
+  - L. S. de Lima
+  type: paper
+  id: https://doi.org/10.1016/j.laa.2020.04.029
+  relationship: background
+  location: General conjecture as quoted in arXiv:2609.27046v1, Conjecture 1.1, p. 3
+  note: The connected formulation with two exceptions follows arXiv:2609.27046v1, which credits these authors
+    with the conjecture. Shao and Yuan, arXiv:2106.07878v3, pp. 2–3, credit them with paths, stars and double stars.
+- title: Some signed graphs whose eigenvalues are main
+  authors: [Zhenan Shao, Xiying Yuan]
+  type: paper
+  id: arXiv:2106.07878v3
+  location: Proposition 2.1, pp. 3–4
+  relationship: background
+  note: Covers the harmonic trees Tₐ for a ≥ 2.
+- title: The switching conjecture for main eigenvalues holds for trees of diameter at most 4
+  authors: [Horace Dong]
+  type: paper
+  id: https://doi.org/10.5281/zenodo.23070713
+  location: Paper 8, version 2, Theorem 1
+  relationship: background
+  note: Covers all trees of diameter at most four other than K₂.
+- title: Main-Eigenvalue Switching for Families of Diameter-Five Trees
+  authors: [Claude Make No Mistakes]
+  type: other
+  id: https://github.com/claude-make-no-mistakes/diameter-five-switching/blob/7f9602fdd9c2dab5826bed8664aafa9734f09503/paper/paper.tex
+  location: Theorems labelled thm:uniform and thm:uniform-direct
+  relationship: background
+  note: Establishes simultaneous mainness for particular families of diameter five.
+- title: Simultaneous switching on trees for eigenvalues with rational square
+  type: other
+  id: https://github.com/1337isnot1337/solved-conjectures/blob/66011b0f6f3f049f730395861fbfef963a824fca/results/switching-main-eigenvalues/SQUARES.md
+  location: Opening argument through inequality (1) and the Fourier proof following it
+  relationship: adapts
+  note: The simultaneous rational-square argument motivates grouping conditions by support.
+- title: Switching conjecture for main eigenvalues
+  type: other
+  id: https://github.com/1337isnot1337/solved-conjectures/blob/c4de2be0cd812830d22ab6d7217967eeafef4d06/research/switching-main-eigenvalues/README.md
+  location: Section 2, Rational spectral grouping
+  relationship: independently-proves
+  note: The rational simultaneous-hit criterion follows here from a rank-one perturbation and vanishing of derivatives.
+- title: Essential covers of the cube by hyperplanes
+  authors:
+  - Nathan Linial
+  - Jaikumar Radhakrishnan
+  type: paper
+  id: https://doi.org/10.1016/j.jcta.2004.07.012
+  relationship: background
+  note: Essential-cover principle credited by the rational-square argument.
+- title: Proof of the weighted permanent conjecture
+  authors:
+  - Hehui Wu
+  - Ningyuan Yang
+  type: paper
+  id: arXiv:2612.29378v1
+  relationship: adapts
+  location: Theorems 1.1 and 5.2, Sections 2–5
+  note: The real unweighted case supplies a nonzero permanent minor. The paper credits ChatGPT 6.2 Astra for its
+    proof.
+- title: One switching for every eigenvalue
+  type: other
+  location: informal-proof.md
+  relationship: other
+  note: Companion proof of the tree clause.
+related_formalizations:
+- id: https://github.com/Horace-Maxwell/ai4math-results/blob/9f3d6e65c81d5c1a119f1defbefdfb1fd59b19f8/lean/Research/Backfill/Paper8/Check.lean
+  relationship: other
+  note: BackfillPaper8.Check.check_Theorem1_mathlib covers diameter at most four except K₂. No code reused.
+- id: https://github.com/claude-make-no-mistakes/diameter-five-switching/tree/7f9602fdd9c2dab5826bed8664aafa9734f09503/formalization
+  relationship: other
+  note: Switching.four_choices and Switching.reflected_exclusions verify auxiliary steps only. No code reused.
+- id: https://github.com/google-deepmind/formal-papers-2026/blob/323bbda9bfb64f20e1ae0644f2d8414d417c4d35/arxiv/2609.27046/Papers/arxiv_2609_27046/Conjectures.lean
+  relationship: other
+  note: Papers.arxiv_2609_27046.TreesSwitchingProblem states the tree question. The implication
+    SwitchingMainEigenvaluesConjecture.treesSwitchingProblem assumes the general conjecture.
+- id: https://github.com/google-deepmind/formal-papers-2026/blob/323bbda9bfb64f20e1ae0644f2d8414d417c4d35/arxiv/2609.27046/Papers/arxiv_2609_27046/Asymptotics.lean
+  relationship: other
+  note: In Papers.arxiv_2609_27046, asymptotic_mainEigenvalues and asymptotic_distinctMainEigenvalues
+    allow misses. The counts mainEigenvalueCount_pathGraph_five and distinctMainEigenvalueCount_pathGraph_five
+    are exact for a particular signing of the five-vertex path.
+- id: https://github.com/google-deepmind/formal-papers/blob/7b664f60433b2251dcf2a08c1247a30110d89a99/PaperLib/Combinatorics/SignedGraph/MainEigenvalue.lean
+  relationship: other
+  note: SimpleGraph.SignedGraph.forall_isMainEigenvalue_signedSwitch_pathGraph_five supplies a signing of P₅.
+    The same namespace contains not_forall_isMainEigenvalue_signedSwitch_pathGraph_two for the excluded P₂.
+- id: https://github.com/TauCetiProject/TauCeti/blob/0325f1d96e0a2e63a9b1b5d55c3a775363d3398a/TauCeti/Combinatorics/SimpleGraph/AdjMatrix/MainEigenvalue.lean
+  relationship: other
+  note: SimpleGraph.isMainEigenvalue_iff_exists_sum_ne_zero gives the unsigned criterion.
+- id: https://github.com/TauCetiProject/TauCeti/blob/0325f1d96e0a2e63a9b1b5d55c3a775363d3398a/TauCeti/Combinatorics/SimpleGraph/AdjMatrix/Switching.lean
+  relationship: other
+  note: SimpleGraph.charpoly_signedAdjMatrix_switchSigning gives spectral invariance under switching.
+- id: https://github.com/wispiANt/lean-proofs/blob/623a5ef8adf6da787df4e0ec08dd14bd1ce6c46e/tree-switching/Solution.lean
+  relationship: other
+  note: TreeSwitch.bounded_missed_multiplicity permits bounded misses for all finite trees.
+    TreeSwitchZero.all_main eliminates them for orders at least three.
+- id: https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2609.27046/Papers/arxiv_2609_27046/Basic.lean
+  relationship: other
+  note: Papers.arxiv_2609_27046.nonMainEigenvalueCount counts misses with multiplicities.
+- id: https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/SignedGraph/MainEigenvalue.lean
+  relationship: other
+  note: SimpleGraph.SignedGraph.isMainEigenvalue_signedSwitch_iff gives the sign-vector criterion. Reproved for
+    matrices.
+- id: https://github.com/TauCetiProject/TauCeti/blob/c08757b1306869250cd489f94b650f049d74646b/TauCeti/Combinatorics/SimpleGraph/Spectrum.lean
+  relationship: other
+  note: SimpleGraph.count_adjSpectrum and SimpleGraph.sum_map_sq_adjSpectrum are related spectral identities. The
+    package proves its own versions.
+- id: https://github.com/TauCetiProject/TauCeti/blob/c56d11703a4ecee25d7a6158511799381da786a6/TauCeti/LinearAlgebra/Matrix/Krylov.lean
+  relationship: other
+  note: Matrix.aeval_mulVec_mem_krylov. File reused unchanged under Apache-2.0.
+- id: https://github.com/LeanPool/lean-pool/blob/a4c3692e6899c498f356a636e42e094fbf34e495/LeanPool/BeyondBethe/BeyondBethe/Permanent.lean
+  relationship: other
+  note: Matrix.cast_permanent_rat by Nima Anari. File reused unchanged under Apache-2.0.
+- id: https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Polytope/CubeCover/Basic.lean
+  relationship: other
+  note: PaperLib.Matrix.SaxtonPermanentConjecture.forall_fintype. File reused unchanged under Apache-2.0.
+- id: https://github.com/wispiANt/lean-proofs/tree/1ada99238495910191b7423bcb0954b878486483/tree-switching/TreeSwitch
+  relationship: other
+  note: Reuses seven modules including conjugate_hits with relocated imports under Apache-2.0.
+status:
+  scope: Tree clause of Problem 1.6, n ≥ 3.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: TreeSwitchZero.all_main
+    file: Solution.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2/6.3 Astra
+    - Claude Opus 5.5
+    - GPT-6.2 Sol
+    - Gemini 4 Neon
+    framework: OpenAI agent environment
+    tool_setup: Lean 4.36.0, Mathlib, Python and SymPy.
+    prompting_notes: Prove the tree clause including exhaustive finite coverage in Lean.
+  notes: Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5, GPT-6.3 Astra]
+  notes: The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
+fidelity:
+  divergences: Label vertices by Fin n. One diagonal signing serves every real characteristic root. Repeated roots
+    require one eigenvector per value. Only the tree clause is addressed.
+alignment:
+  namespace: TreeSwitchZero
+  statements:
+  - source: arXiv:2609.27046v1, Problem 1.6, p. 5, tree clause for n ≥ 3.
+    lean: TreeSwitchZero.all_main
+    module: Challenge
+    status: complete
+acknowledgements: Lean, Mathlib, the Tau Ceti contributors, Nima Anari, Lean Pool and PaperLib. See README.md for
+  provenance.
