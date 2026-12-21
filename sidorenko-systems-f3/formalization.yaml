@@ -69,6 +69,9 @@ status:
 automation:
   methods:
     - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      notes: "Collective credit across research, formalization and verification."
+    - method: agent
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
       framework: "Claude Code"
       tool_setup: >-
@@ -80,10 +83,7 @@ automation:
         hardware: "Local CPU for verification"
       prompting_notes: "n/a"
   spend_usd: "not tracked"
-  notes: >-
-    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
-    double-checked the Lean formalisation against the mathematical statements and documentation.
-
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation."
 fidelity:
   divergences: >-
     The count clears the denominator in Definition 1.6. Rank and irredundancy
@@ -114,4 +114,4 @@ alignment:
       status: proved
       note: "The alternating cube presentation excludes forests with a common tuple length, including all trees."
 
-acknowledgements: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+acknowledgements: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."

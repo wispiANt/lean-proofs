@@ -51,7 +51,9 @@ lake build
 
 Every Solution theorem depends only on `propext`, `Classical.choice` and `Quot.sound`. The assumed theorem enters only as the hypothesis `wheel : WheelLower`, never as an axiom. The deliberate `sorry` is confined to `Challenge.lean`. [Comparator](https://github.com/leanprover/comparator), run with `comparator.json`, checks that `Solution.lean` proves exactly the Challenge statements with these axioms. It also replays the proof with the Lean kernel, NanoDa and con-ron.
 
-**AI disclosure.** A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package.
+**AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+
+A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package.
 
 - GPT-6.3 Astra agents picked the problem and the approach, found the proof and wrote the first Lean formalization;
 - Claude Opus 5.5 agents reviewed it, ported the C₆ bound, proved the bridge to it, added the Question 8.6 theorem and wrote this package;

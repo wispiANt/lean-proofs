@@ -27,4 +27,4 @@ In the last row replacing either endpoint by a larger unused label always gives 
 
 A permutation of the ground set induces an injection on subsets, so its image preserves family size (`iso_card`). As 13 differs from 20, the original family cannot be isomorphic to the model. This proves `six_points`. Applying either proposed implication to these families yields the forbidden isomorphism, proving `not_conjecture3` and `not_lemma4`. This example concerns proper containment. Lemmas 2 and 3 address one shift of a maximal family. The first shift here loses maximality, so those lemmas cannot simply be applied at each step.
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.

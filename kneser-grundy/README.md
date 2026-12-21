@@ -21,7 +21,9 @@ The [related Lean certificates](https://github.com/anaxia-research/Paper_1/blob/
 * `Pairs.counter` reduces excess length to a cut. `lex_common` counts the star members that the cut excludes. `Finite.grid` and `Finite.strip` give the finite and uniform estimates.
 * `Pairs.upper16` and `Pairs.upper18` handle K(16,5) and K(18,6). The latter uses `Pivot.reduce` to restrict one family to twelve points.
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+
+The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
 
 Two independent AI reviews examined the Lean statement and proof. No human review claimed.
 

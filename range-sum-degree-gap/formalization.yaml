@@ -134,6 +134,9 @@ status:
 automation:
   methods:
     - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      notes: "Collective credit across research, formalization and verification."
+    - method: agent
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
       framework: "OpenAI cloud coding agents"
       tool_setup: "Lean 4, Lake and Mathlib"
@@ -141,7 +144,7 @@ automation:
         wall_time: "Not separately metered"
         spend_usd: "Not tracked"
         hardware: "Cloud CPU"
-  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
 fidelity:
   divergences: >-
     Problem 5.1 is read with nonconstancy since the constant 1 has range sum p.
@@ -151,7 +154,7 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "AI reviews of the five Lean targets and their correspondence to the source statements."
+  notes: "The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. AI reviews of the five Lean targets and their correspondence to the source statements."
 alignment:
   namespace: RangeSumDegreeGap
   statements:

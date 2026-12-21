@@ -19,7 +19,7 @@ project:
     on at least 1/8 of assignments, and a union bound n^2 7^t < 8^t) meets all demands at once;
     the cases are all degrees at least n/16, one vertex of degree below n/16, and a second
     vertex of degree below n/5, with a split into two dominating classes when either low-degree vertex has just
-    one neighbour outside the pair. AI: GPT-6.3 Astra and Claude Opus 5.5.
+    one neighbour outside the pair. Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]
@@ -145,10 +145,13 @@ status:
 automation:
   methods:
     - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      notes: "Collective credit across research, formalization and verification."
+    - method: agent
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
       framework: "Claude Code"
       tool_setup: >-
-        AI: GPT-6.3 Astra and Claude Opus 5.5. AI agent sessions found and audited the proof,
+        AI agent sessions found and audited the proof,
         wrote the Lean 4 / Mathlib formalization, ran the build, the axiom check, a kernel replay and Comparator, checked the literature and
         wrote this package's documents.
       cost:
@@ -157,12 +160,7 @@ automation:
         hardware: "API-only agents; Lean builds on local machines"
       prompting_notes: "Session prompts asked for a solution to the general problem."
   spend_usd: "subscription-based"
-  notes: >-
-    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
-    double-checked the Lean formalisation against the mathematical statements and documentation.
-    Human mathematical review: none. The Lean kernel check and Comparator are the checks of
-    record.
-
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation. Human mathematical review: none. The Lean kernel check and Comparator are the checks of record."
 fidelity:
   divergences: >-
     Vertices are labelled Fin n; a graph is a symmetric loopless relation, that is, a simple

@@ -128,15 +128,18 @@ status:
 automation:
   methods:
     - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      notes: "Collective credit across research, formalization and verification."
+    - method: agent
       models: ["GPT-6.3 Astra"]
       framework: "OpenAI agent environment"
       tool_setup: "Lean 4.35.0, Lake and Mathlib"
       prompting_notes: "Prove the sharp limit by weighted reflection, concentration, conditional matching deletion and integration."
-  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
 review:
   status: agent-reviewed
   reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "GPT-6.3 Astra and Claude Opus 5.5 reviewed the port independently. No human review is claimed."
+  notes: "The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. No human review is claimed."
 fidelity:
   divergences: >-
     The limit strengthens Problem 8.2. The original existential bounds are

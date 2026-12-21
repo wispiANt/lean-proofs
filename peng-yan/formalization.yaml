@@ -77,8 +77,9 @@ status:
 automation:
   methods:
     - method: agent
-      notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
-  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
 fidelity:
   divergences: >-
     The small-order exclusions are absorbed into the asymptotic thresholds.
@@ -86,6 +87,7 @@ fidelity:
     arbitrarily large graphs. The matching conclusion uses the stated
     two-thirds error exponent and follows from a square-root estimate.
 review:
+  notes: "The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra."
   status: "agent-reviewed"
   reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
 alignment:
@@ -103,4 +105,4 @@ alignment:
       lean: "matchingEndpoint"
       module: "Challenge"
       status: "complete"
-acknowledgements: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+acknowledgements: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."

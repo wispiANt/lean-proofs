@@ -18,7 +18,7 @@ project:
     a packing count; explicit primitive rows and the authors' gap lemma give the lower bounds;
     a weighted count and truncation in h give the threshold; and exact cubic counts on three
     residue classes mod 12 give the peaks. It builds on the authors' Lean formalization, five
-    modules of which are vendored. AI: GPT-6.3 Astra and Claude Opus 5.5.
+    modules of which are vendored. Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]
@@ -171,18 +171,16 @@ status:
 automation:
   methods:
     - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      notes: "Collective credit across research, formalization and verification."
+    - method: agent
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
       framework: "Claude Code"
-      tool_setup: "AI: GPT-6.3 Astra and Claude Opus 5.5."
       prompting_notes: "Session prompts directing an attempt on open questions of the source paper."
       cost:
         hardware: "API-only agents; Lean builds on local machines"
   spend_usd: "subscription-based"
-  notes: >-
-    AI: GPT-6.3 Astra and Claude Opus 5.5. The vendored upstream code is by Awan et al., with
-    Aristotle as they state. Human review: none. The Lean kernel check and Comparator are the
-    checks of record.
-
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. The vendored upstream code is by Awan et al., with Aristotle as they state. Human review: none. The Lean kernel check and Comparator are the checks of record."
 review:
   status: "agent-reviewed"
   reviewers:

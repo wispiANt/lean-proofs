@@ -26,7 +26,9 @@ A component carries its color and its Mathlib connected component. The cover pre
 
 ## Provenance
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+
+The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
 
 Two independent AI reviewers checked the statements against the sources and examined the Lean proofs. No human review is claimed. The source and proof history are summarized in [formalization.yaml](formalization.yaml). The package uses the Apache-2.0 license at the [repository root](https://github.com/wispiANt/lean-proofs).
 

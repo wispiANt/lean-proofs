@@ -33,7 +33,11 @@ result; this is not a claim of priority.
 - `SidonChar3/Basic.lean`: the proof.
 - `informal-proof.md`: the proof on paper.
 
-**AI disclosure.** AI agent sessions (Claude Opus 5.5 working with Claude Fable 5.2, GPT-6.2 Astra,
+**AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Fable 5.2 also contributed.
+
+AI agent sessions (Claude Opus 5.5 working with Claude Fable 5.2, GPT-6.2 Astra,
 GPT-6.2 Sol and Gemini 4 Neon) found the proof, wrote the informal write-up
 and wrote this formalization, under human direction. A separate AI agent reviewed the
 informal proof. See `formalization.yaml`.
+
+[Repository root](../)

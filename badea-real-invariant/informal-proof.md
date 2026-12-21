@@ -49,6 +49,6 @@ If S commuted with T and S² = −I, it would commute with B = TC by the same st
 
 To see the two signs directly, take a nonzero pair (x,y) in a closed complex invariant space W. Both (T²x,T²y) and i(CTx,CTy) belong to W. Their sum and difference are the generators (Tz,Cz) for z = Tx−Cy and (Tw,−Cw) for w = Tx+Cy. At least one input is nonzero since T and C are injective. For each sign the preimage of W is closed, real linear and T-invariant. The nonzero preimage is therefore all of H. The positive generators satisfy Cu = Tv and Cv = −Tu in coordinates (u,v). These equations define a closed invariant complex subspace and exclude each negative generator with nonzero input. Reversing the signs proves the other noninclusion. Thus the two generated spaces are nonzero, proper and incomparable. Since every nonzero W contains one of them, they are precisely the minimal ones.
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
 
 Two independent AI reviews of the Lean statements and proofs are complete. No human mathematical review.

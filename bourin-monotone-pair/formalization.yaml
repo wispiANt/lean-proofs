@@ -20,7 +20,7 @@ project:
     of these two matrices (for normal Z, |ZAB| = |(ABZ)*|) together with a
     variational form of the Ky Fan norms; Hahn-Banach passes to symmetric gauges, and Cao's
     staircase gives the lower bound. The method adapts Cao's harmonic-mean compression and
-    shared-modulus contraction. AI: GPT-6.3 Astra and Claude Opus 5.5.
+    shared-modulus contraction. Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]
@@ -169,6 +169,9 @@ status:
 automation:
   methods:
     - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      notes: "Collective credit across research, formalization and verification."
+    - method: agent
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
       framework: "Claude Code"
       tool_setup: >-
@@ -182,12 +185,7 @@ automation:
         hardware: "API-only agents; Lean builds on local machines"
       prompting_notes: "Session prompts directing an attempt on an open problem."
   spend_usd: "subscription-based"
-  notes: >-
-    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
-    double-checked the Lean formalisation against the mathematical statements and documentation.
-    Human mathematical review: none. The Lean kernel check and Comparator are the checks of
-    record.
-
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation. Human mathematical review: none. The Lean kernel check and Comparator are the checks of record."
 fidelity:
   divergences: >-
     Matrices are complex Fin n x Fin n matrices (Mat n). MonotonePair A B asks for a unitary Q

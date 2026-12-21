@@ -39,9 +39,12 @@ status:
   scope: "The strong form of Conjecture 4.37 holds for every n ≥ 2 with the corrected indexing. Existence of the parameters is also proved."
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 automation:
   methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      notes: "Collective credit across research, formalization and verification."
     - method: agent
       models: ["GPT-6.3 Astra"]
       framework: "OpenAI API"
@@ -52,13 +55,13 @@ automation:
         hardware: "Linux cloud environment"
       prompting_notes: "Formalize the power series proof and verify all bridges to the trace construction."
   spend_usd: "not tracked"
-  notes: "AI: GPT-6.3 Astra and Claude Opus 5.5."
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
 fidelity:
   divergences: "The first border sum uses c_j under the j summation, consistent with the displayed matrix. The root requires n ≥ 2."
 review:
   status: agent-reviewed
   reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "Two AI reviews examined the statement and proof. Separate reviews examined the mathematical literature and selected formal libraries and registry entries."
+  notes: "The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. Two AI reviews examined the statement and proof. Separate reviews examined the mathematical literature and selected formal libraries and registry entries."
 alignment:
   namespace: Chet
   statements:

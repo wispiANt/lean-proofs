@@ -69,3 +69,7 @@ Mathlib at `v4.35.0-rc2`.
 
 Author and maintainer: `wispiANt`. See [formalization.yaml](formalization.yaml)
 for the role of AI assistance. License: [Apache-2.0](../LICENSE).
+
+Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+
+[Repository root](../)

@@ -215,6 +215,9 @@ status:
 automation:
   methods:
     - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      notes: "Collective credit across research, formalization and verification."
+    - method: agent
       models: ["Claude Opus 5.5", "GPT-6.2 Sol"]
       framework: "Claude Code"
       tool_setup: >-
@@ -228,10 +231,7 @@ automation:
         hardware: "API-only agents; Lean checks run separately"
       prompting_notes: "Session prompts directing an attempt on an open problem."
   spend_usd: "subscription-based"
-  notes: >-
-    Claude Opus 5.5 and GPT-6.2 Sol collaborated on the constructions, proofs and Lean
-    formalization. No human mathematical review is claimed.
-
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 and GPT-6.2 Sol collaborated on the constructions, proofs and Lean formalization. No human mathematical review is claimed."
 fidelity:
   divergences: >-
     Blocks are multisets of three-element finsets, and embeddings are

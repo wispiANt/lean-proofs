@@ -40,9 +40,9 @@ Gyárfás records the joint conjecture with Lehel on [p. 40 of his 1977 thesis](
 
 The substitution adapts [Aharoni et al., §5.2](https://arxiv.org/pdf/2309.03735v2#page=10) with a residual estimate. The transfer uses the path invariant in [OpenAI, proof of Corollary 1.2](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Balanced-Counterexamples-to-Rysers-Conjecture-at-Prime-Orders-September-27-2026/paper.pdf), applied to cross pairs.
 
-AI: GPT-6.3 Astra and Claude Opus 5.5.
+Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
 
-GPT-6.3 Astra and Claude Opus 5.5 independently reviewed the Lean package. No human review has taken place. Expert mathematical review is needed before publicly claiming a disproof of the 1977 conjecture.
+The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. No human review has taken place. Expert mathematical review is needed before publicly claiming a disproof of the 1977 conjecture.
 
 ## Verify
 

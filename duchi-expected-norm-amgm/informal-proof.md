@@ -4,7 +4,18 @@
 
 Fix $n>0$, $0\le m\le n$ and self-adjoint positive semidefinite operators on a finite-dimensional real inner product space. A word has score equal to the operator norm of its product in written order. Denote its uniform mean over all words by $W$ and over ordered distinct labels by $D$. Repeated operators at different labels are allowed.
 
-The recursion `iid` sums over a head label and then the remaining positions. Splitting a function at its initial value proves by induction that it sums over all $n^m$ functions (`allWords`). Each injection from the positions to labels arises from a fixed distinct word by exactly $(n-m)!$ permutations, since the unused labels can be matched freely. Thus the permutation average equals the injection sum divided by $(n)_m=n!/(n-m)!$ (`distinctWords`). More generally each equality pattern with $j$ letters occurs $(n)_j$ times. We name letters in order of appearance and average them over distinct labels. This gives the counts of [Counts.lean](Duchi/Counts.lean).
+The recursion `iid` sums over a head label and then the remaining positions. Splitting a function at its initial value proves by induction that it sums over all $n^m$ functions (`allWords`). For a fixed distinct word, each injection of the $m$ positions into the $n$ labels is realized by $(n-m)!$ permutations of the labels. This explains the uniform sampling convention.
+
+In [Sampling.lean](Duchi/Sampling.lean), `distinctWords` proves the identity by summing in two orders. Let $f$ be the score and $S$ the sum of $f$ over all $n!$ relabellings of a fixed distinct word. Every injective word $w$ has the same shuffle sum $S$, since a permutation carries the fixed word to $w$ and composition reindexes the permutations. Summing over the $(n)_m=n!/(n-m)!$ injections and then reversing the order gives
+
+$$
+(n)_m S=\sum_w\sum_\sigma f(\sigma\circ w)
+=\sum_\sigma\sum_w f(\sigma\circ w)=n!\sum_w f(w).
+$$
+
+For each fixed permutation $\sigma$, the map $w\mapsto\sigma\circ w$ is a bijection on injections. Dividing gives $D=S/n!=\sum_w f(w)/(n)_m$.
+
+More generally each equality pattern with $j$ letters occurs $(n)_j$ times. We name letters in order of appearance and average them over distinct labels. This gives the counts of [Counts.lean](Duchi/Counts.lean).
 
 Empty products and single draws give equality. For two draws,
 $2\|AB\|\le\|A\|^2+\|B\|^2=\|A^2\|+\|B^2\|$.
@@ -237,13 +248,18 @@ $$
 (1,0),\quad(t,s),\quad(0,1),\quad(-s,t).
 $$
 
-Absolute overlaps around this cycle are $t,s,t,s$ and opposite slots are orthogonal. The largest pair overlap is $t$, so $P=H(t)$ and $J=1$. A nonzero path on three different slots must use both edge weights. The three patterns with adjacent repeats thus score $ts$, the two with an immediate return score $t^2s$ at maximum, and the triangle scores zero. Hence $R=3ts+2t^2s$. A path visiting all four slots has maximum $D=t^2s>0$, attained in displayed order. Substitution in (1) gives
+Absolute overlaps around this cycle are $t,s,t,s$ and opposite slots are orthogonal. The [cycle certificate](Duchi/Cycle.lean) bounds the repeated-label patterns from above. The largest pair overlap is $t$, so $P\le H(t)$ and $J\le1$. A nonzero path on three different slots uses both edge weights. The three patterns with adjacent repeats contribute at most $ts$ each, the two with an immediate return at most $t^2s$ each, and the triangle contributes zero. Thus $R\le3ts+2t^2s$. The four slots in displayed order give $d=t^2s>0$. By permutation invariance, `meanLower` in [Templates.lean](Duchi/Templates.lean) gives $D\ge d$.
+
+Apply `estimate` from the same file to (1), keeping the actual distinct-word mean $D$ in the first term. By `cycleCost` in [Optimum.lean](Duchi/Optimum.lean) and $F(s)=M$,
 
 $$
-\frac{n^4 W}{(n)_3 D}=n-3+3/t+2+\frac{aH(t)+c}{t^2s}=n+2+F(s).
+\frac{n^4 W}{(n)_3}
+\le (n-3)D+3ts+2t^2s+aH(t)+c
+=(n-3)D+(5+M)d
+\le (n+2+M)D.
 $$
 
-Thus the equal-rank example attains the universal bound, proving `sharp_optimum`.
+The last inequality uses $5+M\ge0$, which follows from the nonnegative cycle cost and $d>0$. The universal bound `sharp_lower` applied to this same family gives the reverse inequality. Hence equality holds for this equal-rank family with $D>0$, proving `sharp_attained` and completing `sharp_optimum`.
 
 ## Complex spaces
 

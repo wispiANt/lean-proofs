@@ -70,11 +70,7 @@ automation:
         hardware: "API-only agents; Lean checks on desktop machines through a Slurm queue"
       prompting_notes: "Session prompts directing an attempt on an open problem."
   spend_usd: "subscription-based"
-  notes: >-
-    The author (wispiANt) directed AI agent sessions; the agents produced the proof and
-    the formalization. Human mathematical review: none. The Lean kernel check and
-    Comparator are the checks of record.
-
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Fable 5.2 also contributed. The author (wispiANt) directed AI agent sessions; the agents produced the proof and the formalization. Human mathematical review: none. The Lean kernel check and Comparator are the checks of record."
 fidelity:
   divergences: >-
     Each cyclic triangle is represented by its arc set with a cyclic order as an

@@ -5,7 +5,7 @@ project:
     Classifies the expected product norm comparison for orthogonal projections,
     determines the sharp four-draw coefficient for n ≥ 96 and gives PSD
     counterexamples including four draws from five labels.
-  authors: ["AI: GPT-6.3 Astra and Claude Opus 5.5."]
+  authors: ["wispiANt"]
   license: Apache-2.0
   responsible_maintainers: [wispiANt]
 classification:
@@ -62,6 +62,9 @@ status:
 automation:
   methods:
     - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      notes: "Collective credit across research, formalization and verification."
+    - method: agent
       models: [GPT-6.3 Astra, Claude Opus 5.5]
       framework: "Claude Code"
       tool_setup: Lean 4.35.0-rc2 with Mathlib, Lake and Comparator
@@ -71,9 +74,7 @@ automation:
         hardware: not tracked
       prompting_notes: n/a
   spend_usd: not tracked
-  notes: >-
-    AI: GPT-6.3 Astra and Claude Opus 5.5. GPT-6.3 Astra led the work. Claude Opus 5.5
-    double-checked the Lean formalisation against the mathematical statements and documentation.
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation."
 fidelity:
   divergences: >-
     Finite-dimensional operators represent matrices. Distinct labels can
@@ -88,7 +89,7 @@ fidelity:
     form. Complex projections use IsStarProjection.
 review:
   status: AI-reviewed
-  reviewers: ["AI: GPT-6.3 Astra and Claude Opus 5.5."]
+  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
   notes: "One Lean review, two literature reviews and a follow-up review of the revised package. No human review."
 alignment:
   namespace: Duchi

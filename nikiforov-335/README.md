@@ -34,6 +34,6 @@ python3 -I scripts/axiom-probe.py "$FOLDER"
 scripts/verify-comparator.sh "$FOLDER"
 ```
 
-Astra, Opus, Sol and Neon collaborated on the mathematical research, formalization and verification.
+Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
 
-Astra and Opus independently reviewed the Lean formalization against the mathematical statements and documentation. No human review is claimed.
+The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. No human review is claimed.
