@@ -3,9 +3,9 @@
 
 Usage: check-all-checked.py <evidence-dir>, with LIST_RESULT, PROOF_RESULT, FOLDERS,
 SHA, RUN_ID and GITHUB_RUN_ATTEMPT in the environment. Each proof job uploads one artifact
-evidence-<attempt>-<folder> holding a file named after its folder, containing
-"<sha> <run id> <attempt> <folder>", after its last check. Only the current attempt
-counts, so a retry must re-run all jobs.
+evidence-<attempt>-<folder> holding a file of the same name, containing
+"<sha> <run id> <attempt> <folder>", after its last check. Retries may reuse
+successful checks from the same workflow run and SHA. Validate every copy.
 """
 import json
 import os
@@ -44,28 +44,34 @@ def main() -> int:
     if proof != "success":
         return fail(f"proof result is {proof!r}, not success")
     evidence = Path(sys.argv[1])
-    attempt = env["GITHUB_RUN_ATTEMPT"]
-    prefix = f"evidence-{attempt}-"
+    attempt = int(env["GITHUB_RUN_ATTEMPT"])
     found = set()
-    if evidence.is_dir():
-        for item in evidence.iterdir():
-            folder = item.name.removeprefix(prefix)
-            if (not item.name.startswith(prefix) or folder not in folders
-                    or not item.is_dir() or item.is_symlink()
-                    or list(item.iterdir()) != [item / folder]
-                    or not (item / folder).is_file() or (item / folder).is_symlink()):
-                return fail(f"unexpected evidence {item.name!r}")
-            found.add(folder)
-    problems = [f"no marker for {f}" for f in sorted(set(folders) - found)]
-    for folder in sorted(found):
-        expected = f"{env['SHA']} {env['RUN_ID']} {attempt} {folder}"
-        actual = (evidence / (prefix + folder) / folder).read_text(encoding="utf-8").strip()
-        if actual != expected:
-            problems.append(f"stale marker for {folder}: {actual!r}, expected {expected!r}")
-    if problems:
-        if attempt != "1" and set(folders) - found:
-            problems.append('Choose "Re-run all jobs"; only this attempt\'s markers count.')
-        return fail("; ".join(problems))
+    if not evidence.is_dir() or evidence.is_symlink():
+        return fail("missing or invalid evidence directory")
+    items = list(evidence.iterdir())
+    for item in items:
+        match = re.fullmatch(r"evidence-([1-9][0-9]*)-(.+)", item.name)
+        if not match or match[2] not in folders or int(match[1]) > attempt:
+            return fail(f"unexpected evidence {item.name!r}")
+        number, folder = match.groups()
+        # download-artifact extracts a single matching artifact directly into
+        # the destination, but creates one directory per artifact for multiple.
+        marker = item
+        if item.is_symlink():
+            return fail(f"unexpected link {item.name!r}")
+        if item.is_dir():
+            marker = item / item.name
+            if list(item.iterdir()) != [marker]:
+                return fail(f"unexpected contents of {item.name!r}")
+        elif len(items) != 1:
+            return fail(f"unexpected loose file {item.name!r}")
+        expected = f"{env['SHA']} {env['RUN_ID']} {number} {folder}\n".encode()
+        if marker.is_symlink() or not marker.is_file() or marker.read_bytes() != expected:
+            return fail(f"invalid marker for {folder} from attempt {number}")
+        found.add(folder)
+    missing = sorted(set(folders) - found)
+    if missing:
+        return fail(f"missing evidence for {', '.join(missing)}")
     print(f"All {len(folders)} selected folders were checked: {', '.join(folders)}")
     return 0
 
