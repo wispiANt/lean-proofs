@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ErdosHammer.real_numbers_exist",
+    "ErdosHammer.least_count_and_log_exist",
+    "ErdosHammer.limit_exists_computable_bounds"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

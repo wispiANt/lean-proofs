@@ -1,0 +1,153 @@
+version: "v0.4"
+project:
+  name: "A computable leading coefficient for the minimum number of convex subsets"
+  description: >-
+    Let F(n) be the minimum number of subsets in convex position among sets
+    of n points in the plane with no three collinear. We prove that
+    log₂ F(n) / (log₂ n)² tends to a computable constant c with
+    3/8 ≤ c ≤ 0.45373338733412. A single program returns a rational within
+    2⁻ᵏ of c for every natural k. The lower bound uses a counting inequality
+    for separated lattice paths. The upper bound uses a finite certificate
+    of dilated trees checked in Lean. This gives an asymptotic estimate for
+    the question of Erdős and Hammer. The exact coefficient remains undetermined.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "05D99"]
+sources:
+  - title: "Some more problems on elementary geometry"
+    authors: ["Paul Erdős"]
+    contributors:
+      - name: "Paul Erdős"
+        role: problem-proposer
+      - name: "J. Hammer"
+        role: problem-proposer
+    type: paper
+    id: "https://users.renyi.hu/~p_erdos/1978-44.pdf"
+    location: "Australian Mathematical Society Gazette 5 (1978), p. 52, final paragraph, and p. 53, unnumbered limit after the proof of (2)"
+    relationship: background
+    note: "Erdős and Hammer asked for a determination or estimate of f(n), allowing interior points. Erdős gave the growth bounds (2) and conjectured convergence."
+  - title: "The minimum number of convex subsets of a planar point set"
+    authors: ["Will Howe", "Grant Huffman", "Jensen Kohlmeyer", "Liam Kruer"]
+    type: paper
+    id: "https://github.com/Ghuffy1/erdos-838/blob/8021edaff518f9d24e28f163fb4a5e6ed8c9c44e/paper/Erdos838.pdf"
+    location: "Theorem 1, Proposition 6 and Section 8"
+    relationship: adapts
+    note: >-
+      The convergence argument uses the comparison with cups and caps and the
+      restriction method. The manuscript gives a one-sided estimate. This
+      development supplies a two-sided stopping rule and explicit bounds.
+  - title: "Point sets with few convex subsets"
+    authors: ["Nikol Savova"]
+    type: paper
+    id: "https://github.com/NikolSavova/erdos-838-convex-subsets/blob/52159227983814f01cddb6478234eba2b8d3af15/paper/main.tex"
+    location: "Theorem 1.1"
+    relationship: background
+    note: "Bounds the limsup by one half, counting nonempty subsets."
+  - title: "A new upper bound for the Erdős–Szekeres conjecture"
+    authors: ["Yifan Hu", "Guokuan Shao", "Guozhen Shen"]
+    type: paper
+    id: "arXiv:2611.29344"
+    location: "Section 2, Lemma 2, as cited by the counting-chains argument"
+    relationship: background
+    note: "Davis and collaborators credit this work for path selection and hull joining. The original question concerns polygon size."
+  - title: "Counting chains improves the lower bound in the Erdős–Hammer problem"
+    type: other
+    id: "https://github.com/1337isnot1337/solved-conjectures/blob/2ced98d1201999cb23bfea6cda4767d712fa2ce2/research/erdos-hammer-838/LOWER.md"
+    location: "Opening lower-bound display and section on two resolutions"
+    relationship: background
+    note: "Cinna Davis and collaborators report the lower bound 1056250/4215849 for nonempty convex subsets."
+  - title: "Minimum numbers of convex polygons on twelve through fourteen points"
+    authors: ["Rohan Arun"]
+    type: paper
+    id: "doi:10.5281/zenodo.24398279"
+    location: "Abstract"
+    relationship: background
+    note: "Reports finite minima excluding sizes below three. These values are not used in the proof."
+  - title: "An upper bound of 0.466 for the Erdős–Hammer coefficient"
+    authors: ["Carlos Ibáñez Sánchez"]
+    type: paper
+    id: "doi:10.5281/zenodo.25490913"
+    location: "Scale paper, 21 December 2026, main theorem on p. 1"
+    relationship: background
+    note: "An earlier bound below one half, counting subsets of size at least three."
+  - title: "A longer covering certificate for the Erdős–Hammer problem"
+    authors: ["Carlos Ibáñez Sánchez"]
+    type: paper
+    id: "https://zenodo.org/records/25490913/files/Erdos_838_Counts.pdf"
+    location: "21 December 2026, abstract and Section 1, p. 1"
+    relationship: background
+    note: "Lower bound 3267/13000 for subsets of size at least three, extending the two-resolution method of Cinna Davis and collaborators."
+  - title: "A computable leading coefficient for the minimum number of convex subsets"
+    type: other
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: "Companion account of the Lean argument and certificate checks."
+related_formalizations:
+  - id: "https://github.com/Drag0ndddd1118/jsp-000694-formalization/blob/1c3a5374356c07bbdb8499d75fa7e12dd324e2fb/JSP694/Main.lean#L622-L632"
+    relationship: other
+    note: >-
+      Qin Zhao's Erdos838.erdos_838.parts.ii proves convergence with natural
+      logarithms. Erdos838.c_star_pos_and_bounds gives bounds equivalent to
+      1/8 and 1 with binary logarithms. This package does not import that project.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/ErdosProblems/838.lean"
+    relationship: other
+    note: "Erdos838.erdos_838.parts.ii states the limit question with a proof placeholder. No code reused."
+  - id: "https://github.com/rohanarun/erdos-838-convex-polygon-minima/blob/c3010080162c8424880222f6b0f0ff7aa5800f9f/lean-sources/Witness13.lean"
+    relationship: other
+    note: "Rohan Arun's FinitePolygonWitnesses.polygon_count_13 checks one finite witness. No code reused."
+status:
+  scope: >-
+    An asymptotic estimate for the planar minimum, with computability and
+    explicit bounds. The two existence statements ensure nonvacuity. The
+    three placeholders in Challenge are excluded from the proof counts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: ErdosHammer.limit_exists_computable_bounds
+      file: Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: ErdosHammer.real_numbers_exist
+      file: Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: ErdosHammer.least_count_and_log_exist
+      file: Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      notes: "Collective credit for mathematical research, formalization and verification."
+    - method: agent
+      models: ["GPT-6"]
+      notes: "Prepared the package, including proof adapters and build checks."
+  notes: >-
+    Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+    GPT-6 prepared the package and its proof adapters.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus, GPT-6.3 Astra]
+  notes: "Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization against the source question and proof account."
+alignment:
+  namespace: ErdosHammer
+  statements:
+    - source: "Erdős and Hammer, f(n), p. 52. Unnumbered limit after the proof of (2) on p. 53, in base two."
+      lean: ErdosHammer.limit_exists_computable_bounds
+      module: Challenge
+      status: complete
+      note: "The conjectured limit exists. The bounds partially determine its value. Computability has no asserted time bound."
+    - source: "Existence of a complete ordered field"
+      lean: ErdosHammer.real_numbers_exist
+      module: Challenge
+      status: complete
+    - source: "Existence of the minimum counts and a binary logarithm on positive integers"
+      lean: ErdosHammer.least_count_and_log_exist
+      module: Challenge
+      status: complete
+acknowledgements: "Lean 4 and its core libraries."

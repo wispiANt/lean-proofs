@@ -197,6 +197,15 @@ These projects give new bounds, special cases or extensions. Some asymptotic con
 </details>
 
 <details>
+<summary>Discrete geometry and finite point sets</summary>
+
+| Folder | Result | Palomar ID |
+| --- | --- | --- |
+| [erdos-hammer-838](erdos-hammer-838/) | Erdős–Hammer #838. For the minimum number F(n) of convex subsets of n planar points in general position, log₂ F(n) / (log₂ n)² tends to a computable constant c with 3/8 ≤ c ≤ 0.45373338733412. Its exact value remains open. | Pending submission |
+
+</details>
+
+<details>
 <summary>Matrices and norm inequalities</summary>
 
 | Folder | Result | Palomar ID |

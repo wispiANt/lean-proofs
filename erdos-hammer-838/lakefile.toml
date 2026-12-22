@@ -1,0 +1,24 @@
+name = "eh838"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "EH25"
+
+[[lean_lib]]
+name = "EH26"
+
+[[lean_lib]]
+name = "Erdos838"
+
+[[lean_lib]]
+name = "EH838Round87"
+
+[[lean_lib]]
+name = "EH838Round88"
