@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "KN.sharp_maximum",
+    "KN.perfect_sharp_maximum",
+    "KN.perfect_attains_iff",
+    "KN.Net.extremal_classification",
+    "KN.sharing_gain_at",
+    "KN.thirteen_four",
+    "Perfect.Stars.encoding",
+    "Perfect.Stars.edge_list",
+    "Perfect.Stars.prescribed_upper",
+    "Perfect.Stars.prescribed_attain",
+    "Perfect.Stars.split_upper",
+    "Perfect.Stars.split_attain",
+    "Perfect.Stars.case3_exceeded",
+    "Perfect.Stars.case3_family",
+    "Perfect.Stars.case3_quadratic",
+    "Perfect.Stars.case3_seventeen"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,294 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The maximum size of bipartite graphs with a unique minimum dominating set (Koch–Narayan Conjecture 1)"
+  description: >-
+    For gamma >= 2 and n >= 3 gamma, the exact maximum number of edges of a bipartite graph on n
+    vertices without isolated vertices whose domination number gamma is attained by a unique
+    dominating set: with t = n - 3 gamma it is (n - gamma) + 2(gamma - 1)(t + 1) +
+    floor((2 gamma - 4 - t)_+^2 / 8) + floor((t - 2 gamma + 3)_+^2 / 4), attained by a connected
+    graph. The package also proves the maximum for perfectly dominated graphs, the threshold
+    (t = 0 or t >= 2 gamma - 6) at which a perfectly dominated graph is extremal, the list of all
+    extremal graphs for n > 3 gamma, sharp bounds for perfectly dominated graphs with prescribed
+    pool sizes or a prescribed split, and that the Case 3 construction of Koch and Narayan's
+    Theorem 4 is beaten for gamma = 2a >= 4, n = 7a + 1 + 2t, t >= 1. Consequently Koch and Narayan's Conjecture 1 (arXiv:2511.01719v1),
+    already refuted by others, holds and is sharp exactly for gamma = 2, gamma = 3 and n = 3 gamma,
+    and fails for every gamma >= 4 and n > 3 gamma (a short argument in the informal proof, not
+    formalized). The proof forbids replacements of centres by outside vertices, counts edges in a
+    ledger, charges the missing edges forced by the forbidden patterns, and optimizes the
+    resulting four-parameter bound; a marked construction attains it.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C35"]
+
+sources:
+  - title: "Maximum graphs with a unique minimum dominating set — Koch–Narayan bipartite problem"
+    type: other
+    relationship: independently-proves
+    location: "https://github.com/FlareZ123/sniper/blob/dd63cd9684b74a8d59e083f255b5afd09813edf4/problems/unique-min-domination-edge-extremum/README.md#L21-L44"
+    note: >-
+      The 2 December 2026 README reports the unrestricted maximum, the gamma = 3 case,
+      a family refuting both bounds for gamma >= 4 and n > 3 gamma, and classifications
+      for positive and zero excess. The general claims were marked pending review.
+      This package independently proves the maximum and classifies positive excess only.
+      The companion informal-proof.md gives our argument and the informal comparison in
+      section 9. The earlier project's proof files were not consulted.
+    author_endorsement: not-contacted
+  - title: "Companion informal proof (informal-proof.md)"
+    type: other
+    relationship: other
+    location: "informal-proof.md"
+    note: >-
+      Written for this package; each step names the Lean declarations that prove it. Its
+      section 9 proves the comparison with Koch and Narayan's m(n, gamma) (not formalized;
+      compare_m.py rechecks it for gamma <= 39, n - 3 gamma <= 300), and its section 12 relates
+      the result to earlier work. The upper bound (exchanges, edge ledger, charging,
+      four-parameter optimization), the marked construction and the classification were
+      developed without consulting another proof of these results; the cited ingredient is the
+      two-private-neighbour fact cited in Koch–Narayan, Theorem 2, and Fraboni–Shank, p. 92.
+      Priority for the separate perfectly dominated maximum, attainment threshold and
+      prescribed pool-size bound is unknown.
+  - title: "Maximal bipartite graphs with a unique minimum dominating set"
+    authors: ["Garrison Koch", "Darren Narayan"]
+    contributors:
+      - {name: "Garrison Koch", role: problem-proposer}
+      - {name: "Darren Narayan", role: problem-proposer}
+    id: "arXiv:2511.01719v1"
+    type: paper
+    location: "arXiv:2511.01719v1 (2025): Conjecture 1 p. 2; Theorem 4 pp. 3-7; Definition 6 p. 7; remark on perfectly dominated extremal graphs p. 8; Theorems 11 and 12"
+    relationship: background
+    note: >-
+      Poses Conjecture 1 (the bound m(n, gamma) for bipartite graphs without isolated vertices
+      with a unique minimum dominating set, gamma >= 2, n >= 3 gamma), proves it for gamma = 2
+      (Theorem 11) and n = 3 gamma (Theorem 12), constructs in Theorem 4 a graph attaining the
+      corrected m(n, gamma), and on p. 8 mentions classifying the extremal graphs that have only
+      a perfectly dominated construction. The printed Phi differs from the construction: the
+      construction uses max(0, n - 3 gamma - 2 ceil(gamma/2) + floor(gamma/2) - 1), equal to
+      the printed value for gamma = 2, 3; the Google DeepMind formal-papers-2025 folder for this
+      paper documents it. The package answers the extremal question for all gamma >= 2,
+      n >= 3 gamma under either reading; its proof does not follow the paper's.
+    author_endorsement: not-contacted
+  - title: "Maximum graphs with a unique minimum dominating set"
+    authors: ["Miranca Fischermann", "Dieter Rautenbach", "Lutz Volkmann"]
+    id: "doi:10.1016/S0012-365X(02)00670-2"
+    type: paper
+    location: "Discrete Math. 260 (2003) 197-203"
+    relationship: background
+    note: >-
+      According to Fraboni and Shank (pp. 91–92), conjectures the general-graph maximum and settles n = 3 gamma. Koch and Narayan cite this
+      paper for the private-neighbour observation, credited earlier to Gunther et al. by Fraboni
+      and Shank (p. 92); Lemma 2.2 of the informal proof reproves it in Lean.
+    author_endorsement: not-contacted
+  - title: "Maximum graphs with unique minimum dominating set of size two"
+    authors: ["Michael Fraboni", "Nathan Shank"]
+    type: paper
+    location: "Australas. J. Combin. 46 (2010) 91-99"
+    relationship: background
+    note: "Proves the gamma = 2 case of the Fischermann–Rautenbach–Volkmann conjecture for general graphs."
+    author_endorsement: not-contacted
+  - title: "Resolution of the Fischermann–Rautenbach–Volkmann Conjecture on Maximum Graphs with a Unique Minimum Dominating Set"
+    authors: ["Ximing Wang"]
+    id: "doi:10.5281/zenodo.24793808"
+    type: paper
+    location: "Zenodo v1.0.0, abstract, 3 December 2026"
+    relationship: background
+    note: "Reports a proof, with a Lean formalization, of the general-graph maximum binom(n - gamma, 2) - gamma(gamma - 2) for all gamma >= 2 and n >= 3 gamma. General graphs, not the bipartite problem."
+    author_endorsement: not-contacted
+  - title: "Demonstrandum artifacts, RESULTS.md section 11: Koch–Narayan Conjecture 1 refuted"
+    id: "https://github.com/demonstrandum-research/artifacts"
+    type: other
+    location: "RESULTS.md, section 11 (June 2026)"
+    relationship: other
+    note: >-
+      Earlier refutation of Conjecture 1 under both readings of Phi: a 13-vertex bipartite graph
+      with gamma = 4 and 22 > 21 edges, with Python certificates for gamma = 4, 5, 6 up to n = 20;
+      also reports 26 verified violations from an unbalanced-split family and a single-program
+      exhaustive search finding the 13-vertex example smallest and unique up to isomorphism;
+      reports the gamma = 3 case unrefuted through n = 15. Only its description was read.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "git:8c99963da026794be992fb20aabe5f1bc1c296b9"
+    relationship: independent
+    note: >-
+      SulkBash, PR 51839, proofs/arxiv-2511.01719.lean, OMA.disproof and
+      OMA.Disproof_arxiv_2511_01719.unique_min. The nonperfect 13-vertex witness
+      has 22 edges against 21 for both readings. No optimality result or code reuse.
+  - id: "git:413c515858fa87a01dc709698fc470e1d9ec4b28"
+    relationship: independent
+    note: >-
+      AmitPinchasi, PR 82017, proofs/arxiv-2511.01719.lean, D2511.stats,
+      D2511.only_dom and OMA.disproof. Shorter proof with the same edge list
+      as SulkBash. No code reuse.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: independent
+    note: >-
+      1e485778ff7183fbda26b06d4b82a590fb6cd783, PaperLib/Combinatorics/Domination/Unique.lean,
+      SimpleGraph.two_le_card_extPrivateNeighborFinset_of_isUniqueMinDominatingSet and
+      SimpleGraph.three_mul_dominationNumber_le_card_of_hasUniqueMinDominatingSet.
+      Private-neighbour and order bounds for general graphs. No code reuse.
+  - id: "https://github.com/the-omega-institute/trureturing"
+    relationship: other
+    note: >-
+      a110d15b4ecb70fb1004ed79070befd823dba835, D5.S3.Combinatorics.Graph.Domination.KochNarayanRefutation.result.
+      KochNarayanRefutation (October 2026): Lean refutation of the printed Conjecture 1 by a
+      14-vertex graph with gamma = 4 and 28 > 26 edges. The corrected index is also zero at
+      (14, 4), so 28 > 26 refutes both readings. No code imported.
+  - id: "https://github.com/kyleglsn22-spec/open-problems-lab"
+    relationship: other
+    note: >-
+      e9b77b1c9e67540828b7282b0b94b633a130d93f, OpenProblemsLab.KochNarayan.not_kochNarayan_literal and OpenProblemsLab.KochNarayan.not_kochNarayan_corrected.
+      Lab/KochNarayan (November 2026): Lean refutation of both readings of Conjecture 1 by the 13-vertex graph of
+      the Demonstrandum artifacts (22 > 21 edges). No code imported.
+  - id: "https://github.com/google-deepmind/formal-papers-2025"
+    relationship: other
+    note: >-
+      fde6d4f5b0e0d4fd44b90146a5cc341c0dfcb504, Papers.arxiv_2511_01719.not_bipartiteUniqueDominationConjecturePrinted.
+      Folder arxiv/2511.01719 (December 2026): Lean formalization of the paper's proved results
+      (including Theorems 4, 11 and 12), the Phi discrepancy, and a refutation of the printed
+      Conjecture 1 at (n, gamma) = (16, 4), 37 > 31; in the same namespace,
+      edgeSet_ncard_le_bipartiteDomBound_two and edgeSet_ncard_le_bipartiteDomBound_of_card_eq_three_mul
+      give the boundary bounds, and
+      exists_isPerfectlyDominated_isBipartite_hasUniqueMinDominatingSet_bipartiteDomBound
+      gives perfect examples at the construction count, without a connectivity requirement.
+      No code imported.
+  - id: "https://github.com/lean4human/L4H-20261210-041721-8226-Koch-Narayan-Bipartite-Edge-Bound"
+    relationship: other
+    note: >-
+      d3abe2b345661812297df57c17c39008f2e105a4, wishpool_disproof in lean/proofs/proposition/Solution.lean.
+      Lean4Human publication (December 2026) registering the printed statement and incorporating
+      the trureturing disproof by citation (merged 10 December 2026). No code imported.
+
+status:
+  scope: >-
+    Formalized: for gamma >= 2 and n >= 3 gamma, the exact maximum and a connected extremal
+    graph; the same for perfectly dominated graphs; the threshold for a perfectly dominated
+    extremal graph; the gain from sharing at n = 4 gamma - 2 and the values at (13, 4); the list
+    of all extremal graphs for n > 3 gamma; for perfectly dominated graphs, the encoding by
+    centres and owners, the sharp bounds and constructions with prescribed pool sizes and with a
+    prescribed split, and the Case 3 family exceeding Koch and Narayan's construction (with a
+    quadratic gain and the 17-vertex instance). Not formalized: the formula m(n, gamma) and the
+    comparison with it for general parameters (informal proof, section 9), and the extremal
+    graphs at n = 3 gamma. The sorry counts describe the solution and its proof library, not the
+    deliberate placeholders in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "KN.sharp_maximum"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KN.perfect_sharp_maximum"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KN.perfect_attains_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KN.Net.extremal_classification"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Perfect.Stars.split_upper"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Perfect.Stars.case3_family"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      notes: "Collective credit across research, formalization and verification."
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI: GPT-6.3 Astra and Claude Opus 5.5.
+      cost:
+        wall_time: "under 1 day of agent sessions"
+        spend_usd: "subscription-based"
+        hardware: "API-only agents; Lean builds on local machines"
+      prompting_notes: "Session prompts directing an attempt on an open problem."
+  spend_usd: "subscription-based"
+  notes: >-
+    Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+
+fidelity:
+  divergences: >-
+    A graph is KN.Net V: a finite vertex type, a symmetric relation, a chosen proper 2-colouring
+    (the statements hold for every choice of bipartition), no isolated vertex, and a set D that
+    dominates with closed neighbourhoods and equals every dominating set of at most |D| vertices;
+    so D is the unique minimum dominating set and gamma = |D|, as in Conjecture 1. Edges are
+    counted once each, from colour false to colour true, as an integer. Perfect domination is the
+    equivalent form of the paper's Definition 6. Connectivity is required only of the witnesses.
+    The paper's m(n, gamma) is not defined in Lean; Perfect.Stars.kochNarayan a t is the edge
+    count of the Case 3 construction of Theorem 4, which equals m(7a + 1 + 2t, 2a) with the Phi
+    that construction uses. The perfectly dominated results in Perfect.Stars use an encoding by
+    indexed centres and an owner map; encoding shows every perfectly dominated bipartite graph
+    has this form. The extremal graphs are classified only for n > 3 gamma.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["Claude Opus", "GPT-6.3 Astra"]
+  notes: |-
+    The Lean formalization was independently reviewed by Claude Opus and GPT-6.3 Astra. The Opus reviewer used Claude Opus 5.6.
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+    Earlier development checks included a Lean review by Claude Opus 5.5 and two literature reviews by GPT-6.3 Astra. The independent reviews examined the statements, proofs, documentation and verification records. We corrected the exposition and expanded prior-work credit afterward. There has been no human review.
+
+alignment:
+  namespace: "KN"
+  statements:
+    - source: "Koch–Narayan, arXiv:2511.01719v1, Conjecture 1 (p. 2): the maximum size of a bipartite graph without isolated vertices with a unique minimum dominating set, gamma >= 2, n >= 3 gamma"
+      lean: "KN.sharp_maximum"
+      module: "Challenge"
+      status: "complete"
+      note: "Exact maximum allFormula n gamma with a connected witness. Its comparison with m(n, gamma) (equal for gamma = 2, 3 and n = 3 gamma, larger otherwise) is informal-proof.md section 9, not Lean. Proved as KN.maximum."
+    - source: "Perfectly dominated maximum (this package; Definition 6 of the paper)"
+      lean: "KN.perfect_sharp_maximum"
+      module: "Challenge"
+      status: "complete"
+      note: "Proved as KN.perfect_maximum."
+    - source: "Koch–Narayan, p. 8: which parameters have only one extremal construction, a perfectly dominated one"
+      lean: "KN.perfect_attains_iff"
+      module: "Challenge"
+      status: "partial"
+      note: "Some perfectly dominated graph attains the maximum iff n = 3 gamma or n - 3 gamma >= 2 gamma - 6. Proved as KN.perfect_iff. With KN.Net.extremal_classification this describes all extremal graphs for n > 3 gamma; n = 3 gamma is not classified."
+    - source: "Extremal graphs for n > 3 gamma (this package)"
+      lean: "KN.Net.extremal_classification"
+      module: "Challenge"
+      status: "complete"
+      note: "Proved as KN.Net.classification."
+    - source: "Gain from sharing at n = 4 gamma - 2, and the values 22 and 21 at gamma = 4, n = 13 (this package)"
+      lean: "KN.sharing_gain_at"
+      module: "Challenge"
+      status: "complete"
+      note: "Also KN.thirteen_four (by decide)."
+    - source: "Perfectly dominated graphs: encoding, edge list, prescribed pool sizes and prescribed split (this package)"
+      lean: "Perfect.Stars.prescribed_upper"
+      module: "Challenge"
+      status: "complete"
+      note: "Also Perfect.Stars.encoding, edge_list, prescribed_attain, split_upper and split_attain; proved as of_perfect, orientation, upper, attain, fixed_upper and fixed_attain."
+    - source: "Koch–Narayan, Theorem 4, Case 3 (pp. 5-7): the construction is beaten on the even-gamma family below"
+      lean: "Perfect.Stars.case3_exceeded"
+      module: "Challenge"
+      status: "complete"
+      note: "For gamma = 2a >= 4, n = 7a + 1 + 2t, t >= 1: (a - 1)t more edges at the same split. Also case3_family, case3_quadratic, case3_seventeen. Theorem 4 itself (existence) is not contradicted."
+
+acknowledgements: "Lean 4 and Mathlib. No third-party Lean proofs were copied."
