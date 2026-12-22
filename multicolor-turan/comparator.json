@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MulticolorTuran.exk_F₀_gap",
+    "MulticolorTuran.statementII_F₀",
+    "MulticolorTuran.not_statementI_F₀",
+    "MulticolorTuran.not_conjecture18For_three",
+    "MulticolorTuran.not_conjecture18"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

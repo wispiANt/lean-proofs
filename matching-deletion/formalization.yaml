@@ -1,0 +1,118 @@
+version: "v0.4"
+project:
+  name: "A rank-three counterexample to the matching deletion conjecture of Clow, Haxell and Mohar"
+  description: >-
+    In a tripartite 3-uniform hypergraph on 33 vertices with matching number 8,
+    the fewest vertices whose deletion lowers the matching number by at least one
+    or at least two are respectively 3 and 5. This refutes Conjecture 4.3 at rank three.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: Apache-2.0
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C65", "05C70"]
+sources:
+  - title: "Matching deletion in three parts"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md"
+    note: "Construction and sharp bounds for the counterexample. Priority is unknown."
+  - title: "A Counterexample to a Conjecture of Lovász"
+    authors: ["Alexander Clow", "Penny Haxell", "Bojan Mohar"]
+    contributors:
+      - {name: "Alexander Clow", role: problem-proposer}
+      - {name: "Penny Haxell", role: problem-proposer}
+      - {name: "Bojan Mohar", role: problem-proposer}
+    type: paper
+    id: "arXiv:2505.05339v2"
+    relationship: background
+    location: "Conjecture 4.3, p. 13"
+    note: "The authors propose a weakening of Lovász's conjecture that allows the choice of k."
+    author_endorsement: not-contacted
+  - title: "Infinitely many counterexamples to a conjecture of Lovász"
+    authors: ["Aida Abiad", "Frederik Garbe", "Xavier Povill", "Christoph Spiegel"]
+    type: paper
+    id: "arXiv:2506.21286v2"
+    relationship: background
+    location: "Theorems 2 and 3, p. 3, and section 5, p. 10"
+    note: "The cubic family obstructs the one-step requirement. Section 5 discusses the weakening."
+  - title: "A counterexample to Ryser’s covering conjecture"
+    authors: ["OpenAI"]
+    type: paper
+    relationship: background
+    location: "23 September 2026 preprint, as cited in Pullagurla’s abstract"
+    note: "Indirect attribution for large-rank intersecting counterexamples. The preprint was not independently checked."
+  - title: "Balanced counterexamples to Ryser’s conjecture at prime orders"
+    authors: ["OpenAI"]
+    type: paper
+    relationship: background
+    location: "27 September 2026 preprint, as cited in Pullagurla’s abstract"
+    note: "Indirect attribution only. No claim here depends on the balanced construction."
+  - title: "Disproof of Ryser's Conjecture for Linear Intersecting r-Partite Hypergraphs in Every Prime Characteristic and Dual P₃-Free Cluster-Colored Complete Graphs with Clique-Cover Number r (Lean 4 Verified)"
+    authors: ["Aditya Reddy Pullagurla"]
+    type: paper
+    id: "doi:10.5281/zenodo.25184607"
+    relationship: background
+    location: "Version 1, abstract"
+    note: "Reports intersecting examples with cover number r at large ranks. Only the abstract was checked."
+related_formalizations:
+  - id: "https://github.com/kyleglsn22-spec/open-problems-lab/blob/a378d849dad3fffa4328d3b8d6bf3bf4f4cb23e8/Lab/LovaszRyser/Main.lean"
+    relationship: other
+    note: "OpenProblemsLab.LovaszRyser.not_lovaszConjecture3 obstructs k = 1 using GP(11,2). Four deletions suffice for k = 2 there."
+  - id: "https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2"
+    relationship: other
+    note: "OAI.RyserCoveringCounterexample.exists_prime_eventually_counterexampleRank in Construction/Main.lean gives large-rank obstructions via matching number one and cover number r."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Hypergraph/PartiteMatching.lean"
+    relationship: other
+    note: >-
+      PaperLib supplies Hypergraph.WeakLovaszMatchingConjectureFor and the definitions
+      IsPartite, deleteVertices, induce, IsMatching and matchingNum, reproduced under Apache-2.0
+      in Challenge and MatchingDeletion.Defs. See README.md for the three source files.
+status:
+  scope: >-
+    Rank three and the exact deletion costs of one example. The two placeholders in
+    Challenge are excluded from the solution counts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Hypergraph.not_weakLovaszMatchingConjectureFor_three"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Hypergraph.exists_deletion_costs_three_five"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      tool_setup: "Lean 4, Mathlib and Lake."
+  notes: >-
+    Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+fidelity:
+  divergences: >-
+    The quantified hypergraphs are finite with at least one edge. The paper does not
+    explicitly exclude edgeless examples, which would fail trivially. The example has edges.
+    The size is exactly k(r-1), and the inequality adds k to the remaining matching number.
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus", "GPT-6.3 Astra"]
+  notes: >-
+    Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization. Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+alignment:
+  namespace: Hypergraph
+  statements:
+    - source: "Clow, Haxell and Mohar, Conjecture 4.3, p. 13, refutation for r = 3"
+      lean: "Hypergraph.not_weakLovaszMatchingConjectureFor_three"
+      module: Challenge
+      status: complete
+      note: "Neither k = 1 nor k = 2 works for the same hypergraph."
+    - source: "Supporting result of this package"
+      lean: "Hypergraph.exists_deletion_costs_three_five"
+      module: Challenge
+      status: complete
+      note: "A witness on all of Fin 33 with matching number 8 and attained minimum costs 3 and 5."

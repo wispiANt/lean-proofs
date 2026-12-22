@@ -1,0 +1,114 @@
+version: "v0.4"
+project:
+  name: "Prescribing the first block model larger than the star"
+  description: >-
+    Strengthening of the finite counterexample to Frankl and Wang's uniform
+    star criterion. For every h at least two, one triple chosen for that h gives
+    the first strict win at h for product probabilities and on all
+    sufficiently large layers at an exact rational density.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05"]
+sources:
+  - title: "The exact Erdős-Ko-Rado Theorem for 3-wise t-intersecting uniform families"
+    authors: ["Peter Frankl", "Jian Wang"]
+    contributors:
+      - name: "Peter Frankl"
+        role: problem-proposer
+      - name: "Jian Wang"
+        role: problem-proposer
+    type: paper
+    id: "arXiv:2603.07991v2"
+    location: "Definitions 1.1 and 6.1, pp. 1 and 25. Conjecture 6.4 and (6.2), p. 25."
+    relationship: adapts
+    note: "The authors pose the uniform bound and describe the classical models. The prescribed index and simultaneous product conclusion are our extension."
+    author_endorsement: not-contacted
+  - title: "The Erdős–Frankl conjecture on multiple intersections in the Boolean cube"
+    authors: ["Yulai Ma"]
+    type: paper
+    id: "arXiv:2612.29659v1"
+    location: "Theorem 1.2 and the discussion of maximizing indices and Conjecture 6.4, p. 2"
+    relationship: background
+    note: "In the range of Theorem 1.2, including 2k ≤ n+t+r−3, the first comparison suffices when t+r ≤ n. The maximizing index can be arbitrarily large at n = 2k. Our result prescribes the first strict win after an initial loss outside that range."
+    author_endorsement: not-contacted
+  - title: "A product version of the Erdős–Ko–Rado theorem"
+    authors: ["Norihide Tokushige"]
+    type: paper
+    id: "https://n-tokushige.github.io/x/product-final-elsart.pdf"
+    location: "Author manuscript, p. 4"
+    relationship: background
+    note: "Fixed model probabilities as limits of layer proportions. We prove the transfer by counting exact patterns."
+    author_endorsement: not-contacted
+  - title: "Two vanishing moments"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "Statement and proof of the original extension."
+related_formalizations:
+  - id: "https://github.com/wispiANt/lean-proofs/blob/e8918f1099f7cf0830af5470bec2c14cedbfb08e/frankl-wang-exact/Solution.lean"
+    relationship: other
+    note: "ExactEKR.small_witness and ExactEKR.common_witness give finite examples at index two. This theorem prescribes the first winning index. We adapt ExactEKR.B, ExactEKR.Wise and ExactEKR.count_B from the same revision under Apache-2.0. See README.md for file links."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/SetFamily/CrossIntersectingTuple.lean"
+    relationship: other
+    note: "Set.IsCrossIntersectingTuple requires nonempty common intersection. We count at least t points. No code reused."
+  - id: "https://github.com/rainwangphy/aftd-platform/blob/13f893e7d4861bb7fd2993bb33991bd95941fe2c/lean/AFTD/Kb/Tcs/IsRWiseTIntersecting.lean"
+    relationship: other
+    note: "is_r_wise_t_intersecting. Equivalent repeated-choice predicate on Fin n. No code reused."
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/323bbda9bfb64f20e1ae0644f2d8414d417c4d35/arxiv/2606.31075/Papers/arxiv_2606_31075/Defs.lean"
+    relationship: other
+    note: "Papers.arxiv_2606_31075.IsRWiseTIntersecting. Equivalent formulation via a common subset. No code reused."
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/323bbda9bfb64f20e1ae0644f2d8414d417c4d35/arxiv/2606.31075/Papers/arxiv_2606_31075/MainTheorem.lean"
+    relationship: other
+    note: "Papers.arxiv_2606_31075.tokushige_vecBiasedMeasure_le_first. A vector probability bound for t = 1, ruling out such a strict win in that case. No code reused."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/7b664f60433b2251dcf2a08c1247a30110d89a99/PaperLib/Combinatorics/SetFamily/WeightedIntersection.lean"
+    relationship: other
+    note: "BooleanFunction.pow_lt_pBiasedMeasure_akNonUniformBall. A strict win with r = 2 and one omission. No code reused."
+  - id: "https://github.com/wispiANt/lean-proofs/blob/afef918cc1b99b5afaacbb2136f565436ee8ea82/erdos-frankl-cross/Challenge.lean"
+    relationship: other
+    note: "EF.optimizers. Block optimization for probabilities at most one half. No code reused."
+  - id: "https://github.com/wispiANt/lean-proofs/blob/2d6a137bc45420d9817a3e6c8a2541d3e42f2f2f/tokushige-near-half/Challenge.lean"
+    relationship: other
+    note: "NearHalf.general_uniform. Optimal families near one half for fixed parameters. No code reused."
+status:
+  scope: "Independent extension of the finite examples. Parameters depend on h. No optimizer, fixed r=3 and t=2 result or further human conjecture is claimed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "FirstFailure.prescribed"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.36.0, Lake and Mathlib"
+      prompting_notes: "Compare gamma tails by signed moments and transfer fixed patterns."
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. The original automation record lists GPT-6 without a more specific version."
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus 5.5", "GPT-6.3 Astra"]
+  notes: |-
+    The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
+
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs.
+
+    Both reviews were separate from development checks. The only changes to the formalization inputs corrected the comments in Challenge.lean and FirstFailure/Defs.lean. They cite Frankl and Wang for the block families and repeated intersection, remove an unrelated attribution to Tokushige and identify the product weights and layer predicate as additions. All declarations and build files stayed unchanged.
+fidelity:
+  divergences: "Relabel [n] by Fin n. The original extension fixes h before choosing r, t and p."
+alignment:
+  namespace: FirstFailure
+  statements:
+    - source: "Joint theorem in informal-proof.md, extending the disproof of Conjecture 6.4 on the models of arXiv:2603.07991v2, pp. 1 and 25."
+      lean: "FirstFailure.prescribed"
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib. Family definitions and counting adapted from our uniform counterexamples. Configuration follows perfect-matching-diameter as detailed in README.md."

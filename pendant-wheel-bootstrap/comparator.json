@@ -5,9 +5,10 @@
     "PendantWheel.pendant_wheel_bounds",
     "PendantWheel.cycle_upper",
     "PendantWheel.pendant_wheel_log",
-    "PendantWheel.theorem14_wheel",
-    "PendantWheel.conjecture_7_9_false",
-    "PendantWheel.question_8_6"
+    "PendantWheel.wheel_linear",
+    "PendantWheel.wheel_lower",
+    "PendantWheel.conjecture_7_9_disproved",
+    "PendantWheel.question_8_6_answered"
   ],
   "permitted_axioms": [
     "propext",

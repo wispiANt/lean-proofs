@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EF.feasible",
+    "EF.product_bound",
+    "EF.model_rules",
+    "EF.complete_diagonal",
+    "EF.divisible_diagonal",
+    "EF.short_diagonal",
+    "EF.diagonal_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

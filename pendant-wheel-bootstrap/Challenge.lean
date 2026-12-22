@@ -7,7 +7,7 @@ public import Mathlib.Data.Nat.Log
 @[expose] public section
 
 /-!
-# Conjecture 7.9 of the Fabian–Morris–Szabó survey fails for a pendant wheel (assuming FMS II Theorem 1.4 for the wheel)
+# Conjecture 7.9 of the Fabian–Morris–Szabó survey fails for a pendant wheel
 
 D. Fabian, P. Morris, T. Szabó, *Graph bootstrap percolation — a discovery of slowness*, arXiv:2602.12736v2,
 Conjecture 7.9: for any connected `H` and `u ∈ V(H)`, `M_{H_u+}(n) = O(1)` or `Θ(M_H(n))`, where
@@ -17,11 +17,10 @@ JCTB 172 (2025), arXiv:2311.18786, Question 8.6: is there a graph `H` and `v ∈
 `deg_H(v) = 1` such that `M_H(n) = o(M_{H−v}(n))` and `M_H(n) = ω(1)`?
 
 `W` is the wheel with six spokes (the cone over the six-cycle `C`) and `F` is `W` with one leaf
-attached at the hub. Unconditionally for `n ≥ 7`, `⌊log₅(n−1)⌋ ≤ M_F(n+1) ≤ 5(M_C(n)+2)+1`, and with the
-published bound `M_{C₆}(n) = O(log n)` (`CycleUpper`, proved here) `M_F = Θ(log n)`. With the
-published `M_W(n) = Ω(n)` (`WheelLower`, a hypothesis), `M_F` is neither `O(1)` nor `Θ(M_W)`:
-Conjecture 7.9 fails at `H = W`, `u` = hub, and `F` with its leaf answers Question 8.6
-positively.
+attached at the hub. For `n ≥ 7`, `(n-6)/4 ≤ M_W(n)` and
+`⌊log₅(n−1)⌋ ≤ M_F(n+1) ≤ 5(M_C(n)+2)+1`. With `M_{C₆}(n) = O(log n)`, also proved here,
+`M_F = Θ(log n)`, so `M_F` is neither `O(1)` nor `Θ(M_W)`: Conjecture 7.9 fails at `H = W`,
+`u` = hub, and `F` with its leaf answers Question 8.6 positively. Nothing is assumed.
 
 Conventions. The `H`-process: `G_{i+1}` is `G_i` plus every edge `xy` of `K_n` such that
 `G_i + xy` has a (not necessarily induced) copy of `H` using `xy`. `tau H G` is the first `t`
@@ -137,14 +136,8 @@ def Question86 := ∃ (A : Type) (_ : Fintype A) (H : SimpleGraph A) (v : A),
 (`M_{C₆}(n) = ⌈log₅(2n + 6)⌉` for large `n`); survey Theorem 6.6. -/
 def CycleUpper := BigO (M C) (Nat.log 5)
 
-/-- Fabian–Morris–Szabó, arXiv:2311.18786, pp. 3–4, first conclusion of Theorem 1.4
-(survey Theorem 7.1). If `H`
-is connected with `δ(H) ≥ 2` and `Δ(H) ≥ 3` then `M_H(n) = Ω(n)`. -/
-def Theorem14 := ∀ (A : Type) [Fintype A] (H : SimpleGraph A) [DecidableRel H.Adj],
-  H.Connected → 2 ≤ H.minDegree → 3 ≤ H.maxDegree → BigO id (M H)
-
-/-- Hypothesis: `M_W(n) = Ω(n)`, Theorem 1.4 for the wheel `W` (implied by `Theorem14`, see
-`theorem14_wheel`). -/
+/-- `M_W(n) = Ω(n)`, proved here (`wheel_lower`): the instance `H = W` of Fabian–Morris–Szabó,
+arXiv:2311.18786, Theorem 1.4. -/
 def WheelLower := BigO id (M W)
 
 /-- Unconditional bounds: `⌊log₅(n−1)⌋ ≤ M_F(n+1) ≤ 5(M_{C₆}(n)+2)+1` for `n ≥ 7`. -/
@@ -160,18 +153,20 @@ theorem cycle_upper : CycleUpper := by
 theorem pendant_wheel_log : Theta (M F) (Nat.log 5) := by
   sorry
 
-/-- Theorem 1.4 of arXiv:2311.18786 applies to the wheel: it implies `WheelLower`. -/
-theorem theorem14_wheel (thm : Theorem14) : WheelLower := by
+/-- `M_W(n) ≥ (n-6)/4` for `n ≥ 7`. -/
+theorem wheel_linear {n : ℕ} (size : 7 ≤ n) : n ≤ 6 + 4 * M W n := by
   sorry
 
-/-- Conjecture 7.9 of arXiv:2602.12736 is false, given `M_W(n) = Ω(n)` (Theorem 1.4 of
-arXiv:2311.18786 for the wheel). -/
-theorem conjecture_7_9_false (wheel : WheelLower) : ¬ Conjecture79 := by
+/-- `M_W(n) = Ω(n)`. -/
+theorem wheel_lower : WheelLower := by
   sorry
 
-/-- Question 8.6 of arXiv:2311.18786 has a positive answer, given `M_W(n) = Ω(n)` (Theorem 1.4
-of arXiv:2311.18786 for the wheel). -/
-theorem question_8_6 (wheel : WheelLower) : Question86 := by
+/-- Conjecture 7.9 of arXiv:2602.12736 is false. -/
+theorem conjecture_7_9_disproved : ¬ Conjecture79 := by
+  sorry
+
+/-- Question 8.6 of arXiv:2311.18786 has a positive answer. -/
+theorem question_8_6_answered : Question86 := by
   sorry
 
 end PendantWheel

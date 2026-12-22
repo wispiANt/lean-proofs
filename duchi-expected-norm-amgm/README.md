@@ -92,8 +92,12 @@ This package revises the [existing Lean development](https://github.com/wispiANt
 
 ## Credit
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. GPT-6.3 Astra led this work. Claude Opus 5.5 checked the Lean formalization of an earlier version.
+Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. GPT-6.3 Astra led this work. During development, Claude Opus 5.5 checked an earlier Lean formalization against the mathematical statements and documentation. That check was separate from both independent reviews described below.
 
 ## Review
 
-The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. No human review.
+The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
+
+Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+
+No human review.

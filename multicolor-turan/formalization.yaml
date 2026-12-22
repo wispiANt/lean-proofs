@@ -1,0 +1,135 @@
+version: "v0.4"
+project:
+  name: "A six-vertex counterexample for multicolor Turán numbers"
+  description: >-
+    For the triples 123, 124, 345 and 356, the one-edge deletion family lowers the
+    ordinary extremum by at least n³/54 for n ≥ 93. Yet for every k ≥ 1 and
+    n ≥ 216k, the rainbow-free multicolor extremum exceeds k times the ordinary
+    extremum by at least n³/108. This refutes Conjecture 1.8 of Cheng, Gerbner and Zhang.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C65", "05C35"]
+sources:
+  - title: "Multicolor hypergraph Turán problems"
+    authors: ["Xin Cheng", "Dániel Gerbner", "Yahui Zhang"]
+    contributors:
+      - {name: "Xin Cheng", role: problem-proposer}
+      - {name: "Dániel Gerbner", role: problem-proposer}
+      - {name: "Yahui Zhang", role: problem-proposer}
+    id: "arXiv:2611.40048v1"
+    type: paper
+    location: "Conjecture 1.8, p. 4, and definitions on pp. 1–3"
+    relationship: background
+    note: "The authors pose the equivalence and explain necessity on p. 4. Theorems 1.6, 1.7 and 1.9 treat special cases. The six-vertex counterexample refutes the implication from (ii) to (i)."
+    author_endorsement: not-contacted
+  - title: "Three-graphs without two triples whose symmetric difference is contained in a third"
+    authors: ["Béla Bollobás"]
+    type: paper
+    location: "Discrete Mathematics 8 (1974), pp. 21–24"
+    relationship: independently-proves
+    note: >-
+      We prove the numerical upper bound n³/27 for cancellative triples by a weight argument.
+      The attribution and bibliographic details follow the PaperLib file cited below.
+      The original paper was not consulted. No uniqueness assertion is needed.
+    author_endorsement: not-contacted
+  - title: "Why the single-edge deletion test fails"
+    type: other
+    relationship: other
+    location: "informal-proof.md (in this package)"
+    note: "Proof of the counterexample and quantitative estimate following the Lean development."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/1e485778ff7183fbda26b06d4b82a590fb6cd783/PaperLib/Combinatorics/ExtremalGraphTheory/CancellativeTuran.lean#L1312"
+    relationship: other
+    note: >-
+      TauCeti.UniformHypergraph.IsCancellative.card_edges_le_balancedTripartiteCount
+      proves the balanced tripartite bound. The present proof uses a separate argument
+      for the weaker real-valued bound. No PaperLib source code is copied or imported.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/1e485778ff7183fbda26b06d4b82a590fb6cd783/PaperLib/Combinatorics/ExtremalGraphTheory/GeneralizedTriangle.lean#L896"
+    relationship: other
+    note: >-
+      TauCeti.UniformHypergraph.card_edges_le_two_ninths_choose_three_add_of_not_embeds_generalizedTriangle
+      bounds the ordinary extremum for 123, 124, 345. This is one deletion of our pattern
+      up to an isolated vertex. Avoiding that deletion is stronger than avoiding our pattern.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/1e485778ff7183fbda26b06d4b82a590fb6cd783/PaperLib/Combinatorics/ExtremalGraphTheory/GeneralizedTriangleStability.lean#L318"
+    relationship: other
+    note: >-
+      TauCeti.UniformHypergraph.exists_isCancellative_sub_card_edges_ge trims a system
+      avoiding 123, 124, 345 to a cancellative subsystem. Here the input may contain
+      those three triples and we allow a larger loss. Neither module is imported or copied.
+status:
+  scope: "Full disproof of Conjecture 1.8 by a rank-three witness. The statement file contains deliberate placeholders."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "MulticolorTuran.exk_F₀_gap"
+      file: "MulticolorTuran/Main.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "MulticolorTuran.statementII_F₀"
+      file: "MulticolorTuran/Main.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "MulticolorTuran.not_statementI_F₀"
+      file: "MulticolorTuran/Main.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "MulticolorTuran.not_conjecture18For_three"
+      file: "MulticolorTuran/Main.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "MulticolorTuran.not_conjecture18"
+      file: "MulticolorTuran/Main.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      framework: "AI coding agents with Lean 4 and Lake"
+      tool_setup: "Lean 4.36.0, Mathlib, and a kernel decision procedure on class assignments."
+      prompting_notes: "Formalize the rank-three counterexample, including its supporting cancellative bound."
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus", "GPT-6.3 Astra"]
+  notes: >-
+    Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization. Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. The only Lean change was a comment in MulticolorTuran/Main.lean clarifying that the new point avoids the three given points. The toolchain, dependencies and build configuration stayed the same. The informal proof now distinguishes the kernel computation from the alternative hand argument and explains how Lean cubes a lower bound after checking the two small cases. No human review is claimed.
+fidelity:
+  divergences: >-
+    The universal statement is restricted to uniformity at least two and finite
+    labelled hypergraphs with at least two edges. Its failure within that domain
+    also disproves the printed statement. The threshold in n may depend on k.
+    Deletion preserves the full vertex set. The cubic surplus is an additional estimate.
+alignment:
+  namespace: "MulticolorTuran"
+  statements:
+    - source: "Cheng, Gerbner and Zhang, Conjecture 1.8, p. 4. Quantitative failure of condition (i) for k ≥ 1 and n ≥ 216k."
+      lean: "MulticolorTuran.exk_F₀_gap"
+      module: "Challenge"
+      status: complete
+    - source: "Cheng, Gerbner and Zhang, Conjecture 1.8, p. 4. Condition (ii) for the four triples on six points."
+      lean: "MulticolorTuran.statementII_F₀"
+      module: "Challenge"
+      status: complete
+    - source: "Cheng, Gerbner and Zhang, Conjecture 1.8, p. 4. Negation of condition (i) for the same example."
+      lean: "MulticolorTuran.not_statementI_F₀"
+      module: "Challenge"
+      status: complete
+    - source: "Cheng, Gerbner and Zhang, Conjecture 1.8, p. 4. Failure of the equivalence in uniformity three."
+      lean: "MulticolorTuran.not_conjecture18For_three"
+      module: "Challenge"
+      status: complete
+    - source: "Cheng, Gerbner and Zhang, Conjecture 1.8, p. 4. Disproof of the universal equivalence."
+      lean: "MulticolorTuran.not_conjecture18"
+      module: "Challenge"
+      status: complete
+acknowledgements: "Mathlib supplies finite sets, real analysis and tactics. The project-specific Lean modules are original."

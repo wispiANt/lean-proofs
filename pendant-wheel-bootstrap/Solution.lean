@@ -9,7 +9,7 @@ public section
 
 Comparator checks that each declaration below has exactly the statement of its counterpart in
 `Challenge.lean` and uses only the permitted axioms. The proofs are in `PendantWheel.Main`,
-`PendantWheel.Upper`, `PendantWheel.Lower` and `PendantWheel.Cycle`
+`PendantWheel.Upper`, `PendantWheel.Lower`, `PendantWheel.WheelLower` and `PendantWheel.Cycle`
 (which uses the ported library `FMS1`).
 -/
 
@@ -28,18 +28,20 @@ theorem cycle_upper : CycleUpper :=
 theorem pendant_wheel_log : Theta (M F) (Nat.log 5) :=
   logarithmic cycleUpper
 
-/-- Theorem 1.4 of arXiv:2311.18786 applies to the wheel: it implies `WheelLower`. -/
-theorem theorem14_wheel (thm : Theorem14) : WheelLower :=
-  wheelLower_of_theorem14 thm
+/-- `M_W(n) ≥ (n-6)/4` for `n ≥ 7`. -/
+theorem wheel_linear {n : ℕ} (size : 7 ≤ n) : n ≤ 6 + 4 * M W n :=
+  wheelLinear size
 
-/-- Conjecture 7.9 of arXiv:2602.12736 is false, given `M_W(n) = Ω(n)` (Theorem 1.4 of
-arXiv:2311.18786 for the wheel). -/
-theorem conjecture_7_9_false (wheel : WheelLower) : ¬ Conjecture79 :=
-  disproof cycleUpper wheel
+/-- `M_W(n) = Ω(n)`. -/
+theorem wheel_lower : WheelLower :=
+  wheelLower
 
-/-- Question 8.6 of arXiv:2311.18786 has a positive answer, given `M_W(n) = Ω(n)` (Theorem 1.4
-of arXiv:2311.18786 for the wheel). -/
-theorem question_8_6 (wheel : WheelLower) : Question86 :=
-  answer cycleUpper wheel
+/-- Conjecture 7.9 of arXiv:2602.12736 is false. -/
+theorem conjecture_7_9_disproved : ¬ Conjecture79 :=
+  disproof cycleUpper wheelLower
+
+/-- Question 8.6 of arXiv:2311.18786 has a positive answer. -/
+theorem question_8_6_answered : Question86 :=
+  answer cycleUpper wheelLower
 
 end PendantWheel

@@ -8,3 +8,4 @@ public import PendantWheel.Upper
 public import PendantWheel.Lower
 public import PendantWheel.Cycle
 public import PendantWheel.Main
+public import PendantWheel.WheelLower

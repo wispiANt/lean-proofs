@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RainbowP4.proposed_free",
+    "RainbowP4.question",
+    "RainbowP4.maxEdgeProduct_tendsto",
+    "RainbowP4.product_theorem",
+    "RainbowP4.seven"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

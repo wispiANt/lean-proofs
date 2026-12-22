@@ -1,0 +1,238 @@
+version: "v0.4"
+project:
+  name: Exact common-bias intersection bounds above one half
+  description: >-
+    For 1 ≤ t ≤ n and 1/2 < p < 1 we prove the sharp cross product
+    and classify equality and optimizing blocks when r(1−p) ≥ 5/2, forcing r ≥ 6. The
+    single-family maximum with repetitions and all equality cases follows
+    in that range if a complete model wins, and for every residue when
+    r(1−p) ≥ 5, forcing r ≥ 11. Includes feasibility for all r ≥ 3, attainment and finite cutoffs.
+  authors: [wispiANt]
+  responsible_maintainers: [wispiANt]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05D05"]
+sources:
+  - title: Exact common-bias intersection bounds above one half
+    type: other
+    relationship: other
+    location: informal-proof.md
+    note: Statements 1–7 and proof outline.
+  - title: Intersecting families — uniform versus weighted
+    authors: [Norihide Tokushige]
+    contributors:
+      - {name: Norihide Tokushige, role: problem-proposer}
+    id: https://n-tokushige.github.io/x/jh-new.pdf
+    type: paper
+    relationship: background
+    location: "Ryukyu Math. J. 18 (2005), 89–103. Conjecture 2, author PDF p. 2."
+    note: Asks for the weighted maximum for all biases. We give a restricted range and classify equality.
+    author_endorsement: not-contacted
+  - title: A multiply intersecting Erdős–Ko–Rado theorem — the principal case
+    authors: [Norihide Tokushige]
+    id: https://n-tokushige.github.io/x/g-final.pdf
+    type: paper
+    relationship: background
+    location: "Theorem 2, author PDF p. 2."
+    note: "Fixed p, sufficiently large r, n ≥ t+r and a restricted t range. The optimal types are among the first two blocks."
+    author_endorsement: not-contacted
+  - title: A sharp p-biased product bound for r-cross-intersecting families
+    authors: [Fan Chang, Hong Liu, Miao Liu]
+    contributors:
+      - {name: Fan Chang, role: problem-proposer}
+      - {name: Hong Liu, role: problem-proposer}
+      - {name: Miao Liu, role: problem-proposer}
+    id: arXiv:2606.15618v1
+    type: paper
+    relationship: background
+    location: "Section 5.4, p. 20 and Theorem 1.1, p. 2."
+    note: The authors ask the general product question and prove a t = 1 result through (r−1)/r.
+    author_endorsement: not-contacted
+  - title: r-cross t-intersecting families via necessary intersection points
+    authors: [Pranshu Gupta, Yannick Mogge, Simón Piga, Bjarne Schülke]
+    contributors:
+      - {name: Pranshu Gupta, role: problem-proposer}
+      - {name: Yannick Mogge, role: problem-proposer}
+      - {name: Simón Piga, role: problem-proposer}
+      - {name: Bjarne Schülke, role: problem-proposer}
+    id: "doi:10.1112/blms.12803"
+    type: paper
+    relationship: background
+    location: "Section 4, (4.1) and Remark 4.1, journal p. 1456."
+    note: The product question allows more general measures.
+    author_endorsement: not-contacted
+  - title: The Maximum Size of an r-wise t-Intersecting Family for r ≥ 5
+    authors: [Peter Frankl, Jian Wang, Yaoran Yang, Yutong Zhang]
+    id: arXiv:2612.26851v1
+    type: paper
+    relationship: adapts
+    location: "Theorem 1.1, p. 2 and Sections 2–4."
+    note: Their counting result is at bias one half. We adapt shifting, reversal, first-hit walks and missing-set arguments.
+    author_endorsement: not-contacted
+  - title: "The Erdős–Frankl conjecture on multiple intersections in the Boolean cube"
+    authors: [Yulai Ma]
+    type: paper
+    id: arXiv:2612.29659v1
+    location: "Theorems 1.1 and 1.3, pp. 1–3"
+    relationship: background
+    note: "Theorem 1.1 gives the sharp single-family bound at bias one half. Theorem 1.3 treats uniform layers. Our sharp bounds use common bias strictly above one half."
+    author_endorsement: not-contacted
+  - title: A product version of the Erdős–Ko–Rado theorem
+    authors: [Norihide Tokushige]
+    contributors:
+      - {name: Norihide Tokushige, role: problem-proposer}
+    id: https://n-tokushige.github.io/x/product-final-elsart.pdf
+    type: paper
+    relationship: background
+    location: Author manuscript p. 5, Theorem 4 and following conjecture.
+    note: Restricted product star range and a proposed extension to unequal biases.
+  - title: A product inequality and its application to cross-intersecting families
+    authors: [Toshihiro Shimizu, Norihide Tokushige]
+    id: arXiv:2609.33187v1
+    type: paper
+    relationship: background
+    location: After Theorem 2 and Proposition 5.
+    note: Correction to an intermediate walk argument in Tokushige's product paper.
+  - title: Upper-shadow comparisons on the slice and the Frankl–Tokushige product conjectures
+    authors: [Fan Chang, Hong Liu, Miao Liu]
+    id: arXiv:2607.21589v2
+    type: paper
+    relationship: background
+    location: Theorems 1.8–1.9.
+    note: Includes the unequal-bias product bound for t = 1.
+  - title: Random partition for Tokushige’s r-wise intersecting conjecture
+    authors: [Yongjiang Wu, Lihua Feng]
+    id: arXiv:2606.31075v1
+    type: paper
+    relationship: background
+    location: Theorem 1.2.
+    note: For t = 1 their coordinate-biased result gives the single-family maximum p and characterizes equality at common bias in the sharp ranges here.
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-papers-2026/blob/323bbda9bfb64f20e1ae0644f2d8414d417c4d35/arxiv/2606.31075/Papers/arxiv_2606_31075/MainTheorem.lean
+    relationship: other
+    note: Papers.arxiv_2606_31075.vecBiasedMeasure_le_first_of_padProb_lt and Papers.arxiv_2606_31075.vecBiasedMeasure_eq_first_iff_exists_starSet cover the t = 1 single-family bound and equality. No code reused.
+  - id: https://github.com/google-deepmind/formal-papers-2026/blob/323bbda9bfb64f20e1ae0644f2d8414d417c4d35/arxiv/2606.15618/Papers/arxiv_2606_15618/ProductStability.lean
+    relationship: other
+    note: Papers.arxiv_2606_15618.prod_pBiasedMeasure_stability gives quantitative stability at t = 1, implying exact equality by finite atom size. No code reused.
+  - id: https://github.com/wispiANt/lean-proofs/tree/2d6a137bc45420d9817a3e6c8a2541d3e42f2f2f/tokushige-near-half
+    relationship: other
+    note: NearHalf.general_uniform, NearHalf.conjecture1 and NearHalf.conjecture2 concern layers and antichains with related omission models.
+  - id: https://github.com/wispiANt/lean-proofs/tree/39b96a5c1d0ec974be157224f3eab21aac98c34a/tokushige-disproof
+    relationship: other
+    note: EF.unequal_disproof refutes the unequal-bias extension conjectured after Theorem 4.
+  - id: https://github.com/wispiANt/lean-proofs/tree/90e9dd3d68ce496eb5c167da60a756ea96177bf6/erdos-frankl-cross
+    relationship: adapts
+    note: EF.biased_theorem and EF.optimizers treat biases through one half. The local modules adapt their infrastructure, as detailed in README.
+  - id: https://github.com/wispiANt/lean-proofs/tree/e73afb895803d761b5b230fe1039de44a3a2f5ce/erdos-frankl-three
+    relationship: adapts
+    note: ThreeWise.missing_cube and local extracts of the shift, reflection and sampling library.
+  - id: https://github.com/wispiANt/lean-proofs/tree/a6f66a6b8734f76c9ba1ebd01f55f0ba5c4d55b8/erdos-matching-three/EMC
+    relationship: adapts
+    note: Finite averages and sampling including avg_insert via ThreeWise.
+  - id: https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2606.15618/Papers/arxiv_2606_15618/ExtremalProduct.lean
+    relationship: other
+    note: Papers.arxiv_2606_15618.prod_pBiasedMeasure_le_pow covers t = 1. No code reused.
+status:
+  scope: "Seven statements in the indicated common-bias ranges. Counts exclude Challenge stubs."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: EF.feasible
+      file: Many/Measure.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: EF.product_bound
+      file: Many/Product.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: EF.model_rules
+      file: Many/Models.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: EF.complete_diagonal
+      file: Many/Product.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: EF.divisible_diagonal
+      file: Many/Product.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: EF.short_diagonal
+      file: Many/Diagonal.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: EF.diagonal_bound
+      file: Many/Finish.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      notes: "Collective credit across research, formalization and verification."
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean, Lake and Mathlib."
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5, GPT-6.3 Astra]
+  notes: |-
+    The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+    These reviews were separate from development checks. No human review claimed.
+fidelity:
+  divergences: >-
+    Common bias only. The product bound requires r ≥ 6 and the all-residues bound requires r ≥ 11. The broad human questions are answered partially.
+    The exact models, equality cases and optimizer comparisons add detail.
+    Fin n and Fin r index labels and rows. Choices may repeat.
+alignment:
+  namespace: EF
+  statements:
+    - source: "Statement 1 of informal-proof.md"
+      lean: EF.feasible
+      module: Challenge
+      status: complete
+      note: "All model witnesses and scores."
+    - source: "Statement 2 of informal-proof.md"
+      lean: EF.product_bound
+      module: Challenge
+      status: complete
+      note: "Common-bias part of Section 5.4 and (4.1) for r(1−p) ≥ 5/2."
+    - source: "Statement 3 of informal-proof.md"
+      lean: EF.model_rules
+      module: Challenge
+      status: complete
+      note: "Optimizer rules for the same range."
+    - source: "Statement 4 of informal-proof.md"
+      lean: EF.complete_diagonal
+      module: Challenge
+      status: complete
+      note: "Conjecture 2 with a complete winning block at r(1−p) ≥ 5/2."
+    - source: "Statement 5 of informal-proof.md"
+      lean: EF.divisible_diagonal
+      module: Challenge
+      status: complete
+      note: "Divisible cutoff at r(1−p) ≥ 5/2."
+    - source: "Statement 6 of informal-proof.md"
+      lean: EF.short_diagonal
+      module: Challenge
+      status: complete
+      note: "Short cutoff at r(1−p) ≥ 5/2."
+    - source: "Statement 7 of informal-proof.md"
+      lean: EF.diagonal_bound
+      module: Challenge
+      status: complete
+      note: "Conjecture 2 and equality for r(1−p) ≥ 5."
+acknowledgements: "Lean, Mathlib and the EF, ThreeWise and EMC libraries detailed in README."

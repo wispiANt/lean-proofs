@@ -9,7 +9,7 @@ public import PendantWheel.Lower
 # The pendant wheel under WheelLower (FMS II Theorem 1.4 for W)
 
 The lemmas take the published inputs `CycleUpper` (proved in `PendantWheel.Cycle`) and
-`WheelLower` (a hypothesis of the final theorems, never an axiom) as arguments.
+`WheelLower` (proved in `PendantWheel.WheelLower`) as arguments.
 -/
 
 noncomputable section

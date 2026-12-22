@@ -1,0 +1,150 @@
+version: "v0.4"
+project:
+  name: Edge products without a rainbow path on four vertices
+  description: >-
+    Among m simple graphs on the same n vertices with no rainbow path of length three,
+    let M be the maximum product of edge counts. For fixed even m >= 2 or any fixed m >= 7,
+    M / n^(2m) tends to (d/2)^m where d = 4/m^2 for m <= 6 and 1/(2m-1) otherwise.
+    For m = 2k with k positive, the proposed clique construction attains the asymptotic
+    optimum exactly when k >= 4.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: Apache-2.0
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C15"]
+sources:
+  - title: Edge products without a rainbow path on four vertices
+    type: other
+    relationship: other
+    location: informal-proof.md (in the submitted package)
+    note: Companion proof of the finite estimates, limiting product and comparison.
+  - title: Extremal results for graphs avoiding a rainbow subgraph
+    authors: ["Peter Frankl", "Ervin Győri", "Zhen He", "Zequn Lv", "Nika Salia", "Casey Tompkins", "Kitti Varga", "Xiutao Zhu"]
+    type: paper
+    id: "arXiv:2204.07567v3"
+    location: "p. 10, second closing problem and p. 8, Theorems 7 and 8"
+    relationship: adapts
+    note: >-
+      The authors propose the construction. The product interpretation follows their
+      preceding results. We extend their paired-clique example and recover their
+      four-graph limit by a uniform upper bound.
+    author_endorsement: not-contacted
+  - title: Graphs without a rainbow path of length 3
+    authors: ["Sebastian Babiński", "Andrzej Grzesik"]
+    type: paper
+    id: "arXiv:2211.02308v2"
+    location: "pp. 2–3, Theorem 1, Definition 2 and constructions following Theorem 3"
+    relationship: adapts
+    note: >-
+      Their paired cliques at six colors give limiting density 1/9 in each graph,
+      already exceeding the proposal’s 1/11. Their shared independent set also
+      witnesses product lower bounds from seven colors onward.
+      The clustered graph counts have a finite analogue here using degree thresholds.
+      Their theorem concerns the minimum edge count.
+    author_endorsement: not-contacted
+  - title: Extremal Results for Graphs Avoiding a Rainbow Subgraph
+    type: paper
+    id: "doi:10.37236/11676"
+    location: "§4, p. 10, second closing problem"
+    relationship: background
+    note: The journal version makes the product of edge densities explicit.
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/1e485778ff7183fbda26b06d4b82a590fb6cd783/PaperLib/Combinatorics/ExtremalGraphTheory/RainbowSubgraph.lean"
+    relationship: other
+    note: >-
+      SimpleGraph.HasRainbowCopy and SimpleGraph.RainbowFree specialize to the
+      path condition. RainbowTriangleProductConjecture concerns triangles.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/1e485778ff7183fbda26b06d4b82a590fb6cd783/PaperLib/Combinatorics/SimpleGraph/RainbowForbidden.lean"
+    relationship: other
+    note: >-
+      SimpleGraph.TopEdgeLabeling.not_isRainbowFree_pathGraph_four concerns
+      single-valued colorings of a complete graph with at least four colors.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/Arxiv/2312.15956/RainbowTuranDensity.lean"
+    relationship: other
+    note: >-
+      Arxiv.«2312.15956».IsRainbowCopy gives a related embedding predicate.
+      Its namespace’s rainbowEx maximizes the minimum. The statement
+      rainbow_turan_density_tree_algebraic has a proof placeholder.
+status:
+  scope: >-
+    All five statements for the indicated ranges. No sharp limit for three or five
+    colors is asserted. Counts exclude the five deliberate placeholders in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: RainbowP4.proposed_free
+      file: RainbowP4/Question.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: RainbowP4.question
+      file: RainbowP4/Question.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: RainbowP4.maxEdgeProduct_tendsto
+      file: RainbowP4/Question.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: RainbowP4.product_theorem
+      file: RainbowP4/Product.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: RainbowP4.seven
+      file: RainbowP4/Product.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      tool_setup: "Lean 4, Lake and Mathlib"
+  notes: >-
+    Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+fidelity:
+  divergences: >-
+    The closing paragraph leaves the objective implicit. We take the ratio of the
+    proposed edge product to the maximum for fixed k as n grows. Clique sizes round
+    down and the independent set receives all remaining vertices. Odd m >= 7 and
+    explicit additive estimates extend the question.
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus", "GPT-6.3 Astra"]
+  notes: >-
+    The mathematical argument for even m received an internal check.
+    Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization. Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Only a comment changed in the Lean files. The comment in RainbowP4/Product.lean now restricts the neighbor bound to the relevant color and core. No human review is claimed.
+alignment:
+  namespace: RainbowP4
+  statements:
+    - source: "Frankl et al., p. 10, second closing problem"
+      lean: RainbowP4.proposed_free
+      module: Challenge
+      status: complete
+      note: "The construction is admissible for all m and n."
+    - source: "Frankl et al., p. 10, second closing problem"
+      lean: RainbowP4.question
+      module: Challenge
+      status: complete
+      note: "The product ratio tends to one exactly for k >= 4."
+    - source: "Additional result in the companion proof"
+      lean: RainbowP4.maxEdgeProduct_tendsto
+      module: Challenge
+      status: complete
+      note: "For even m >= 2 or m >= 7 the limit is (d/2)^m."
+    - source: "Additional result in the companion proof"
+      lean: RainbowP4.product_theorem
+      module: Challenge
+      status: complete
+      note: "For even m >= 2 or m >= 8 the maximum density product differs from d^m by at most 4m/n for n positive."
+    - source: "Additional result in the companion proof"
+      lean: RainbowP4.seven
+      module: Challenge
+      status: complete
+      note: "For seven colors and n positive the error from (1/13)^7 is at most 28/n."
+acknowledgements: "Lean and Mathlib are dependencies. No external proof code is vendored."
