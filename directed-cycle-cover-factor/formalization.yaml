@@ -1,0 +1,195 @@
+version: "v0.4"
+project:
+  name: "The sharp leading factor for covering directed cycles"
+  description: >-
+    In finite arc-weighted directed multigraphs with nonnegative weights, the minimum
+    cost of hitting every directed k-cycle is at most c* k times the maximum fractional
+    packing value for k >= 2. The best factor for simple unweighted digraphs divided
+    by k tends to c*, where 0.539 < c* <= 0.545. This improves the factors in
+    Yuster's Theorem 1.2, including 25/8 for k = 5.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: Apache-2.0
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C38"]
+sources:
+  - title: "The sharp leading factor for covering directed cycles"
+    type: other
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: "Proof of the cycle bounds, including the mixture certificate and sharpness construction. Priority is unknown."
+  - title: Packing and covering a given directed graph in a directed graph
+    authors: ["Raphael Yuster"]
+    contributors:
+      - name: Raphael Yuster
+        role: problem-proposer
+    type: paper
+    id: arXiv:2312.01901v1
+    location: "p. 3, question following Corollary 1.4 about Theorem 1.2, and section 2, pp. 4–5"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Supplies the problem and the earlier bounds 2k/3 and (at k = 5) 25/8."
+  - title: A Randomized Rounding Approach for DAG Edge Deletion
+    authors: ["Sina Kalantarzadeh", "Nathan Klein", "Victor Reis"]
+    type: paper
+    id: arXiv:2507.07943v1
+    location: "Section 2, Lemmas 2.1–2.2 and Theorems 2.4–2.5, and section 3, Claim 2"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      The threshold rule and Fourier argument have these precedents for path deletion
+      in acyclic digraphs and a single label law. Cycles allow the multiplier k
+      in place of k+1. Here the game allows a random choice of law.
+  - title: Packing and covering directed triangles asymptotically
+    authors: ["J. W. Cooper", "A. Grzesik", "A. Kabela", "D. Král’"]
+    type: paper
+    id: arXiv:1909.07120v2
+    location: "Theorem 2"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Weighted directed triangle bound 1.8 against fractional packing."
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-papers/blob/bad099820035dac0f20e8ee86ef297a3174c1c3e/PaperLib/Combinatorics/Hypergraph/FractionalPacking.lean
+    relationship: other
+    note: "Hypergraph.exists_isFracMatching_eq_fracMatchingNum gives unit-capacity packing attainment after translation to the hypergraph of cycle arc sets."
+  - id: https://github.com/TauCetiProject/TauCeti/blob/5bfb6b7ff5fb7804c4e02463a0f4598899a7fdb2/TauCeti/Combinatorics/SetFamily/FractionalCover.lean
+    relationship: other
+    note: "TauCeti.IsFractionalCover.covers_and_finsum_cost_le_mul_of_card_le gives factor k by frequency for the sets of cycles containing each arc."
+  - id: https://github.com/wispiANt/lean-proofs/blob/d528da50cd9586f5bbd768ee8fcb38b7fe8088fd/weighted-directed-triangle-cover/Solution.lean
+    relationship: other
+    note: "Tuza.weighted_cover_le includes attainment and a 7/4 bound for weighted directed triangles on loopless multigraphs. Here the triangle factor is 1.635."
+  - id: https://github.com/GurdjieffTrader/lean-aportes/blob/53990c9b2f27882120326419bd96d57ce07a018f/LeanAportes/ShortCyclePacking/Solution.lean
+    relationship: other
+    note: "ShortCyclePacking.fractional_packing_le bounds fractional mass on length m+1 closed walks in m-free graphs for m ≥ 3. It gives no integral cover estimate."
+  - id: https://github.com/cslib-community/cslib-frontier/tree/3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c
+    relationship: other
+    note: "Samuel Schlesinger's Matrix.FourierMotzkin.exists_projection and algebraic Farkas lemma, adapted imports via loomplanes. Apache-2.0."
+  - id: https://github.com/wispiANt/lean-proofs/tree/1ada99238495910191b7423bcb0954b878486483/loomplanes
+    relationship: other
+    note: "Loom/Duality.lean supplies the unit-capacity argument adapted in MultiDigraph.strong_duality. Apache-2.0."
+  - id: https://github.com/wispiANt/lean-proofs/tree/1ada99238495910191b7423bcb0954b878486483/yuster-directed-c4
+    relationship: other
+    note: "Generalizes the finite-field construction including indep and mixing through an intermediate variable-length construction. Apache-2.0."
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      tool_setup: "Lean 4 with Mathlib, Lake and kernel-checked finite computations."
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus, GPT-6.3 Astra]
+  notes: |-
+    Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization.
+
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Only comments changed in the Lean files. They clarify the alphabet size and threshold for patterns, the rounding inequality and the notation in the mixing bound. The statements, proofs and build inputs stayed the same. Development checks were separate. No human review is claimed.
+fidelity:
+  divergences: >-
+    Cycle copies are sets of arc identities. Loops are allowed and unused by cycles
+    for k >= 2. Nonnegative fractional covers may exceed one, as clipping at one
+    preserves feasibility and cannot increase cost. Sharpness uses unit weights,
+    no parallel arcs, loops or opposite pairs. The best factor permits opposite pairs.
+status:
+  scope: >-
+    Weighted fractional packing comparison and asymptotic sharpness for simple
+    digraphs. Conjecture 1.5 concerns integral packing and is outside the Lean targets.
+    No algorithm or exact fixed-k optimum is claimed.
+    The counts exclude Challenge placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: YusterSharp.optima_attained
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: YusterSharp.upper_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: YusterSharp.cover_of_fracCover
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: YusterSharp.upper_bound_545
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: YusterSharp.upper_bound_sqrt
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: YusterSharp.upper_bound_three
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: YusterSharp.cStar_bounds
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: YusterSharp.bestFactor_le_cStar
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: YusterSharp.lower_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: YusterSharp.bestFactor_limit
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+alignment:
+  namespace: YusterSharp
+  statements:
+    - source: "Both cover and fractional packing optima are attained"
+      lean: YusterSharp.optima_attained
+      module: Challenge
+      status: complete
+    - source: "Yuster p. 3, Theorem 1.2 improvement with c* k"
+      lean: YusterSharp.upper_bound
+      module: Challenge
+      status: complete
+    - source: "Rounding any nonnegative fractional cover with factor c* k"
+      lean: YusterSharp.cover_of_fracCover
+      module: Challenge
+      status: complete
+    - source: "Yuster p. 3, Theorem 1.2 improvement with factor 0.545 k"
+      lean: YusterSharp.upper_bound_545
+      module: Challenge
+      status: complete
+    - source: "Consequence with factor (2 - sqrt 2) k"
+      lean: YusterSharp.upper_bound_sqrt
+      module: Challenge
+      status: complete
+    - source: "Triangle factor 1.635"
+      lean: YusterSharp.upper_bound_three
+      module: Challenge
+      status: complete
+    - source: "0.539 < c* <= 0.545"
+      lean: YusterSharp.cStar_bounds
+      module: Challenge
+      status: complete
+    - source: "Simple unit-weight factor at most c* k"
+      lean: YusterSharp.bestFactor_le_cStar
+      module: Challenge
+      status: complete
+    - source: "Every c below c* fails at scale c k on oriented graphs for all sufficiently large k"
+      lean: YusterSharp.lower_bound
+      module: Challenge
+      status: complete
+    - source: "Simple unit-weight factor divided by k tends to c*"
+      lean: YusterSharp.bestFactor_limit
+      module: Challenge
+      status: complete

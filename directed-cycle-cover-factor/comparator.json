@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "YusterSharp.optima_attained",
+    "YusterSharp.upper_bound",
+    "YusterSharp.cover_of_fracCover",
+    "YusterSharp.upper_bound_545",
+    "YusterSharp.upper_bound_sqrt",
+    "YusterSharp.upper_bound_three",
+    "YusterSharp.cStar_bounds",
+    "YusterSharp.bestFactor_le_cStar",
+    "YusterSharp.lower_bound",
+    "YusterSharp.bestFactor_limit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
