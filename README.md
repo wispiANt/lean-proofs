@@ -211,6 +211,7 @@ These projects give new bounds, special cases or extensions. Some asymptotic con
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
 | [erdos-hammer-838](erdos-hammer-838/) | Erdős–Hammer #838. For the minimum number F(n) of convex subsets of n planar points in general position, log₂ F(n) / (log₂ n)² tends to a computable constant c with 3/8 ≤ c ≤ 0.45373338733412. Its exact value remains open. | Pending submission |
+| [monochromatic-four-holes](monochromatic-four-holes/) | An 86-point drawing avoids empty monochromatic convex quadrilaterals, so any universal threshold is at least 87. The bound of 86 is sharp under two balanced split levels. | Pending submission |
 
 </details>
 

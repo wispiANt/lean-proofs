@@ -1,0 +1,162 @@
+version: "v0.4"
+project:
+  name: "Empty monochromatic quadrilaterals and a sharp bound for two balanced splits"
+  description: >-
+    We give two disjoint sets of 43 points each in the real plane whose union
+    is in general position and admits no monochromatic four-hole. Consequently every
+    universal forcing threshold is at least 87. Its existence remains open.
+    For sets admitting two levels of balanced mutually avoiding splits the
+    maximum avoiding size is exactly 86. The novelty of the construction and
+    the restricted bound is unknown.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+repository:
+  role: substantive-development
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["52C10", "05D10"]
+sources:
+  - title: "A certificate for 86 points"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md"
+    note: "Construction, threshold implication and restricted sharpness with checked certificates."
+  - title: "Chromatic Variants of the Erdős-Szekeres Theorem on Points in Convex Position"
+    authors: ["Olivier Devillers", "Ferran Hurtado", "Gyula Károlyi", "Carlos Seara"]
+    contributors:
+      - {name: "Olivier Devillers", role: problem-proposer}
+      - {name: "Ferran Hurtado", role: problem-proposer}
+      - {name: "Gyula Károlyi", role: problem-proposer}
+      - {name: "Carlos Seara", role: problem-proposer}
+    id: "https://web.mat.upc.edu/carlos.seara/data/publications/articles/chromESFinal.pdf"
+    type: paper
+    location: "Author manuscript, Conjecture 3.1, printed pp. 11–12"
+    relationship: background
+    note: "Asks whether all sufficiently large two-colored point sets force a monochromatic four-hole."
+    author_endorsement: not-contacted
+  - title: "On Erdős–Szekeres problem and related problems"
+    authors: ["V. A. Koshelev"]
+    id: "arXiv:0910.2700v1"
+    type: paper
+    location: "Section 5, pp. 7–8, paragraph preceding Picture 3"
+    relationship: background
+    note: "Asks for the maximum avoiding size and presents a 46-point example. The present coordinates are independent."
+    author_endorsement: not-contacted
+  - title: "36 two-colored points with no empty monochromatic convex fourgons"
+    authors: ["Clemens Huemer", "Carlos Seara"]
+    id: "https://web.mat.upc.edu/carlos.seara/data/publications/articles/no_convex_4gon.pdf"
+    type: paper
+    relationship: background
+    location: "Manuscript p. 1 and Fig. 1 on p. 2"
+    note: "Earlier statement of the maximum question and a 36-point example."
+  - title: "Points, Lines, and Circles. Some Contributions to Combinatorial Geometry"
+    authors: ["Manfred Scheucher"]
+    id: "https://doi.org/10.14279/depositonce-9542"
+    type: other
+    relationship: background
+    location: "TU Berlin dissertation (2020), §9.3, pp. 120–121"
+    note: "Reports 48 realizable points, coordinates unverified here. The 77-point example is abstract."
+  - title: "Combinatorial Geometry of Erdős–Szekeres Type Problems: SAT/ASP Modeling and Linear Subreduction"
+    authors: ["Vitalii Koshelev", "Alexey Koshka"]
+    id: "arXiv:2604.20120v1"
+    type: paper
+    relationship: background
+    location: "Page 4 note 4 and p. 17"
+    note: "Reports a verification limitation for 48 points and distinguishes an abstract 90-point signotope from realizations."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/1e485778ff7183fbda26b06d4b82a590fb6cd783/PaperLib/Geometry/Euclidean/HortonSet/Basic.lean"
+    relationship: other
+    note: "EuclideanGeometry.IsHighAbove. Directional separation in Horton sets implies mutual avoidance. Our splits need no prescribed direction. No code reused."
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/323bbda9bfb64f20e1ae0644f2d8414d417c4d35/arxiv/2603.21293/Papers/arxiv_2603_21293/Triangulation.lean"
+    relationship: other
+    note: "Papers.arxiv_2603_21293.IsEmptyConvexQuad. An uncolored definition using crossing diagonals. No code reused."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjecturesForMathlib/Geometry/2d.lean"
+    relationship: other
+    note: "EuclideanGeometry.HasEmptyConvexNGon. An uncolored definition using interior emptiness. No code reused."
+  - id: "https://github.com/TomaszHoogendijk/lean-proofs/blob/569d82900c1aa722591c755d376810d7a8b2f673/erdos-216/Erdos216/Upper.lean"
+    relationship: other
+    note: "Erdos216.Plane.five. The uncolored five-point result does not require monochromatic vertices. No code reused."
+  - id: "https://github.com/GurdjieffTrader/lean-aportes/blob/d96e749cc2cfef4dcabd7d4a108dc3ecb7f85a5c/LeanAportes/Erdos216/Solution.lean"
+    relationship: other
+    note: "Aportes.Erdos216.cinco. Applying the five-point result within one color would miss blockers of the opposite color. No code reused."
+  - id: "https://github.com/bsubercaseaux/EmptyHexagonLean/blob/3073981d2aa5aa1e399b382e605c0ed12a0b69af/Lean/Geo/LowerBound/HoleCheckerProof.lean"
+    relationship: other
+    note: "Geo.HoleChecker.hole_lower_bound concerns uncolored holes. No import or copied code."
+status:
+  scope: "Unrestricted construction and threshold lower bound, exact maximum for two levels of balanced mutually avoiding splits."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: FourHoles.avoiding86
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: FourHoles.threshold_lower_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: FourHoles.balanced86
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: FourHoles.upper86
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      framework: "OpenAI agent environment"
+      tool_setup: "Python and C++ for certificate generation and compression, Lean 4.36.0 and Mathlib for proof, Lake Comparator for replay."
+  notes: >-
+    Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+    The proof uses kernel reduction for the embedded coordinates, blockers, geometric
+    clause maps and propositional refutations. CaDiCaL supplied untrusted traces.
+    The 22-site proof uses a shortened trace with 1,718,163 references.
+    Its packed checker verifies every reference against earlier rows.
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus", "GPT-6.3 Astra"]
+  notes: |
+    Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization.
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+fidelity:
+  divergences: >-
+    The witness uses both colors as in the conjecture. The universal statements allow an unused color.
+    The witness is a partial answer. The threshold statement quantifies over all
+    natural numbers with the forcing property. Convex hulls include their boundaries,
+    which cannot contain additional sites in general position.
+    The two-level restriction is introduced here and does not occur in the
+    unrestricted questions. The upper bound requires that restriction.
+alignment:
+  namespace: FourHoles
+  statements:
+    - source: "A certificate for 86 points, witness for the extremal problem in Koshelev §5."
+      lean: FourHoles.avoiding86
+      module: Challenge
+      status: complete
+    - source: "A certificate for 86 points, lower bound conditional on the forcing property of Conjecture 3.1."
+      lean: FourHoles.threshold_lower_bound
+      module: Challenge
+      status: complete
+    - source: "A certificate for 86 points, attainment with two balanced mutually avoiding levels."
+      lean: FourHoles.balanced86
+      module: Challenge
+      status: complete
+    - source: "A certificate for 86 points, upper bound with two balanced mutually avoiding levels."
+      lean: FourHoles.upper86
+      module: Challenge
+      status: complete
+acknowledgements: >-
+  We use Lean and Mathlib. We adapted our own orientation checker and
+  propositional checker. CaDiCaL and lrat-trim were used during proof
+  generation. The Lake and Comparator configuration follows the Kiraly
+  and perfect-matching-diameter packages. See README.md for revisions
+  and licensing.
