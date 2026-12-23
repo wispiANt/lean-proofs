@@ -1,0 +1,214 @@
+version: v0.4
+project:
+  name: Unbounded extra cuts in fair flipping sequences
+  description: For every natural C there is an open necklace with k colours of even multiplicity for which
+    every fair flipping sequence has a row with more than k + C cuts. At depth d the construction uses
+    k = (9^(d+1) − 1)/4 colours and requires at least k + d + 2 cuts.
+  authors:
+  - wispiANt
+  responsible_maintainers:
+  - wispiANt
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A05
+sources:
+- title: Unbounded extra cuts in fair flipping sequences
+  type: other
+  relationship: other
+  location: informal-proof.md (in the submitted package)
+  note: Companion proof of the recursive lower bound and its consequences.
+- title: Fair splitting of necklaces with valued beads
+  authors:
+  - Noga Alon
+  - Zuzanna Grabarz
+  - Jarosław Grytczuk
+  - Marta Więcławska
+  contributors:
+  - name: Noga Alon
+    role: problem-proposer
+  - name: Zuzanna Grabarz
+    role: problem-proposer
+  - name: Jarosław Grytczuk
+    role: problem-proposer
+  - name: Marta Więcławska
+    role: problem-proposer
+  id: arXiv:2612.09956
+  type: paper
+  location: v1, §§4.1, 4.3, Proposition 4.9 and Question 4.11 (second part), p. 15
+  relationship: adapts
+  note: The authors pose the question. We use their flipping sequences and adapt the four-cut argument
+    for their base word by tracking bead 4 in place of the final length count.
+  author_endorsement: not-contacted
+- title: Unbounded, in fact linear, overhead in exactly-once necklace flipping sequences
+  type: manuscript
+  id: https://github.com/FlareZ123/sniper/blob/34709d90b4b1af984345801d22435bf1f3fa4f53/problems/valued-necklace-fair-splitting/im-results/unbounded-flip-overhead-agent41.md
+  location: Agent 41, §§1–5, also identified in FlareZ123/sniper issue 4551
+  relationship: independently-proves
+  note: Earlier negative answer by a region construction with linear excess. This package proves
+    unboundedness by a different recursive family with a logarithmic lower bound.
+- title: A three-colour necklace requiring six cuts during once-per-bead exchanges
+  authors: [Zixuan He]
+  type: preprint
+  id: https://doi.org/10.5281/zenodo.25030417
+  location: DataCite abstract, v1.0, paragraphs 1–6
+  relationship: background
+  note: The abstract reports the six-cut example and complementary-distance test for the first
+    part of Question 4.11. The full text was unavailable.
+related_formalizations:
+- id: https://github.com/the-omega-institute/trureturing/blob/cbd74b3b5b67df5e9746534c59426268bb6e57a6/D5/S3/Combinatorics/FairDivision/Necklace/NecklaceExactlyOnceCutBound.lean
+  relationship: other
+  note: The Omega Institute, trureturing, NecklaceExactlyOnceCutBound.result refutes k + 2. Its four_cut_visit
+    and timing argument inform the proof. No code copied or imported.
+- id: https://github.com/FlareZ123/sniper/blob/45f5eec7cb99ce77184f13448005e822bca3db9c/problems/valued-necklace-fair-splitting/sims/FlipOverhead41.lean
+  relationship: other
+  note: FlipOverhead41.anchorObstruction6 and phaseCounts give local results for the region approach. No global unboundedness conclusion in these lemmas.
+- id: https://github.com/FlareZ123/sniper/blob/45f5eec7cb99ce77184f13448005e822bca3db9c/problems/valued-necklace-fair-splitting/sims/FlipTrajectory72.lean
+  relationship: other
+  note: FlipTrajectory72.changes_parity and separator_charge give local results for the region approach. No global unboundedness conclusion in these lemmas.
+- id: https://github.com/FlareZ123/sniper/blob/45f5eec7cb99ce77184f13448005e822bca3db9c/problems/valued-necklace-fair-splitting/sims/Necklace15.lean
+  relationship: other
+  note: Necklace15.anchor6 gives a local result for the region approach. No global unboundedness conclusion in this lemma.
+- id: https://github.com/FlareZ123/sniper/blob/45f5eec7cb99ce77184f13448005e822bca3db9c/problems/valued-necklace-fair-splitting/sims/NecklaceMulti28.lean
+  relationship: other
+  note: NecklaceMulti28.colorCount10 and hitLoss10 give local results for the region approach. No global unboundedness conclusion in these lemmas.
+- id: https://github.com/lean4human/L4H-20261208-171319-2551-NecklaceFlippingSequenceAbsoluteCutOverhead/blob/eb2eb11e50bd2641854db28a93ad0a2a9efcce32/lean/targets/proposition/Target.lean
+  relationship: other
+  note: wishpool_target_prop states the affirmative version of the question.
+- id: https://github.com/lean4human/L4H-20261208-170932-2550-AlonEtAlQuestion411NecklaceFlippingKPlusTwo/blob/d957661b5a73028bdadb368cf7e07c3caa061ed0/lean/proofs/proposition/Solution.lean
+  relationship: other
+  note: wishpool_disproof translates the six-colour obstruction to schedules for the fixed allowance two.
+- id: https://github.com/lean4human/L4H-20261208-170932-0CD3-AlonEtAlConjecture413FairNecklaceFlipWalk/blob/5fa0baaf390a02ffd90c47249363880168a5e7f8/lean/proofs/proposition/Solution.lean
+  relationship: other
+  note: wishpool_solution gives a walk allowing repeated moves.
+- id: https://github.com/the-omega-institute/trureturing/blob/5d17ed32b873f972282bbaadfb195c73870ba2d6/D5/S3/Combinatorics/FairDivision/Necklace/NecklaceFlipWalk.lean
+  relationship: other
+  note: NecklaceFlipWalk.exists_fair_flip_walk gives a k + 1 walk allowing repeats.
+- id: https://github.com/google-deepmind/formal-papers/blob/bad099820035dac0f20e8ee86ef297a3174c1c3e/PaperLib/Combinatorics/Words/NecklaceSplitting.lean
+  relationship: other
+  note: List.IsEvenWord.exists_isFairSplitting_le bounds a single fair split.
+- id: https://github.com/google-deepmind/formal-papers/blob/bad099820035dac0f20e8ee86ef297a3174c1c3e/PaperLib/Topology/BorsukUlam/NecklaceSplitting.lean
+  relationship: other
+  note: BorsukUlam.exists_orderedIntervalPartition_necklace_splitting_fin treats a single interval partition.
+- id: https://github.com/lviennot/necklace-by-tucker/blob/cf4144f23f98d638125402a2293e3abbc534a5d6/proofs/Lax131068Proofs/NecklaceSplitting.lean
+  relationship: other
+  note: Lax131068Proofs.NecklaceSplitting.necklace_splitting concerns a single multiway split. Its imports contain a parallel axiom. Dependency independence is unverified.
+- id: https://github.com/rainwangphy/aftd-platform/blob/178c034eaa3b551ecd55c16997be920058cdba88/lean/AFTD/Kb/GameTheoryEconomics/NecklaceCuts.lean
+  relationship: other
+  note: necklace_cuts counts adjacent changes.
+- id: https://github.com/rainwangphy/aftd-platform/blob/178c034eaa3b551ecd55c16997be920058cdba88/lean/AFTD/Kb/GameTheoryEconomics/NecklaceFairBisection.lean
+  relationship: other
+  note: necklace_fair_bisection expresses colour balance.
+- id: https://github.com/rainwangphy/aftd-platform/blob/178c034eaa3b551ecd55c16997be920058cdba88/lean/AFTD/Kb/GameTheoryEconomics/NecklaceFlipGraphOneColourWalk.lean
+  relationship: other
+  note: necklace_flip_graph_one_colour_walk treats one colour.
+status:
+  scope: For every natural C there is an open necklace with k colours of even multiplicity for which every
+    fair flipping sequence has a row with more than k + C cuts. At depth d the construction uses k = (9^(d+1)
+    − 1)/4 colours and requires at least k + d + 2 cuts. Solution and library only for hole counts. The
+    stronger linear bound from Agent 41 is outside this formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: NecklaceCuts.flipping_iff
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: NecklaceCuts.flipping_last
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: NecklaceCuts.cut_isLeast
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: NecklaceCuts.family_bound
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: NecklaceCuts.overhead_unbounded
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: NecklaceCuts.no_absolute_constant
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus 5.5
+    - GPT-6.2 Sol
+    - GPT-6.2/6.3 Astra
+    - Gemini 4 Neon
+    tool_setup: Lean 4.36.0 and Mathlib
+  notes: Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical
+    research, formalization, and verification.
+fidelity:
+  divergences: Positions distinguish beads. Colours in the counterexamples are natural numbers. Every
+    finite palette admits such a labelling. Taking a natural ceiling covers any proposed real constant.
+    Empty words are allowed.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus, GPT-6.3 Astra]
+  notes: |
+    Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization.
+
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Only comments changed in the Lean files. They clarify the equality conditions, positive period and distinct colours, and explain why the proof tracks bead 4. The statements, proofs and build inputs stayed the same. Development checks were separate. No human review is claimed.
+alignment:
+  namespace: NecklaceCuts
+  statements:
+  - source: §4.1, p. 9. Equivalent description by opposite-side swaps moving each bead once.
+    lean: NecklaceCuts.flipping_iff
+    module: Challenge
+    status: complete
+  - source: §4.1, p. 9. Final row complements the first.
+    lean: NecklaceCuts.flipping_last
+    module: Challenge
+    status: complete
+  - source: §4.3, p. 11. The least uniform row bound exists and is attained.
+    lean: NecklaceCuts.cut_isLeast
+    module: Challenge
+    status: complete
+  - source: Recursive family lower bound in the companion proof.
+    lean: NecklaceCuts.family_bound
+    module: Challenge
+    status: complete
+  - source: Question 4.11, p. 15, second part. A counterexample for each allowance.
+    lean: NecklaceCuts.overhead_unbounded
+    module: Challenge
+    status: complete
+  - source: Question 4.11, p. 15, second part. No absolute constant works.
+    lean: NecklaceCuts.no_absolute_constant
+    module: Challenge
+    status: complete

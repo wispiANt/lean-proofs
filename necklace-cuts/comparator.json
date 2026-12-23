@@ -1,0 +1,18 @@
+{
+ "challenge_module": "Challenge",
+ "solution_module": "Solution",
+ "theorem_names": [
+  "NecklaceCuts.flipping_iff",
+  "NecklaceCuts.flipping_last",
+  "NecklaceCuts.cut_isLeast",
+  "NecklaceCuts.family_bound",
+  "NecklaceCuts.overhead_unbounded",
+  "NecklaceCuts.no_absolute_constant"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "enable_nanoda": true
+}

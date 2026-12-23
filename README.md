@@ -164,6 +164,7 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
 | [anti-ramsey-partitions](anti-ramsey-partitions/) | Exact maximum number of colours on the proper nonempty subsets of an r-element set that avoids a rainbow partition, for every r ≥ 5 (Janjić, Kamčev and Tukara, Question 6.1) | Pending submission |
+| [necklace-cuts](necklace-cuts/) | For every constant C, some k-colour necklace requires more than k + C cuts at a step of every fair flipping sequence (Alon et al., Question 4.11, second part) | Pending submission |
 | [crim-conway-pair](crim-conway-pair/) | In CRIM, a partition has Conway pair (1,0) exactly when its boundary word lies in an explicit three-family regular language (Bašić–Gottlieb–Krnc Question 4), with the counts by boundary length and normal value one on all even boundaries | [PALOMAR-2026-12-20-000090](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000090&version=1) |
 | [fusible-conjecture](fusible-conjecture/) | For a fusible number x with successor y, every fusible number in the n-th window of [x+1, y+1) is the fusion of the n-th successor of x with a fusible partner: every fusible number is meek (Erickson–Nivasch–Xu Conjecture 7.1) | Pending submission |
 | [saganmodal](saganmodal/) | Modal chain decompositions for every principal ideal of strong compositions, including rectangles (Sagan, Question 3.6) | Pending submission |
