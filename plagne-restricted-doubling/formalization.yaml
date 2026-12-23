@@ -1,0 +1,114 @@
+version: "v0.4"
+project:
+  name: "Restricted doubling in groups with cyclic odd part"
+  description: >-
+    Plagne's inequality for finite abelian groups with cyclic odd part and a reduction
+    for all finite abelian groups to an inequality of Wang in odd order.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: Apache-2.0
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B13"]
+sources:
+  - title: "Restricted doubling in groups with cyclic odd part"
+    type: other
+    relationship: other
+    location: informal-proof.md
+    note: "Companion proof of the partial result and the conditional reduction. Priority is unknown."
+  - title: "On the minimum size of restricted sumsets in cyclic groups"
+    authors: ["Béla Bajnok"]
+    contributors:
+      - name: "Alain Plagne"
+        role: problem-proposer
+    type: article
+    location: "https://arxiv.org/pdf/1305.2141v2"
+    relationship: independently-proves
+    note: >-
+      Conjecture 11 on p. 8 attributes the question to Plagne. For the upper bound on
+      ordinary doubling we prove the h = 2 upper direction of Theorem 2 (Eliahou,
+      Kervaire and Plagne) by constructing sets in quotients. Theorems 7 and 10
+      record the prime-order and least-prime precedents.
+    author_endorsement: not-contacted
+  - title: "On three conjectures of Lev on restricted sumsets"
+    authors: ["Yujie Wang"]
+    type: preprint
+    location: "https://arxiv.org/pdf/2612.06900v1"
+    relationship: formalizes
+    note: >-
+      The proof uses the formalization of Proposition 2.1 for cyclic groups.
+      The all-groups implication assumes Proposition 6.1, equation (1.2) in odd order.
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/wispiANt/lean-proofs/tree/1ada99238495910191b7423bcb0954b878486483/cyclic-restricted-doubling"
+    relationship: other
+    note: "Bajnok.restricted_minimum gives the exact cyclic minimum for m ≥ 3. Reuses Bajnok.wang_proposition_2_1 and dependencies. Bajnok.lean omits the Minimum import and nested."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Additive/Kneser.lean"
+    relationship: other
+    note: "Uses Finset.card_add_stabilizer_add_le from PaperLib, unchanged via cyclic-restricted-doubling, Apache-2.0."
+  - id: "https://github.com/google-deepmind/formal-papers/tree/147a587fa6107c25dde3dc9ec88d9af9872530c8/PaperLib/Combinatorics/Additive"
+    relationship: other
+    note: "Finset.card_subsumSet_two_ge_min_minFac_of_le and ZMod.erdos_heilbronn give the least-prime and prime-order bounds."
+  - id: "https://github.com/google-deepmind/formal-papers-2024/blob/386f845dce130a8604f86e8df99303918c544a9f/arxiv/2403.03549/Papers/arxiv_2403_03549/MainTheorem.lean"
+    relationship: other
+    note: "Papers.arxiv_2403_03549.card_subsumSet_ge_min_minFac_of_le specializes to the same least-prime bound."
+  - id: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/v4.29.1/ErdosProblems/Erdos476.lean"
+    relationship: other
+    note: "Erdos476.erdos_476 covers prime order."
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/acc4df3b149481dc82c441d5709f5221ef8b31c3/TauCeti/Combinatorics/Additive/Polynomial/RestrictedSumset.lean"
+    relationship: other
+    note: "Finset.min_le_card_restrictedSumset_const covers prime order."
+  - id: "https://github.com/facebookresearch/atlas-lean/blob/dd5f977fc2fd4b604f1765225a1ff2850bc340ae/library/MathlibExt/Combinatorics/Additive/ErdosHeilbronn.lean"
+    relationship: other
+    note: "MathlibExt.Combinatorics.Additive.ErdosHeilbronn.dias_da_silva_hamidoune_two treats prime fields."
+status:
+  scope: >-
+    Both implications are proved for 1 <= m <= |G|. Wang's odd-order hypothesis is
+    unproved here. Counts exclude the two Challenge placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: Plagne.plagne_oddCyclic
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: Plagne.plagne_of_wang
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      tool_setup: "Lean 4 with Mathlib and Lake."
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
+fidelity:
+  divergences: >-
+    The inequality uses addition to avoid truncated subtraction. The two minima
+    range independently over m-element sets. Quantifying over every represented sum
+    is equivalent to using the least multiplicity. Empty inputs give no represented sum.
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus", "GPT-6.3 Astra"]
+  notes: |
+    The Lean formalization was independently reviewed by Claude Opus (version 5.6) and GPT-6.3 Astra.
+
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs.
+
+    Only Lean comments changed after those reviews. They clarify two fibre size conditions and replace references to unpublished notes. The documents also clarify the construction range, prior work and credit. The reviews were separate from development checks. No human review is claimed.
+alignment:
+  namespace: Plagne
+  statements:
+    - source: "Bajnok v2, Conjecture 11, p. 8, restricted to cyclic odd part"
+      lean: Plagne.plagne_oddCyclic
+      module: Challenge
+      status: complete
+      note: "Every odd-order subgroup must be cyclic."
+    - source: "Bajnok v2, Conjecture 11, p. 8, assuming Wang v1 Proposition 6.1"
+      lean: Plagne.plagne_of_wang
+      module: Challenge
+      status: complete
+      note: "Conditional on (1.2) in all finite abelian groups of odd order."
