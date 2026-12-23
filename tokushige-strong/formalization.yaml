@@ -104,8 +104,12 @@ automation:
   notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
 review:
   status: agent-reviewed
-  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. No human mathematical review claimed."
+  reviewers: ["Claude Opus 5.5", "GPT-6.3 Astra"]
+  notes: |-
+    The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs.
+    After both reviews, we corrected comments in 13 EF files and copied the definitions used by the three statements into Challenge.lean so it can compile with Mathlib alone. The statements and proofs are unchanged.
+    No human mathematical review claimed.
 fidelity:
   divergences: >-
     Both single-family questions are restricted to t ≥ 4 and n ≥ t.

@@ -78,6 +78,10 @@ Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated 
 
 The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
 
+Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs.
+
+After both reviews, we corrected comments in 13 EF files and copied the definitions used by the three statements into Challenge.lean so it can compile with Mathlib alone. The statements and proofs are unchanged.
+
 ## Verify
 
 Use Lean 4.36.0 with Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Run `lake exe cache get` and `lake build` here. Only the three Challenge statements contain placeholders. The proof uses only propext, Classical.choice and Quot.sound. From the [repository root](https://github.com/wispiANt/lean-proofs) run
