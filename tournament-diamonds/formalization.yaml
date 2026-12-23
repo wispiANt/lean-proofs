@@ -1,0 +1,234 @@
+version: v0.4
+project:
+  name: Counterexamples to two bounds on tournament diamonds and hyperedges
+  description: A tournament on 17 vertices has 702 diamonds against the proposed upper bound of 700. Its diamond
+    sets give a four-uniform hypergraph with zero or two edges on every five vertices. Both bounds fail at every
+    order 2^k + 1 for k >= 4.
+  authors:
+  - wispiANt
+  license: Apache-2.0
+  responsible_maintainers:
+  - wispiANt
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C20
+  - 05C65
+sources:
+- title: Counterexamples to two bounds on tournament diamonds and hyperedges
+  type: other
+  relationship: other
+  location: informal-proof.md
+  note: The construction and proof of the two disproofs.
+- title: Matricial characterization of tournaments with maximum number of diamonds
+  id: arXiv:1906.04672v1
+  authors:
+  - Wiam Belkouche
+  - Abderrahim Boussaïri
+  - Soufiane Lakhlifi
+  - Mohamed Zaidi
+  contributors:
+  - name: Wiam Belkouche
+    role: problem-proposer
+  - name: Abderrahim Boussaïri
+    role: problem-proposer
+  - name: Soufiane Lakhlifi
+    role: problem-proposer
+  - name: Mohamed Zaidi
+    role: problem-proposer
+  location: Conjecture 17, p. 14
+  type: paper
+  relationship: background
+  note: The authors propose the bound refuted here.
+  author_endorsement: not-contacted
+- title: An exact extremal result for tournaments and 4-uniform hypergraphs
+  id: arXiv:1802.07621v1
+  authors:
+  - Wiam Belkouche
+  - Abderrahim Boussaïri
+  - Soufiane Lakhlifi
+  - Mohammed Zaidi
+  contributors:
+  - name: Wiam Belkouche
+    role: problem-proposer
+  - name: Abderrahim Boussaïri
+    role: problem-proposer
+  - name: Soufiane Lakhlifi
+    role: problem-proposer
+  - name: Mohammed Zaidi
+    role: problem-proposer
+  location: Conjecture 14 part 2, p. 10
+  type: paper
+  relationship: independently-proves
+  note: The authors pose the bound refuted here. Page 2 credits Baber for the diamond hypergraph construction.
+    We prove its stated five-vertex property by finite enumeration.
+  author_endorsement: not-contacted
+- title: Extremal arborescences in graph orientations
+  id: arXiv:2610.25886v1
+  authors: [Jianing Liu, Zhijun Xu]
+  location: Proposition 6.1, p. 26
+  type: paper
+  relationship: background
+  note: The fourth coefficient bound implies a stronger diamond bound on regular tournaments of order 4k+1 for k ≥ 1.
+- title: "Equiangular tight frames in real symplectic space: Zauner’s conjecture and the skew Hadamard conjecture"
+  id: arXiv:2509.14463v1
+  authors: [Kean Fallon]
+  location: Section 4.2, Lemma 31
+  type: paper
+  relationship: background
+  note: A strict upper bound with a larger threshold for orders 4k+1 with k ≥ 1.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Analysis/EquiangularTightFrame/SkewConference.lean
+  relationship: other
+  note: Matrix.IsSkewConferenceMatrix and Matrix.isSkewConferenceMatrix_iff specialize to the same conditions over the integers at positive orders.
+- id: https://github.com/google-deepmind/formal-papers-2021/blob/44d59df0aa601f2129f6a1eab8d44caedfddbccc/arxiv/2109.14995/Papers/arxiv_2109_14995/Prelims.lean
+  relationship: other
+  note: Papers.arxiv_2109_14995.isSkewConferenceMatrix_skewConferenceDouble proves the doubling step for positive order. This project proves that step locally and derives the tournament counts.
+status:
+  scope: A tournament on 17 vertices has 702 diamonds against the proposed upper bound of 700. Its diamond sets
+    give a four-uniform hypergraph with zero or two edges on every five vertices. Both bounds fail at every order
+    2^k + 1 for k >= 4. The true maxima are undetermined here. Counts exclude Challenge placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: TournamentDiamonds.diamonds_isFF4
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: TournamentDiamonds.diamondCount_T17
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: TournamentDiamonds.conjecturedMax_17
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: TournamentDiamonds.conjecture17_false
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: TournamentDiamonds.conjecture14_part2_false
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: TournamentDiamonds.excess_of_skewConference
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: TournamentDiamonds.excess_at_powers
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: TournamentDiamonds.conjecture17_fails_at_infinitely_many_orders
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: TournamentDiamonds.conjecture14_part2_fails_at_infinitely_many_orders
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus 5.5
+    - GPT-6.2 Sol
+    - GPT-6.2/6.3 Astra
+    - Gemini 4 Neon
+    tool_setup: Lean 4 and Mathlib with exact finite checks.
+  notes: Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research,
+    formalization, and verification.
+fidelity:
+  divergences: Fin n labels the vertices. Each unordered vertex set counts once. Rational arithmetic preserves the
+    bound. The results refute part 2 only of Conjecture 14.
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus", "GPT-6.3 Astra"]
+  notes: |
+    The Lean formalization was independently reviewed by Claude Opus (version 5.6) and GPT-6.3 Astra.
+
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs.
+
+    The only changes in Lean files were comments clarifying the Pfaffian signs, the reversal matrix and the exchange calculation. Documentation changes explain the row product and notation and update the credits. Both reviews were separate from development checks. No human review is claimed.
+alignment:
+  namespace: TournamentDiamonds
+  statements:
+  - source: 1802.07621v1 p. 2, diamond hypergraph
+    lean: TournamentDiamonds.diamonds_isFF4
+    module: Challenge
+    status: complete
+  - source: Explicit example, 702 diamonds
+    lean: TournamentDiamonds.diamondCount_T17
+    module: Challenge
+    status: complete
+  - source: Evaluation at 17
+    lean: TournamentDiamonds.conjecturedMax_17
+    module: Challenge
+    status: complete
+  - source: 1906.04672v1 Conjecture 17
+    lean: TournamentDiamonds.conjecture17_false
+    module: Challenge
+    status: complete
+  - source: 1802.07621v1 Conjecture 14 part 2
+    lean: TournamentDiamonds.conjecture14_part2_false
+    module: Challenge
+    status: complete
+  - source: Conditional construction from a skew conference matrix of order m >= 2
+    lean: TournamentDiamonds.excess_of_skewConference
+    module: Challenge
+    status: complete
+  - source: Exact excess at powers of two plus one for k >= 4
+    lean: TournamentDiamonds.excess_at_powers
+    module: Challenge
+    status: complete
+  - source: Unbounded counterexamples to Conjecture 17
+    lean: TournamentDiamonds.conjecture17_fails_at_infinitely_many_orders
+    module: Challenge
+    status: complete
+  - source: Unbounded counterexamples to Conjecture 14 part 2
+    lean: TournamentDiamonds.conjecture14_part2_fails_at_infinitely_many_orders
+    module: Challenge
+    status: complete
+acknowledgements: Lean and Mathlib. The tournament structure, sign convention and relabelling adapt earlier work
+  by this project on tournament cycles.

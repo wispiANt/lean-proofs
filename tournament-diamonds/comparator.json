@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TournamentDiamonds.diamonds_isFF4",
+    "TournamentDiamonds.diamondCount_T17",
+    "TournamentDiamonds.conjecturedMax_17",
+    "TournamentDiamonds.conjecture17_false",
+    "TournamentDiamonds.conjecture14_part2_false",
+    "TournamentDiamonds.excess_of_skewConference",
+    "TournamentDiamonds.excess_at_powers",
+    "TournamentDiamonds.conjecture17_fails_at_infinitely_many_orders",
+    "TournamentDiamonds.conjecture14_part2_fails_at_infinitely_many_orders"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
