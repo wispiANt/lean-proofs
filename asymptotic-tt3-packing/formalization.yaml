@@ -1,0 +1,114 @@
+version: "v0.4"
+project:
+  name: Asymptotic packing of transitive triples in tournaments
+  description: >-
+    For every real ε > 0 there is a natural n₀ such that every tournament on
+    n ≥ n₀ vertices has at least n²/6 − εn² pairwise arc-disjoint transitive
+    triples. We average fractional packings on samples and round the resulting
+    weights by a hypergraph matching theorem.
+  authors: [wispiANt]
+  responsible_maintainers: [wispiANt]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C20, 05C70, 05C35]
+sources:
+  - title: Asymptotic packing of transitive triples in tournaments
+    type: other
+    relationship: other
+    location: informal-proof.md (in this package)
+    note: Companion proof following the Lean argument.
+  - title: The number of edge-disjoint transitive triples in a tournament
+    authors: [Raphael Yuster]
+    contributors:
+      - name: Raphael Yuster
+        role: problem-proposer
+    id: "arXiv:math/0304180v1"
+    location: Conjecture 1.1 on page 1 and Section 4 on page 5
+    type: paper
+    relationship: background
+    note: The exact finite conjecture implies this asymptotic lower bound. This package does not settle the finite problem.
+  - title: Fractional packings of transitive triples in tournaments
+    authors: [wispiANt]
+    id: https://github.com/wispiANt/lean-proofs/blob/039ba519016c5d91458f713f4d74db047ec38ee1/fractional-tt3-packing/README.md
+    type: other
+    location: Context paragraph on the asymptotic consequence
+    relationship: adapts
+    note: We reuse the fractional theorem and replace the cited Nutov–Yuster transfer with sampling and weighted rounding.
+  - title: "Packing transitive triples in tournaments: a flag-algebra lower bound"
+    authors: [Scott Schubr]
+    id: https://zenodo.org/records/25322984
+    type: paper
+    location: Third edition, page 2, equation (3)
+    relationship: background
+    note: Records the known asymptotic consequence and reports the finite cases through eleven, including the attributions to Kirtchakov and Zeng.
+  - title: Packing directed cycles efficiently
+    authors: [Zeev Nutov, Raphael Yuster]
+    type: paper
+    id: https://math.haifa.ac.il/raphy/papers/dicycle.pdf
+    location: Theorem 1.2, page 3 of the author manuscript
+    relationship: background
+    note: The earlier paper deduction uses this uniform transfer for a single oriented pattern. The Lean proof rounds directly.
+  - title: Packing Transitive Triples in a Tournament
+    authors: [Mohamad Kabiya, Raphael Yuster]
+    type: paper
+    id: https://math.haifa.ac.il/raphy/papers/tt3.pdf
+    location: Theorem 1.2 on page 2 and Section 2 of the author manuscript
+    relationship: background
+    note: Earlier lower bound with leading coefficient 41/300 and fractional packing methods.
+related_formalizations:
+  - id: https://api.github.com/repositories/1471973920/contents/proofs/opg-minimum-number-of-transitive-subtournaments-of-order-3-in-a-tournament.R1.H1.lean?ref=f63dc6a078ff590b39961cee8be5c1c09d990b84
+    relationship: other
+    note: OMA.solution in PR 224615 treats the finite lower bound for transitive hosts or orders at most five. Source comparison only.
+  - id: https://github.com/wispiANt/lean-proofs/blob/13f574b5fb5596be2c737a86cb62256866e44a86/fractional-triangle-decomposition/Solution.lean
+    relationship: other
+    note: FracDec.fractional_decomposition concerns a fractional decomposition with few cyclic triangles by weight.
+  - id: https://github.com/wispiANt/lean-proofs/blob/fb4a5f8e9b24984dd2e8099c7a8b5876463679c5/tuza-tournaments/Solution.lean
+    relationship: other
+    note: Tuza32.tuza_tournaments compares a packing and a cover, a different conclusion.
+  - id: https://github.com/jtraverso/asymptotic-triangle-packing/blob/760e503972aad8ca9da7904ce72e5cce405f5991/Solution.lean
+    relationship: other
+    note: AsymptoticTrianglePacking.near_regular_nibble and AsymptoticTrianglePacking.fractional_triangle_packing_gap concern a matching tool and an undirected analogue. Only the library files identified below are included.
+  - id: https://github.com/wispiANt/lean-proofs/blob/ad5fad1b7f33224c5897035505a39771da4c5588/fractional-tt3-packing/FracTT3/Basic.lean
+    relationship: other
+    note: FracTT3.frac_packing_ceil in the unchanged Apache-2.0 fractional library.
+  - id: https://github.com/jtraverso/asymptotic-triangle-packing/blob/760e503972aad8ca9da7904ce72e5cce405f5991/LeanPool/AsymptoticTrianglePacking/Internal/WeightedBoundedEdges.lean
+    relationship: other
+    note: Nibble.fracNibble_leUniform and its import closure, 26 unchanged Apache-2.0 files by Juan Pablo Traverso Gianini.
+  - id: https://github.com/LeanPool/lean-pool/tree/26ce45d3871e5560a8baffa4d49a8942b1d20a24/LeanPool/AsymptoticTrianglePacking
+    relationship: other
+    note: Original Nibble.fracNibble_leUniform sources credit Juan Pablo Traverso Gianini and Aristotle. See NOTICE for header differences.
+status:
+  scope: Integral asymptotic lower bound only. Counts exclude the intentional Challenge placeholder.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: TT3Asymptotic.asymptotic_tt3_packing
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+  notes: Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+fidelity:
+  divergences: The conclusion allows εn² error for sufficiently large n. The exact ceiling for each order is outside the scope.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus, GPT-6.3 Astra]
+  notes: |
+    The Lean formalization was independently reviewed by Claude Opus (version 5.6) and GPT-6.3 Astra.
+
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+alignment:
+  namespace: TT3Asymptotic
+  statements:
+    - source: Yuster, Conjecture 1.1, asymptotic consequence on page 5
+      lean: TT3Asymptotic.asymptotic_tt3_packing
+      module: Challenge
+      status: complete
+      note: Only the asymptotic assertion is formalized.
+acknowledgements: Lean, Mathlib, the fractional TT3 project (including Claude Fable 5.2), Juan Pablo Traverso Gianini and Aristotle.
