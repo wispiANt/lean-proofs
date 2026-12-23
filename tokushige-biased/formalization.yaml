@@ -196,7 +196,6 @@ automation:
   methods:
   - method: agent
     models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-    notes: "Collective credit across research, formalization and verification."
   - method: agent
     models:
     - GPT-6.3 Astra
@@ -206,8 +205,12 @@ automation:
   notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
 review:
   status: agent-reviewed
-  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. No human review claimed."
+  reviewers: ["Claude Opus 5.5", "GPT-6.3 Astra"]
+  notes: |
+    The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+    Opus checked the main reduction and selected details of the two small cases. Astra traced the component proofs through their lemmas and certificate checks. Neither review included a manual replay of every numerical witness.
+    These reviews were separate from development checks. No human review claimed.
 fidelity:
   divergences: The diagonal conjecture is stated directly. The product extends it to three rows. Choices may repeat.
     The second model needs t+3 labels. Only the supporting sums assume nonempty rows for convenience.

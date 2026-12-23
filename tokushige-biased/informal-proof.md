@@ -17,7 +17,7 @@ balanced omission caps summing to $u-l$. When $u≥3$ the winning free
 counts are $u$ alone for $t<T$, and $u,u-3$ at the tie. For $u<3$,
 EF.Weighted.peak_sets applies because the last cap index is zero and
 the difference there is $t-T≤0$. Its image consists only of $u$.
-Equivalently, for $u=1,2$ the exceptional candidate at zero has ratio
+**Alternative argument (not formalized)**. For $u=1,2$ the exceptional candidate at zero has ratio
 $[p^3(1+nq)]^u<1$ since $n<t+3$ and
 $p^3(1+(t+3)q)-1=(1-p)((t+2)p^2-p-1)≤0$.
 
