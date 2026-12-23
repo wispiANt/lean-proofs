@@ -65,7 +65,10 @@ because $p=R+L$ and $3-2p-(1+2R)(1-L)=(1-2R)(2-L)\ge0$. Reflecting $[0,1]$ by $y
 $$c=(1-p)Q,\quad e=pQ,\quad f=(1-p)/Q,\quad g=p/Q.$$
 Then $c+e\le2$, $f+g\le2$, $e\le9/8$, $f\le9/8$ and $c+g\le4/3$.
 
-*Proof.* $c+e=Q$ and $f+g=1/Q$ are at most $1+2m\le2$. For $e$: if $p\le\frac12$ then $pQ\le p(1+2p)\le1$, and otherwise $pQ\le p(3-2p)\le9/8$; $f$ is symmetric. For the shared sum, pairing the larger factors gives $(1-p)Q+p/Q\le(1-m)\hat Q+m/\hat Q$ with $\hat Q=\max(Q,1/Q)$; this is increasing in $\hat Q\ge1$ (its derivative is at least $1-2m\ge0$), so with $\hat Q\le1+2m$ and $1/(1+2m)\le1-m$,
+*Proof* (`estimates`). Put $m=\min(p,1-p)$ and $U=1+2m$. By Lemma 3.2, $c+e=Q$ and $f+g=1/Q$ are at most $U\le2$. Since $p,1-p\le1-m$, both $e$ and $f$ are at most $(1-m)U=\tfrac98-2(m-\tfrac14)^2$.
+For the shared sum, put $y=\max(Q,1/Q)$, $z=1/y$ and $D=U-y\ge0$. Pairing the larger coefficient with $y$ gives $c+g\le(1-m)y+mz$. Since $yz=1$, $z\le1$ and $U(1-m)=1+m(1-2m)\ge1$, we have
+$$U(z-(1-m))\le (U-y)z\le D.$$
+Dividing by $U\ge1$ gives $z-(1-m)\le D/U\le D$. Thus $m(z-(1-m))\le mD\le(1-m)D$, so
 $$c+g\le(1-m)(1+2m)+m(1-m)=(1-m)(1+3m)=\tfrac43-3\big(m-\tfrac13\big)^2\le\tfrac43.\ \square$$
 
 ## 4. Two multipliers (Multiplier)
@@ -117,7 +120,7 @@ both positive and nondecreasing, so $(\operatorname{diag}(a),\operatorname{diag}
 
 *Upper bound for $ZAB$ (`source_eq`, `shift_bound`, `right`).* $Z\operatorname{diag}(ab)=S_k+t^{-1}S_k^*$. A frame has $\operatorname{ky}_k\le k$, so $\operatorname{ky}_k(ZAB)\le k(1+1/t)$.
 
-*Lower bound for $AZB$ (`indicator`, `admissible`, `edge`, `edge_sum`, `lower`).* Between consecutive blocks $r$ and $r+1$, for each $i$ in block $r$, $AZB$ has a unit entry at $(i,i+k)$ if $r$ is even and at $(i+k,i)$ if $r$ is odd: for $r$ even, $a_i\,t^{-(r+1)}\,b_{i+k}=t^{r/2}t^{-(r+1)}t^{r/2+1}=1$, and for $r$ odd the entry of $H^*$ gives $a_{i+k}\,t^{-(r+1)}\,b_i=1$ in the same way. Let $R$ have entry $c=m^{-1/2}$ at $(i,\,i\bmod k)$ for $i$ in even blocks, and $S$ the same for odd blocks. These are frames with $\|R\|_F^2=\|S\|_F^2=k$, and their test value counts the $(2m-1)k$ unit entries: $\operatorname{ky}_k(AZB)\ge(2m-1)k\,c^2=k(2-1/m)$.
+*Lower bound for $AZB$ (`indicator`, `admissible`, `edge`, `edge_sum`, `lower`).* Between consecutive blocks $r$ and $r+1$, for each $i$ in block $r$, $AZB$ has a unit entry at $(i,i+k)$ if $r$ is even and at $(i+k,i)$ if $r$ is odd: for $r$ even, $a_i\,t^{-(r+1)}\,b_{i+k}=t^{r/2}t^{-(r+1)}t^{r/2+1}=1$, and for $r$ odd the entry of $H^*$ gives $a_{i+k}\,t^{-(r+1)}\,b_i=1$ in the same way. Let $R$ have entry $c=m^{-1/2}$ at $(i,\,i\bmod k)$ for $i$ in even blocks, and $S$ the same for odd blocks. For either parity, distinct columns have disjoint supports. Each column with index $j<k$ contains one entry $c$ per block of that parity, giving squared length $mc^2=1$. The remaining columns vanish. Thus each Gram matrix is diagonal with entries at most one, giving the frame condition. The sum of its diagonal entries counts the ambient indices $j<k$, a subset of $\{0,\ldots,k-1\}$. Hence $\|R\|_F^2\le k$ and $\|S\|_F^2\le k$. Their test value counts the $(2m-1)k$ unit entries: $\operatorname{ky}_k(AZB)\ge(2m-1)k\,c^2=k(2-1/m)$.
 
 *Conclusion (`sharp_hermitian`, `sharp`, `optimal`).* If $C<2$, choose $m>\max(1,(1+C^+)/(2-C^+))$; then $k(2-1/m)>C\,k(1+1/m)$, contradicting the assumed bound. This is Cao's staircase [4, Theorem 3.2, Corollary 3.3], with $k$ interleaved copies and explicit test frames in place of Cao’s singular value limit. With (A), `optimal` states that $2$ is the least constant for normal $Z$ and each $k\ge1$. $\square$
 
