@@ -1,0 +1,142 @@
+version: "v0.4"
+project:
+  name: "Harmonic inner radius and sharp dilatation growth"
+  description: >-
+    The harmonic inner radius of the unit disk is at least 1/1000.
+    The supremal hyperbolic norm of admissible dilatations at harmonic
+    Schwarzian norm at most L is asymptotic to (9L/2)^(1/4) as L decreases to zero.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CV"]
+  msc2020: ["30C55", "30C62"]
+sources:
+  - title: "A numerical threshold and a sharp limit"
+    type: other
+    relationship: other
+    location: "informal-proof.md"
+    note: "Companion proof guide for both targets."
+  - title: "Harmonic mappings, univalence criteria and a theorem of Lehtinen"
+    authors: ["Iason Efraimidis", "Rodrigo Hernández"]
+    contributors:
+      - {name: "Iason Efraimidis", role: problem-proposer}
+      - {name: "Rodrigo Hernández", role: problem-proposer}
+    id: "arXiv:2604.00269v2"
+    location: "https://arxiv.org/pdf/2604.00269v2#page=5"
+    type: paper
+    relationship: background
+    note: "Section 4 poses the lower-bound question. The numerical answer is supplied here."
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "Ahlfors-Weill extensions for harmonic mappings"
+    authors: ["Iason Efraimidis", "Rodrigo Hernández", "María J. Martín"]
+    contributors:
+      - {name: "Iason Efraimidis", role: problem-proposer}
+      - {name: "Rodrigo Hernández", role: problem-proposer}
+      - {name: "María J. Martín", role: problem-proposer}
+    id: "arXiv:2105.07492v1"
+    location: "https://arxiv.org/pdf/2105.07492v1#page=8"
+    type: paper
+    relationship: background
+    note: "Page 3 also asks for a positive univalence threshold. Section 3.2 defines the extremal quantity and identifies the unknown asymptotic. The leading equivalent is supplied here."
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "Affine and linear invariant families of harmonic mappings"
+    authors: ["Martin Chuaqui", "Rodrigo Hernández", "María J. Martín"]
+    id: "arXiv:1405.5106v1"
+    location: "https://arxiv.org/pdf/1405.5106v1"
+    type: paper
+    relationship: adapts
+    note: "Section 5.1 of v1 supplies the quadratic family. Equation (19) states a square-root bound. The 2021 question paper attributes a fourth-root bound to the journal version, whose passage was unavailable. We recompute the profile for the sharp lower estimate without assuming an order formula."
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "Criteria for univalence and quasiconformal extension of harmonic mappings in terms of the Schwarzian derivative"
+    authors: ["Rodrigo Hernández", "María J. Martín"]
+    id: "arXiv:1410.5252v1"
+    location: "https://arxiv.org/pdf/1410.5252v1"
+    type: paper
+    relationship: background
+    note: "Lemma 1 and Theorem 1 give qualitative decay and small-norm univalence. Equation (3) relates the analytic Schwarzian to dilatation speed."
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "Pre-Schwarzian and Schwarzian derivatives of harmonic mappings"
+    authors: ["Rodrigo Hernández", "María J. Martín"]
+    id: "arXiv:1210.2330v1"
+    location: "https://arxiv.org/pdf/1210.2330v1"
+    type: paper
+    relationship: background
+    note: "Planar harmonic Schwarzian definition, as credited in the two question papers."
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "On the Schwarzian norm of harmonic functions"
+    id: "doi:10.1515/ms-2026-0595"
+    location: "https://doi.org/10.1515/ms-2026-0595"
+    type: paper
+    relationship: background
+    note: "Ali, Kanas and Pandit. Abstract only. Overlap of the norm relation and application with these results is unknown."
+    license: unknown
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2026/tree/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2604.00269"
+    relationship: builds-on
+    note: "Dependency pins only. Related results include harmonicInnerRadius_ball_zero_one_le_three_halves, conjecture2_implies_conjecture1 and theorem_harmonicOrder_univalence_of_isLocallyUnivalentOn with an extra hypothesis."
+  - id: "https://github.com/google-deepmind/formal-papers/tree/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib"
+    relationship: builds-on
+    note: "Vendored PaperLib includes Complex.harmonicInnerRadius and Complex.harmonicSchwarzianNorm. Complex.le_harmonicInnerRadius_of_homeomorphExtension is conditional. Complex.harmonicSchwarzian_add_quarter_conj_sq treats the fixed quadratic example. Disk definitions adapted, with changes listed in ATTRIBUTION.md."
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+    relationship: builds-on
+    note: "Vendored TauCeti.schwarzian, disk automorphisms, Schwarz–Pick and Montel. Naming changes are listed in ATTRIBUTION.md."
+status:
+  scope: >-
+    Unconditional disk lower bound in both orientations and sharp right-hand
+    equivalent for the normalized sense-preserving family. Neither conjecture
+    at 3/2 is addressed in full. Novelty is unknown.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - {declaration: Harmonic.one_thousandth_le_harmonicInnerRadius, file: Solution.lean, sorry_count: 0}
+    - {declaration: Harmonic.sharp_asymptotic, file: Solution.lean, sorry_count: 0}
+    - {declaration: Harmonic.Good.global_quartic, file: Harmonic/Global.lean, sorry_count: 0}
+    - {declaration: Harmonic.Good.stable, file: Harmonic/Global.lean, sorry_count: 0}
+    - {declaration: Harmonic.order_at_max, file: Harmonic/Stationary.lean, sorry_count: 0}
+    - {declaration: Harmonic.sharp_lower, file: Harmonic/Example.lean, sorry_count: 0}
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2 Astra", "GPT-6.3 Astra", "Gemini 4 Neon"]
+      framework: "n/a"
+      tool_setup: "AI-assisted mathematical reasoning and formal proof development"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "Give a numerical bound and determine the leading equivalent with the stated normalizations."
+  spend_usd: "not tracked"
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
+fidelity:
+  divergences: >-
+    The questions are answered with explicit constants. One supremum over
+    pairs and points represents the iterated supremum. The radius target bounds a supremum. The proof in radius_of_boundaryEstimate also covers norm equal to 1/1000.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus, GPT-6.3 Astra]
+  notes: |
+    Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization.
+
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Seven Tau Ceti files regained their original attribution comments. The attribution table now lists only the six remaining modified files. The statements, proofs and build settings stayed the same. Separation relied on instructions. Both reviewers compared the proofs with the sources and proof guide and inspected existing verification logs. Development checks were separate. No human review is claimed.
+alignment:
+  namespace: Harmonic
+  statements:
+    - source: "arXiv:2604.00269v2, section 4, page 5"
+      lean: Harmonic.one_thousandth_le_harmonicInnerRadius
+      module: Solution
+      status: proved
+      note: "A positive numerical lower bound without an additional dilatation hypothesis."
+    - source: "arXiv:2105.07492v1, section 3.2, page 8"
+      lean: Harmonic.sharp_asymptotic
+      module: Solution
+      status: proved
+      note: "The ratio tends to one through positive real bounds."
+acknowledgements: "Google DeepMind, PaperLib, Tau Ceti and Mathlib contributors."

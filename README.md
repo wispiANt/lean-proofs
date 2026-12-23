@@ -174,6 +174,15 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 
 </details>
 
+<details>
+<summary>Complex analysis</summary>
+
+| Folder | Result | Palomar ID |
+| --- | --- | --- |
+| [harmonic-inner-radius](harmonic-inner-radius/) | The harmonic inner radius of the unit disk is at least 1/1000, and the sharp dilatation asymptotic is R(L) ∼ (9L/2)^(1/4) as L decreases to zero. | Pending submission |
+
+</details>
+
 ## Partial progress and related results
 
 These projects give new bounds, special cases or extensions. Some asymptotic conclusions use additional theorems outside Lean.
