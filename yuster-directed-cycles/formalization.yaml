@@ -1,0 +1,105 @@
+version: "v0.4"
+project:
+  name: "Counterexamples to Yuster’s directed cycle bound for every k ≥ 4"
+  description: >-
+    For each k ≥ 4 some c > 0 gives, at every sufficiently large order n,
+    a loopless digraph with 2τ_k ≥ kν_k + cn². Here τ_k is the minimum arc
+    cover of directed k-cycles and ν_k is their maximum arc-disjoint packing size.
+  authors: [wispiANt]
+  responsible_maintainers: [wispiANt]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C20, 05C38, 05C70]
+sources:
+  - title: "Counterexamples to Yuster’s directed cycle bound for every k ≥ 4"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: "Construction, integral bounds and amplification to large orders. Novelty is unknown."
+  - title: "Packing and covering a given directed graph in a directed graph"
+    authors: ["Raphael Yuster"]
+    contributors:
+      - name: "Raphael Yuster"
+        role: problem-proposer
+    type: paper
+    id: "arXiv:2312.01901v1"
+    location: "Conjecture 1.5, Corollary 1.4 and Theorem 1.6, p. 3, and Section 2, pp. 4–5"
+    relationship: background
+    note: "Poses the bound for fixed k ≥ 3 and all sufficiently large orders. Opposite arcs are allowed."
+    author_endorsement: not-contacted
+  - title: "Packing and Covering Directed Triangles"
+    authors: ["Jessica McDonald", "Gregory J. Puleo", "Craig Tennenhouse"]
+    type: paper
+    id: "arXiv:1806.08809v2"
+    location: "Conjecture 1.2 and Theorem 1.1, p. 2"
+    relationship: background
+    note: "Earlier triangle conjecture for directed multigraphs and a strict factor-two bound when a triangle exists. The case k = 3 is outside this proof."
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/wispiANt/lean-proofs/tree/1ada99238495910191b7423bcb0954b878486483/yuster-directed-c4"
+    relationship: other
+    note: >-
+      YusterC4.disproof supplies the finite k = 4 precedent. We generalized the YC4
+      definitions, field, mixing and counting arguments through our own large-length
+      work and adapted package configuration as detailed in README.md (Apache-2.0).
+status:
+  scope: >-
+    Integral counterexamples for k ≥ 4, including a quadratic gap at all sufficiently
+    large orders. No conclusion here for k = 3 or for orientations. Counts exclude
+    the three deliberate placeholders in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: YusterAllK.fails_for_all_k
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: YusterAllK.fails_for_large_orders
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: YusterAllK.quadratic_gap
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      tool_setup: "Lean 4, Mathlib, Lake and Comparator."
+  notes: >-
+    Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+fidelity:
+  divergences: >-
+    Loopless digraphs on Fin n allow opposite arcs. Injective cyclic lists give
+    arc sets, so rotations cannot inflate a packing. Non-arcs in a cover can be
+    discarded. Doubling avoids rounding. The conjecture includes k = 3, which
+    remains outside this proof. The quadratic gap strengthens the refutation.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus, GPT-6.3 Astra]
+  notes: |-
+    Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization.
+
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Only comments changed in the Lean files. They clarify the heavy step in two-step paths, arc weights, the looplessness condition for independent fibres, provenance and mixing notation. The statements, proofs and build inputs stayed the same. Development checks were separate. No human review is claimed.
+alignment:
+  namespace: YusterAllK
+  statements:
+    - source: "Yuster, Conjecture 1.5 for k ≥ 4, finite obstruction"
+      lean: YusterAllK.fails_for_all_k
+      module: Challenge
+      status: complete
+    - source: "Yuster, Conjecture 1.5 for k ≥ 4, strict counterexamples for every sufficiently large order"
+      lean: YusterAllK.fails_for_large_orders
+      module: Challenge
+      status: complete
+    - source: "Quantitative strengthening for k ≥ 4 in this package"
+      lean: YusterAllK.quadratic_gap
+      module: Challenge
+      status: complete
+acknowledgements: "Lean 4 and Mathlib."

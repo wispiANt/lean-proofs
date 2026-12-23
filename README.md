@@ -68,6 +68,7 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 | [savchenko-tournament-cycles](savchenko-tournament-cycles/) | Reversing a directed triangle disproves Savchenko’s lower bound for eight cycles in regular tournaments. For seven cycles the upper bound holds for orders n ≥ 17, with equality exactly for doubly regular tournaments. | Pending submission |
 | [tuza-tournaments](tuza-tournaments/) | In every tournament, the transitive triangles can be covered by at most twice as many arcs as the largest arc-disjoint packing has triangles (Tuza’s Problem 32, tournament case) | [PALOMAR-2026-12-07-000011](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000011&version=1) |
 | [yuster-directed-c4](yuster-directed-c4/) | There is a finite loopless digraph in which the fewest arcs meeting every directed 4-cycle exceed twice the most arc-disjoint directed 4-cycles: a counterexample to Yuster’s Conjecture 1.5 at k = 4 | [PALOMAR-2026-12-08-000012](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000012&version=1) |
+| [yuster-directed-cycles](yuster-directed-cycles/) | For each k ≥ 4 and every sufficiently large n, some n-vertex digraph has 2τₖ − kνₖ ≥ cₖ n² for a constant cₖ > 0, disproving Yuster’s Conjecture 1.5 in this range. | Pending submission |
 
 </details>
 
