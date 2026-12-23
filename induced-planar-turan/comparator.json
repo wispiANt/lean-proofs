@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PlanarTuran.classification",
+    "PlanarTuran.rational_gap_iff",
+    "PlanarTuran.eventually_iff",
+    "PlanarTuran.all_orders",
+    "PlanarTuran.inducedPathSixPlanarTuran",
+    "PlanarTuran.exact_p6"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

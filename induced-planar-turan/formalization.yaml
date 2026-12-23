@@ -1,0 +1,140 @@
+version: "v0.4"
+project:
+  name: "Induced planar Turán numbers"
+  description: >-
+    A classification of the finite forbidden induced graphs with full planar
+    extremal density, a uniform positive gap for the remaining graphs, and
+    the exact induced planar Turán number of the six-vertex path.
+  authors:
+    - "wispiANt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "wispiANt"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C10"]
+sources:
+  - title: "Induced planar Turán numbers, companion proof"
+    type: other
+    relationship: other
+    location: "informal-proof.md"
+    note: "Proof guide for the six results, with references to the Lean declarations."
+  - title: "Induced planar Turán numbers"
+    authors: ["Ervin Győri", "Hilal Hama Karim"]
+    id: "arXiv:2604.25829v1"
+    type: paper
+    location: "https://arxiv.org/abs/2604.25829v1"
+    relationship: adapts
+    note: >-
+      The source asks the characterization question on page 2 and states
+      Conjecture 5.1 on page 18. Its constructions and small cases are used.
+      The classification replaces the proposed converse. The upper bound
+      beyond order nineteen is proved here.
+    license: "CC BY 4.0"
+    author_endorsement: not-contacted
+  - title: "Counterexamples to two conjectures and a correction in 'Induced planar Turan numbers' (arXiv:2604.25829): every F with a triangle and no universal vertex has ex_P(n, F^ind) = 3n-6"
+    authors: ["mr_auditor", "HaRdCoRe"]
+    type: paper
+    location: "https://github.com/isitsolved/journal/blob/a7850a28d7f03a700ac65ead7ecd549382ced45c/papers/iis-2612-01068v2-counterexamples-to-two-conjectures-and-a-correction-in/README.md"
+    relationship: background
+    note: >-
+      Sections 1 and 2 of iis:2612.01068v2 give the small-order correction,
+      triangle criterion and counterexamples. The report credits nm001 for
+      discovery and mr_auditor for checks and writing.
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2026/tree/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2604.25829"
+    relationship: builds-on
+    note: >-
+      Google DeepMind supplied the definitions, exact conjecture statement,
+      corrected sufficient conditions, small cases, lower bound and reduction
+      to the upper bound. In Papers.arxiv_2604_25829, see
+      SuffConditions.lean (inducedPlanarExtremalNumber_eq_three_mul_sub_six_of_sufficient),
+      ConjecturesP6.lean (le_inducedPlanarExtremalNumber_pathSix,
+      inducedPlanarExtremalNumber_pathSix_of_le_nineteen and
+      inducedPathSixPlanarTuranConjecture_iff_upper_bound) and the upstream
+      ConjecturesDisproofs.lean (inducedPlanarExtremalNumber_k3UnionK1Graph
+      and not_threeMulSubSixConjecture_converse). We adapt separator and rotation
+      arguments from EdgeAmalgam, P5Main and P5TriangulationDegrees.
+  - id: "https://github.com/google-deepmind/formal-papers/tree/73c76b4ba5589d4214cc55baeacc7d3984d29c86"
+    relationship: builds-on
+    note: "Google DeepMind's shared mathematical library supplies planarity, graph structure and related results."
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+    relationship: builds-on
+    note: "The Tau Ceti contributors supplied supporting mathematics including permutation orbit counts."
+status:
+  scope: >-
+    Finite simple forbidden graphs, with equality at unbounded orders,
+    eventually, at every order at least six and, with the two exclusions,
+    at every order at least three. The gap is a positive rational
+    density gap uniform over hosts for each fixed forbidden graph. Conjecture 5.1 holds at every order at least three.
+    Individual exceptional orders for arbitrary forbidden graphs are outside the scope.
+    The imported library contains the Four Color Theorem as a private axiom.
+    None of the six listed results depends on it.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      framework: "n/a"
+      tool_setup: "AI-assisted mathematical reasoning, formalization and finite witness generation."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "Prove the classification with a positive gap and the exact six-vertex path formula."
+  spend_usd: "not tracked"
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
+fidelity:
+  divergences: >-
+    The question following Proposition 1.2 has no explicit order quantifier.
+    The results specify all order ranges. The proposed converse fails
+    for a triangle plus an isolated vertex by all_orders. This consequence
+    has no separate theorem in this package.
+    The empty supremum is zero. The two-range path statement is unchanged.
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus", "GPT-6.3 Astra"]
+  notes: |-
+    The Lean formalization was independently reviewed by Claude Opus (version 5.6) and GPT-6.3 Astra.
+
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+
+    Both reviewers compared the statements and proof guide with the Lean sources and examined the development verification logs. Neither reran the build.
+alignment:
+  namespace: PlanarTuran
+  statements:
+    - source: "Page 2, question after Proposition 1.2"
+      lean: PlanarTuran.classification
+      module: Solution
+      status: proved
+      note: "Equivalences for the class, the gap, unbounded equality orders and all orders from six."
+    - source: "Question following Proposition 1.2 on page 2 (added strengthening)"
+      lean: PlanarTuran.rational_gap_iff
+      module: Solution
+      status: proved
+      note: "The source does not state this gap. All admissible finite hosts obey a positive rational edge gap exactly in the stated class."
+    - source: "Page 2, eventual equality"
+      lean: PlanarTuran.eventually_iff
+      module: Solution
+      status: proved
+      note: "Equality for all sufficiently large orders."
+    - source: "Page 2, simultaneous equality from order three"
+      lean: PlanarTuran.all_orders
+      module: Solution
+      status: proved
+      note: "The additional exceptions are the complete graph on four vertices and the complete graph on five vertices minus an edge."
+    - source: "Page 18, Conjecture 5.1"
+      lean: PlanarTuran.inducedPathSixPlanarTuran
+      module: Solution
+      status: proved
+      note: "The unchanged two-range proposition."
+    - source: "Page 18, Conjecture 5.1"
+      lean: PlanarTuran.exact_p6
+      module: Solution
+      status: proved
+      note: "Equivalent formula for all orders from three."
+acknowledgements: >-
+  The mathematical sources and reused formalizations are identified above.
+  Independent counterexamples to the proposed converse are discussed in the accompanying description.
