@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DegreeRatio.minDegree_pos",
+    "DegreeRatio.isGreatest_M",
+    "DegreeRatio.construction",
+    "DegreeRatio.not_conjecture23",
+    "DegreeRatio.superlinear_sqrt",
+    "DegreeRatio.fixed_rank_theta",
+    "DegreeRatio.M_le",
+    "DegreeRatio.excess_log",
+    "DegreeRatio.eventually_exact"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

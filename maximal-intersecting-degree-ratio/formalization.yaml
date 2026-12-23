@@ -1,0 +1,260 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The ratio of maximum to minimum degree in maximal intersecting families"
+  description: >-
+    Let M(n,r) be the largest ratio of maximum to minimum degree in a maximal intersecting family
+    of r-subsets of [n] that covers [n], where 2 <= r and 2r <= n. Nagy, Ozkahya, Patkos and Vizer conjectured
+    (Conjecture 2.3) that M(n,r) has order n whenever r = o(n). The package proves that this is
+    false. For r = floor(sqrt n) the quotient M(n,r)/n tends to infinity. For each fixed r >= 2 the
+    conclusion M(n,r) = Theta(n) is true. With E(n,r) = M(n,r) - (n-r+1) and
+    L = r log min(r, n/r), the package proves E > 0 and L - 4r <= log E <= L + r for all r >= 4 and
+    n >= 8r. For each fixed r >= 4 it proves that E(n,r) is a positive rational constant for every
+    n >= 2 r^(r+1). The value of that constant is not given. The proof adds three groups of points
+    to an Erdos-Lovasz family, which gives points of degree exactly 3 on arbitrarily large ground
+    sets. Earlier work already implies the disproof for r tending to infinity, r = o(n) and n <= 2^(cr) for some c > 0, by
+    deductions that are not stated in those papers and not formalized here.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05C65"]
+
+sources:
+  - title: "The ratio of maximum to minimum degree in maximal intersecting families"
+    type: other
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: >-
+      Companion informal proof, written from the finished Lean proof. Sections 1 to 7 name the Lean
+      declarations that prove each step. Section 8 compares these proofs with unformalized deductions from earlier work.
+  - title: "On the ratio of maximum and minimum degree in maximal intersecting families"
+    authors: ["Zoltán Lóránt Nagy", "Lale Özkahya", "Balázs Patkós", "Máté Vizer"]
+    contributors:
+      - name: "Zoltán Lóránt Nagy"
+        role: problem-proposer
+      - name: "Lale Özkahya"
+        role: problem-proposer
+      - name: "Balázs Patkós"
+        role: problem-proposer
+      - name: "Máté Vizer"
+        role: problem-proposer
+    id: "doi:10.1016/j.disc.2012.10.007"
+    type: paper
+    location: "Discrete Math. 313 (2013), 207-211: definition of M(n,r) p. 208, Theorem 1.1(i) p. 208, Conjecture 2.3 p. 209, example at n = 2r p. 210. Preprint arXiv:1109.1079v1: definition p. 2, proof of Theorem 1.1(i) p. 3, Conjecture 2.3 p. 4"
+    relationship: formalizes
+    note: >-
+      Two roles. It poses Conjecture 2.3, which DegreeRatio.not_conjecture23 refutes. It also
+      proves the upper bound of Theorem 1.1(i), whose counting argument DegreeRatio.M_le
+      formalizes in the sharper form given by the proof. Its example at n = 2r extends directly to
+      every n >= 2r and already gives a ratio M(n,r)/n that is unbounded when r tends to infinity
+      and n grows more slowly than 4^r/sqrt(r). The paper does not state this, and the extension is
+      not formalized here.
+    author_endorsement: not-contacted
+  - title: "Closed intersecting families of finite sets and their applications"
+    authors: ["Kaushik Majumder"]
+    id: "arXiv:1411.1480v2"
+    type: paper
+    location: "Theorem 2.11, pp. 4-5"
+    relationship: independently-proves
+    note: >-
+      Describes the transversals of a composition of intersecting families. The package proves
+      directly only one special case, the strict majority of an odd number of copies
+      (DegreeRatio.Sys.maj). Applied to projective planes and Erdos-Lovasz families, part (a)
+      already implies the disproof of Conjecture 2.3 for r tending to infinity, r = o(n) and
+      n <= 2^(cr) with a suitable constant c > 0. With the upper bound of Nagy et al. and the layer bound, it gives
+      log M(n,r) ~ r log min(r,n/r) for r = o(n) and n <= 2^(o(r)). The paper does not state these
+      consequences. The deduction is ours and is not formalized.
+  - title: "Uniform intersecting families with large covering number"
+    authors: ["Peter Frankl", "Andrey Kupavskii"]
+    contributors:
+      - name: "Paul Erdős"
+        role: "originator of the family in Example 6"
+      - name: "László Lovász"
+        role: "originator of the family in Example 6"
+    id: "arXiv:2106.05344v3"
+    type: paper
+    location: "Example 6, p. 3"
+    relationship: adapts
+    note: >-
+      Presents the family of Erdos and Lovasz (Problems and results on 3-chromatic hypergraphs and
+      some related questions, in Infinite and Finite Sets, Keszthely 1973). DegreeRatio.good_factorial
+      builds it block by block, and the three-group construction starts from it. The original
+      article was not read directly.
+  - title: "Maximum hitting for n sufficiently large"
+    authors: ["Ben Barber"]
+    id: "arXiv:1203.4188v2"
+    type: paper
+    location: "Lemma 8, pp. 4-5"
+    relationship: background
+    note: >-
+      Extends maximal left-compressed intersecting families from 2r points to n points. After
+      relabelling, the extension of the example of Nagy et al. mentioned above is an instance.
+      The paper does not discuss the degree ratio. Not used in the proof.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/bad099820035dac0f20e8ee86ef297a3174c1c3e/PaperLib/Combinatorics/SetFamily/MaximalIntersecting.lean"
+    relationship: other
+    note: >-
+      Finset.exists_isMaximalIntersecting_basis and Finset.card_filter_eq_le_pow_of_isMaximalIntersecting
+      together imply the count in Claim 2.1 by taking t down to r. The basis uses a different
+      maximality notion. The fibre argument is still needed. Source comparison only, no code reused.
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2608.06432/Papers/arxiv_2608_06432/ChvatalSAT.lean"
+    relationship: other
+    note: >-
+      Papers.arxiv_2608_06432.isMaximalIntersectingIn_iff_forall_sdiff_exists_disjoint gives
+      the disjointness test for maximality inside a layer for nonempty families. Full support
+      and degree bounds are separate. Source comparison only, no code reused.
+
+status:
+  scope: >-
+    Formalized: the nine statements of Challenge.lean, namely the refutation of Conjecture 2.3, the
+    divergence of M(n,r)/n for r = floor(sqrt n), the linear order of M(n,r) for each fixed r >= 2,
+    the construction, the upper bound of the source, the two-sided estimate of log E(n,r) for
+    r >= 4 and n >= 8r, the exact form for r >= 4 and n >= 2 r^(r+1), and two checks of the definitions. The
+    library also proves that for r > 0, Admissible means an intersecting r-uniform family with
+    full support that is inclusion-maximal among intersecting r-uniform families.
+    Not formalized: the value or the computability of the constant in the exact form, the
+    deductions from earlier work, and the smallest ratio m(n,r). The sorry counts describe the
+    solution and its library, not the deliberate placeholders in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "DegreeRatio.minDegree_pos"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "DegreeRatio.isGreatest_M"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "DegreeRatio.construction"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "DegreeRatio.not_conjecture23"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "DegreeRatio.superlinear_sqrt"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "DegreeRatio.fixed_rank_theta"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "DegreeRatio.M_le"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "DegreeRatio.excess_log"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "DegreeRatio.eventually_exact"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      notes: "Collective credit across research, formalization and verification."
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      notes: "Publication port."
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.6 prepared the package for publication."
+
+fidelity:
+  divergences: >-
+    A family is a finite set of finite subsets of Fin n. Admissible lists uniformity, pairwise
+    intersection, the source's maximality condition (every r-set outside the family is disjoint
+    from a member) and full support. The ratio is a real quotient, and M is the supremum of the
+    ratios, which isGreatest_M shows to be a maximum for r >= 2 and n >= 2r. Conjecture23 ranges
+    over every function r from the naturals to the naturals with 2 <= r(n) and 2 r(n) <= n for all
+    large n and r = o(n). Sublinearity implies 2 r(n) <= n eventually. We require r(n) >= 2
+    eventually because no admissible family exists for r <= 1 and n >= 2. Lean's totalization
+    outside this domain is immaterial. The constants in Theta may depend on the
+    function r, and the asymptotic statements concern large n. The refutation uses a rank that
+    grows with n. It says nothing against constant r, where the conclusion is proved.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus", "GPT-6.3 Astra"]
+  notes: |-
+    The Lean formalization was independently reviewed by Claude Opus and GPT-6.3 Astra. The Opus reviewer used Claude Opus 5.6 in a separate session from the port.
+
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs.
+
+    Only comments in Challenge, Defs, System and Exact changed in those inputs. They clarify the rank restrictions, the counterexample and the scope of library declarations. The statements, proofs and build settings are unchanged. The reviewers checked the Lean files and documentation against the sources and inspected recorded verification results. Earlier development checks and the port were separate from these reviews. There has been no human mathematical review.
+
+alignment:
+  namespace: "DegreeRatio"
+  statements:
+    - source: "Nagy et al., definition of R(F) and the remark on delta(F) = 0 (arXiv p. 2, article pp. 207-208)"
+      lean: "DegreeRatio.minDegree_pos"
+      module: "Challenge"
+      status: "complete"
+      note: "Every admissible family on a nonempty ground set has positive minimum degree, so no ratio divides by zero."
+    - source: "Nagy et al., definition of M(n,r) (arXiv p. 2, article p. 208)"
+      lean: "DegreeRatio.isGreatest_M"
+      module: "Challenge"
+      status: "complete"
+      note: "For r >= 2 and n >= 2r the set of ratios is finite and M n r is its greatest element, so the supremum in the definition is the maximum of the source."
+    - source: "Construction of this package"
+      lean: "DegreeRatio.construction"
+      module: "Challenge"
+      status: "complete"
+      note: "For r >= 4 and n >= C(r+1,2) - 2 there is an admissible family on n points with a point of degree 3 and a point of degree 3(n-r+1) + (r-3)!(r-2)^3. The natural subtractions are exact in this range."
+    - source: "Nagy et al., Conjecture 2.3 (arXiv p. 4, article p. 209): if r = o(n) holds, then the order of magnitude of M(n,r) is Theta(n)"
+      lean: "DegreeRatio.not_conjecture23"
+      module: "Challenge"
+      status: "complete"
+      note: "The negation of Conjecture23, which ranges over every function r with 2 <= r(n) and 2 r(n) <= n for all large n and r = o(n)."
+    - source: "Nagy et al., Conjecture 2.3, tested at r = floor(sqrt n)"
+      lean: "DegreeRatio.superlinear_sqrt"
+      module: "Challenge"
+      status: "complete"
+      note: "floor(sqrt n) = o(n), and M(n, floor(sqrt n))/n tends to infinity along all n."
+    - source: "Nagy et al., Conjecture 2.3, the case of constant r"
+      lean: "DegreeRatio.fixed_rank_theta"
+      module: "Challenge"
+      status: "complete"
+      note: "For each fixed r >= 2, M(n,r) = Theta(n), so the conclusion of the conjecture is true there. The constants depend on r."
+    - source: "Nagy et al., proof of Theorem 1.1(i) (arXiv p. 3, article p. 208)"
+      lean: "DegreeRatio.M_le"
+      module: "Challenge"
+      status: "complete"
+      note: "M(n,r) <= n - r + 1 + r^r for r >= 2 and n >= 2r. The theorem in the source states n + r^r, and its proof gives this form."
+    - source: "Estimate of this package"
+      lean: "DegreeRatio.excess_log"
+      module: "Challenge"
+      status: "complete"
+      note: "For r >= 4 and n >= 8r, E(n,r) = M(n,r) - (n-r+1) is positive, and L - 4r <= log E(n,r) <= L + r with L = r log min(r, n/r)."
+    - source: "Eventual formula of this package"
+      lean: "DegreeRatio.eventually_exact"
+      module: "Challenge"
+      status: "complete"
+      note: "For each r >= 4 there is a positive rational C with M(n,r) = n - r + 1 + C for every n >= 2 r^(r+1). The value of C is not given."
+    - source: "Nagy et al., definition of a maximal intersecting family (arXiv p. 2, article p. 208)"
+      lean: "DegreeRatio.admissible_iff_maximal"
+      module: "DegreeRatio.Fidelity"
+      status: "complete"
+      note: "Supporting check, not a Comparator target. For r > 0, Admissible is the same as an intersecting r-uniform family with full support that is not contained in a larger intersecting r-uniform family."
+
+acknowledgements: "Lean 4 and Mathlib. The build configuration follows this repository. No third-party proof code was copied."
