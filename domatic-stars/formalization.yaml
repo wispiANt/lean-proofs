@@ -1,0 +1,160 @@
+version: "v0.4"
+project:
+  name: Domatic bounds from forbidden double stars
+  description: >-
+    For every finite tree H of diameter at most three, the nonempty finite graphs
+    with no induced H have domatic number bounded below by a positive function of
+    minimum degree that tends to infinity. This proves sufficiency in Conjecture 3
+    of Chuet, Djelloul, La, Pirot and Zaredehabadi. Degree levels and a weighted
+    greedy colouring control dependencies in a random completion.
+  authors: [wispiANt]
+  responsible_maintainers: [wispiANt]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C69, 05C15, 05D40]
+sources:
+  - title: Domatic bounds from forbidden double stars
+    type: other
+    relationship: other
+    location: informal-proof.md (in this package)
+    note: Companion proof including the threshold, floor bound and passage to trees.
+  - title: A Domatic Analogue of χ-Bounded Graph Classes and the Gyárfás–Sumner Conjecture
+    authors: [Quentin Chuet, Selma Djelloul, Hoang La, François Pirot, Hossein Zaredehabadi]
+    contributors:
+      - name: Quentin Chuet
+        role: problem-proposer
+      - name: Selma Djelloul
+        role: problem-proposer
+      - name: Hoang La
+        role: problem-proposer
+      - name: François Pirot
+        role: problem-proposer
+      - name: Hossein Zaredehabadi
+        role: problem-proposer
+    type: paper
+    id: arXiv:2606.02030v1
+    location: Conjecture 3, p. 2 and Theorem 8, p. 4
+    relationship: adapts
+    note: >-
+      The paper poses the equivalence and gives the necessity argument. We adapt
+      the general local lemma of Theorem 8 to finite counting with a sufficient
+      existence conclusion in DomaticStars.exists_avoiding and prove sufficiency.
+    author_endorsement: not-contacted
+  - title: A minimum-degree domatic bound for induced-double-star-free split graphs
+    authors: [Zixuan He]
+    id: doi:10.5281/zenodo.24700575
+    location: DataCite abstract, December 2026
+    type: preprint
+    relationship: adapts
+    note: >-
+      The DataCite abstract reports DOM at least floor(d/(8 ln d)) for nonempty
+      induced-S(r,r)-free split graphs with r >= 1 and minimum degree d >= 32r.
+      We adapt its ordering, near-containment, partial precolouring and local
+      lemma strategy. Only the abstract was available. Its bound is not assumed.
+  - title: Coloring neighborhoods without double stars
+    type: preprint
+    id: https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/071cd17c30690af11c8fb33f5a132f20beae30d3/research/open-problem-sprint/double-stars/DoubleStars.pdf
+    location: Draft dated 18 December 2026, Theorem A and consequence p. 1, one-stage proof pp. 2–3
+    relationship: independently-proves
+    note: >-
+      This unreviewed AI-generated draft claims the connected classification
+      and a stronger asymptotic total bound for fixed r. Its one-stage method
+      can also yield the finite threshold after a change of cutoff. Our proof
+      uses degree levels and a weighted greedy order to prove sufficiency.
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Probability/Combinatorics/LovaszLocalLemma.lean
+    relationship: other
+    note: ProbabilityTheory.exists_forall_notMem_of_asymmetric_lovasz_local_lemma uses measures. Our proof uses finite counts.
+  - id: https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Topology/MetricSpace/NaorNeimanAssouad/WeightedLocalLemma.lean
+    relationship: other
+    note: Metric.NaorNeiman.exists_forall_not_of_weightedPiProb_localLemma gives a symmetric product version. We need different event weights.
+  - id: https://github.com/google-deepmind/formal-papers/blob/bad099820035dac0f20e8ee86ef297a3174c1c3e/PaperLib/Combinatorics/Domination/Domatic.lean
+    relationship: other
+    note: >-
+      SimpleGraph.IsDomaticPartition, domaticNumber_le_minDegree_add_one and
+      one_le_totalDomaticNumber_iff give related definitions and elementary bounds.
+  - id: https://github.com/google-deepmind/formal-papers/blob/bad099820035dac0f20e8ee86ef297a3174c1c3e/PaperLib/Combinatorics/TotalDomination/Basic.lean
+    relationship: other
+    note: >-
+      PaperLib.SimpleGraph.IsCouponColoring and hasCouponColoring_two_iff_disjoint_of_nonempty
+      express total domination by colours. No PaperLib file is imported or copied.
+  - id: https://github.com/google-deepmind/formal-papers-2025/blob/fde6d4f5b0e0d4fd44b90146a5cc341c0dfcb504/arxiv/2511.21112/Papers/arxiv_2511_21112/Defs.lean
+    relationship: other
+    note: Papers.arxiv_2511_21112.universalVerts_ncard_le_domaticNumber gives a different lower bound using universal vertices.
+  - id: https://github.com/google-deepmind/formal-conjectures/blob/f7c94ead8e854bbbda427bf4d1238d3a6074a66a/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Domination.lean
+    relationship: other
+    note: SimpleGraph.IsTotalDominating covers individual sets.
+status:
+  scope: >-
+    Sufficiency in Conjecture 3 and three quantitative or asymptotic supporting
+    results. Necessity is outside the formalization. Counts exclude the four
+    deliberate holes in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: DomaticStars.theorem_one
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: DomaticStars.corollary_two
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: DomaticStars.domaticNumber_tendsto
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: DomaticStars.conjecture_three_sufficiency
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      tool_setup: Lean 4.36.0 with Mathlib, Lake and Comparator
+  notes: >-
+    Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+fidelity:
+  divergences: >-
+    The binding function is natural-valued and applies to nonempty finite
+    simple graphs in any fixed universe. Pairwise disjoint dominating sets
+    suffice since unused vertices can join one class for positive k.
+    The tree hypothesis supplies connectedness. Bounds use real natural
+    logarithms and a natural-number floor.
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus", "GPT-6.3 Astra"]
+  notes: >-
+    The Lean formalization was independently reviewed by Claude Opus (version 5.6) and GPT-6.3 Astra.
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. The Lean changes corrected comments about degree levels, parameter ranges, module contents, the supremum and complete graphs. No human mathematical review.
+alignment:
+  namespace: DomaticStars
+  statements:
+    - source: "Chuet et al., Conjecture 3, p. 2, sufficiency direction"
+      lean: DomaticStars.conjecture_three_sufficiency
+      module: Challenge
+      status: complete
+      note: Every finite tree of diameter at most three gives a DOM-bounded forbidden class.
+    - source: "Companion proof, total domination threshold"
+      lean: DomaticStars.theorem_one
+      module: Challenge
+      status: complete
+      note: "For r,k >= 1, no induced S(r,r) and minimum degree at least 4k max(r,15+6 ln k+2 ln r) give k disjoint total dominating sets."
+    - source: "Companion proof, floor bound"
+      lean: DomaticStars.corollary_two
+      module: Challenge
+      status: complete
+      note: "With r >= 1, no induced S(r,r) and minimum degree d >= 1, DOM is at least floor(d/(32 ln d + 4r + 60))."
+    - source: "Companion proof, growth"
+      lean: DomaticStars.domaticNumber_tendsto
+      module: Challenge
+      status: complete
+      note: "For r >= 1 and each natural m one degree threshold works for every S(r,r)-free graph."
+acknowledgements: Lean and Mathlib are dependencies. The project vendors no library code.

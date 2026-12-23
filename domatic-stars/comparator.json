@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DomaticStars.theorem_one",
+    "DomaticStars.corollary_two",
+    "DomaticStars.domaticNumber_tendsto",
+    "DomaticStars.conjecture_three_sufficiency"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
