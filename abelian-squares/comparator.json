@@ -1,0 +1,32 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AbelianSquares.SQ_isGreatest",
+    "AbelianSquares.fibonacci_example",
+    "AbelianSquares.SQ_two_values",
+    "AbelianSquares.SQ_three_values",
+    "AbelianSquares.explicit_lower_bound",
+    "AbelianSquares.lower_bound",
+    "AbelianSquares.lower_bound_const",
+    "AbelianSquares.lower_bound_eight_fifths",
+    "AbelianSquares.not_isBigO",
+    "AbelianSquares.not_isTheta",
+    "AbelianSquares.abelianClause_false",
+    "AbelianSquares.abelianClauseUniform_false",
+    "AbelianSquares.conjecture28_false",
+    "AbelianSquares.SD_torsionFree",
+    "AbelianSquares.SD_vectorSpace",
+    "AbelianSquares.ktExponent_le_of_const",
+    "AbelianSquares.ktExponent_bounds",
+    "AbelianSquares.upper_bound",
+    "AbelianSquares.lower_bound_ktExponent",
+    "AbelianSquares.exponent_eq_ktExponent"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

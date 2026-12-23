@@ -1,0 +1,341 @@
+version: v0.4
+project:
+  name: Nonequivalent abelian squares in a word
+  description: For every fixed alphabet of size at least two, the maximum number of Parikh classes of
+    nonempty abelian square factors in a length n word grows faster than n^(3/2). Its logarithm divided
+    by log n tends to the sum–difference exponent for slopes 0, 1 and infinity.
+  authors:
+  - wispiANt
+  license: Apache-2.0
+  responsible_maintainers:
+  - wispiANt
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 68R15
+  - 11B30
+sources:
+- title: Nonequivalent abelian squares in a word
+  type: other
+  relationship: other
+  location: informal-proof.md
+  note: Companion argument with the construction and exponent comparison.
+- title: Maximum Number of Distinct and Nonequivalent Nonstandard Squares in a Word
+  authors:
+  - Tomasz Kociumaka
+  - Jakub Radoszewski
+  - Wojciech Rytter
+  - Tomasz Waleń
+  id: arXiv:1604.02238v1
+  type: paper
+  location: Hypothesis 7.1 (abelian clause), p. 12
+  relationship: adapts
+  note: Poses the question. Theorem 2.6 gives the binary lower bound at exponent 3/2. The upper argument adapts Theorem 3.3 to any admissible exponent.
+  author_endorsement: not-contacted
+  contributors:
+  - name: Tomasz Kociumaka
+    role: problem-proposer
+  - name: Jakub Radoszewski
+    role: problem-proposer
+  - name: Wojciech Rytter
+    role: problem-proposer
+  - name: Tomasz Waleń
+    role: problem-proposer
+- title: On The Maximum Number of Abelian Squares in a Word
+  authors: [Gabriele Fici]
+  id: "https://doi.org/10.4230/DagRep.4.3.28"
+  type: paper
+  location: Dagstuhl Reports 4(3), §3.5, Conjecture 3, p. 36
+  relationship: background
+  note: Fici also credits Rytter via personal communication. That attribution is indirect.
+  author_endorsement: not-contacted
+  contributors:
+  - name: Gabriele Fici
+    role: problem-proposer
+  - name: Wojciech Rytter
+    role: problem-proposer
+- title: Words with the Maximum Number of Abelian Squares
+  authors: [Gabriele Fici, Filippo Mignosi]
+  id: arXiv:1506.03562v1
+  type: paper
+  location: Conjecture 2, p. 11
+  relationship: background
+  note: Restates the upper bound.
+  author_endorsement: not-contacted
+- title: Abelian-square-rich words
+  authors:
+  - Gabriele Fici
+  - Filippo Mignosi
+  - Jeffrey Shallit
+  id: arXiv:1701.00948v3
+  type: paper
+  location: Conjecture 28, p. 17
+  relationship: background
+  note: Restates the proposed upper bound, citing [27, 28].
+  author_endorsement: not-contacted
+- title: New bounds for Kakeya problems
+  authors:
+  - Nets Hawk Katz
+  - Terence Tao
+  id: arXiv:math/0102135v1
+  type: paper
+  location: Definition 3.1, slopes 0, 1 and infinity
+  relationship: background
+  note: Defines the projection inequality with a constant factor.
+  author_endorsement: not-contacted
+- title: Bounds on arithmetic projections, and applications to the Kakeya conjecture
+  authors:
+  - Nets Hawk Katz
+  - Terence Tao
+  id: arXiv:math/9906097v3
+  type: paper
+  location: Example on p. 2 following the projection bound
+  relationship: adapts
+  note: The six ordered differences of three points motivate the ternary construction.
+  author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/singletaps/ghz-sum-difference/blob/348dfa8d259eea6f2dc232f8eeb45b8e52c987c4/lean/Public.lean"
+    relationship: other
+    note: "Review.real_sum_difference strengthens the lower side of ktExponent_bounds to log₂(2√3). In lean/KatzTao.lean, IntGHZ.KatzTao.trivial_upper gives the same upper bound 2. Choose one representative per difference to compare formulations."
+  - id: "https://github.com/tejasvi/sum-difference-exponents-lean/blob/114c718e574e31375b841bda28126bb6d7f699a4/EntropyBounds/GlueG/Certs/CL3B6SC/Final.lean"
+    relationship: other
+    note: "EntropyBounds.GlueG.Certs.CL3B6SC.set_ineq' sharpens the restricted-difference upper bound in groups without 2-torsion, including the reals."
+  - id: "https://github.com/math-optimization-problems/c3b-kakeya-sum-difference/blob/f085c8f90ddfc68273feee05b121a921342d963b/upper-bound-lean/Solution.lean"
+    relationship: other
+    note: "C3bKakeya.c3b_kakeya_upper_bound sharpens the upper side to 414/227."
+  - id: "https://github.com/Dimweaker/c3b-katz-tao-5435582-2985125/blob/f1fde600a40895638dd1fa5d4051adcf8f8f33b1/lean/C3bRecord/Public.lean"
+    relationship: other
+    note: "C3b.c3b_real_upper_bound states a sharper upper bound over the reals. Provisional comparison by source only."
+  - id: "https://github.com/outside-context/tao-c3b-verification/blob/2bb4b807a61a52c8cc461cad00ad71c052a764c3/Solution.lean"
+    relationship: other
+    note: "katz_tao_3b_upper_bound gives a related entropy estimate. Uniform weights on an injective graph yield a numerical bound."
+  - id: "https://github.com/xinxuxin/c3c-four-slope/blob/4a9cfa09ae5647fdc61eedebee646839ff030b18/lean/Solution.lean"
+    relationship: other
+    note: "C3c.lower_bound_sets gives a stronger lower estimate even with a fourth projection. Dropping it and embedding the integers in the reals suffices here."
+  - id: "https://github.com/lluiseriksson/c3b-katz-tao-world-record/blob/5ac7cf200774f73eb1b28bcb3aa6d605844ab1eb/C3bWorldRecord.lean"
+    relationship: other
+    note: "cert_symbolic_identity and katz_tao_soundness_from_identity concern certificate verification for projection bounds."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/147a587fa6107c25dde3dc9ec88d9af9872530c8/PaperLib/Combinatorics/Words/AbelianPower.lean"
+    relationship: other
+    note: "List.IsAbelianSquare and isAnagram_iff_count concern an individual square. Here the vector is retained across factors."
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/323bbda9bfb64f20e1ae0644f2d8414d417c4d35/arxiv/2601.09577/Papers/arxiv_2601_09577/Prelims.lean"
+    relationship: other
+    note: "Papers.arxiv_2601_09577.freq specializes to the same letter-count vector."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c92e9b90b5f9d2f433d49516ab938480f6260764/FormalConjectures/ErdosProblems/231.lean"
+    relationship: other
+    note: "containsAbelianSquare_iff concerns existence of a square in a word."
+status:
+  scope: The abelian clause only and the exponent identity. Counts exclude deliberate Challenge placeholders.
+    The listed axioms are the permitted ceiling.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: AbelianSquares.SQ_isGreatest
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AbelianSquares.fibonacci_example
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AbelianSquares.SQ_two_values
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AbelianSquares.SQ_three_values
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AbelianSquares.explicit_lower_bound
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AbelianSquares.lower_bound
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AbelianSquares.lower_bound_const
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AbelianSquares.lower_bound_eight_fifths
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AbelianSquares.not_isBigO
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AbelianSquares.not_isTheta
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AbelianSquares.abelianClause_false
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AbelianSquares.abelianClauseUniform_false
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AbelianSquares.conjecture28_false
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AbelianSquares.SD_torsionFree
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AbelianSquares.SD_vectorSpace
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AbelianSquares.ktExponent_le_of_const
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AbelianSquares.ktExponent_bounds
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AbelianSquares.upper_bound
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AbelianSquares.lower_bound_ktExponent
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AbelianSquares.exponent_eq_ktExponent
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus 5.5
+    - GPT-6.2 Sol
+    - GPT-6.2/6.3 Astra
+    - Gemini 4 Neon
+    tool_setup: Lean 4 and Mathlib with Lake and Comparator.
+  notes: Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical
+    research, formalization, and verification.
+fidelity:
+  divergences: Counting half vectors is equivalent to counting full vectors by doubling. The eventual
+    upper bound is refuted even with alphabet-dependent constants.
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus", "GPT-6.3 Astra"]
+  notes: |
+    The Lean formalization was independently reviewed by Claude Opus (version 5.6) and GPT-6.3 Astra.
+
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs.
+
+    Only Lean comments changed in the formalization inputs. They clarify monotonicity, the parameterized clause and the origin of the digit example. The accompanying documents also clarify the proof and related work. The independent reviews were separate from development checks. No human review is claimed.
+alignment:
+  namespace: AbelianSquares
+  statements:
+  - source: arXiv:1604.02238v1 Hypothesis 7.1 (abelian clause), p. 12
+    lean: AbelianSquares.abelianClauseUniform_false
+    module: Challenge
+    status: complete
+    note: Refutation with uniform constants.
+  - source: arXiv:1701.00948v3 Conjecture 28, p. 17
+    lean: AbelianSquares.conjecture28_false
+    module: Challenge
+    status: complete
+    note: Refutation for each alphabet of size at least two.
+  - source: Additional exponent identity
+    lean: AbelianSquares.exponent_eq_ktExponent
+    module: Challenge
+    status: complete
+    note: For every fixed alphabet of size at least two, the maximum number of Parikh classes of nonempty
+      abelian square factors in a length n word grows faster than n^(3/2). Its logarithm divided by log
+      n tends to the sum–difference exponent for slopes 0, 1 and infinity.
+acknowledgements: Lean and Mathlib. No external proof files were incorporated.

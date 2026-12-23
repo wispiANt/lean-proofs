@@ -1,0 +1,27 @@
+name = "balanwang"
+version = "0.1.0"
+defaultTargets = ["BalanWang", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "BalanWang"
+globs = ["BalanWang.+"]
+
+# openai/math at 25d68c071b4859f800ddbe07a3d51f37830104d2
+[[lean_lib]]
+name = "OAI"
+roots = ["OAI"]
+globs = ["OAI.Geometry.HeilbronnTriangle.*"]
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BalanWang.polylog_bound_false",
+    "BalanWang.polylog_bound_false_at_three",
+    "BalanWang.conjecture_5_2_arxiv_false",
+    "BalanWang.exists_well_conditioned_excess_three"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
