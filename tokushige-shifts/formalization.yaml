@@ -21,8 +21,8 @@ sources:
     type: paper
     id: "arXiv:2304.13466v3"
     location: "Conjecture 3 p. 10, Lemma 4 p. 5, definitions pp. 1–2 and §2.2 pp. 4–5"
-    relationship: background
-    note: "Poses the universal reversal question and states its three-wise specialization. Both are refuted here."
+    relationship: adapts
+    note: "Tokushige posed Conjecture 3 (p. 10) and stated Lemma 4 (p. 5). This project translates both implications into Lean and supplies the six-point counterexample to both using the linked cubes of Balogh et al."
     author_endorsement: not-contacted
   - title: "Maximal 3-wise Intersecting Families"
     authors: ["József Balogh", "Ce Chen", "Kevin Hendrey", "Ben Lund", "Haoran Luo", "Casey Tompkins", "Tuan Tran"]
@@ -79,8 +79,11 @@ automation:
   notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
 review:
   status: agent-reviewed
-  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. No human mathematical review claimed."
+  reviewers: ["Claude Opus 5.5", "GPT-6.3 Astra"]
+  notes: |
+    The following reviews were separate from development checks. The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+    No human mathematical review is claimed.
 fidelity:
   divergences: "Fin n uses labels 0 through n−1. Choices may repeat. We include t ≤ n as presupposed by the model index range. Refutation on this restricted domain suffices. Shifting means a finite sequence of shifts with i < j ending at a shifted family (v3 p. 4). The strict witness implies the inclusive containment used in v3."
 alignment:
