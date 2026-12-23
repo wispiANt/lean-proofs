@@ -1,0 +1,168 @@
+version: "v0.4"
+project:
+  name: Exact products for cross-intersecting families with unequal biases
+  description: >-
+    Let r ≥ 3, 1 ≤ t ≤ n, and let each family use its own inclusion probability
+    0 < pᵢ < 1 with Σ(1−pᵢ) ≥ 5/2. Among r-cross t-intersecting families the
+    maximum product of measures equals the maximum over one common block of
+    size t ≤ m ≤ n and nonnegative integer caps summing to m−t. Row i consists
+    of all sets omitting at most its cap from the block. Every maximizing system
+    has this form for maximizing data, including ties.
+  authors: [wispiANt]
+  responsible_maintainers: [wispiANt]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05D05"]
+sources:
+  - title: Exact products for cross-intersecting families with unequal biases
+    type: other
+    relationship: other
+    location: informal-proof.md
+    note: Statement 1 and proof outline for this package.
+  - title: Extremal Problems for Finite Sets
+    authors: [Peter Frankl, Norihide Tokushige]
+    contributors:
+      - {name: Peter Frankl, role: problem-proposer}
+      - {name: Norihide Tokushige, role: problem-proposer}
+    type: book
+    relationship: background
+    location: "AMS Student Mathematical Library 86 (2018), §12.3, p. 75, Problem 12.11"
+    note: The question for arbitrary row biases. We answer a restricted range and classify all optimizers there.
+    author_endorsement: not-contacted
+  - title: r-cross t-intersecting families via necessary intersection points
+    authors: [Pranshu Gupta, Yannick Mogge, Simón Piga, Bjarne Schülke]
+    contributors:
+      - {name: Pranshu Gupta, role: problem-proposer}
+      - {name: Yannick Mogge, role: problem-proposer}
+      - {name: Simón Piga, role: problem-proposer}
+      - {name: Bjarne Schülke, role: problem-proposer}
+    id: "arXiv:2010.11928v2"
+    type: paper
+    relationship: background
+    location: "Section 4, (4.1) and Remark 4.1, p. 11."
+    note: The product question allows more general measures. The authors also obtain an eventual common-measure star value under the hypotheses following (4.1).
+    author_endorsement: not-contacted
+  - title: Upper-shadow comparisons on the slice and the Frankl–Tokushige product conjectures
+    authors: [Fan Chang, Hong Liu, Miao Liu]
+    id: arXiv:2607.21589v2
+    type: paper
+    relationship: background
+    location: Theorem 1.9, p. 6.
+    note: For t = 1 and all pᵢ ≤ (r−1)/r the product and equality cases follow from this result.
+  - title: A sharp p-biased product bound for r-cross-intersecting families
+    authors: [Fan Chang, Hong Liu, Miao Liu]
+    type: paper
+    id: arXiv:2606.15618v1
+    relationship: background
+    location: Theorems 1.1 and 1.2 and Corollary 5.3.
+    note: Common-bias bound and stability and a log-balanced unequal-bias bound for t = 1.
+  - title: Rigidity and stability for biased cross-intersecting families
+    authors: [Yongjiang Wu, Lihua Feng]
+    type: paper
+    id: arXiv:2607.26871v1
+    relationship: background
+    location: Theorem 1.3.
+    note: For t = 1 apply the pair bound with constant coordinates to rows with biases at most one half. Pairwise equality forces common stars if some bias is below one half.
+  - title: A complete solution to the Tokushige measure conjecture and its stability
+    authors: [Yongjiang Wu, Lihua Feng]
+    type: paper
+    id: arXiv:2608.29512v1
+    relationship: background
+    location: Theorem 1.2, p. 4.
+    note: The two-family bound implies the product inequality when every bias is at most 1/(t+1). Its equality case forces a common t-star when all biases are strictly below that threshold.
+  - title: The Maximum Size of an r-wise t-Intersecting Family for r ≥ 5
+    authors: [Peter Frankl, Jian Wang, Yaoran Yang, Yutong Zhang]
+    id: arXiv:2612.26851v1
+    type: paper
+    relationship: adapts
+    location: "Theorem 1.1, p. 2 and Sections 2–4."
+    note: Their counting result is at bias one half. Through the common-bias proof we adapt shifting, reversal, first-hit walks and missing-set arguments.
+    author_endorsement: not-contacted
+  - title: A product version of the Erdős–Ko–Rado theorem
+    authors: [Norihide Tokushige]
+    contributors:
+      - {name: Norihide Tokushige, role: problem-proposer}
+    id: https://n-tokushige.github.io/x/product-final-elsart.pdf
+    type: paper
+    relationship: background
+    location: Author manuscript p. 5, Theorem 4 and following conjecture.
+    note: Restricted product star range and a conjectured extension to unequal biases refuted by EF.unequal_disproof.
+  - title: A product inequality and its application to cross-intersecting families
+    authors: [Toshihiro Shimizu, Norihide Tokushige]
+    id: arXiv:2609.33187v1
+    type: paper
+    relationship: background
+    location: After Theorem 2 and Proposition 5.
+    note: Correction to an intermediate walk argument in Tokushige's product paper.
+related_formalizations:
+  - id: https://github.com/wispiANt/lean-proofs/tree/39b96a5c1d0ec974be157224f3eab21aac98c34a/tokushige-disproof
+    relationship: other
+    note: EF.unequal_disproof disproves the unequal-bias conjecture after Theorem 4. The common-block optimization allows non-star models.
+  - id: https://github.com/google-deepmind/formal-papers-2026/blob/323bbda9bfb64f20e1ae0644f2d8414d417c4d35/arxiv/2606.15618/Papers/arxiv_2606_15618/HypergraphProduct.lean
+    relationship: other
+    note: Papers.arxiv_2606_15618.prod_pBiasedMeasure_le_prod_of_log_balanced bounds the product for t = 1 under log balance. No code reused.
+  - id: https://github.com/google-deepmind/formal-papers-2026/blob/323bbda9bfb64f20e1ae0644f2d8414d417c4d35/arxiv/2607.26871/Papers/arxiv_2607_26871/ProductBound.lean
+    relationship: other
+    note: Papers.arxiv_2607_26871.main_product_theorem treats two families with coordinate-dependent biases at most one half. No code reused.
+  - id: https://github.com/wispiANt/lean-proofs/tree/c8c8678908e28698bc4533ba47be4830cf580685/biased-many
+    relationship: adapts
+    note: EF.product_bound handles the common-bias part above one half. Many is a local selection with changed imports and extracts. Unequal adapts the compression, induction and weighted estimates.
+  - id: https://github.com/wispiANt/lean-proofs/tree/90e9dd3d68ce496eb5c167da60a756ea96177bf6/erdos-frankl-cross
+    relationship: adapts
+    note: EF.biased_theorem and EF.optimizers treat biases through one half. The local modules adapt their infrastructure, as detailed in README.
+  - id: https://github.com/wispiANt/lean-proofs/tree/e73afb895803d761b5b230fe1039de44a3a2f5ce/erdos-frankl-three
+    relationship: adapts
+    note: ThreeWise.missing_cube is related. Local extracts include shifts and layer estimates via EF and Many.
+  - id: https://github.com/wispiANt/lean-proofs/tree/a6f66a6b8734f76c9ba1ebd01f55f0ba5c4d55b8/erdos-matching-three/EMC
+    relationship: adapts
+    note: EMC.layer via ThreeWise. The four-permutation argument here uses its own sums.
+  - id: https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2606.15618/Papers/arxiv_2606_15618/ExtremalProduct.lean
+    relationship: other
+    note: Papers.arxiv_2606_15618.prod_pBiasedMeasure_le_pow covers t = 1. No code reused.
+  - id: https://github.com/google-deepmind/formal-papers-2026/blob/323bbda9bfb64f20e1ae0644f2d8414d417c4d35/arxiv/2606.15618/Papers/arxiv_2606_15618/ProductStability.lean
+    relationship: other
+    note: Papers.arxiv_2606_15618.prod_pBiasedMeasure_stability gives quantitative stability at t = 1, implying exact equality by finite atom size. No code reused.
+status:
+  scope: >-
+    The product bound, attainment and both directions of equality throughout the stated range.
+    Counts exclude the Challenge goal. Novelty is unknown. Liu et al., Discrete Mathematics
+    (2026), 115478, was unavailable for full comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Unequal.unequal_product
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      tool_setup: Lean 4.36.0, Lake and Mathlib.
+  notes: Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus, GPT-6.3 Astra]
+  notes: |-
+    The Lean formalization was independently reviewed by Claude Opus (version 5.6) and GPT-6.3 Astra.
+
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+
+    These reviews were separate from the development checks. Both reviewers requested documentation corrections. No human review is claimed.
+fidelity:
+  divergences: >-
+    The two questions receive partial answers. Only product measures with one bias per row,
+    r ≥ 3, 1 ≤ t ≤ n and Σ(1−pᵢ) ≥ 5/2 are considered. Repeated choices are allowed.
+    The classification of equality cases is additional.
+alignment:
+  namespace: Unequal
+  statements:
+    - source: Statement 1 of informal-proof.md
+      lean: Unequal.unequal_product
+      module: Challenge
+      status: complete
+      note: Restricted range of Problem 12.11 and equation (4.1), including all ties.
+acknowledgements: Lean, Mathlib and the Many, EF, ThreeWise and EMC code identified in README.
