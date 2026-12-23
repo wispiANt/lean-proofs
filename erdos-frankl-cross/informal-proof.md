@@ -52,9 +52,11 @@ $$
 h+\sum_i |G_i\setminus I_h|\le u
 $$
 
-for some $0\le h\le n$. Otherwise, from the $m$ occurrences of labels delete the largest $m-u-1$ with multiplicity. At most $h$ remaining occurrences lie in each suffix. Assign them distinct labels at least as large in decreasing order, obtaining a forbidden union by deletions and right shifts. Compare [Tokushige, Claim 2](https://arxiv.org/pdf/2203.17158v2#page=8).
+for some $0\le h\le n$. As in [Prefix](EF/Prefix.lean), induct on $u-|U|$, where $U=\bigcup_i G_i$. Take the longest suffix contained in $U$. If no label outside it occurs at least twice, the left side equals $|U|$. Otherwise choose a repeated label $x$ outside it. There is an unused label above $x$. Move one occurrence of $x$ to the least such label $y$. Right shifting permits this move, which preserves each set size and enlarges the union by one. This case is impossible when $|U|=u$.
 
-Set $b=2(r-1)$. Let $K_i$ be the largest size of a member satisfying $b|G\cap I_h|<h$ for every positive $h$. The suffix inequality applied to these witnesses gives $\sum K_i\le u$. The quantitative step is to exclude slack.
+Apply induction to the new transversal. Its suffix works unchanged for the original transversal if it contains both $x$ and $y$ or neither. If it contains $y$ but misses $x$, extend it down to include $x$. Every added label occurs in the new union by the choice of $y$ and the remaining copy of $x$. Thus the outside sum drops by at least the increase in suffix length. The extended suffix contains both labels, so undoing the move preserves the inequality. Compare [Tokushige, Claim 2](https://arxiv.org/pdf/2203.17158v2#page=8).
+
+Set $b=2(r-1)$. Let $K_i$ be the largest size of a member satisfying $b|G\cap I_h|<h$ for every positive $h$. For the suffix given by the inequality, these witnesses have at most $h$ occurrences inside it since $b\ge r$. Adding the outside counts gives $\sum K_i\le u$. The quantitative step is to exclude slack.
 
 In a layer with no such witness, the last label has frequency at least $1/b$. Group members by the largest $j$ with at least $j$ points in the final $bj$ positions, taking the entire ground set if necessary. There are exactly $j$ such points. Each member missing the last label gives $j$ moves to it, with at most $(b-1)j$ preimages per image. Below or at $K_i$ the last-label frequency at rank $j$ is at least $j/n$. Subtracting $b$ times the weight containing that label from the family weight $N_i$ therefore gives
 
@@ -66,7 +68,7 @@ If there were slack, raising a smallest cap by one and balancing would give anot
 
 ### Excluding sets above a cap
 
-Fix $k=K_i$. A member $H$ of size $k+s$, $s>0$, paired with the other witnesses must have $2|H\cap I_h|-h>2s$ for some $h$. Toggle the shortest suffix reaching $2s+1$. The inverse uses the first hit of $-2s-1$. Thus the number of these members is at most $\binom n{k-s-1}$, interpreted as zero for negative lower index. This already settles $k\le1$.
+Fix $k=K_i$. A member $H$ of size $k+s$, $s>0$, paired with the other witnesses gives $u+s$ occurrences. The suffix inequality puts at least $h+s$ of them in $I_h$, so $h>0$. The other $r-1$ witnesses contribute strictly fewer than $h/2$ there. Hence $2|H\cap I_h|-h>2s$. Toggle the shortest suffix reaching $2s+1$. The inverse uses the first hit of $-2s-1$. Thus the number of these members is at most $\binom n{k-s-1}$, interpreted as zero for negative lower index. This already settles $k\le1$.
 
 For larger caps, [WeightedMoments](EF/WeightedMoments.lean) and [RankData](EF/RankData.lean) compare the mean rank with the maximum cap $K$. The mean in that family is at most $n\alpha$. The total deficit below $K$ is at most that of the full ball, while reflection bounds the excess weights in all other families. The product lower bound then controls the denominator when taking the mean. The resulting bounds on $n/K$ leave room for the following sampling argument.
 

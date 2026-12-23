@@ -71,4 +71,8 @@ python3 -I scripts/axiom-probe.py erdos-frankl-cross
 
 Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
 
-Independent AI package reads completed. No human mathematical review is claimed.
+The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
+
+Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs.
+
+The reviews were separate from development checks. The later changes clarified comments and copied the shared definitions into the standalone Challenge file for isolated checking. The five statements and their proofs are unchanged. No human mathematical review is claimed.
