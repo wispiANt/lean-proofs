@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SavchenkoEight.cycleCount_sequences",
+    "SavchenkoEight.doublyRegular_eight_cycles",
+    "SavchenkoEight.triangle_reversal",
+    "SavchenkoEight.exists_doublyRegular_of_prime",
+    "SavchenkoEight.doublyRegular_orders_unbounded",
+    "SavchenkoEight.lower_bound_fails",
+    "SavchenkoEight.lower_half_false",
+    "SavchenkoEight.conjecture1_false",
+    "SavchenkoEight.doublyRegular_seven_cycles",
+    "SavchenkoEight.seven_cycles_upper",
+    "SavchenkoEight.seven_cycles_le"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

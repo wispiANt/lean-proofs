@@ -1,0 +1,109 @@
+module
+
+public import RainbowP5.Sweep
+
+@[expose] public section
+namespace RainbowP5.Sweep
+set_option maxHeartbeats 30000000
+set_option maxRecDepth 16384
+
+theorem test_13_7 : slice 13 7 = true := by decide +kernel
+theorem test_13_6 : slice 13 6 = true := by decide +kernel
+theorem test_13_5 : slice 13 5 = true := by decide +kernel
+theorem test_13_4 : slice 13 4 = true := by decide +kernel
+theorem test_13_3 : slice 13 3 = true := by decide +kernel
+theorem test_13_2 : slice 13 2 = true := by decide +kernel
+theorem test_13_1 : slice 13 1 = true := by decide +kernel
+theorem test_13_0 : slice 13 0 = true := by decide +kernel
+theorem test_12_12 : slice 12 12 = true := by decide +kernel
+theorem test_12_11 : slice 12 11 = true := by decide +kernel
+theorem test_12_10 : slice 12 10 = true := by decide +kernel
+theorem test_12_9 : slice 12 9 = true := by decide +kernel
+theorem test_12_8 : slice 12 8 = true := by decide +kernel
+theorem test_12_7 : slice 12 7 = true := by decide +kernel
+theorem test_12_6 : slice 12 6 = true := by decide +kernel
+theorem test_12_5 : slice 12 5 = true := by decide +kernel
+theorem test_12_4 : slice 12 4 = true := by decide +kernel
+theorem test_12_3 : slice 12 3 = true := by decide +kernel
+theorem test_12_2 : slice 12 2 = true := by decide +kernel
+theorem test_12_1 : slice 12 1 = true := by decide +kernel
+theorem test_12_0 : slice 12 0 = true := by decide +kernel
+theorem test_11_11 : slice 11 11 = true := by decide +kernel
+theorem test_11_10 : slice 11 10 = true := by decide +kernel
+theorem test_11_9 : slice 11 9 = true := by decide +kernel
+theorem test_11_8 : slice 11 8 = true := by decide +kernel
+theorem test_11_7 : slice 11 7 = true := by decide +kernel
+theorem test_11_6 : slice 11 6 = true := by decide +kernel
+theorem test_11_5 : slice 11 5 = true := by decide +kernel
+theorem test_11_4 : slice 11 4 = true := by decide +kernel
+theorem test_11_3 : slice 11 3 = true := by decide +kernel
+theorem test_11_2 : slice 11 2 = true := by decide +kernel
+theorem test_11_1 : slice 11 1 = true := by decide +kernel
+theorem test_11_0 : slice 11 0 = true := by decide +kernel
+theorem test_10_10 : slice 10 10 = true := by decide +kernel
+theorem test_10_9 : slice 10 9 = true := by decide +kernel
+theorem test_10_8 : slice 10 8 = true := by decide +kernel
+theorem test_10_7 : slice 10 7 = true := by decide +kernel
+theorem test_10_6 : slice 10 6 = true := by decide +kernel
+theorem test_10_5 : slice 10 5 = true := by decide +kernel
+theorem test_10_4 : slice 10 4 = true := by decide +kernel
+theorem test_10_3 : slice 10 3 = true := by decide +kernel
+theorem test_10_2 : slice 10 2 = true := by decide +kernel
+theorem test_10_1 : slice 10 1 = true := by decide +kernel
+theorem test_10_0 : slice 10 0 = true := by decide +kernel
+theorem test_9_9 : slice 9 9 = true := by decide +kernel
+theorem test_9_8 : slice 9 8 = true := by decide +kernel
+theorem test_9_7 : slice 9 7 = true := by decide +kernel
+theorem test_9_6 : slice 9 6 = true := by decide +kernel
+theorem test_9_5 : slice 9 5 = true := by decide +kernel
+theorem test_9_4 : slice 9 4 = true := by decide +kernel
+theorem test_9_3 : slice 9 3 = true := by decide +kernel
+theorem test_9_2 : slice 9 2 = true := by decide +kernel
+theorem test_9_1 : slice 9 1 = true := by decide +kernel
+theorem test_9_0 : slice 9 0 = true := by decide +kernel
+theorem test_8_8 : slice 8 8 = true := by decide +kernel
+theorem test_8_7 : slice 8 7 = true := by decide +kernel
+theorem test_8_6 : slice 8 6 = true := by decide +kernel
+theorem test_8_5 : slice 8 5 = true := by decide +kernel
+theorem test_8_4 : slice 8 4 = true := by decide +kernel
+theorem test_8_3 : slice 8 3 = true := by decide +kernel
+theorem test_8_2 : slice 8 2 = true := by decide +kernel
+theorem test_8_1 : slice 8 1 = true := by decide +kernel
+theorem test_8_0 : slice 8 0 = true := by decide +kernel
+theorem test_7_7 : slice 7 7 = true := by decide +kernel
+theorem test_7_6 : slice 7 6 = true := by decide +kernel
+theorem test_7_5 : slice 7 5 = true := by decide +kernel
+theorem test_7_4 : slice 7 4 = true := by decide +kernel
+theorem test_7_3 : slice 7 3 = true := by decide +kernel
+theorem test_7_2 : slice 7 2 = true := by decide +kernel
+theorem test_7_1 : slice 7 1 = true := by decide +kernel
+theorem test_7_0 : slice 7 0 = true := by decide +kernel
+theorem test_6_6 : slice 6 6 = true := by decide +kernel
+theorem test_6_5 : slice 6 5 = true := by decide +kernel
+theorem test_6_4 : slice 6 4 = true := by decide +kernel
+theorem test_6_3 : slice 6 3 = true := by decide +kernel
+theorem test_6_2 : slice 6 2 = true := by decide +kernel
+theorem test_6_1 : slice 6 1 = true := by decide +kernel
+theorem test_6_0 : slice 6 0 = true := by decide +kernel
+theorem test_5_5 : slice 5 5 = true := by decide +kernel
+theorem test_5_4 : slice 5 4 = true := by decide +kernel
+theorem test_5_3 : slice 5 3 = true := by decide +kernel
+theorem test_5_2 : slice 5 2 = true := by decide +kernel
+theorem test_5_1 : slice 5 1 = true := by decide +kernel
+theorem test_5_0 : slice 5 0 = true := by decide +kernel
+theorem test_4_4 : slice 4 4 = true := by decide +kernel
+theorem test_4_3 : slice 4 3 = true := by decide +kernel
+theorem test_4_2 : slice 4 2 = true := by decide +kernel
+theorem test_4_1 : slice 4 1 = true := by decide +kernel
+theorem test_4_0 : slice 4 0 = true := by decide +kernel
+theorem test_3_3 : slice 3 3 = true := by decide +kernel
+theorem test_3_2 : slice 3 2 = true := by decide +kernel
+theorem test_3_1 : slice 3 1 = true := by decide +kernel
+theorem test_3_0 : slice 3 0 = true := by decide +kernel
+theorem test_2_2 : slice 2 2 = true := by decide +kernel
+theorem test_2_1 : slice 2 1 = true := by decide +kernel
+theorem test_2_0 : slice 2 0 = true := by decide +kernel
+theorem test_1_1 : slice 1 1 = true := by decide +kernel
+theorem test_1_0 : slice 1 0 = true := by decide +kernel
+theorem test_0_0 : slice 0 0 = true := by decide +kernel
+end RainbowP5.Sweep

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RainbowP5.conjecture36",
+    "RainbowP5.density",
+    "RainbowP5.maximum",
+    "RainbowP5.equality",
+    "RainbowP5.vectorEquality",
+    "RainbowP5.stability"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,13 @@
+module
+
+public import RainbowP5.Sweep
+
+@[expose] public section
+namespace RainbowP5.Sweep
+set_option maxHeartbeats 30000000
+set_option maxRecDepth 16384
+
+theorem test_61_50 : slice 61 50 = true := by decide +kernel
+theorem test_61_49 : slice 61 49 = true := by decide +kernel
+theorem test_61_48 : slice 61 48 = true := by decide +kernel
+end RainbowP5.Sweep

@@ -1,0 +1,244 @@
+version: v0.4
+project:
+  name: Seven and eight cycles in regular tournaments
+  description: Reversing a cyclic triangle in any doubly regular tournament of order at least 11 strictly
+    decreases the number of directed simple 8-cycles while preserving regularity. Such orders are unbounded,
+    disproving Conjecture 1 of S. V. Savchenko. At order at least 17 the doubly regular polynomial
+    bounds the 7-cycle count of every regular tournament from above, with equality precisely for doubly
+    regular tournaments.
+  authors:
+  - wispiANt
+  license: Apache-2.0
+  responsible_maintainers:
+  - wispiANt
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C20
+  - 05C38
+sources:
+- title: Seven and eight cycles in regular tournaments
+  type: other
+  relationship: other
+  location: informal-proof.md
+  note: Companion proof and guide to the Lean declarations.
+- title: On the number of 8-cycles for two particular regular tournaments of order N with diametrically
+    opposite local properties
+  authors:
+  - S. V. Savchenko
+  contributors:
+  - name: S. V. Savchenko
+    role: problem-proposer
+  id: arXiv:2403.07629v1
+  type: paper
+  location: Pages 1–3, Corollary 1 on page 10 and Conjecture 1 on page 13
+  relationship: independently-proves
+  note: Poses both questions and proves the doubly regular eight-cycle formula, rederived here. The
+    seven-cycle formula is credited via page 3 to reference [13], Savchenko (2017), which was not checked
+    directly.
+  author_endorsement: not-contacted
+- title: On the number of 7-cycles in regular n-tournaments
+  authors: [S. V. Savchenko]
+  id: doi:10.1016/j.disc.2016.06.021
+  type: paper
+  relationship: independently-proves
+  note: The attribution of the doubly regular seven-cycle formula rests on page 3 of arXiv:2403.07629v1, reference [13]. We did not check the 2017 article directly.
+- title: Cycles of a given length in tournaments
+  authors: [A. Grzesik, D. Král’, L. M. Lovász, J. Volec]
+  id: arXiv:2008.06577v3
+  type: paper
+  relationship: background
+  location: Theorems 1, 18 and 19
+  note: Asymptotic upper extrema over all tournaments at lengths seven and eight.
+- title: Maximizing directed cycles in tournaments
+  authors: [Yijia Fang, Hao Huang]
+  id: arXiv:2608.06238v1
+  type: paper
+  relationship: background
+  location: Theorems 1.2–1.4 and page 11
+  note: Includes an asymptotic maximum for length eight and a finite trace inequality. The simple-cycle count requires collision corrections.
+related_formalizations:
+- id: https://github.com/Timeroot/BS_Lam/blob/7bd39a8d41ee7910d3296d0477ad18f8fff9d870/BSLambda/Paley/Tournament.lean
+  relationship: other
+  note: Alex Meiburg’s BSLambda.paleyArc_isDRTournamentWith proves the Paley construction using common-neighbour counts on ZMod. Our existence theorem uses regular neighbourhoods on Fin.
+- id: https://github.com/google-deepmind/formal-papers/blob/bad099820035dac0f20e8ee86ef297a3174c1c3e/PaperLib/Combinatorics/Digraph/DoublyRegularTournament.lean
+  relationship: other
+  note: Digraph.IsDoublyRegularTournament uses common out-neighbour counts at order 4q+3. The local definition here also permits empty and singleton types.
+- id: https://github.com/google-deepmind/formal-papers-2026/blob/323bbda9bfb64f20e1ae0644f2d8414d417c4d35/arxiv/2607.15260/Papers/arxiv_2607_15260/Characterization.lean
+  relationship: other
+  note: Papers.arxiv_2607_15260.reversesCycle_skelIndegEquiv gives skeleton and indegree preservation for cycle reversal. This implies regularity preservation for the cyclic triangle here.
+- id: https://github.com/aliromman/math/tree/ef01461f069ad1180b5857de04db8e7799612d50/conjectures/SavchenkoSix
+  relationship: other
+  note: Ali Romman’s six-cycle proof. Incl8 and Sums8 adapt SavchenkoSix.repeated_count and the tuple
+    summation method in SavchenkoSix.sum_four, with further adaptations for length seven. Apache-2.0.
+    See README for notices.
+status:
+  scope: Reversing a cyclic triangle in any doubly regular tournament of order at least 11 strictly
+    decreases the number of directed simple 8-cycles while preserving regularity. Such orders are unbounded,
+    disproving Conjecture 1 of S. V. Savchenko. At order at least 17 the doubly regular polynomial
+    bounds the 7-cycle count of every regular tournament from above, with equality precisely for doubly
+    regular tournaments. The other inequalities and orders 9, 11, 13 and 15 for seven cycles are outside
+    the result. Counts exclude the deliberate Challenge placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: SavchenkoEight.cycleCount_sequences
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: SavchenkoEight.doublyRegular_eight_cycles
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: SavchenkoEight.triangle_reversal
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: SavchenkoEight.exists_doublyRegular_of_prime
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: SavchenkoEight.doublyRegular_orders_unbounded
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: SavchenkoEight.lower_bound_fails
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: SavchenkoEight.lower_half_false
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: SavchenkoEight.conjecture1_false
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: SavchenkoEight.doublyRegular_seven_cycles
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: SavchenkoEight.seven_cycles_upper
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: SavchenkoEight.seven_cycles_le
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus 5.5
+    - GPT-6.2 Sol
+    - GPT-6.2/6.3 Astra
+    - Gemini 4 Neon
+    tool_setup: Lean 4, Mathlib and Python generators for finite identities.
+  notes: Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical
+    research, formalization, and verification.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus, GPT-6.3 Astra]
+  notes: |
+    Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization.
+
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Only comments changed in the Lean files. They explain the two trace calculations and the seven-cycle gap at orders at least 17. All statements, proofs and build settings stayed the same. Development checks were separate. No human review is claimed.
+alignment:
+  namespace: SavchenkoEight
+  statements:
+  - source: Rotation multiplicity of a directed simple cycle of length at least two
+    lean: SavchenkoEight.cycleCount_sequences
+    module: Challenge
+    status: complete
+  - source: Savchenko, Corollary 1, page 10. Doubly regular 8-cycle count
+    lean: SavchenkoEight.doublyRegular_eight_cycles
+    module: Challenge
+    status: complete
+  - source: Exact change under cyclic triangle reversal
+    lean: SavchenkoEight.triangle_reversal
+    module: Challenge
+    status: complete
+  - source: Savchenko, page 2. Quadratic residue tournament for prime order congruent to 3 modulo 4
+    lean: SavchenkoEight.exists_doublyRegular_of_prime
+    module: Challenge
+    status: complete
+  - source: Unbounded orders with doubly regular tournaments
+    lean: SavchenkoEight.doublyRegular_orders_unbounded
+    module: Challenge
+    status: complete
+  - source: Counterexample for each doubly regular tournament of order at least 11
+    lean: SavchenkoEight.lower_bound_fails
+    module: Challenge
+    status: complete
+  - source: Failure of eventual lower bound
+    lean: SavchenkoEight.lower_half_false
+    module: Challenge
+    status: complete
+  - source: Negation of Savchenko, Conjecture 1, page 13
+    lean: SavchenkoEight.conjecture1_false
+    module: Challenge
+    status: complete
+  - source: Doubly regular 7-cycle count attributed on page 3 to [13]
+    lean: SavchenkoEight.doublyRegular_seven_cycles
+    module: Challenge
+    status: complete
+  - source: Upper half of the suggestion on page 3 for orders at least 17, polynomial form and equality
+      criterion
+    lean: SavchenkoEight.seven_cycles_upper
+    module: Challenge
+    status: complete
+  - source: Comparison with any doubly regular tournament at the same order at least 17
+    lean: SavchenkoEight.seven_cycles_le
+    module: Challenge
+    status: complete
+acknowledgements: Lean, Mathlib and Ali Romman.

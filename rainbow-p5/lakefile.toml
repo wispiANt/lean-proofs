@@ -1,0 +1,12 @@
+name = "RainbowP5"
+version = "0.1.0"
+defaultTargets = ["RainbowP5", "Challenge", "Solution"]
+
+[[lean_lib]]
+name = "RainbowP5"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
