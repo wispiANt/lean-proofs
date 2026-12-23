@@ -13,7 +13,7 @@ classification:
   msc2020: [05C20, 05C38, 05C70]
 sources:
   - title: "Counterexamples to Yuster’s directed cycle bound for every k ≥ 4"
-    type: original-proof
+    type: other
     relationship: other
     location: "informal-proof.md (in the submitted package)"
     note: "Construction, integral bounds and amplification to large orders. Novelty is unknown."
@@ -25,8 +25,8 @@ sources:
     type: paper
     id: "arXiv:2312.01901v1"
     location: "Conjecture 1.5, Corollary 1.4 and Theorem 1.6, p. 3, and Section 2, pp. 4–5"
-    relationship: background
-    note: "Poses the bound for fixed k ≥ 3 and all sufficiently large orders. Opposite arcs are allowed."
+    relationship: adapts
+    note: "Yuster poses Conjecture 1.5 for fixed k ≥ 3 and all sufficiently large orders. This package supplies counterexamples for every k ≥ 4 using opposite arcs. It leaves the triangle case open."
     author_endorsement: not-contacted
   - title: "Packing and Covering Directed Triangles"
     authors: ["Jessica McDonald", "Gregory J. Puleo", "Craig Tennenhouse"]

@@ -13,7 +13,7 @@ classification:
   msc2020: ["05C65", "05C70"]
 sources:
   - title: "Matching deletion in three parts"
-    type: original-proof
+    type: other
     relationship: other
     location: "informal-proof.md"
     note: "Construction and sharp bounds for the counterexample. Priority is unknown."
@@ -25,9 +25,9 @@ sources:
       - {name: "Bojan Mohar", role: problem-proposer}
     type: paper
     id: "arXiv:2505.05339v2"
-    relationship: background
+    relationship: adapts
     location: "Conjecture 4.3, p. 13"
-    note: "The authors propose a weakening of Lovász's conjecture that allows the choice of k."
+    note: "Clow, Haxell and Mohar refute the original Lovász conjecture and propose Conjecture 4.3 allowing a choice of k. This package supplies a 33-vertex rank-three counterexample to their weakening for both k = 1 and k = 2."
     author_endorsement: not-contacted
   - title: "Infinitely many counterexamples to a conjecture of Lovász"
     authors: ["Aida Abiad", "Frederik Garbe", "Xavier Povill", "Christoph Spiegel"]

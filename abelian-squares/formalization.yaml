@@ -31,7 +31,7 @@ sources:
   type: paper
   location: Hypothesis 7.1 (abelian clause), p. 12
   relationship: adapts
-  note: Poses the question. Theorem 2.6 gives the binary lower bound at exponent 3/2. The upper argument adapts Theorem 3.3 to any admissible exponent.
+  note: Kociumaka, Radoszewski, Rytter and Waleń pose Hypothesis 7.1. This package refutes its abelian clause. Theorem 2.6 gives the binary lower bound at exponent 3/2. The upper argument adapts Theorem 3.3 to any admissible exponent.
   author_endorsement: not-contacted
   contributors:
   - name: Tomasz Kociumaka
@@ -71,8 +71,13 @@ sources:
   id: arXiv:1701.00948v3
   type: paper
   location: Conjecture 28, p. 17
-  relationship: background
-  note: Restates the proposed upper bound, citing [27, 28].
+  relationship: adapts
+  note: Fici, Mignosi and Shallit restate the upper bound as Conjecture 28. Fici recorded the proposal and also attributed it to Rytter by personal communication. This package supplies counterexamples for every fixed alphabet size of at least two.
+  contributors:
+  - name: Gabriele Fici
+    role: problem-proposer
+  - name: Wojciech Rytter
+    role: problem-proposer
   author_endorsement: not-contacted
 - title: New bounds for Kakeya problems
   authors:
