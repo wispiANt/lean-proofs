@@ -155,6 +155,7 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 | [fiskminors](fiskminors/) | Fisk’s Questions 5 and 6 (d = 1) give −1 on a stable pencil as printed. The sign-corrected adjacent minors satisfy a real-rootedness theorem with an exact criterion for vanishing | [PALOMAR-2026-12-20-000025](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000025&version=1) |
 | [krivine](krivine/) | The normalized Krivine parameter on the closed unit square has minimum arsinh(1), attained only at the origin. | [PALOMAR-2026-12-20-000088](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000088&version=1) |
 | [youngcube](youngcube/) | Complete constant-one region for the mixed Young inequality at output exponent two on the binary cube in each positive dimension | [PALOMAR-2026-12-20-000082](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000082&version=1) |
+| [zhang-row-norm](zhang-row-norm/) | For n ≥ 2, the exact criterion on positive row norms ensuring that every real n × n matrix A with those norms admits a nonzero x with &#124;(Ax)ᵢ&#124; ≥ &#124;xᵢ&#124; for all i (Zhang, Conjecture 1.13 and converse). | Pending submission |
 
 </details>
 

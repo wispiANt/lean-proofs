@@ -1,0 +1,113 @@
+version: v0.4
+project:
+  name: Zhang’s row-norm conjecture and the exact criterion
+  description: For a real square matrix of order n ≥ 2 let R_i be the squared Euclidean
+    lengths of its rows. If every R_i ≥ 1 and the sum of 1/(1+R_i) is at most one,
+    some nonzero real vector satisfies |Ax| ≥ |x| coordinatewise. These conditions
+    characterize the positive lists guaranteeing expansion for every such matrix.
+  authors:
+  - wispiANt
+  responsible_maintainers:
+  - wispiANt
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.RA
+  msc2020:
+  - 15A45
+  - 15A60
+sources:
+- title: Zhang’s row-norm conjecture and the exact criterion
+  type: other
+  relationship: other
+  location: informal-proof.md
+  note: Companion proof of both formulations and the extension.
+- title: Plank Theorems, Gaussian Probabilistic Estimates and Rump’s 100 Euro Conjecture
+  authors:
+  - Teng Zhang
+  contributors:
+  - name: Teng Zhang
+    role: problem-proposer
+  id: arXiv:2603.07423v2
+  type: paper
+  location: Conjecture 1.13, p. 8
+  relationship: background
+  note: Zhang conjectures sufficiency and proves the planar case (Theorem 9.2),
+    the complex analogue (Theorem 1.10) and a different real bound (Theorem 1.11).
+    Necessity for a universal guarantee is an extension.
+  author_endorsement: not-contacted
+- title: A 100 € Problem
+  authors:
+  - Siegfried M. Rump
+  type: other
+  location: https://www.tuhh.de/ti3/rump/100EuroProblem.pdf
+  relationship: background
+  note: Page 1, Conjecture 2. The August 2026 update reports a solution of
+    Bünger’s uniform case without giving its proof or naming its solver.
+  author_endorsement: not-contacted
+- title: Why a row bound forces coordinatewise expansion
+  authors:
+  - wispiANt
+  type: other
+  location: https://github.com/wispiANt/lean-proofs/blob/1ada99238495910191b7423bcb0954b878486483/bunger-row-norm/informal-proof.md
+  relationship: adapts
+  note: Adapts the separation and balancing method for a uniform row bound and the
+    staircase obstruction.
+status:
+  scope: All three targets. Counts exclude the deliberate placeholders in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus 5.5
+    - GPT-6.2 Sol
+    - GPT-6.2 Astra
+    - GPT-6.3 Astra
+    - Gemini 4 Neon
+  notes: Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated
+    on the mathematical research, formalization, and verification.
+fidelity:
+  divergences: Fin n renumbers indices from zero. Squared norms give an equivalent
+    statement. Necessity for the universal guarantee is additional.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Claude Opus
+  - GPT-6.3 Astra
+  notes: |
+    Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization.
+
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Only comments changed in the Lean files. In `Column.lean` and `Estimate.lean`, the corrections identify the relevant proof sections, specify which off-diagonal terms cancel and state the positivity hypotheses. The statements, proofs and build inputs stayed the same. Reviewers followed instructions to keep their work separate. Development checks were separate. No human review is claimed.
+alignment:
+  namespace: Zhang113
+  statements:
+  - source: Zhang, Conjecture 1.13, p. 8 (squared norms)
+    lean: Zhang113.conjecture
+    module: Solution
+    status: proved
+  - source: Zhang, Conjecture 1.13, p. 8
+    lean: Zhang113.conjecture_norm
+    module: Solution
+    status: proved
+  - source: Extension in informal-proof.md, section 4
+    lean: Zhang113.criterion
+    module: Solution
+    status: proved
+related_formalizations:
+- id: https://github.com/wispiANt/lean-proofs/tree/1ada99238495910191b7423bcb0954b878486483/bunger-row-norm
+  relationship: other
+  note: Bunger.conjecture_two treats the uniform lower bound √(n−1).
+    Bunger.strict_failure separately classifies strict failures for n ≥ 3 under
+    that bound. Reuses Alternative
+    and Equilibrium with a namespace change, weights Balance and extends the staircase
+    argument from Rigidity.
+- id: https://github.com/vltanh/lean4-fixed-point/tree/5f650f00b1db63837a452696331a98ca886b94a8
+  relationship: other
+  note: Uses Brouwer.exists_fixedPoint from The-Anh Vu-Le’s eight unchanged Apache-2.0
+    modules via the Bünger package.
