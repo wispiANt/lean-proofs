@@ -65,6 +65,10 @@ Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated 
 
 The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
 
+Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs.
+
+Both reviewers examined the same revision. After those reviews, we updated comments in 13 EF files and made Challenge.lean self-contained by copying the definitions it uses. The five theorem statements and their proofs stayed the same.
+
 ## Verify
 
 Use Lean 4.36.0 with Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
