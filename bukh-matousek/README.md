@@ -53,10 +53,18 @@ The search is finite but can be very large. No practical complexity bound is cla
 
 Boris Bukh and Jiří Matoušek posed the question and proved the dimension-one result in Theorem 1.7.
 
-Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+**AI contributions**
 
-Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the Lean statement, proof and original documentation. The detailed informal proof awaits independent verification.
+
+No human mathematical review is claimed.
 
 Priority for the general result is unknown. See [formalization.yaml](formalization.yaml) for scope and credit.
-
-The Lean formalization received two independent reviews. Both reviews covered the statement, proof and original documentation. The detailed informal proof was added afterward and awaits independent verification.

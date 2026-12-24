@@ -63,8 +63,16 @@ scripts/verify-comparator.sh pendant-wheel-bootstrap
 
 Only Challenge has deliberate placeholders. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-**AI disclosure.** Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+**AI contributions**
 
-Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-The earlier conditional package reported an AI Lean review and two AI literature reviews. Two independent reviewers checked the Lean formalization. Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked the same Lean files and build inputs as this release.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+No human mathematical review is claimed.

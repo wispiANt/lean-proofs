@@ -26,13 +26,21 @@ A component carries its color and its Mathlib connected component. The cover pre
 
 ## Provenance
 
-Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+**AI contributions**
 
-Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-The Lean formalization received two independent reviews.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 
-Two independent AI reviewers checked the statements against the sources and examined the Lean proofs. No human review is claimed. The source and proof history are summarized in [formalization.yaml](formalization.yaml). The package uses the Apache-2.0 license at the [repository root](https://github.com/wispiANt/lean-proofs).
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the Lean formalization.
+
+No human mathematical review is claimed.
+
+The source and proof history are summarized in [formalization.yaml](formalization.yaml). The package uses the Apache-2.0 license at the [repository root](https://github.com/wispiANt/lean-proofs).
 
 | Files | Origin and changes |
 |---|---|

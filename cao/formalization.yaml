@@ -165,20 +165,21 @@ automation:
       framework: OpenAI agent environment
       tool_setup: Lean 4.36.0, Lake and mathlib
       prompting_notes: Extend the published gauge inequality using Tau Ceti on Euclidean endomorphisms.
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 review:
   status: agent-reviewed
   reviewers:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    The Lean formalization received two independent reviews.
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
 
-    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked the same Lean files and build inputs as this release.
-
-    Independent AI reviews covered the source statement and Lean proofs. No human review claimed.
+    No human mathematical review is claimed.
 fidelity:
   divergences: >-
     The common ordered eigenbasis is equivalent to the functional calculus

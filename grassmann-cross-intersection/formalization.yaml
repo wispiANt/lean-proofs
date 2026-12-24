@@ -148,7 +148,10 @@ automation:
         - GPT-6.2 Sol
         - GPT-6.2/6.3 Astra
         - Gemini 4 Neon
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     The dimension condition is cleared of denominators and applied to every slot.
@@ -164,9 +167,11 @@ review:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    The Lean formalization received two independent reviews. Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked the same Lean files and build inputs as this release. The independent statement checks preceded the documentation revisions. No human mathematical review is claimed.
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
 
 acknowledgements: >-
   The scanner helpers in scripts/check-lean-sources.py are adapted from

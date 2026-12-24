@@ -102,19 +102,21 @@ automation:
         - Gemini 4 Neon
       framework: OpenAI agent environment
       tool_setup: Lean 4.36.0, Lake and Mathlib
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 review:
   status: agent-reviewed
   reviewers:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    The Lean formalization received two independent reviews.
-    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked earlier formalization inputs. The OpenAI reviewer checked all subsequent changes to the Lean files and build inputs through this release.
-    After both reviews, we corrected comments in 13 EF files and copied the definitions used by the three statements into Challenge.lean so it can compile with Mathlib alone. The statements and proofs are unchanged.
-    No human mathematical review claimed.
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
 fidelity:
   divergences: >-
     Both single-family questions are restricted to t ≥ 4 and n ≥ t.

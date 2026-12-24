@@ -83,7 +83,10 @@ automation:
         hardware: API-only agents; local Lean checks on a desktop machine
       prompting_notes: Session prompts directing an attempt on an open problem.
   spend_usd: subscription-based
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     A subgraph is represented by its finite set of edges, with the smaller
@@ -98,9 +101,11 @@ review:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    A separate AI agent reviewed the informal proof. AI agents audited the Lean statement against Conjecture 2 of Crawford, King and Spiro and read the Lean proof independently. No human mathematical review.
+    AI review covered the Lean statements and informal proof.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "RainbowQ5"

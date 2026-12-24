@@ -22,11 +22,19 @@ Norihide Tokushige conjectures in [A product version of the Erdős–Ko–Rado t
 
 [PaperLib](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/SetFamily/CrossIntersectingTuple.lean) states the related t = 1 question. [LeanPool](https://github.com/LeanPool/lean-pool/blob/96742e97fecc6c0ce3a257e8db488125f2a16e85/LeanPool/ErdosMatchingThree/Biased/BiasedMeasure.lean) also defines the finite biased measure. Neither is imported.
 
-Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+**AI contributions**
 
-Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-The Lean formalization received two independent reviews.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the Lean formalization.
+
+No human mathematical review is claimed.
 
 ## Verify
 

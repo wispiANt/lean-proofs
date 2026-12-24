@@ -110,7 +110,10 @@ automation:
         hardware: API-only agents; local Lean checks on a desktop machine
       prompting_notes: Session prompts directing a formalization of a known theorem.
   spend_usd: subscription-based
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     Vertices are Fin n and edges are the elements of powersetCard k of Fin n; a labelling is
@@ -124,9 +127,11 @@ review:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    An AI agent checked the Lean statement against Brouwer-Schrijver Theorem 4 and checked in Lean that it implies the k | n parallel-class case. A separate AI agent read and rebuilt the Lean proof. No human mathematical review.
+    AI review covered the Lean statements and proofs.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "Baranyai"

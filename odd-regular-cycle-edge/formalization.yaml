@@ -119,7 +119,10 @@ automation:
         hardware: API-only agents; Lean builds and the census on local machines
       prompting_notes: Session prompts directing an attempt on an open problem.
   spend_usd: subscription-based
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     An edge is an unordered pair (Sym2 V), and a part is a finite set of edges
@@ -136,9 +139,11 @@ review:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    The directing AI session, separate from the one that wrote the proof, checked the paper proof against sections 1, 4 and 6 of the source and replayed its finite checks, and checked each Lean module's exported statement, source hashes and build record, including the integrated theorem for k >= 1. It read the recorded builds rather than rebuilding; the package build and Comparator run were done afresh at porting. The paper proof was reviewed by the same model that wrote it, in a separate session; the Lean proof, written by AI agents, was reviewed by the OpenAI reviewer. A separate AI review checked the final statement, including k = 0 and the definition of f_re, and read the full Lean proof. No human mathematical review.
+    AI review covered the Lean statements and proofs.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "CycleEdge"

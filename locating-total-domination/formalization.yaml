@@ -94,7 +94,10 @@ automation:
         hardware: API-only agents; Lean builds and the finite search on local machines
       prompting_notes: Session prompts directing an attempt on an open problem.
   spend_usd: subscription-based
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     The graph is a Mathlib SimpleGraph on a finite type. "No isolated vertex" is stated as
@@ -112,9 +115,11 @@ review:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    The paper proof was reviewed by a separate AI session that reconstructed it from the definitions and found no gap, and was audited by a separate AI session. An AI session checked every legal choice in the earlier paper proof on all admissible graphs through order eight, up to isomorphism, and found no failure. This finite check predates the changes described in Section 9 of the informal proof; it supports the proof but does not prove it. The coordinating agent audited both reviews and the search, and its agents wrote the Lean proof and checked its build, axioms and kernel replay. An AI session checked the Lean statement against both papers. An AI session read the whole Lean proof against the informal proof and found no gap. Two AI sessions checked the literature claims and attribution of this package; their corrections are applied. The package build and Comparator run were done afresh after these corrections. No human mathematical review.
+    AI review covered the mathematical proof and its case analysis.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "FoucaudHenning"

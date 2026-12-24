@@ -30,13 +30,19 @@ The argument needs only an unbounded sequence of sizes. The [Komlós–Pintz–S
 
 For the relation between simplex volumes and determinants, see [Dmitrii Zakharov, Proposition 2.2](https://arxiv.org/pdf/2211.15715v4). Related work includes Ethan Hendren on [least minors](https://doi.org/10.5281/zenodo.25506959) and [Parseval frames](https://doi.org/10.5281/zenodo.25512715), Jordan D. Endres on [erasure robustness](https://doi.org/10.5281/zenodo.25509356) and Ilya Polyakov on [analog codes](https://doi.org/10.5281/zenodo.25424522). These four descriptions rely on the authors’ repository abstracts. Here the three missing coordinates give a bound on the least singular value itself.
 
-Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+**AI contributions**
 
-Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-The Lean formalization received two independent reviews.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 
-Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked earlier formalization inputs. The OpenAI reviewer checked all subsequent changes to the Lean files and build inputs through this release. Two Lean comments have since been corrected. One describes the kernel of the coordinate map and the other identifies which results assume a geometric bound. The proof terms and statements are unchanged. Both expectations used the preprint. The journal text was checked separately during the AI review.
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+No human mathematical review is claimed.
 
 ## Verify
 

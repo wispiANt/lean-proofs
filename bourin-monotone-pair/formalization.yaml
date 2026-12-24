@@ -183,7 +183,10 @@ automation:
         hardware: API-only agents; Lean builds on local machines
       prompting_notes: Session prompts directing an attempt on an open problem.
   spend_usd: subscription-based
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     Matrices are complex Fin n x Fin n matrices (Mat n). MonotonePair A B asks for a unitary Q
@@ -210,9 +213,11 @@ review:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    AI agents reviewed the whole Lean package and conducted two separate literature reviews. Their corrections (docstrings, source types, the modulus identity, citations) are applied. No human review; the Lean kernel check and Comparator are the checks of record.
+    AI review covered the formal proof and related literature.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "Bourin"

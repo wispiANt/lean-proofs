@@ -48,8 +48,16 @@ The challenge is self-contained. It imports only Mathlib, repeats verbatim and i
 | `Multipartite/Mask.lean` | The ith literal has bit n set precisely when the ith base-nine digit of n is zero, for 0 ≤ n < 6561. The module proves the property. |
 | Dependencies | [Lean](https://github.com/leanprover/lean4/tree/v4.36.0) and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842), Apache-2.0. No external Lean files vendored. |
 
-Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+**AI contributions**
 
-Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-The Lean formalization received two independent reviews.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the Lean formalization.
+
+No human mathematical review is claimed.

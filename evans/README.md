@@ -40,8 +40,16 @@ No external proofs were copied or adapted. PaperLib's
 [spoke theorem](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/SimpleGraph/GeometricGraph/SpokeSet.lean#L593)
 constructs spokes from a crossing family. It is independent of this argument.
 
-The Lean formalization received two independent reviews. No human review is claimed.
+**AI contributions**
 
-Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the source statement, both path conventions and the Lean proofs.
+
+No human mathematical review is claimed.

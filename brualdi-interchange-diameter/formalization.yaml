@@ -218,16 +218,21 @@ automation:
       prompting_notes: 'Session prompts directing an attempt on an open problem: formalize the strongest feasible results and audit the statements.'
       framework: Claude Code
   spend_usd: subscription-based
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 review:
   status: agent-reviewed
   reviewers:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    An AI read covered targets 1-15 of an earlier snapshot; a later AI whole-package read covered all 19 targets, the definitions, the full proof and the documents. Two independent AI literature reads checked the attributions and the comparison with earlier work; their corrections are applied. No human mathematical review; the Lean kernel check and Comparator are the checks of record.
+    AI review covered the Lean statements and proofs.
+
+    No human mathematical review is claimed.
 
 fidelity:
   divergences: >-

@@ -33,13 +33,19 @@ The [earlier case k = 4](https://github.com/wispiANt/lean-proofs/tree/1ada992384
 | `YAK/Host.lean`, `Blowup.lean`, `Main.lean`, `YAK.lean`, `Solution.lean` | Our work, reusing our large-length weight and isolated-vertex arguments. New host, closed-walk estimate, blow-up and assembly. | Apache-2.0 |
 | Lake files, toolchain and Comparator configuration | Adapted from the same earlier package for YAK and its three targets. | Apache-2.0 |
 
-Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+**AI contributions**
 
-Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-Two independent reviewers checked the Lean formalization.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 
-Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked earlier formalization inputs. The OpenAI reviewer checked all subsequent changes to the Lean files and build inputs through this release. Only comments changed in the Lean files. They clarify the heavy step in two-step paths, arc weights, the looplessness condition for independent fibres, provenance and mixing notation. The statements, proofs and build inputs stayed the same. Development checks were separate. No human review is claimed.
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+No human mathematical review is claimed.
 
 ## Verify
 

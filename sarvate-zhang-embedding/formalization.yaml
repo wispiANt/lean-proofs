@@ -229,7 +229,10 @@ automation:
         hardware: API-only agents; Lean checks run separately
       prompting_notes: Session prompts directing an attempt on an open problem.
   spend_usd: subscription-based
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     Blocks are multisets of three-element finsets, and embeddings are
@@ -245,9 +248,11 @@ review:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    The Lean statements and their correspondence with the companion write-up were reviewed. This agent review is separate from kernel checking; no human mathematical review is claimed.
+    AI review covered the Lean statements and their correspondence with the companion write-up.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "SarvateZhang"

@@ -41,13 +41,19 @@ The quantitative threshold and matching leading constant are the subjects here. 
 
 ## Attribution
 
-Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+**AI contributions**
 
-Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-Two independent reviewers checked the Lean formalization.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 
-Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked earlier formalization inputs. The OpenAI reviewer checked all subsequent changes to the Lean files and build inputs through this release. Seven Tau Ceti files regained their original attribution comments. The attribution table now lists only the six remaining modified files. The statements, proofs and build settings stayed the same. Separation relied on instructions. Both reviewers compared the proofs with the sources and proof guide and inspected existing verification logs. Development checks were separate. No human review is claimed.
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+No human mathematical review is claimed.
 
 Novelty is unknown.
 

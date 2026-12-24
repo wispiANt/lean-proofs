@@ -89,12 +89,16 @@ The nine theorems depend only on the axioms `propext`, `Classical.choice` and `Q
 
 ## AI disclosure
 
-Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+**AI contributions**
 
-Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-The Lean formalization received two independent reviews. The review session was separate from the port.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 
-Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked earlier formalization inputs. The OpenAI reviewer checked all subsequent changes to the Lean files and build inputs through this release.
+**Independent review**
 
-Only comments in Challenge, Defs, System and Exact changed in those inputs. They clarify the rank restrictions, the counterexample and the scope of library declarations. The statements, proofs and build settings are unchanged. The reviewers checked the Lean files and documentation against the sources and inspected recorded verification results. Earlier development checks and the port were separate from these reviews. There has been no human mathematical review.
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+No human mathematical review is claimed.

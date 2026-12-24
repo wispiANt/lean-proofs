@@ -171,7 +171,10 @@ automation:
       tool_setup: Lean 4 / Mathlib
       prompting_notes: Session prompts directing an attempt on an open problem.
   spend_usd: subscription-based
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 
 fidelity:
   divergences: >-
@@ -195,9 +198,11 @@ review:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    An AI read checked the five statements and the definitions against the paper and the whole Lean proof against informal-proof.md. Two independent AI reads checked the literature, the attributions and the comparison with earlier work. An AI re-read checked the write-up against the Lean. Their corrections are applied. Checks also include the build, the axiom check and Comparator. No human mathematical review.
+    AI review covered the Lean statements and proofs.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "Lee"

@@ -122,7 +122,10 @@ automation:
         hardware: API-only agents; local Lean checks on a desktop machine
       prompting_notes: Session prompts directing an attempt on an open problem.
   spend_usd: subscription-based
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     Kabiya and Yuster (Section 2.4) prove the upper bound nu_3*(n) <= ceil(n(n-1)/6 - n/3)
@@ -137,9 +140,11 @@ review:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    An AI agent audited the Lean statement. Section 2.4 of Kabiya and Yuster supplies the matching upper bound, not the formalized lower bound. The informal proof was reviewed by a separate AI agent. No human mathematical review.
+    AI review covered the Lean statements and informal proof.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "FracTT3"

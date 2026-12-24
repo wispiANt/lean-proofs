@@ -139,7 +139,10 @@ automation:
         hardware: API-only agents; Lean builds on local machines
       prompting_notes: Session prompts directing an attempt on an open problem.
   spend_usd: subscription-based
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     Adjacency is stated as |x - y| = d^2 for an integer d != 0, which is the paper's relation
@@ -157,9 +160,11 @@ review:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    The short-cycle paper argument, written by AI agents, was reviewed by a separate AI session. An AI session audited Nguyen's printed density proof and flagged the points discussed in section 9 of informal-proof.md. The Lean proof was written by AI sessions. Separate AI sessions checked the statement against the paper and rebuilt the proof from frozen sources, proved a separately written target from it and checked the axioms of every constant. The directing AI session checked each module's exported statement, source hashes and build record. A separate AI session checked the Lean statement against the paper (faithful) and the account of Nguyen's proof in section 9. A separate AI review compared the port with the original Lean sources, checked the vendored files against upstream and reviewed the statement, proof and documentation using the recorded kernel checks. Two further AI sessions checked the literature, the sources and this metadata. Their corrections are applied in this version. No human mathematical review.
+    AI review covered the Lean statements and proofs.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "Alweiss"

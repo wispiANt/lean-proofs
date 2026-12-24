@@ -124,7 +124,10 @@ automation:
         hardware: API-only agents; Lean builds on local machines
       prompting_notes: Session prompts directing an attempt on an open problem.
   spend_usd: subscription-based
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     The Euclidean plane is represented by the complex numbers with their usual distance.
@@ -140,9 +143,11 @@ review:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    AI agents wrote the Lean proof. A further AI session read the whole Lean proof against the paper and the informal proof (statements, trust, every step, docstrings) and found it faithful; an earlier check recomputed the configuration for k = 1..8 at 50-digit precision. Two AI literature reads checked the sources, quoted statements, bibliography and prior work; their corrections are applied in this version. No human review; the Lean kernel check and Comparator are the checks of record.
+    AI review covered the Lean statements and proofs.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "DL21"

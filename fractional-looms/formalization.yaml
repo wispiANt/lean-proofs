@@ -94,7 +94,10 @@ automation:
       framework: OpenAI agent environment with Lean 4 and Lake
       tool_setup: Lean with Mathlib. A Python generator writes a finite case analysis checked by the Lean kernel.
       prompting_notes: Prove the counterexamples and verify their correspondence with the cited questions.
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     Equal ranks suffice for the disproofs. Both supports are the entire finite type.
@@ -107,9 +110,11 @@ review:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    The Lean formalization received two independent reviews. Independent AI reviews covered the literature, statements and proofs. No human review is claimed.
+    Independent review covered the Lean formalization.
+
+    No human mathematical review is claimed.
 alignment:
   namespace: "Loom"
   statements:

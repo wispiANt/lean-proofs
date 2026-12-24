@@ -74,7 +74,10 @@ automation:
         hardware: not recorded
       prompting_notes: n/a
   spend_usd: not tracked
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     We specialize to real matrices, write m for k and reverse the word
@@ -87,9 +90,11 @@ review:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    AI reviewed the formal proofs, conducted two literature reviews and reread the revised package. No human review.
+    AI review covered the formal proof and related literature.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: Gram

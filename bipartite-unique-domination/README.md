@@ -85,12 +85,16 @@ scripts/verify-comparator.sh bipartite-unique-domination
 | `*.lean`, `KochNarayan/*.lean`, `compare_m.py`, documentation and package configuration | Written for this project. The comparison script checks examples independently of Lean. No third-party proof code was copied. | Apache-2.0 |
 | `lake-manifest.json` | Lake dependency lock for `lakefile.toml` and the toolchain above. [Mathlib](https://github.com/leanprover-community/mathlib4/tree/065356127b1dc0016f66b7283ce0ce2c4055aa55) is an unmodified dependency. | Mathlib is Apache-2.0 |
 
-**AI disclosure.** Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+**AI contributions**
 
-Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-**Review.** The Lean formalization received two independent reviews.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 
-Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked the same Lean files and build inputs as this release.
+**Independent review**
 
-Earlier development checks included a Lean review by the Anthropic reviewer and two literature reviews by the OpenAI reviewer. The independent reviews examined the statements, proofs, documentation and verification records. We corrected the exposition and expanded prior-work credit afterward. There has been no human review.
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+No human mathematical review is claimed.

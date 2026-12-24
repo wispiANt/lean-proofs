@@ -23,13 +23,19 @@ The argument adapts Gu and Wu’s prefix exchange and develops the smaller-core 
 | PaperLib/LICENSE | [Upstream license](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/LICENSE) | Unchanged. No upstream root NOTICE. |
 | Remaining Lean files | This project, Apache-2.0 | Definitions, proofs and assembly. |
 
-Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+**AI contributions**
 
-Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-The Lean formalization received two independent reviews.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 
-Two independent AI reviewers checked the Lean statement and proof against the cited questions. No human review is claimed.
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the Lean formalization.
+
+No human mathematical review is claimed.
 
 ## Verify
 

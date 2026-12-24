@@ -70,7 +70,10 @@ automation:
         hardware: API-only agents; Lean checks on desktop machines through a Slurm queue
       prompting_notes: Session prompts directing an attempt on an open problem.
   spend_usd: subscription-based
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     Each cyclic triangle is represented by its arc set with a cyclic order as an
@@ -86,9 +89,11 @@ review:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    A separate AI reviewer checked the mathematical argument and independently recomputed the numerical bound for the earlier mixture. Two AI reviewers checked its relation to the published rounding and searched for prior bounds. A non-author AI reviewer checked the Lean statement and proof of the 7/4 bound and independently rebuilt the package. No human mathematical review.
+    Independent review covered the Lean statement and proof of the 7/4 bound and included a separate build.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "Tuza"

@@ -74,15 +74,19 @@ The 78 Lean files under EF/ also appear in our [general cross-intersection packa
 | ThreeWise/Filtration, Sampling and Slice | As detailed in [the original provenance table](https://github.com/wispiANt/lean-proofs/tree/e73afb895803d761b5b230fe1039de44a3a2f5ce/erdos-frankl-three#provenance), these adapt finite averages, avg_insert and mix_psd from [EMC](https://github.com/wispiANt/lean-proofs/tree/a6f66a6b8734f76c9ba1ebd01f55f0ba5c4d55b8/erdos-matching-three/EMC), Apache 2.0. Filtration narrows imports and combines parts of Basic, SwapAvg, MomentsCount, SpectralCore, SpectralK and SpectralRatio. Sampling changes the sampling law. Slice uses unequal layers in the SpectralMixed argument. |
 | Lake and Comparator configuration | Adapted from our threshold configuration for this library and these three targets, using the [repository format](https://github.com/wispiANt/lean-proofs/tree/38d67714853f76063e81831c9ba1c70c79833a7e/perfect-matching-diameter). Mathlib is a separate Apache 2.0 dependency. |
 
-Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+**AI contributions**
 
-Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-The Lean formalization received two independent reviews.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 
-Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked earlier formalization inputs. The OpenAI reviewer checked all subsequent changes to the Lean files and build inputs through this release.
+**Independent review**
 
-After both reviews, we corrected comments in 13 EF files and copied the definitions used by the three statements into Challenge.lean so it can compile with Mathlib alone. The statements and proofs are unchanged.
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+No human mathematical review is claimed.
 
 ## Verify
 

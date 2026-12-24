@@ -68,10 +68,16 @@ The authors of the paper posed the problem and supplied Figure 9. We adapt the c
 | `LICENSE`, `lean-toolchain`, `scripts/check-lean-sources.py`, `scripts/verify-comparator.sh` | [PalomarTemplate](https://github.com/PalomarRegistry/PalomarTemplate/tree/0b86903f2555fa132465c8a5c4d9f16d9051a2e0), Apache 2.0. Only the shell script changed, omitting the cache command specific to Mathlib. |
 | Other scripts, configuration, metadata and documentation | Prepared by the project. The [informal proof](informal-proof.md) explains how the certificate relates to the formal inequalities. Run `python3 -B scripts/verify.py` for the additional orbit calculation. |
 
-Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+**AI contributions**
 
-Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-Two independent reviewers checked the Lean formalization.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 
-Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked the same Lean files and build inputs as this release.
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+No human mathematical review is claimed.

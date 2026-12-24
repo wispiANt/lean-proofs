@@ -89,7 +89,10 @@ automation:
         hardware: API-only agents; local Lean checks on a desktop machine
       prompting_notes: Session prompts directing an attempt on an open problem.
   spend_usd: subscription-based
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     Sidon sets are stated through differences: a - b = c - d with a != b (all in S) forces
@@ -103,9 +106,11 @@ review:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    The argument was checked by a separate AI agent; the statement and claims are audited by a separate AI agent before submission. No human mathematical review.
+    A separate AI agent checked the mathematical argument.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "SidonChar3"

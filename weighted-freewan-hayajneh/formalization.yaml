@@ -237,7 +237,10 @@ automation:
         hardware: API-only agents; Lean builds on local machines
       prompting_notes: Session prompts directing an attempt on an open problem.
   spend_usd: subscription-based
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     Matrices are complex matrices Sq n indexed by a finite type n, and the family is indexed by
@@ -260,9 +263,11 @@ review:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    The package was revised following these reviews. No human mathematical review; the Lean kernel check and Comparator (Lean kernel, NanoDa and con-ron) are the checks of record.
+    AI review covered an earlier version of this package.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "FH"

@@ -62,8 +62,16 @@ The argument adapts the square and moment method of [Iarovikova et al., Appendix
 | `EMC/*.lean` | Averaging, counting, spectral and polynomial modules, including `avg_disj_comm` in `SwapAvg.lean`. | [Uniform three-member project](https://github.com/wispiANt/lean-proofs/tree/28303139dde487a23077fb413623fc469acd1012/erdos-matching-three), Apache-2.0 |
 | `EMC/Upstream/Families.lean`, `EMC/Upstream/Bookkeeping.lean`, `EK/Shift.lean` | The first two files retain `card_shift` and `card_bookkeeping`, respectively. The last adapts shifting to four disjoint members in `exists_shifted_layers`. | [Daniel-Antoniu Bence-Muk](https://github.com/bence-muk/emc-three-disjoint/tree/bb5bce14e0ce6e09da767f16950c9037cb50c616), MIT, via [LeanPool](https://github.com/LeanPool/lean-pool/tree/8b871a76c49bde4f9d018bd76aaccc8e61b9f42b/LeanPool/ErdosMatchingThree/Uniform), Apache-2.0 |
 
-Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+**AI contributions**
 
-Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-The initial reviews comprised one formal proof review and two literature reviews. A further review checked the revised package and its citations. The literature reviews covered public statements and project descriptions only. No human review.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+AI review covered the formal proof and citations. The literature checks covered public statements and project descriptions only.
+
+No human mathematical review is claimed.

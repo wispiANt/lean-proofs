@@ -183,7 +183,9 @@ automation:
         hardware: API-only agents; Lean builds on local machines
   spend_usd: subscription-based
   notes: |-
-    Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 
     The vendored upstream code is by Awan et al., with Aristotle as they state. Human review: none. The Lean kernel check and Comparator are the checks of record.
 review:
@@ -192,9 +194,11 @@ review:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    Reads: a whole-package Lean read by the Anthropic reviewer, two literature reads by the OpenAI reviewer, and a whole-package re-read by the OpenAI reviewer. No human review. The Lean kernel check and Comparator are the checks of record.
+    AI review covered the Lean statements and proofs.
+
+    No human mathematical review is claimed.
 
 fidelity:
   divergences: >-

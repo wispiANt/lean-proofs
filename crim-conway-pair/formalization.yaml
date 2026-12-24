@@ -196,7 +196,10 @@ automation:
         hardware: API-only agents; Lean builds on local machines
       prompting_notes: Session prompts directing an attempt on an open problem.
   spend_usd: subscription-based
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     A partition is a list of row lengths, positive and weakly decreasing (Partition); the
@@ -220,9 +223,11 @@ review:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    A whole-package Lean read covered the 15 targets, the definitions, the full proof and the documents, with an independent brute-force check of both nimbers on all partitions with l1 + r <= 14. Two independent literature reads checked the attributions and the comparison with earlier work. Their corrections are applied. No human mathematical review; the Lean kernel check and Comparator are the checks of record.
+    AI review covered the Lean statements and proofs.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "Crim"

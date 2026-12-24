@@ -106,7 +106,10 @@ automation:
         - GPT-6.2/6.3 Astra
         - Gemini 4 Neon
       framework: Claude Code
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     Labels begin at zero. The family may equal the full layer. Prefixes
@@ -117,9 +120,11 @@ fidelity:
 review:
   status: self-assessed
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    Reviews: One Lean read and two literature reads. No human review.
+    AI review covered the formal proof and related literature.
+
+    No human mathematical review is claimed.
   reviewers:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra

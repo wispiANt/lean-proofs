@@ -65,7 +65,10 @@ automation:
         - GPT-6.2/6.3 Astra
         - Gemini 4 Neon
       framework: Claude Code
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     The bound includes n = 10k and the rank-zero case, where only the empty family is admissible. For positive
@@ -76,7 +79,12 @@ review:
   reviewers:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
-  notes: Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    AI review covered the formal proof and related literature.
+
+    No human mathematical review is claimed.
 alignment:
   namespace: "Papers.arxiv_2606_20043"
   statements:

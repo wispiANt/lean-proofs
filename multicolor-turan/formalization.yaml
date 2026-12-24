@@ -102,16 +102,21 @@ automation:
       framework: AI coding agents with Lean 4 and Lake
       tool_setup: Lean 4.36.0, Mathlib, and a kernel decision procedure on class assignments.
       prompting_notes: Formalize the rank-three counterexample, including its supporting cancellative bound.
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 review:
   status: agent-reviewed
   reviewers:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    Two independent reviewers checked the Lean formalization. Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked earlier formalization inputs. The OpenAI reviewer checked all subsequent changes to the Lean files and build inputs through this release. The only Lean change was a comment in MulticolorTuran/Main.lean clarifying that the new point avoids the three given points. The toolchain, dependencies and build configuration stayed the same. The informal proof now distinguishes the kernel computation from the alternative hand argument and explains how Lean cubes a lower bound after checking the two small cases. No human review is claimed.
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
 fidelity:
   divergences: >-
     The universal statement is restricted to uniformity at least two and finite

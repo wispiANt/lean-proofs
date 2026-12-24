@@ -160,7 +160,10 @@ automation:
         hardware: API-only agents; Lean builds on local machines
       prompting_notes: Session prompts directing an attempt on an open problem.
   spend_usd: subscription-based
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     A perfect matching of the complete graph on V is a fixed-point-free involution of V (its
@@ -184,9 +187,11 @@ review:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    The AI agents audited the paper proof while formalizing it and checked the build, axioms, a fresh kernel replay and an independent NanoDa check. AI sessions checked the Lean definitions against Definition 2 and Conjecture 30 of the source paper, rebuilt the package, ran the axiom check and Comparator, and read the Lean proof against the informal proof while writing it. A separate AI read of the Lean package (statements against the source, every module against the informal proof, toolchain) found it ready. Two AI literature and attribution reads checked the sources and prior work; their corrections are applied. No human mathematical review; the Lean kernel check and Comparator are the checks of record.
+    AI review covered the Lean statements and proofs.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "MatchingDiameter"

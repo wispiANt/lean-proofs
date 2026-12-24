@@ -159,7 +159,10 @@ automation:
         hardware: API-only agents; Lean builds on local machines
       prompting_notes: Session prompts asked for a solution to the general problem.
   spend_usd: subscription-based
-  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     Vertices are labelled Fin n; a graph is a symmetric loopless relation, that is, a simple
@@ -182,9 +185,11 @@ review:
     - Claude Opus 5.5/5.6
     - GPT-6.2/6.3 Astra
   notes: |-
-    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    An AI review of the whole package checked the Challenge statements against the paper, the trust surface and the informal proof against the Lean step by step. Two independent AI reviews checked the literature, quotations and attribution. A further AI review checked the revisions and publication wording. Changes affected only comments and documents. The previous revision passed the build, axiom check, kernel replay and Comparator with the Lean kernel and NanoDa. No human mathematical review; the Lean kernel check and Comparator are the checks of record.
+    AI review covered the Lean statements and proofs.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "BK"

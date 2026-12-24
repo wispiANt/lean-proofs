@@ -48,8 +48,16 @@ scripts/verify-comparator.sh multicolor-turan
 
 The five deliberate placeholders are confined to the statement file. The proofs use only `propext`, `Classical.choice` and `Quot.sound`.
 
-Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+**AI contributions**
 
-Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-Two independent reviewers checked the Lean formalization. Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked earlier formalization inputs. The OpenAI reviewer checked all subsequent changes to the Lean files and build inputs through this release. The only Lean change was a comment in MulticolorTuran/Main.lean clarifying that the new point avoids the three given points. The toolchain, dependencies and build configuration stayed the same. The informal proof now distinguishes the kernel computation from the alternative hand argument and explains how Lean cubes a lower bound after checking the two small cases. No human review is claimed.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+No human mathematical review is claimed.

@@ -37,9 +37,19 @@ lake build
 
 The solution theorem `ErdosRothschild.conjecture_1_14_conditional` depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The two published theorems enter only as its hypothesis, never as axioms. The deliberate `sorry` is confined to `Challenge.lean`. [Comparator](https://github.com/leanprover/comparator), run with `comparator.json`, checks that `Solution.lean` proves exactly the Challenge statement with these axioms. It also replays the proof with the Lean kernel, NanoDa and con-ron.
 
-**AI disclosure.** Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+**AI contributions**
 
-Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+AI review covered the conditional argument, the Lean proof and the recorded build. It did not recheck the published Theorems 5.2 and 2.12 or Lemma 1.8.
+
+No human mathematical review is claimed.
 
 See `formalization.yaml`.
 

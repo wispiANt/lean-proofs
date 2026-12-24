@@ -23,13 +23,19 @@ The earlier Lean theorem produces real weights. Here Lean passes to an integral 
 | LeanPool/AsymptoticTrianglePacking/Internal/ | [Traverso Gianini’s standalone distribution](https://github.com/jtraverso/asymptotic-triangle-packing/tree/760e503972aad8ca9da7904ce72e5cce405f5991/LeanPool/AsymptoticTrianglePacking/Internal), Apache-2.0. Only WeightedBoundedEdges and its transitive local imports, 26 files unchanged. Some upstream comments mention declarations outside this subset. The proof uses none of those declarations. |
 | Same 26 files | [Lean Pool](https://github.com/LeanPool/lean-pool/tree/26ce45d3871e5560a8baffa4d49a8942b1d20a24/LeanPool/AsymptoticTrianglePacking), Apache-2.0. The standalone version changes the author lines. [NOTICE](NOTICE) preserves the original credits and applicable project entry. [LICENSE](LICENSE) matches the repository license. |
 
-Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+**AI contributions**
 
-Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-The Lean formalization received two independent reviews.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 
-Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked the same Lean files and build inputs as this release.
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+No human mathematical review is claimed.
 
 ## Verify
 

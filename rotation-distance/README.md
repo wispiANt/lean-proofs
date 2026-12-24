@@ -34,8 +34,18 @@ therefore the exact value. It is a formalization of published results, not a new
 - `RotDist/Basic.lean`: the two bounds, on rotation paths.
 - `RotDist/Graph.lean`: from rotation paths to the rotation graph.
 
-**AI disclosure.** Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+**AI contributions**
 
-Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review checked the statement against its sources and examined the mathematical claims.
+
+No human mathematical review is claimed.
 
 [Repository root](../)
