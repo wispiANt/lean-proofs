@@ -1,0 +1,66 @@
+name = "ExactTT3Packing"
+requiresModuleSystem = true
+defaultTargets = ["Challenge", "Solution"]
+[leanOptions]
+maxHeartbeats = 1600000
+
+[[require]]
+name = "cdr_bicolour"
+git = "https://github.com/jtraverso/cdr-palomar-kernel.git"
+rev = "5d1e6fe301e5fc01c92f6145aa34fddfe9c2bd10"
+
+[[require]]
+name = "PhysicalTypedAbsorption"
+git = "https://github.com/jtraverso/physical-typed-absorption.git"
+rev = "9d36e80d75d81d9eabbfacd370dc4394b54e3d52"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c55e6e786f49471c72fbddbec5415808896aec1e"
+
+[[require]]
+name = "bkls_balanced"
+git = "https://github.com/jtraverso/cdr-palomar-kernel.git"
+rev = "5d1e6fe301e5fc01c92f6145aa34fddfe9c2bd10"
+subDir = "vendor/balanced-edge-colourings"
+
+[[require]]
+name = "counting_cone"
+git = "https://github.com/jtraverso/cdr-palomar-kernel.git"
+rev = "5d1e6fe301e5fc01c92f6145aa34fddfe9c2bd10"
+subDir = "vendor/counting-sts-cone"
+
+[[require]]
+name = "cdr_bicolouring"
+git = "https://github.com/jtraverso/cdr-palomar-kernel.git"
+rev = "5d1e6fe301e5fc01c92f6145aa34fddfe9c2bd10"
+subDir = "vendor/cdr-bicolouring-sts"
+
+[[require]]
+name = "plantholt_overfull"
+git = "https://github.com/jtraverso/cdr-palomar-kernel.git"
+rev = "5d1e6fe301e5fc01c92f6145aa34fddfe9c2bd10"
+subDir = "vendor/plantholt-overfull-criterion"
+
+[[require]]
+name = "vizing"
+git = "https://github.com/jtraverso/cdr-palomar-kernel.git"
+rev = "5d1e6fe301e5fc01c92f6145aa34fddfe9c2bd10"
+subDir = "vendor/vizing-shim"
+
+[[require]]
+name = "ccjs_overfull"
+git = "https://github.com/jtraverso/cdr-palomar-kernel.git"
+rev = "5d1e6fe301e5fc01c92f6145aa34fddfe9c2bd10"
+subDir = "vendor/overfull-critical-graphs"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "LargeN"
+globs = ["LargeN.+"]

@@ -1,0 +1,124 @@
+version: "v0.4"
+project:
+  name: Exact packing of transitive triples in large tournaments
+  description: >-
+    For all sufficiently large n, the minimum over n-vertex tournaments of the
+    maximum number of pairwise arc-disjoint transitive triples equals
+    ceil(n(n−3)/6). The threshold is existential. A balanced cyclic construction
+    supplies the upper bound for every order. For the lower bound we divide
+    tournaments according to their proximity to cyclic three-part orientations,
+    then use recursive packing or typed triangle decomposition.
+  authors: [wispiANt]
+  responsible_maintainers: [wispiANt]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C20, 05C70, 05C35]
+sources:
+  - title: Exact packing of transitive triples in large tournaments
+    type: other
+    relationship: other
+    location: informal-proof.md (in this package)
+    note: Companion proof following the Lean argument.
+  - title: The number of edge-disjoint transitive triples in a tournament
+    authors: [Raphael Yuster]
+    contributors:
+      - name: Raphael Yuster
+        role: problem-proposer
+    id: "arXiv:math/0304180v1"
+    location: Conjecture 1.1 on page 1 and Section 4 on page 5
+    type: paper
+    relationship: adapts
+    note: >-
+      Yuster proposed the all-order equality and proved its upper bound.
+      We implement his construction with residue classes and prove equality
+      for all sufficiently large orders.
+  - title: "Triangle decompositions III: Physical typed absorption and prescribed statistics"
+    authors: [Juan Pablo Traverso Gianini]
+    type: preprint
+    id: https://github.com/jtraverso/nash-williams-triangle-decompositions-release/blob/b92047a1932c21cdbaac11b090b9c858309ec0fb/preprints/PAPER_III/01_manuscript/PAPER_III_preprint_v1.0_en.md
+    location: English preprint 1.0, Section 1, Theorem T
+    relationship: adapts
+    note: We specialize the formal theorem to three labels and triangles with exactly two labels.
+  - title: Pseudorandom hypergraph matchings
+    authors: [Stefan Ehard, Stefan Glock, Felix Joos]
+    type: preprint
+    id: "arXiv:1907.09946v1"
+    location: Theorem 1.2, page 3
+    relationship: adapts
+    note: We apply the formalized matching theorem with uniformity three and delta one half to round fractional weights.
+  - title: Transitive triple packings in balanced three-part tournaments
+    type: other
+    id: https://github.com/graph-theory-AI/Graph-Theory-LLM-Proofs/blob/346c3b2a7166fac13e12bda4bea4f7588f4ec9f7/attacks_opg/minimum_number_of_transitive_subtournaments_of_order_3_in_a_tournament/output.md
+    relationship: background
+    location: Section 1, Theorem 1
+    note: Informal special-case argument in Graph-Theory-LLM-Proofs. It claims attainment for balanced cyclic blow-ups at every order. It does not classify all minimizing tournaments.
+related_formalizations:
+  - id: https://github.com/wispiANt/lean-proofs/blob/1ada99238495910191b7423bcb0954b878486483/fractional-tt3-packing/Solution.lean
+    relationship: other
+    note: FracTT3.fractional_tt3_packing gives the lower bound with fractional weights.
+  - id: https://github.com/wispiANt/lean-proofs/blob/0a692ec24d580b4e24db093aac9899988449c1d4/asymptotic-tt3-packing/Solution.lean
+    relationship: other
+    note: TT3Asymptotic.asymptotic_tt3_packing allows an error of o(n²) for integral packings.
+  - id: https://github.com/jtraverso/physical-typed-absorption/tree/9d36e80d75d81d9eabbfacd370dc4394b54e3d52
+    relationship: builds-on
+    note: >-
+      Juan Pablo Traverso Gianini's TypedTriangle.Vortex.main_theorem_T and
+      Pseudorandom.theorem_1_2 (Ehard–Glock–Joos), including shared sources
+      of Papers I and II. We import the pinned Apache-2.0 modules.
+  - id: https://github.com/jtraverso/cdr-palomar-kernel/tree/5d1e6fe301e5fc01c92f6145aa34fddfe9c2bd10
+    relationship: builds-on
+    note: >-
+      LargeN.physical_of_even uses Juan Pablo Traverso Gianini's
+      CDRBicolour.Absorption.formulaR in CDRBicolour/Absorption/ResidualLattice.lean. This unmodified Apache-2.0 dependency also supplies LeanPool.Vizing.
+  - id: https://github.com/LeanPool/lean-pool/tree/56396d995c038fef7bc1f4bca1ea3bbfb8cde56e/LeanPool/Vizing
+    relationship: builds-on
+    note: The CDR dependency includes LeanPool/Vizing/Equitable.lean and its declaration LeanPool.Vizing.Equitable.exists_equitable_colouring. See README.md for attribution.
+status:
+  scope: Exact minimum for all sufficiently large orders. Counts exclude the deliberate Challenge placeholder.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: LargeN.yuster_exact
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+  notes: |
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+fidelity:
+  divergences: >-
+    The original question asks for every order. The lower bound here holds beyond
+    an unspecified threshold. In Section 4 the second interclass arrow repeats
+    the first in print. We use V2 to V3 to complete the cycle.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development. No human mathematical review is claimed.
+alignment:
+  namespace: LargeN
+  statements:
+    - source: Yuster, Conjecture 1.1, p. 1
+      lean: LargeN.yuster_exact
+      module: Challenge
+      status: partial
+      note: Equality for all sufficiently large orders.
+    - source: Yuster, Section 4, p. 5
+      lean: [LargeN.cyclicThirds_tour, LargeN.cyclicThirds_bound]
+      module: LargeN.Sharp
+      status: complete
+      note: The cyclic example gives the upper bound at every order.
+    - source: Supporting results in the companion proof
+      lean: [LargeN.far, LargeN.nearCyclic, LargeN.theoremT, LargeN.yuster_large, LargeN.blowup_bound, LargeN.yuster_equality]
+      status: complete
+acknowledgements: Lean 4, Mathlib and the Apache-2.0 sources credited in README.md.
