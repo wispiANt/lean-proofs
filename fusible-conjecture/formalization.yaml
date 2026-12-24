@@ -53,10 +53,10 @@ sources:
     location: >-
       Logical Methods in Computer Science 18(3) (2022), article 6, pp. 6:1–6:26;
       arXiv:2003.14342v9. Section 7, Conjecture 7.1 (p. 6:22).
-    relationship: independently-proves
+    relationship: background
     note: >-
-      ENX state the conjecture and report computational evidence. This development
-      proves it; the proof is not taken from the paper.
+      ENX state Conjecture 7.1 and report computational evidence. The proof here
+      is independent. The separate Section 2 entry lists the results formalized from ENX.
     author_endorsement: not-contacted
   - title: "Fusible numbers and Peano Arithmetic"
     authors:
@@ -89,6 +89,22 @@ sources:
       drops the category and AMS attributes and two test lemmas. The definition and
       the statement are unchanged. Fusible/FusBase.lean reuses IsFusible and
       Solution.lean reuses the statement of FusibleNumber.conj_7_1.
+    author_endorsement: not-contacted
+  - title: "Notes, proofs and sources for A400972"
+    authors: ["Alper Ferudun"]
+    type: other
+    id: "https://oeis.org/A400972/a400972.txt"
+    location: "14 November 2026, Theorem 7 and Corollary 8.3"
+    relationship: background
+    note: "Agreement of the fusible numbers and the meek construction on a bounded interval through 5/2 + 2^(-50)."
+    author_endorsement: not-contacted
+  - title: "On Fusible Numbers"
+    authors: ["Alon Amit"]
+    type: paper
+    id: "https://hexagonmath.org/2612.02813v2"
+    location: "Theorem 1.2, p. 2, proof on p. 21"
+    relationship: background
+    note: "Amit proves the prescribed-operand statement of ENX Conjecture 7.1 for all fusible bases and all windows."
     author_endorsement: not-contacted
   - title: "Erickson, Nivasch, and Xu's Conjecture 41 Holds for All x < 1: Fusible Numbers Below 2 and the x<1 Case of Erickson–Nivasch–Xu's Conjecture 41"
     authors: ["Yi Yu"]
@@ -183,16 +199,11 @@ fidelity:
 
 review:
   status: "agent-reviewed"
-  reviewers:
-    - "AI reviewer (statement audit)"
-    - "AI reviewer (written argument)"
+  reviewers: ["Claude Opus 5.6", "GPT-6.3 Astra"]
   notes: >-
-    An AI agent audited the Lean statement against ENX Conjecture 7.1 and checked that
-    the final theorem has exactly the formal-conjectures type, with no extra hypotheses
-    and only the standard axioms. AI agents read an earlier written version of the
-    argument; they found no error in the steps they could recompute but could not
-    verify every step from the text alone. The informal-proof.md in this package has
-    not been reviewed separately. No human mathematical review.
+    The Lean formalization was independently reviewed by Claude Opus 5.6 and GPT-6.3 Astra.
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+    The independent statement checks preceded the documentation revisions. No human mathematical review is claimed.
 
 alignment:
   namespace: "FusibleNumber"

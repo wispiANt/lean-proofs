@@ -1,6 +1,12 @@
 # Cross-intersection and width on Grassmannians
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation.
+Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+
+The Lean formalization was independently reviewed by Claude Opus 5.6 and GPT-6.3 Astra.
+
+Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+
+The independent statement checks preceded the documentation revisions. No human mathematical review is claimed.
 
 We prove the mixed-rank inequality, classify equality, verify both constructions and derive width and weighted product bounds.
 
@@ -190,6 +196,21 @@ Raising all ranks to $K$ by upper shadows preserves cross-intersection but can d
 
 ## Related Lean results
 
+[PaperLib, GrassmannExtremal.lean](https://github.com/google-deepmind/formal-papers/blob/7f25530861ff70bbdf0eaaf1e2710275dd63c378/PaperLib/Combinatorics/SetFamily/GrassmannExtremal.lean#L451-L457)
+proves the equal-rank case of `FT.mixed_bound` for two families.
+For $k \ge 1$ and $2k \le n$, the theorem
+`Submodule.natCard_mul_natCard_le_sq_qBinom_of_cross_not_disjoint`
+bounds the product by the square of the number of $k$-spaces through a line.
+The comparison concerns the theorem statement. It does not cover unequal ranks,
+more than two families or the equality classification.
+
+[PaperLib, Hsieh.lean](https://github.com/google-deepmind/formal-papers/blob/6dd67a89b48d42cb9023f599d9554b65ef5cd032/PaperLib/LinearAlgebra/FiniteDimensional/Hsieh.lean#L192-L259)
+counts stars and hyperplane families. Its [equality theorem](https://github.com/google-deepmind/formal-papers/blob/6dd67a89b48d42cb9023f599d9554b65ef5cd032/PaperLib/LinearAlgebra/FiniteDimensional/Hsieh.lean#L875)
+treats a single intersecting family when $2k<n$.
+[GrassmannCounting.lean](https://github.com/google-deepmind/formal-papers-2025/blob/fde6d4f5b0e0d4fd44b90146a5cc341c0dfcb504/journals/toc-v021a010/Papers/toc_v021a010/GrassmannCounting.lean#L636)
+counts the $k$-spaces containing a fixed subspace of arbitrary admissible rank,
+including the line case used in `FT.star_attains`.
+
 [TauCeti](https://github.com/TauCetiProject/TauCeti/blob/0e9d92a3853f25ee45d1b1d8c857c001e078f638/TauCeti/LinearAlgebra/Submodule/CardFinrank.lean#L62) and
 [GrassmannMinSupport](https://github.com/linh-math-proofs/filmus-ihringer-2612-11396-ia8ac0632/blob/3fa0fd54a8e2603b568426684abfef35b2773d09/SubspaceCounting.lean#L397)
 also count subspaces and stars. These declarations overlap the counting steps in
@@ -205,6 +226,7 @@ on the source statements. We did not rebuild the external projects.
 | `Width/`, `Width.lean` | Width and weighted product arguments using the intersection proof |
 | `Challenge.lean`, `Solution.lean`, `Audit.lean` | Statement interface, exports and axiom checks for this package |
 | `scripts/check-lean-sources.py` | The wrapper changes the imports and file reporting. Scanner helpers are adapted from [PalomarSubmission](https://github.com/PalomarRegistry/PalomarSubmission/blob/371b10270cd842146ac1d535cfa756092da526ff/scripts/source_requirements.py), [MIT notice](scripts/PALOMAR-NOTICE.txt) |
+| `scripts/verify-comparator.sh` | Runs the toolchain’s Comparator with this package’s `comparator.json` |
 
 ## Verification
 

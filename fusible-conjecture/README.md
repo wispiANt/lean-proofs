@@ -39,7 +39,17 @@ split is normalized and ruled out by following the walks of its operands under t
 canonical descent, with a calculus of left ranks and ordered derivatives. See
 [the informal proof](informal-proof.md) for the steps and the Lean module for each.
 
-## Partial results in the literature
+## Other proofs and partial results
+
+Alon Amit proves the full conjecture in [*On Fusible Numbers*, Theorem 1.2, p. 2](https://hexagonmath.org/pdf/2612.02813v2#page=2).
+For every fusible base and every window, the theorem gives the prescribed
+operand and a fusible partner in the required interval. The [proof on p. 21](https://hexagonmath.org/pdf/2612.02813v2#page=21)
+uses a description of fusible numbers in terms of binary digits.
+
+Alper Ferudun’s [notes on A400972](https://oeis.org/A400972/a400972.txt)
+give a partial result. Theorem 7 identifies the fusible numbers with the
+meek construction through $5/2$. Corollary 8.3 extends this agreement
+through $5/2+2^{-50}$.
 
 Yi Yu’s preprint abstracts report the cases
 [$x<1$](https://doi.org/10.5281/zenodo.24772574),
@@ -92,6 +102,12 @@ are `propext`, `Classical.choice` and `Quot.sound`. The package pins Lean and Ma
 `v4.35.0-rc2`.
 
 **AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+
+The Lean formalization was independently reviewed by Claude Opus 5.6 and GPT-6.3 Astra.
+
+Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+
+The independent statement checks preceded the documentation revisions. No human mathematical review is claimed.
 
 Gemini contributed intermediate mathematical arguments. See `formalization.yaml`.
 

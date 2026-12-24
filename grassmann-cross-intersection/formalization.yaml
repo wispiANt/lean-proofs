@@ -71,6 +71,22 @@ sources:
     author_endorsement: not-contacted
 
 related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/7f25530861ff70bbdf0eaaf1e2710275dd63c378/PaperLib/Combinatorics/SetFamily/GrassmannExtremal.lean#L451-L457"
+    relationship: independent
+    note: >-
+      PaperLib's Submodule.natCard_mul_natCard_le_sq_qBinom_of_cross_not_disjoint
+      proves FT.mixed_bound for two families of the same positive rank k with 2k ≤ n.
+      This comparison uses the source statement. We did not rebuild PaperLib.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6dd67a89b48d42cb9023f599d9554b65ef5cd032/PaperLib/LinearAlgebra/FiniteDimensional/Hsieh.lean"
+    relationship: independent
+    note: >-
+      Submodule.card_filter_starSubspace and card_filter_hyperplaneSubspace count the two constructions.
+      Submodule.card_eq_qBinom_pred_iff_exists_line treats equality for a single family when 2k < n.
+  - id: "https://github.com/google-deepmind/formal-papers-2025/blob/fde6d4f5b0e0d4fd44b90146a5cc341c0dfcb504/journals/toc-v021a010/Papers/toc_v021a010/GrassmannCounting.lean"
+    relationship: independent
+    note: >-
+      Papers.toc_v021a010.card_grassmannVertex and card_zoomSet_eq_qBinom count a full level
+      and the part above a fixed subspace, including the star count.
   - id: "https://github.com/TauCetiProject/TauCeti/tree/0e9d92a3853f25ee45d1b1d8c857c001e078f638"
     relationship: independent
     note: >-
@@ -131,7 +147,7 @@ automation:
     - method: agent
       framework: "Claude Code"
       models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation."
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
 fidelity:
   divergences: >-
     The dimension condition is cleared of denominators and applied to every slot.
@@ -142,11 +158,12 @@ fidelity:
     nonempty families from the convention that an empty family has width zero.
 
 review:
-  status: "self-assessed"
+  status: "agent-reviewed"
+  reviewers: ["Claude Opus 5.6", "GPT-6.3 Astra"]
   notes: >-
-    Two literature reviews checked the conjecture statements and the scope
-    of earlier results. One Lean review compared the 21 formal statements
-    with the sources and the package documentation. No human review.
+    The Lean formalization was independently reviewed by Claude Opus 5.6 and GPT-6.3 Astra.
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+    The independent statement checks preceded the documentation revisions. No human mathematical review is claimed.
 
 acknowledgements: >-
   The scanner helpers in scripts/check-lean-sources.py are adapted from

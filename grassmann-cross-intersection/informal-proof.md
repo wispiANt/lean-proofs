@@ -27,6 +27,10 @@ $$
 $$
 Indeed, from the current intersection of dimension $l$ choose the next member to minimize the new dimension $l'\ge1$. Every member of this next family contains at least $[l']$ points of the current intersection. Counting incidences with all $[l]$ points, each lying in at most a star's worth of members, gives $x_i\le [l]/[l']$. Multiply these inequalities. In particular, under $\prod_i x_i\ge1$, every pair of members from slots $s,i$ with intersection dimension $h$ gives $x_s x_i\ge 1/[h]$.
 
+**Shadow bound used in Lean.** In `FT/Shadow.lean` the one-step odds inequality bounds the next ratio below by $\min(x,1)$. When the current ratio exceeds one, comparison with the star density gives at least one at the next level. For a ratio below one the same comparison gives at least the original ratio. Each extension contains a flag through the intervening ranks, so successive upper shadows give the full higher shadow. Iterating the minimum bound suffices even when equality occurs. The stronger estimate (2) below is optional.
+
+**Alternative argument (not formalized)**
+
 **Shadow.** Reducing dual rank $a$ to any positive $a'\le a$ by taking all contained $a'$-spaces is the same as taking all primal extensions of rank $n-a'$. It preserves the cross condition. If the original ratio is $x$, the new ratio is at least
 $$
              \frac{x}{1+(u_{a'}-u_a)(x-1)/(1-u_a)}.             \tag{2}
@@ -57,7 +61,7 @@ because $(1-q^{-a-h})^2\ge1-q^{-a}$, and likewise for $b$. For families of densi
 $$
            \alpha\beta\le\lambda_{ab}^2(1-\alpha)(1-\beta).     \tag{5}
 $$
-In particular, two primal slots with $x_i,x_j>1$ must satisfy $k_i+k_j>n$, since otherwise (5) for the primal ranks fails by strict increase of the odds.
+If every family is nonempty, a choice from any two slots extends to a full transversal. The two chosen members must therefore intersect. In particular, if $x_i,x_j>1$, then $k_i+k_j>n$. Otherwise the strict increase of the odds makes (5) impossible for these two primal ranks. Without nonemptiness, an empty third family would make the transversal condition vacuous.
 
 ## 2. A pair of slots attains the minimum possible positive intersection
 
@@ -86,14 +90,13 @@ $$
 $$
 Hence some family $j\ne0$ has exactly one common point $P$. Choose $s\notin\{0,j\}$. The subfamily of slot 0 avoiding $P$ has ratio at least $X-1>0$. Each of its members meets every member of $s$ in dimension at least two. An intersection line would belong to every member of $j$ and differ from $P$. This already excludes $k_0=1$. Otherwise (7) gives $x_s(X-1)\le q^{-2}$. Since $x_s X\ge1$, this implies $x_s\ge1-q^{-2}\ge3/4$.
 
-Fix a member $C$ of slot 0 avoiding $P$, and a point $R$ common to slot $s$. A uniform $k_s$-space through $R$ meets $C$ in dimension at least two with probability strictly less than $3/4$, a contradiction. Indeed, in the quotient by $R$ the random space has codimension $d_s\ge d$.
+Fix $C$ in slot 0 avoiding $P$ and a point $R$ common to slot $s$. Choose a complement of $R$ and inside its intersection with $C$ choose a $(k_0-1)$-space $T$. If a star member through $R$ meets $C$ in dimension at least two, it meets $T$ nontrivially since $T$ has codimension one in $C$.
 
-* When $R\le C$, its image must meet a fixed space of dimension $l=k_0-1\le d$ nontrivially. The probability of disjointness is at least $\prod_{j=1}^l(1-q^{-j})>1/4$. To see this, instead fix the random-space side and expose a uniform ordered independent $l$-frame. At step $t+1$, conditional on disjointness, the probability of remaining disjoint is $(1-q^{t-d_s})/(1-q^{t-(n-1)})$ for $0\le t<l$. For the product lower bound, the first two binary factors multiply to $3/8$, and the rest to at least $1-\sum_{j\ge3}2^{-j}=3/4$.
-* When $R\not\le C$, the quotient intersection must contain a two-space of the image of $C$. Each fixed two-space has containment probability at most $q^{-2d}$ by two successive point counts. The union bound gives at most
+Here is the flag count in `FT/StarSmall.lean`. Suppose a member avoids the first $t$ directions of $T$. By symmetry we can average the next direction over points outside the span of those directions and $R$. The bad choices lie in the sum of the member and the current $t$-space. Their proportion is
 $$
-  {d+1\brack 2}_q q^{-2d}
-  <\frac{q^{-2}}{(1-q^{-1})(1-q^{-2})}\le \frac23.
+ \frac{[t+k_s]-[t+1]}{[n]-[t+1]} \le q^{t+k_s-n}.
 $$
+The averaging is valid for any fixed next direction because automorphisms fixing $R$ and the current space act transitively on the choices. Since $k_0-1\le d\le n-k_s$, the losses before the last step sum to less than $1/2$ by the finite geometric series beginning at $2^{-2}$. The last step retains at least half the survivors. Thus more than a quarter of the star avoids $T$, contrary to $x_s\ge3/4$.
 
 ## 4. Induction and the line boundary
 
@@ -101,6 +104,10 @@ Induct on $r$, starting from the mixed two-family inequality of [Suda–Tanaka, 
 $$
                 m=r-1,\qquad md<n\le(m+1)d.                       \tag{8}
 $$
+**Line boundary in Lean.** For a defective set of $j$ slots, the annihilator of their combined span is a common primal subspace of dimension at least $n-j+1$. In `FT/Line.lean` each internal family is shadowed up to hyperplanes. The ratio there is at most $[j-1]/[n-1]$, by dividing the number through this subspace by the number through a point. For $j<n$ this is strictly below one, so the minimum bound in §1 gives the same upper bound on the original ratio. Since $[j-1]/[n-1]\le q^{-(n-j)}$, multiplying and using (1) for the remaining slots gives the strict bound below. For $j=n$ the common subspace already contains a point.
+
+**Alternative argument (not formalized)**
+
 When $d=1$, we have $n=r$. On the dual side, take point shadows. An independent transversal would span the space. By the independent transversal lemma in Appendix A §5, a minimal defective set of $j\ge2$ slots has combined span of dimension at most $j-1$. Any $j-1$ of those slots admit independent point representatives. Thus the span has dimension exactly $j-1$, and those slots have a transversal of original dual members spanning it. The remaining ratios have product at most $[n-j+1]$ by (1) on the primal side. The $j$ internal slots each have ratio at most
 $$
                {j-1\brack d_i}_q/{n-1\brack d_i}_q\le q^{-d_i(n-j)}.
@@ -115,11 +122,15 @@ For $0<c_i<1$, $K=\sum_i c_i\le2$, suppose $\sum_i c_i w_i^2\le K$. Then
 $$
                   \prod_i (1-c_i(w_i-1))\ge1.                    \tag{9}
 $$
-Every factor is positive since $c_i w_i\le\sqrt{2c_i}<1+c_i$. At a minimum on the compact ball all coordinates are nonnegative, and the constraint is tight by monotonicity. For a nonempty index set, the Lagrange multiplier equation for the log product shows that
+Every factor is positive since $c_i w_i\le\sqrt{2c_i}<1+c_i$. At a minimum on the compact ball all coordinates are nonnegative, and the constraint is tight by monotonicity. For a pair of coordinates $x,y$ with weights $a,b$, `FT/Ball.lean` uses the curve
+$$
+ \left(\frac{(1-abt^2)x+2byt}{1+abt^2},\frac{(1-abt^2)y-2axt}{1+abt^2}\right).
+$$
+Expansion preserves $ax^2+by^2$. The derivative of the product of the two factors at zero is $2ab[x(1-a(x-1))-y(1-b(y-1))]$. It vanishes at a minimum. Hence for all positive weights
 $$
                      w_i(1-c_i(w_i-1))=D
 $$
-is constant and that no coordinate is zero. If the coordinates are not all one, some are below and some above one. For $w_j=1-t_j<1$ one has
+is constant. A zero coordinate would force every coordinate to vanish, contrary to tightness for a nonempty index set. If the coordinates are not all one, some are below and some above one. For $w_j=1-t_j<1$ one has
 $1-D=(1-c_j)t_j+c_jt_j^2\ge t_j^2>0$.
 For any $w_i>1$, writing $c=c_i$, the inequality $D<1$ forces $w_i=1/c+z$ for $z>0$, with
 $$
@@ -150,7 +161,7 @@ $$
 $$
 since if both $x_i,x_j>1$ we have $k_i+k_j>n$ by (5), and otherwise one of the $h$'s equals $H$.
 
-For any $A$ in the support of $f_0$, project all support members in each other slot disjoint from $A$ into the quotient by $A$, retaining distinct images. The density of the resulting rank-$b_i$ family is at least $p_i(A)=T_{d b_i}f_i(A)$. Indeed every quotient member has the same number $q^{d b_i}$ of disjoint lifts, and the weights are at most one. No projected transversal spans the quotient since otherwise any retained lifts together with $A$ would span. As $n-d\le md$ and $b_i\ge d$, induction on the $m$ projected slots after annihilators gives
+For any $A$ in the support of $f_0$, project all support members in each other slot disjoint from $A$ into the quotient by $A$, retaining distinct images. The density of the resulting rank-$b_i$ family is at least $p_i(A)=T_{d b_i}f_i(A)$. In primal coordinates the projection is intersection with the pivot space. Automorphisms of the pivot extend to the ambient space by fixing a complement. They carry each fiber bijectively onto any other fiber of the same rank. Thus the full preimage of the projected family has exactly its density in the admissible domain. The original weights are bounded by one and vanish outside that preimage. This proves the density comparison in `FT/Projection.lean` without evaluating the fiber size. No projected transversal spans the quotient since otherwise any retained lifts together with $A$ would span. As $n-d\le md$ and $b_i\ge d$, induction on the $m$ projected slots after annihilators gives
 $$
                       \prod_{i\ne0}p_i(A)\le\prod_{i\ne0} B_i.  \tag{11}
 $$
@@ -169,12 +180,9 @@ For each $L_i>0$, define random variables on uniform rank-$d$ spaces by
 $$
              Z_i=(1-p_i/\delta_i)/L_i,\qquad W_i=s+(1-s)Z_i.
 $$
-By (3) and $\mathrm{Var}(f_i)\le\delta_i(1-\delta_i)$ we have $\mathbb E Z_i=0$, $\mathbb E Z_i^2\le s/(1-s)$. Write $\mathbb E_0$ for expectation with density $f_0/s$ relative to the uniform law. For $M=\mathbb E_0 Z_i$ the complementary law with density $(1-f_0)/(1-s)$ has mean $-sM/(1-s)$. Bounding its second moment by the square of its mean from below gives
-$$
- (1-s)\mathbb E_0 Z_i^2+s M^2\le1,\qquad
- \mathbb E_0 W_i^2\le 1-s(1-s)(M-1)^2\le1.
-$$
-Consequently some $A$ in the support of $f_0$ satisfies $\sum c_i W_i(A)^2\le\sum c_i$. The identity
+By (3) and $\mathrm{Var}(f_i)\le\delta_i(1-\delta_i)$ we have $\mathbb E Z_i=0$, $\mathbb E Z_i^2\le s/(1-s)$. Hence $\mathbb E W_i^2\le s^2+s(1-s)=s$. Put $R=\sum c_i W_i^2$ and $K=\sum c_i$. If the normalized product $\prod_i(1-c_i(W_i-1))$ is at most one everywhere on the support of $f_0$, (9) and its equality criterion force $R\ge K$ there. Everywhere else $R\ge0$, so $R\ge Kf_0$. But $\mathbb E R\le Ks=K\mathbb E f_0$. This is a finite uniform average, hence equality holds at every point. For $K>0$, $f_0$ is then Boolean and $W_i=f_0$ for every positive coefficient. In particular some point of the support has normalized product at least one, whether the product exceeds one somewhere or equals one throughout the support. This is the argument in `FT/Moment.lean`.
+
+The identity
 $p_i/\delta_i=(1-L_i)(1-c_i(W_i-1))$ and (9), (11) give
 $$
        1\ge\prod_{i\ne0} x_i\frac{1-L_i}{1-l_i}
@@ -182,6 +190,10 @@ $$
 $$
 
 ## 7. Coefficients of the ball
+
+**Constants in the formal argument.** `FT/NumericBall.lean` bounds $(L/(1-s))^2$ by $(q^h-1)/q^{2h}$. Inserting this into the coefficient formula gives $c\le4/5$, and for $h\ge3$ the bound $c\le(3/4)^{h-3}/2$. When $m=H=3$, the separate check for $h=2$ gives $c\le2/3$. For $m\ge4$ and a minimum $h\le m-2$, (10) and $H\ge2m-3$ force every other $h$ to be at least $m$. At $m=4$ the sum is at most $4/5+3\cdot3/8<2$. Otherwise all $h\ge m-1$ and the bound starts at $4/2=2$. The geometric decay offsets the increase in the number of terms in both bounds.
+
+**Alternative argument (not formalized)**
 
 For all $i\ne0$ we claim
 $$
@@ -250,6 +262,10 @@ $$
                    D_i\le\frac{\min(\sqrt y,V_h)-1}{q^h-1}.     \tag{15}
 $$
 
+**Chord comparison in Lean.** `FT/NumericChord.lean` takes $b=q^h-1$, $V=\max(2,\sqrt b)$, and slope $p=3/5$ at $h=2$, $3/10$ at $h=3$, and $(3/4)^{h-4}/5$ thereafter. The convex function $b\exp(-pt)+\exp(t)$ equals $b+1$ at zero. It is at most $b+1$ at $t=\log V$ by the endpoint estimates. For the high-rank estimate the proof uses $V\ge(49/47)^{32}$ and $\log V\ge64/49$ via $\log z\ge1-1/z$. The chord therefore gives $1-(e^t-1)/b\ge e^{-pt}$ on the segment. A cap of $\sqrt y$ instead of $y$ halves the exponent. In particular at $H=2$, one of the two slots gets the half exponent, and $3/5+3/10<1$.
+
+**Alternative argument (not formalized)**
+
 For the numerical comparison let $V_h=\max(2,\sqrt{[h]})$ for all $h\ge2$ and put
 $$
    A_h=\frac{-\log(1-(V_h-1)/(q^h-1))}{\log V_h}.
@@ -285,16 +301,22 @@ Equations (12) and (16) would now force $1\ge y^{1-\sum\eta_i}>1$. This rules ou
 
 ## 9. Closing the induction
 
-**Order of induction.** First handle deletions as in §4. Equality implies all $x_i=1$. For $r\ge4$, the deletion tuples are full common stars by induction, whose unique centers agree by overlap. For $r=3$ take rank-$d$ dual shadows as in §1. Every pair of resulting primal families has equal rank $k=n-d$ and ratios at least one. By Appendix A §3, all three families coincide and are either a full star or all $k$-spaces of a common hyperplane in dimension $n=2k$. For $k\ge2$ the latter contradicts triple intersection by Appendix A §4, and for $k=1$ it is already a star. Recover the original full stars since each original dual member is spanned by its rank-$d$ subspaces. Next treat $d=1$ by §4, independently of the ratios.
+**Order of induction.** First handle deletions as in §4. Equality implies all $x_i=1$.
 
-The formal proof in `FT/Delete.lean` works directly with the mixed ranks. Deleting a slot of ratio at most one leaves product at least one, so induction forces all surviving ratios to equal one. If a ratio exceeded one, every other ratio would be at least one. Deleting the exceptional slot would then force all the others to equal one. Deleting one of those slots contradicts the exceptional ratio. Thus every deletion is extremal. After excluding the hyperplane exception, the overlapping stars identify the same center even when their levels differ.
+**Alternative argument (not formalized)**
+
+For $r\ge4$, the deletion tuples are full common stars by induction, whose unique centers agree by overlap. For $r=3$ take rank-$d$ dual shadows as in §1. Every pair of resulting primal families has equal rank $k=n-d$ and ratios at least one. By Appendix A §3, all three families coincide and are either a full star or all $k$-spaces of a common hyperplane in dimension $n=2k$. For $k\ge2$ the latter contradicts triple intersection by Appendix A §4, and for $k=1$ it is already a star. Recover the original full stars since each original dual member is spanned by its rank-$d$ subspaces.
+
+Next treat $d=1$ by §4, independently of the ratios.
+
+The formal proof in `FT/Delete.lean` works directly with the mixed ranks. Deleting a slot of ratio at most one leaves product at least one, so induction forces all surviving ratios to equal one. If a ratio exceeded one, every other ratio would be at least one. Deleting the exceptional slot would then force all the others to equal one. Deleting one of those slots contradicts the exceptional ratio. Thus every deletion is extremal. After excluding the hyperplane exception, the overlapping stars identify the same center even when their levels differ. To handle a surviving exceptional pair of full half-rank levels in a hyperplane, fix a surviving member $B$ and a member $A$ of the deleted slot. Then $A\cap B$ must meet every half-rank space in that hyperplane. A proper subspace of $B$ has a disjoint half-rank space, so $B\le A$. The deleted family has ratio one and therefore cannot have a common subspace larger than a line. Thus $B$ is a line and the exceptional construction is itself a star.
 
 **All ratios at least one in the narrow interval.** Let $d\ge2$, $md<n\le(m+1)d$, and $H=n-2d\ge1$. Take rank-$d$ dual shadows of all slots. By (2) all their densities are at least $u=u_d$. Scale each shadow indicator to have mean exactly $u$. Apply §6 with $s=\delta_i=u$, $b_i=d$, $h_i=H$, $B_i=B=[H]/[n-d]$. No estimates from (10), §7 or §8 are needed. Indeed
 $$
   L_i=l_i=1-B/u\in(0,1),\qquad
   c_i=\frac{1-q^{-d}}{q^H-1}\in(0,1),\qquad \sum_i c_i\le2 .
 $$
-For the last inequality use $m=2$ or $H\ge2m-3$ when $m\ge3$. Thus (9) applies. The all-one choice of the $W_i$'s gives $p_i=B$, so (11) forces $\sum_i c_iW_i^2\ge\sum_i c_i$ at every member of the first support, by strictness of (9). Each conditional second moment in §6 must equal one. Consequently $\mathbb E_0 Z_i=1$, and the lower bound on $\mathbb E Z_i^2$ from both conditional means is already $u/(1-u)$. Equality forces $Z_i=1$ under the first law and $Z_i=-u/(1-u)$ under the complementary law. They have disjoint supports, so $f_0$ is Boolean. In particular, for $T=T_{dd}$,
+For the last inequality use $m=2$ or $H\ge2m-3$ when $m\ge3$. Thus (9) applies. The all-one choice of the $W_i$'s gives $p_i=B$, so (11) forces $\sum_i c_iW_i^2\ge\sum_i c_i$ at every member of the first support, by strictness of (9). The pointwise equality argument of §6 gives $W_i=f_0$ and makes $f_0$ Boolean. Substituting $Z_i=(f_0-u)/(1-u)$ into the shift formula gives, for $T=T_{dd}$,
 $$
           T(f_i-u)=-\frac{L_i u}{1-u}(f_0-u)
                     =-\lambda_{dd}(f_0-u).
@@ -303,7 +325,15 @@ Since $\mathrm{Var}(f_i)\le u(1-u)=\mathrm{Var}(f_0)$, the centered norm bound i
 
 For each member $A$ of this common family, $Tf(A)=B\in(0,1)$. All projected families in §6 are identical and have density at least $B$, hence exactly $B$ by induction. Equality in counting lifts means membership is constant on each disjoint projection fiber. Appendix A §2 now gives all $d$-spaces of a hyperplane, since the positive disjoint mean excludes a star in the dual. Since each original dual member is spanned by its rank-$d$ subspaces, all original members lie in that dual hyperplane and the original families have full size there.
 
-**Ratios on both sides of one.** Section 3 covers $k_{\min}\le d+1$, including $H=1$. If $H=2$ remains, then $m=2$ and both $h_i=2$. Sections 5–8 go through with just one change. For $x_i\le1$ use the cap $\sqrt{[2]}$ in (14), giving the exponent
+**Formal boundary estimate.** Use the two exponents at the end of the formal chord comparison in §8.
+
+**Alternative argument (not formalized)**
+
+**Ratios on both sides of one.** Section 3 covers $k_{\min}\le d+1$, including $H=1$. If $H=2$ remains, then $m=2$ and both $h_i=2$. The formal chord estimate of §8 uses $V_2$ unchanged. At least one slot has ratio above one, so the two exponents sum to at most $3/5+3/10<1$.
+
+**Alternative argument (not formalized)**
+
+Sections 5–8 go through with just one change. For $x_i\le1$ use the cap $\sqrt{[2]}$ in (14), giving the exponent
 $$
  -\frac{\log(1-(\sqrt{[2]}-1)/(q^2-1))}{\log\sqrt{[2]}}
  \le\frac{\log(4/3)}{\log\sqrt3}<0.60.
@@ -419,6 +449,10 @@ Indeed take any $A\in\mathcal F$ and hyperplane $H<A$, then use $f(H+R)=0$ in (E
 
 ## 3. Two cross-intersecting families
 
+The formal argument uses the same two centered-indicator estimates for equal and unequal ranks. Appendix B gives the inequalities. At equal ranks $U=V$, the equality conditions eliminate the orthogonal remainder and force zero self-disjoint count. The rigidity argument in §2 then applies.
+
+**Alternative argument (not formalized)**
+
 Take $l=k$, $n\ge2k$, and write $p=[k]/[n]=\lambda/(1+\lambda)$. If either family is empty the product bound is strict. Otherwise write $f,g$ for their indicators and $\alpha,\beta$ for their densities. Cross-intersection gives $\langle f,Tg\rangle=0$. With $f_0=f-\alpha, g_0=g-\beta$, Section 1 gives
 $$
   \alpha\beta=-\langle f_0,Tg_0\rangle
@@ -442,6 +476,10 @@ For $k=1$, any nonempty cross-intersecting pair is the same singleton, a full st
 
 ## 4. Removing the repeated-family theorem in the induction
 
+The formal deletion argument, including the possible hyperplane exception, is in §9 and `FT/Delete.lean`.
+
+**Alternative argument (not formalized)**
+
 **Deleting one slot at equal ranks.** If $n\le(r-1)d$, equality in the product of deletion bounds forces equality in every deletion. For $r\ge4$, each deletion gives a common star and the overlaps identify a single family. For $r=3$, equality in each pair makes all three families identical. The only extra case is $n=2k$ with all $k$-spaces in a fixed hyperplane $H$. For $k=1$ this is already a star. For $k\ge2$ decompose $H=U\oplus W\oplus L$ with dimensions $k-1,k-1,1$. The members $U+L,W+L$ intersect in $L$, and an arbitrary $k$-space inside $U+W$ avoids it. This contradicts triple intersection.
 
 ## 5. The independent transversal step for $d=1$
@@ -462,6 +500,23 @@ $$
 $$
 Indeed count points outside the sum of the input and a fixed disjoint $(j-1)$-space that extend the latter inside the neighbor. Appendix A §1's disjointness indicator argument gives leading coefficient $(-1)^jq^{\binom j2}$. Thus the single-operator multipliers are precisely $m_{ab,j}$ of §1, with absolute successive ratio at most $q^{-1}$. Biregularity identifies the adjoint with $T_{ba}$. The composition on the smaller rank is scalar $m_{ab,j}m_{ba,j}$ on each orthogonal layer. These layers exhaust that rank. The adjoint has the same norm, so extra dimensions of the larger rank cannot increase it. In particular the centered bound is $\lambda_{ab}$, and on the orthogonal complement of $M_1$ the bound is $\lambda_{ab}/q$. Both operators preserve the decomposition into constants, centered point span and its orthogonal complement. For equal ranks the first nonconstant multiplier is negative and all later magnitudes strictly smaller. This sign is needed for equality.
 
+**Equality argument in Lean.** Order the ranks with the larger first. Let $U,V$ be the two star densities, $H_0=U/(1-U)$ and $G_0=V/(1-V)$. Write $\alpha,\beta$ for the family densities. Split the first centered indicator into its component in the point span and its orthogonal remainder, with squared norms $P,Q$. Then $P+Q=\alpha(1-\alpha)$. The centered self-disjoint average is at most $-H_0P+H_0Q/2$. The uncentered count is nonnegative, and Cauchy–Schwarz for the cross term gives
+$$
+ 0\le\alpha^2-H_0P+H_0Q/2,\qquad
+ (\alpha\beta)^2\le H_0G_0(P+Q/4)\beta(1-\beta).
+$$
+For positive densities put $w=1-V/U$ and $t=3(1-wH_0)/4>0$, since $0<V\le U<1/2$. Adding $w$ times the diagonal inequality to the norm identity gives
+$$
+ (1+wH_0)(P+Q/4)+tQ\le\alpha(1-V\alpha/U).
+$$
+Multiply the cross inequality by $(1-V)^2$, use $(1-V)^2H_0G_0=UV(1+wH_0)$ and divide by $\alpha\beta$. After rearranging, as in `FT/BaseScalar.lean`,
+$$
+ (1-2V)(\alpha\beta-UV)+V(V\alpha+U\beta-2UV)+UVtQ(1-\beta)/\alpha\le0.
+$$
+If $\alpha\beta\ge UV$, the arithmetic–geometric mean inequality makes every term nonnegative. Hence $\alpha\beta=UV$, $V\alpha=U\beta$ and thus $\alpha=U,\ \beta=V,\ Q=0$. Zero densities give strict inequality. The self count then vanishes. Apply the intersecting-family classification to the first family. Cross-intersection and the prescribed second density determine the partner. The hyperplane case requires both ranks to equal half the dimension. See `FT/BaseEstimate.lean` and `FT/Base.lean`.
+
+**Alternative argument (not formalized)**
+
 We prove the two-family bound and classify equality. Let $k\ge l$, $n\ge2k$,
 $$
  U=[k]/[n],\quad V=[l]/[n],\quad
@@ -479,6 +534,10 @@ Take indicators divided by square roots of positive densities $\alpha,\beta$. Th
 
 # Appendix C. Upper shadows
 
+For the iterated bound used by Lean, see §1 and `FT/Shadow.lean`. The following derives the stronger quantitative version.
+
+**Alternative argument (not formalized)**
+
 Here are details of the shadow estimate. For a family of $k$-spaces of density $\delta$ in the original $n$-space, let $\delta^+$ be the density of its upper shadow among $(k+1)$-spaces. Put $p=[k+1]/[n]$ and $u=[k]/[n]$. Averaging a function over $k$-spaces inside a uniform $(k+1)$-space gives an operator $U$. Its squared norm on mean-zero functions, with uniform probability norms, is at most
 $$
  \frac{[k]}{[k+1]}\left(1-\frac{1}{[n-k]}\right)
@@ -492,7 +551,11 @@ Given $A$, the probability a random $(k+1)$-extension contains $S$ is $1$ if $S\
 $$
  \delta^+\ge\frac{\delta}{\delta+(1-\delta)u(1-p)/(p(1-u))}.
 $$
-In odds form, the shadow's odds increase by at least the factor by which star odds increase. Iteration gives the same bound for any higher rank $h$, with $p=[h]/[n]$, including $h=n$ directly.
+In odds form, the shadow's odds increase by at least the factor by which star odds increase. Lean instead iterates only $\min(x,1)\le x^+$ for the successive ratios up to $h<n$ (`FT.ratio_le_shadow`).
+
+**Alternative argument (not formalized)**
+
+Iteration of the odds bound gives the same bound for any higher rank $h$, with $p=[h]/[n]$, including $h=n$ directly.
 
 Taking $\delta=u x$ and dividing the bound by $p$ gives (2).
 An empty family satisfies (2) directly.
@@ -533,18 +596,16 @@ independent Challenge define width by classical choice.
    ([Frankl–Tokushige, Theorem 8.2, p. 25](https://real.mtak.hu/44164/1/jcta50_survey_u.pdf#page=25)).
    `Reduction` takes lower shadows to the minimum rank d, then lifts through
    successive line projections to dimension rd. Each lift increases width by at least one.
-3. `Boundary` treats rank one via FT's transversal theorem and two families
-   via the disjointness estimate and `Pair`. For larger tuples,
-   `Projection` applies FT's normalized product bound in the quotient
-   and the conditional moment estimate with a common upper bound on losses.
-   `Chords`, `Compare` and `Regular` supply the scalar inequalities.
-   For the binary triple `Binary` splits at minimum width four. Above
+3. On the boundary $n=rd$, suppose the sum of widths reaches $r(n-1)$. At rank one a defective set of slots has all its lines in dimension below its size. Bounding the remaining widths by $n$ forces that set to contain all slots. For two higher ranks a strict deficit from $n-1$ in one width requires at least the same surplus in the other. At $n-1\pm t$, $0<t\le1$, the relative densities $x,y$ satisfy $(q^d-1)xy+x+y>q^d+1$ by `Width/Pair.lean`, contradicting the cross-odds bound.
+4. For longer tuples take a slot of minimum width $x$. If $x\ge n-1$, every dual ratio is at least one. The product bound forces equality, and `Width/Projection.lean` applies the equality criterion on this rectangle already. If $x<n-1$, write $m=r-1$, $D$ for level size divided by the full level size, $s=D(x)$, $a=D(n-1)$ and $\delta_i=D(w_i)$ for the remaining slots. In the regular case set $X=q^{n-2d}$, $v=\sqrt{5X/4}$ and $\theta=1/6$. The long chord for $\log D$ from $n-r$ to $n$ gives $s\prod\delta_i\ge D(n-r)\ge(a/v)^2$. The shorter chord comparison gives $\prod(\delta_i/a)\ge(a/s)^{1-\theta}$.
+5. Put $L(z)=\ell(z/a-1)$ for the spectral parameter $\ell$ of `Width/Compare.lean` and $G(z)=(1-L(z))/(1-L(1))$. The regular estimate $(\ell/a)(X-1)<1-L(1)$ and $3(v-1)<X-1$ give $G(v)>2/3$. With $X\ge8$ and $X\ge4^{m-1}$, `Width/Regular.lean` bounds $(m+2)\ell v/a\le2$ and gives $m\log G(v)>-(1-\theta)\log v$. Concavity of $t\mapsto\log G(e^t)$ interpolates from zero to $\log v$. At $u=\min(a/s,v)$ this yields $G(u)^m>(s/a)^{1-\theta}$. The long chord and minimality bound the losses by the common loss $L(u)$. Multiplying the short-chord bound by $G(u)^m$ now gives a product strictly above one, contradicting projection and the shifted moment estimate.
+6. For the binary triple $q=2,d=2,n=6$, `Binary` splits at minimum width four. Above
    four the short chord with θ = 1/12 already gives the product floor
    by using the pivot lower bound. Below four the direct endpoint bound
    uses θ = 1/6.
-4. Numerical equality descends through the reductions. Only then does
-   `Width.equality` in `Width/Dual.lean`
-   apply `FT.frankl_tokushige` to the original annihilators. This avoids
+7. Descend numerical equality through the lifts and shadows. On the original tuple,
+   `Width.equality` in `Width/Dual.lean` again uses
+   `FT.frankl_tokushige` on the annihilators. This avoids
    assuming a lower bound on the product from the width sum alone.
    `Main` and `Width.lean` assemble the results.
 
