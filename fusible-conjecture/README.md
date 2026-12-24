@@ -109,6 +109,4 @@ Review basis: The two reviews used separate sessions. Each reviewer recorded the
 
 The independent statement checks preceded the documentation revisions. No human mathematical review is claimed.
 
-Gemini contributed intermediate mathematical arguments. See `formalization.yaml`.
-
 Author and maintainer: `wispiANt`. License: [Apache-2.0](../LICENSE).

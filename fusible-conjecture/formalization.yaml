@@ -168,13 +168,11 @@ automation:
   methods:
     - method: agent
       models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
     - method: agent
       models: ["Claude Opus 5.5", "GPT-6.2 Astra", "GPT-6.3 Astra", "GPT-6.2 Sol"]
-      notes: "The original method record uses the label Gemini without a more specific model identifier."
       framework: "Claude Code"
       tool_setup: >-
-        Gemini supplied intermediate arguments during the research phase.
+        Claude Opus 5.5 coordinated other AI models (GPT-6.2 Astra, GPT-6.3 Astra, GPT-6.2 Sol).
         AI agent sessions found the proof, wrote the informal write-up and the Lean 4 /
         Mathlib proof; separate agents reviewed the written argument and audited the Lean statement.
         Lean checked with the kernel and #print axioms.
@@ -184,7 +182,7 @@ automation:
         hardware: "API-only agents; Lean builds on local machines"
       prompting_notes: "Session prompts directing an attempt on an open problem."
   spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Gemini contributed intermediate mathematical arguments. Human review: none. Correctness rests on the Lean kernel check and Comparator; the written argument was reviewed only by AI agents."
+  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Human review: none. Correctness rests on the Lean kernel check and Comparator; the written argument was reviewed only by AI agents."
 fidelity:
   divergences: >-
     None in mathematical content. The formal-conjectures statement differs from the

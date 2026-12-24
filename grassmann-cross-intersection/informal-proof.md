@@ -92,11 +92,12 @@ Hence some family $j\ne0$ has exactly one common point $P$. Choose $s\notin\{0,j
 
 Fix $C$ in slot 0 avoiding $P$ and a point $R$ common to slot $s$. Choose a complement of $R$ and inside its intersection with $C$ choose a $(k_0-1)$-space $T$. If a star member through $R$ meets $C$ in dimension at least two, it meets $T$ nontrivially since $T$ has codimension one in $C$.
 
-Here is the flag count in `FT/StarSmall.lean`. Suppose a member avoids the first $t$ directions of $T$. By symmetry we can average the next direction over points outside the span of those directions and $R$. The bad choices lie in the sum of the member and the current $t$-space. Their proportion is
+For the flag count in `FT/StarSmall.lean`, let $N_t$ count the $k_s$-spaces through $R$ disjoint from a fixed $t$-space $T_t$ missing $R$. By symmetry only $t$ matters. Count pairs of such members $A$ and points outside $T_t+A$. Each member contributes $[n]-[t+k_s]$ points. For each of the $[n]$ points the column is empty or its members avoid the enlarged $(t+1)$-space, so it has at most $N_{t+1}$ members. Hence
 $$
- \frac{[t+k_s]-[t+1]}{[n]-[t+1]} \le q^{t+k_s-n}.
+ ([n]-[t+k_s])N_t\le [n]N_{t+1},\qquad
+ N_t-N_{t+1}\le \frac{[t+k_s]}{[n]}N_t\le 2^{-(n-t-k_s)}N_t.
 $$
-The averaging is valid for any fixed next direction because automorphisms fixing $R$ and the current space act transitively on the choices. Since $k_0-1\le d\le n-k_s$, the losses before the last step sum to less than $1/2$ by the finite geometric series beginning at $2^{-2}$. The last step retains at least half the survivors. Thus more than a quarter of the star avoids $T$, contrary to $x_s\ge3/4$.
+Since $k_0-1\le d\le n-k_s$, the losses before the last step sum to less than $1/2$ by the finite geometric series beginning at $2^{-2}$. The last step retains at least half the survivors. Thus more than a quarter of the star avoids $T$, contrary to $x_s\ge3/4$.
 
 ## 4. Induction and the line boundary
 
@@ -262,7 +263,9 @@ $$
                    D_i\le\frac{\min(\sqrt y,V_h)-1}{q^h-1}.     \tag{15}
 $$
 
-**Chord comparison in Lean.** `FT/NumericChord.lean` takes $b=q^h-1$, $V=\max(2,\sqrt b)$, and slope $p=3/5$ at $h=2$, $3/10$ at $h=3$, and $(3/4)^{h-4}/5$ thereafter. The convex function $b\exp(-pt)+\exp(t)$ equals $b+1$ at zero. It is at most $b+1$ at $t=\log V$ by the endpoint estimates. For the high-rank estimate the proof uses $V\ge(49/47)^{32}$ and $\log V\ge64/49$ via $\log z\ge1-1/z$. The chord therefore gives $1-(e^t-1)/b\ge e^{-pt}$ on the segment. A cap of $\sqrt y$ instead of $y$ halves the exponent. In particular at $H=2$, one of the two slots gets the half exponent, and $3/5+3/10<1$.
+**Chord comparison in Lean.** `FT/NumericChord.lean` takes $b=q^h-1$, $W_h=\max(2,\sqrt b)$, and slope $p=3/5$ at $h=2$, $3/10$ at $h=3$, and $(3/4)^{h-4}/5$ thereafter. The convex function $b\exp(-pt)+\exp(t)$ equals $b+1$ at zero. It is at most $b+1$ at $t=\log W_h$ by the endpoint estimates. For the high-rank estimate the proof uses $W_h\ge(49/47)^{32}$ and $\log W_h\ge64/49$ via $\log z\ge1-1/z$. The chord therefore gives $1-(e^t-1)/b\ge e^{-pt}$ on the segment. A cap of $\sqrt y$ instead of $y$ halves the exponent. In particular at $H=2$, one of the two slots gets the half exponent, and $3/5+3/10<1$.
+
+Here is the formal summation in `FT/Numeric.lean`. For $H\ge3$ every exponent is at most $3/10$. Indeed, if $h_i=2$, then $x_i>1$ because $x_i\le1$ would imply $h_i=H$. Thus for $m\le3$ the sum is at most $9/10$. For $m\ge4$ choose an index minimizing $h_i$. Each other $h_j$ satisfies $2h_j>H\ge2m-3$ by (10), hence $h_j\ge m-1$. If $x_j\le1$ then $h_j=H\ge m$. Otherwise halve the slope, so even at $h_j=m-1$ its contribution is at most $(3/4)^{m-4}/5$, including $m=4$. Consequently the sum is at most $3/10+(m-1)(3/4)^{m-4}/5\le9/10$, since the second term is nonincreasing from $m=4$. Multiplying the chord bounds contradicts (12) for $y>1$.
 
 **Alternative argument (not formalized)**
 
@@ -325,11 +328,7 @@ Since $\mathrm{Var}(f_i)\le u(1-u)=\mathrm{Var}(f_0)$, the centered norm bound i
 
 For each member $A$ of this common family, $Tf(A)=B\in(0,1)$. All projected families in §6 are identical and have density at least $B$, hence exactly $B$ by induction. Equality in counting lifts means membership is constant on each disjoint projection fiber. Appendix A §2 now gives all $d$-spaces of a hyperplane, since the positive disjoint mean excludes a star in the dual. Since each original dual member is spanned by its rank-$d$ subspaces, all original members lie in that dual hyperplane and the original families have full size there.
 
-**Formal boundary estimate.** Use the two exponents at the end of the formal chord comparison in §8.
-
-**Alternative argument (not formalized)**
-
-**Ratios on both sides of one.** Section 3 covers $k_{\min}\le d+1$, including $H=1$. If $H=2$ remains, then $m=2$ and both $h_i=2$. The formal chord estimate of §8 uses $V_2$ unchanged. At least one slot has ratio above one, so the two exponents sum to at most $3/5+3/10<1$.
+**Ratios on both sides of one.** Section 3 covers $k_{\min}\le d+1$, including $H=1$. If $H=2$ remains, then $m=2$ and both $h_i=2$. The formal chord estimate of §8 uses $W_2=\max(2,\sqrt{q^2-1})$. At least one slot has ratio above one, so the two exponents sum to at most $3/5+3/10<1$.
 
 **Alternative argument (not formalized)**
 
@@ -449,7 +448,7 @@ Indeed take any $A\in\mathcal F$ and hyperplane $H<A$, then use $f(H+R)=0$ in (E
 
 ## 3. Two cross-intersecting families
 
-The formal argument uses the same two centered-indicator estimates for equal and unequal ranks. Appendix B gives the inequalities. At equal ranks $U=V$, the equality conditions eliminate the orthogonal remainder and force zero self-disjoint count. The rigidity argument in §2 then applies.
+The formal argument uses the same two centered-indicator estimates for equal and unequal ranks. Appendix B gives the inequalities. At equal ranks $U=V$, the equality conditions eliminate the orthogonal remainder and force zero self-disjoint count. At rank one, any two intersecting lines coincide. Each nonempty family is therefore the same singleton, a full star (`FT.self_cross_lines` in `FT/BaseGeometry.lean`). For $k\ge2$ apply the rigidity argument in §2, as in `self_classify` in `FT/Base.lean`.
 
 **Alternative argument (not formalized)**
 
