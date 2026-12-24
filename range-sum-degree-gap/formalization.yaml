@@ -153,8 +153,11 @@ fidelity:
     the floor while violating the exact rational inequality.
 review:
   status: agent-reviewed
-  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. AI reviews of the five Lean targets and their correspondence to the source statements."
+  reviewers: ["Claude Opus 5.5", "GPT-6.3 Astra"]
+  notes: |-
+    The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+    Both reviews covered the five Lean targets and their correspondence to the source statements.
 alignment:
   namespace: RangeSumDegreeGap
   statements:
