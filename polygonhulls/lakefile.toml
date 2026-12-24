@@ -1,0 +1,24 @@
+name = "polygonhulls"
+defaultTargets = ["Challenge", "Solution"]
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+[[lean_lib]]
+name = "Challenge"
+[[lean_lib]]
+name = "Solution"
+[[lean_lib]]
+name = "PolygonHulls"
+globs = ["PolygonHulls.+"]
+[[lean_lib]]
+name = "EvenHulls"
+[[lean_lib]]
+name = "OddHulls"
+globs = ["OddHulls.+"]
+[[lean_lib]]
+name = "Chains"
+globs = ["Chains.+"]
+[[lean_lib]]
+name = "Kernel"
+globs = ["Kernel.+"]

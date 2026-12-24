@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PolygonHulls.maximum",
+    "PolygonHulls.words_finite",
+    "PolygonHulls.even_maximum",
+    "PolygonHulls.odd_maximum",
+    "PolygonHulls.odd_leading"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
