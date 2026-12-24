@@ -45,10 +45,12 @@ Challenge contains nine deliberate placeholders. The solution may use propext, C
 | Remaining Lean files and comparator.json | This project's proofs and target list, Apache-2.0. The finite witness is checked directly. |
 | Lake files and lean-toolchain | Project configuration with Lake's dependency manifest. Mathlib is an external Apache-2.0 dependency. |
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-The Lean formalization was independently reviewed by Claude Opus (version 5.6) and GPT-6.3 Astra.
+Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs.
+The Lean formalization received two independent reviews.
+
+Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked earlier formalization inputs. The OpenAI reviewer checked all subsequent changes to the Lean files and build inputs through this release.
 
 The only changes in Lean files were comments clarifying the Pfaffian signs, the reversal matrix and the exchange calculation. Documentation changes explain the row product and notation and update the credits. Both reviews were separate from development checks. No human review is claimed.

@@ -47,6 +47,8 @@ Comparator checks both theorem statements, including their dependencies. The ent
 | Certificate, Forward and Reversed under DebSokal/ | Project Python routines expanded four-row forms with integer coefficients, enumerated successor states and emitted Lean tables and checks. The inputs are the expansions and four actions in the library. Run `lake build` to verify the supplied witnesses directly in Lean. No external generator is needed for verification. |
 | Lake and Comparator configuration | Adapted to the [Palomar template](https://github.com/PalomarRegistry/PalomarTemplate/tree/40509cb5b9a2721d6b662ad4f44dcb59e1b7d3b6) under Apache-2.0 with project targets, dependencies and compared declarations. |
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. Both reviews covered the statements and proof. The expanded explanation and updated citations await a separate check. No human review is claimed.
+Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+The Lean formalization received two independent reviews. Both reviews covered the statements and proof. The expanded explanation and updated citations await a separate check. No human review is claimed.

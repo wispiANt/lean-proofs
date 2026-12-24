@@ -24,9 +24,11 @@ The families are classical. These calculations give no general optimum and leave
 | Related formal work | [PaperLib, Set.IsCrossIntersectingTuple](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/SetFamily/CrossIntersectingTuple.lean) treats nonempty common intersection. No code reused. |
 | lean-toolchain, lakefile.toml, lake-manifest.json, comparator.json | [Repository configuration](https://github.com/wispiANt/lean-proofs/tree/38d67714853f76063e81831c9ba1c70c79833a7e/perfect-matching-diameter), Apache-2.0. MatchingDiameter becomes ExactEKR, with new target names and unchanged pins. |
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. No human mathematical review claimed.
+Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+The Lean formalization received two independent reviews. No human mathematical review claimed.
 
 ## Verify
 

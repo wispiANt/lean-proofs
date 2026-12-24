@@ -105,29 +105,21 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5", "GPT-6.2 Sol"]
-      framework: "Claude Code"
-      tool_setup: >-
-        A GPT-6.3 Astra session directed the research: it chose the route, wrote the
-        task briefs and reviewed every returned result. A second GPT-6.3 Astra session
-        found and wrote the paper proof of the parity budget, with a small exhaustive
-        check script. Claude Opus 5.5 sessions ran an exhaustive census of small cubic and
-        quintic graphs, wrote the Lean 4 / Mathlib proof module by module, ported it to the
-        Palomar template, added the case k = 0, and wrote this package's documents. A
-        GPT-6.2 Sol session reviewed the literature and prior work, and two further GPT-6.3
-        Astra sessions reviewed the literature, the final statement and the Lean proof. Lean
-        checked with lake build, #print axioms and Comparator (Lean kernel, NanoDa and
-        con-ron).
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: 'An AI session directed the research: it chose the route, wrote the task briefs and reviewed every returned result. A second AI session found and wrote the paper proof of the parity budget, with a small exhaustive check script. AI sessions ran an exhaustive census of small cubic and quintic graphs, wrote the Lean 4 / Mathlib proof module by module, ported it to the Palomar template, added the case k = 0, and wrote this package''s documents. An AI session reviewed the literature and prior work, and two further AI sessions reviewed the literature, the final statement and the Lean proof. Lean checked with lake build, #print axioms and Comparator (Lean kernel, NanoDa and con-ron).'
       cost:
-        wall_time: "about 1 day of agent sessions"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; Lean builds and the census on local machines"
-      prompting_notes: "Session prompts directing an attempt on an open problem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. GPT-6.3 Astra and Claude Opus 5.5 collaborated on the mathematical proof and Lean formalization. GPT-6.2 Sol contributed literature review. Human mathematical review: none. The Lean kernel check and Comparator are the checks of record."
+        wall_time: about 1 day of agent sessions
+        spend_usd: subscription-based
+        hardware: API-only agents; Lean builds and the census on local machines
+      prompting_notes: Session prompts directing an attempt on an open problem.
+  spend_usd: subscription-based
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 fidelity:
   divergences: >-
     An edge is an unordered pair (Sym2 V), and a part is a finite set of edges
@@ -139,23 +131,14 @@ fidelity:
     nonempty, since the bound n - 1 presumes n >= 1.
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (paper proof and finite checks)"
-    - "AI reviewer (Lean statements and build records of each module)"
-    - "AI reviewer (literature and prior work)"
-    - "AI reviewer (final statement and full Lean proof)"
-  notes: >-
-    The directing AI session, separate from the one that wrote the proof, checked the
-    paper proof against sections 1, 4 and 6 of the source and replayed its finite checks,
-    and checked each Lean module's exported statement, source hashes and build record,
-    including the integrated theorem for k >= 1. It read the recorded builds rather
-    than rebuilding; the package build and Comparator run were done afresh at porting.
-    The paper proof was reviewed by the same model (GPT-6.3 Astra) that wrote it, in a
-    separate session; the Lean proof, written by Claude Opus 5.5, was reviewed by
-    GPT-6.3 Astra. A separate AI review checked the final
-    statement, including k = 0 and the definition of f_re, and read the full Lean proof.
-    No human mathematical review.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    The directing AI session, separate from the one that wrote the proof, checked the paper proof against sections 1, 4 and 6 of the source and replayed its finite checks, and checked each Lean module's exported statement, source hashes and build record, including the integrated theorem for k >= 1. It read the recorded builds rather than rebuilding; the package build and Comparator run were done afresh at porting. The paper proof was reviewed by the same model that wrote it, in a separate session; the Lean proof, written by AI agents, was reviewed by the OpenAI reviewer. A separate AI review checked the final statement, including k = 0 and the definition of f_re, and read the full Lean proof. No human mathematical review.
 
 alignment:
   namespace: "CycleEdge"

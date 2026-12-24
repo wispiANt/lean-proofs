@@ -69,9 +69,11 @@ Related Lean statements include the following. We used no code from these projec
 * [`Erdos216.Plane.five`](https://github.com/TomaszHoogendijk/lean-proofs/blob/569d82900c1aa722591c755d376810d7a8b2f673/erdos-216/Erdos216/Upper.lean) — The uncolored five-point result does not require monochromatic vertices.
 * [`Aportes.Erdos216.cinco`](https://github.com/GurdjieffTrader/lean-aportes/blob/d96e749cc2cfef4dcabd7d4a108dc3ecb7f85a5c/LeanAportes/Erdos216/Solution.lean) — Applying the five-point result within one color would miss blockers of the opposite color.
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization.
-Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Two independent reviewers checked the Lean formalization.
+Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked the same Lean files and build inputs as this release.
 
 These reviews were separate from development checks. No human review is claimed. The [repository license](https://github.com/wispiANt/lean-proofs/blob/02b984b5ef2feddbe491eb159c0eb37da0619ade/LICENSE) is Apache-2.0.

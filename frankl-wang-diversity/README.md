@@ -48,7 +48,9 @@ The [proof](informal-proof.md) adapts Zhang's spectral argument. It strengthens 
 
 Use the recorded versions and committed manifest. Build the project, check the axioms of both declarations and compare them with the two targets in [Challenge.lean](Challenge.lean). [Solution.lean](Solution.lean) imports the proof independently. The only allowed axioms are `propext`, `Quot.sound` and `Classical.choice`. The integer witnesses and subdivision trees are included.
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation.
+Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
 ## Review
 

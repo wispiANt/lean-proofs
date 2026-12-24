@@ -39,11 +39,13 @@ The [Bünger package](https://github.com/wispiANt/lean-proofs/tree/1ada992384959
 
 In the proof summary in `FixedPoint/Brouwer/SmoothRetraction.lean` (lines 25–27), the polynomial is the integral over the ball of the signed Jacobian determinant. It equals the image volume for sufficiently small positive parameters.
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization.
+Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Only comments changed in the Lean files. In `Column.lean` and `Estimate.lean`, the corrections identify the relevant proof sections, specify which off-diagonal terms cancel and state the positivity hypotheses. The statements, proofs and build inputs stayed the same. Reviewers followed instructions to keep their work separate. Development checks were separate. No human review is claimed.
+Two independent reviewers checked the Lean formalization.
+
+Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked earlier formalization inputs. The OpenAI reviewer checked all subsequent changes to the Lean files and build inputs through this release. Only comments changed in the Lean files. In `Column.lean` and `Estimate.lean`, the corrections identify the relevant proof sections, specify which off-diagonal terms cancel and state the positivity hypotheses. The statements, proofs and build inputs stayed the same. Reviewers followed instructions to keep their work separate. Development checks were separate. No human review is claimed.
 
 ## Verify
 

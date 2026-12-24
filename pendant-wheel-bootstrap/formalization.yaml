@@ -153,28 +153,21 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-    - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-      framework: "Claude Code"
-      tool_setup: >-
-        For the original conditional package, a GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package. A GPT-6.3 Astra scouting agent picked the problem and
-        proposed fixing the wheel hub and comparing with the six-cycle process. A GPT-6.3 Astra
-        agent found the proof and wrote the Lean 4 / Mathlib formalization of the bounds and of
-        the conditional disproof. A Claude Opus 5.5 agent reviewed the statement against the
-        papers, rebuilt it and re-derived the argument. Another Claude Opus 5.5 agent ported the
-        C6 upper bound from prove2me-missions, proved the bridge to it, added the Question 8.6
-        theorem, split Challenge and Solution and wrote this package's documents. Claude Opus 5.5
-        ported the package to this template and double-checked it (definitions against the
-        papers, build, axioms, Comparator) and revised the documents. Lean checked with lake
-        build, #print axioms and Comparator (Lean kernel, NanoDa and con-ron).
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: 'An AI scouting agent picked the problem and proposed fixing the wheel hub and comparing with the six-cycle process. An AI agent found the proof and wrote the Lean 4 / Mathlib formalization of the bounds and of the conditional disproof. An AI agent reviewed the statement against the papers, rebuilt it and re-derived the argument. Another AI agent ported the C6 upper bound from prove2me-missions, proved the bridge to it, added the Question 8.6 theorem, split Challenge and Solution and wrote this package''s documents. An AI agent ported the package to this template and double-checked it (definitions against the papers, build, axioms, Comparator) and revised the documents. Lean checked with lake build, #print axioms and Comparator (Lean kernel, NanoDa and con-ron).'
       cost:
-        wall_time: "about 1 day of agent sessions"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; Lean builds on local machines"
-      prompting_notes: "Session prompts directing an attempt on an open problem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. GPT-6.3 Astra found the proof and wrote the initial Lean formalization. Claude Opus 5.5 reviewed it, adapted the six-cycle bound, proved the bridge and added the Question 8.6 theorem. These individual roles concern the original conditional package. The Lean kernel check and Comparator are the checks of record."
+        wall_time: about 1 day of agent sessions
+        spend_usd: subscription-based
+        hardware: API-only agents; Lean builds on local machines
+      prompting_notes: Session prompts directing an attempt on an open problem.
+  spend_usd: subscription-based
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 fidelity:
   divergences: >-
     Copies of H are injective maps, not
@@ -190,9 +183,13 @@ fidelity:
 
 review:
   status: agent-reviewed
-  reviewers: ["Claude Opus", "GPT-6.3 Astra"]
-  notes: >-
-    Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization. Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Two independent reviewers checked the Lean formalization. Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked the same Lean files and build inputs as this release.
 
 alignment:
   namespace: PendantWheel

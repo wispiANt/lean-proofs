@@ -33,11 +33,13 @@ Related Lean work in PaperLib includes [domatic partitions, the upper bound and 
 | `lakefile.toml`, `lean-toolchain`, `lake-manifest.json`, `comparator.json` | Project build configuration and Lake dependency lock. Challenge is included in the default build. [Mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) is an unmodified Apache-2.0 dependency. |
 | `README.md`, `formalization.yaml`, `informal-proof.md` | Project documentation under the same repository licence. |
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-The Lean formalization was independently reviewed by Claude Opus (version 5.6) and GPT-6.3 Astra.
+Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. The Lean changes corrected comments about degree levels, parameter ranges, module contents, the supremum and complete graphs. No human mathematical review.
+The Lean formalization received two independent reviews.
+
+Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked earlier formalization inputs. The OpenAI reviewer checked all subsequent changes to the Lean files and build inputs through this release. The Lean changes corrected comments about degree levels, parameter ranges, module contents, the supremum and complete graphs. No human mathematical review.
 
 ## Verify
 

@@ -227,22 +227,21 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-      framework: "Claude Code"
-      tool_setup: >-
-        AI agent sessions writing Lean 4 / Mathlib and
-        checking it with lake build, the axiom check and Comparator (Lean kernel, NanoDa and
-        con-ron).
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: AI agent sessions writing Lean 4 / Mathlib and checking it with lake build, the axiom check and Comparator (Lean kernel, NanoDa and con-ron).
       cost:
-        wall_time: "not recorded"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; Lean builds on local machines"
-      prompting_notes: "Session prompts directing an attempt on an open problem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation. Human mathematical review: none. The Lean kernel check and Comparator are the checks of record."
+        wall_time: not recorded
+        spend_usd: subscription-based
+        hardware: API-only agents; Lean builds on local machines
+      prompting_notes: Session prompts directing an attempt on an open problem.
+  spend_usd: subscription-based
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 fidelity:
   divergences: >-
     Lean uses r for the maximum allowed edge size (k in (19), r in Conjecture 1.4) and
@@ -266,12 +265,13 @@ fidelity:
     O_k(m^(6/7))).
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "Claude Opus 5.5 (whole-package Lean read: all ten statements and the full Lean proof, including rank four)"
-    - "GPT-6.3 Astra (read of the statements and the informal proof against the Lean)"
-    - "GPT-6.3 Astra (literature reads and re-reads of the claims, all ten results)"
-  notes: >-
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
     The package was revised following these reviews. No human mathematical review.
 
 alignment:

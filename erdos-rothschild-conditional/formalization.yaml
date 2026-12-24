@@ -117,29 +117,21 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-      framework: "Claude Code"
-      tool_setup: >-
-        A GPT-6.3 Astra session directed the research: it chose the route, wrote the task briefs
-        and reviewed every returned result. A second GPT-6.3 Astra session found and wrote the
-        paper proof of the implication (the unit moves, the unique peak and the graph argument
-        from the two published theorems), with check scripts. Claude Opus 5.5
-        sessions ran a census of the optimisation for k <= 15, reviewed the paper proof
-        (optimisation and graph implication, separately), estimated the formalization cost,
-        wrote the Lean 4 / Mathlib proof module by module, reviewed the Lean statement and the
-        two hypotheses against the paper, checked prior work, ported the proof to the Palomar
-        template and wrote this package's documents. Lean checked with lake build, #print axioms
-        and Comparator (Lean kernel, NanoDa and con-ron).
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: 'An AI session directed the research: it chose the route, wrote the task briefs and reviewed every returned result. A second AI session found and wrote the paper proof of the implication (the unit moves, the unique peak and the graph argument from the two published theorems), with check scripts. AI sessions ran a census of the optimisation for k <= 15, reviewed the paper proof (optimisation and graph implication, separately), estimated the formalization cost, wrote the Lean 4 / Mathlib proof module by module, reviewed the Lean statement and the two hypotheses against the paper, checked prior work, ported the proof to the Palomar template and wrote this package''s documents. Lean checked with lake build, #print axioms and Comparator (Lean kernel, NanoDa and con-ron).'
       cost:
-        wall_time: "about 1 day of agent sessions"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; Lean builds and the census on local machines"
-      prompting_notes: "Session prompts directing an attempt on an open problem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. GPT-6.3 Astra developed the conditional argument. Claude Opus 5.5 reviewed it, formalized the implication in Lean and checked the two hypotheses against the paper. The result is conditional. Human mathematical review: none. The Lean kernel check and Comparator are the checks of record for the implication."
+        wall_time: about 1 day of agent sessions
+        spend_usd: subscription-based
+        hardware: API-only agents; Lean builds and the census on local machines
+      prompting_notes: Session prompts directing an attempt on an open problem.
+  spend_usd: subscription-based
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 fidelity:
   divergences: >-
     The result is conditional: Theorem 5.2 and Theorem 2.12 ("furthermore" part) are hypotheses,
@@ -157,22 +149,14 @@ fidelity:
     proved, not assumed.
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (paper proof: optimisation)"
-    - "AI reviewer (paper proof: graph implication)"
-    - "AI reviewer (Lean statement and the two hypotheses against the paper)"
-    - "AI reviewer (Lean statements and build records of each module)"
-  notes: >-
-    The paper proof, written by GPT-6.3 Astra, was reviewed by two separate Claude Opus 5.5
-    sessions: one for the optimisation and one for the graph implication from the two published
-    theorems. A separate Claude Opus 5.5 session checked Conj114, Hyp52 and Hyp212 against the
-    paper and found each hypothesis implied by the published theorem for r >= 2. The Lean proof
-    was written by other Claude Opus 5.5 sessions. The directing GPT-6.3 Astra session checked
-    each Lean module's exported statement, source hashes and build record, including the final
-    conditional theorem. It read the recorded builds rather than rebuilding; the package build
-    and Comparator run were done afresh at porting. The published Theorems 5.2 and 2.12 and
-    Lemma 1.8 were not re-checked. No human mathematical review.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    The paper proof, written by AI agents, was reviewed by two separate AI sessions: one for the optimisation and one for the graph implication from the two published theorems. A separate AI session checked Conj114, Hyp52 and Hyp212 against the paper and found each hypothesis implied by the published theorem for r >= 2. The Lean proof was written by other AI sessions. The directing AI session checked each Lean module's exported statement, source hashes and build record, including the final conditional theorem. It read the recorded builds rather than rebuilding; the package build and Comparator run were done afresh at porting. The published Theorems 5.2 and 2.12 and Lemma 1.8 were not re-checked. No human mathematical review.
 
 alignment:
   namespace: "ErdosRothschild"

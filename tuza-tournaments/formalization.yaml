@@ -106,21 +106,21 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "Claude Fable 5.2", "GPT-6.2 Astra", "GPT-6.2 Sol", "Gemini 4 Neon"]
-      framework: "Claude Code"
-      tool_setup: >-
-        Claude Opus 5.5 coordinated other AI models (Claude Fable 5.2, GPT-6.2 Astra,
-        GPT-6.2 Sol, Gemini 4 Neon). AI agent sessions found the proof, wrote the informal write-up and the Lean 4 /
-        Mathlib proof, and ran exact-arithmetic computations (Python) to find the designs and
-        margin certificates; separate agents reviewed the informal proof. Lean checked locally with the
-        kernel and #print axioms and Comparator (Lean kernel and nanoda).
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: 'AI agent sessions found the proof, wrote the informal write-up and the Lean 4 / Mathlib proof, and ran exact-arithmetic computations (Python) to find the designs and margin certificates; separate agents reviewed the informal proof. Lean checked locally with the kernel and #print axioms and Comparator (Lean kernel and nanoda).'
       cost:
-        wall_time: "about 2 days of agent sessions"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; local Lean checks on a desktop machine"
-      prompting_notes: "Session prompts directing an attempt on an open problem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Fable 5.2 also contributed. The author (wispiANt) directed AI agent sessions; the agents produced the proof, the write-up and the formalization. Human review: none. Correctness rests on the Lean kernel check and Comparator; the informal proof was reviewed only by AI agents."
+        wall_time: about 2 days of agent sessions
+        spend_usd: subscription-based
+        hardware: API-only agents; local Lean checks on a desktop machine
+      prompting_notes: Session prompts directing an attempt on an open problem.
+  spend_usd: subscription-based
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 fidelity:
   divergences: >-
     Tuza states the problem for oriented graphs; the Challenge covers tournaments only. Instead of
@@ -131,13 +131,14 @@ fidelity:
     exactly one arc of the tournament.
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (informal proof)"
-    - "AI reviewer (informal proof, second read)"
-  notes: >-
-    Two separate AI agents read the informal proof and found it valid. No human mathematical
-    review.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Two separate AI agents read the informal proof and found it valid. No human mathematical review.
 
 alignment:
   namespace: "Tuza32"

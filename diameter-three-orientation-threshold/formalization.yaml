@@ -145,22 +145,21 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-      framework: "Claude Code"
-      tool_setup: >-
-        AI agent sessions found and audited the proof,
-        wrote the Lean 4 / Mathlib formalization, ran the build, the axiom check, a kernel replay and Comparator, checked the literature and
-        wrote this package's documents.
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: AI agent sessions found and audited the proof, wrote the Lean 4 / Mathlib formalization, ran the build, the axiom check, a kernel replay and Comparator, checked the literature and wrote this package's documents.
       cost:
-        wall_time: "under 1 day of agent sessions"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; Lean builds on local machines"
-      prompting_notes: "Session prompts asked for a solution to the general problem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation. Human mathematical review: none. The Lean kernel check and Comparator are the checks of record."
+        wall_time: under 1 day of agent sessions
+        spend_usd: subscription-based
+        hardware: API-only agents; Lean builds on local machines
+      prompting_notes: Session prompts asked for a solution to the general problem.
+  spend_usd: subscription-based
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 fidelity:
   divergences: >-
     Vertices are labelled Fin n; a graph is a symmetric loopless relation, that is, a simple
@@ -178,19 +177,14 @@ fidelity:
     formal statements restrict the Problem 7 consequence to bridgeless (Sturdy) graphs.
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (whole-package read of the Lean statements, proofs and documents)"
-    - "AI reviewer (literature and attribution read)"
-    - "AI reviewer (second independent literature and attribution read)"
-    - "AI reviewer (revision and publication check)"
-  notes: >-
-    An AI review of the whole package checked the Challenge statements against the paper,
-    the trust surface and the informal proof against the Lean step by step. Two independent AI
-    reviews checked the literature, quotations and attribution. A further AI review checked
-    the revisions and publication wording. Changes affected only comments and documents. The previous revision passed
-    the build, axiom check, kernel replay and Comparator with the Lean kernel and NanoDa. No human mathematical review;
-    the Lean kernel check and Comparator are the checks of record.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    An AI review of the whole package checked the Challenge statements against the paper, the trust surface and the informal proof against the Lean step by step. Two independent AI reviews checked the literature, quotations and attribution. A further AI review checked the revisions and publication wording. Changes affected only comments and documents. The previous revision passed the build, axiom check, kernel replay and Comparator with the Lean kernel and NanoDa. No human mathematical review; the Lean kernel check and Comparator are the checks of record.
 
 alignment:
   namespace: "BK"

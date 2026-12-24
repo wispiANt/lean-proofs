@@ -108,21 +108,21 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "Claude Fable 5.2", "GPT-6.2 Astra", "GPT-6.2 Sol", "Gemini 4 Neon"]
-      framework: "Claude Code"
-      tool_setup: >-
-        Claude Opus 5.5 coordinated other AI models (Claude Fable 5.2, GPT-6.2 Astra,
-        GPT-6.2 Sol, Gemini 4 Neon). AI agent sessions found the proof, wrote the informal write-up and the Lean 4 /
-        Mathlib proof, and ran LP computations (scipy/HiGHS) as numerical checks; a
-        separate agent reviewed the informal proof. Lean checked locally with the
-        kernel and #print axioms.
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: 'AI agent sessions found the proof, wrote the informal write-up and the Lean 4 / Mathlib proof, and ran LP computations (scipy/HiGHS) as numerical checks; a separate agent reviewed the informal proof. Lean checked locally with the kernel and #print axioms.'
       cost:
-        wall_time: "about 2 days of agent sessions"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; local Lean checks on a desktop machine"
-      prompting_notes: "Session prompts directing an attempt on an open problem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Fable 5.2 also contributed. The author (wispiANt) directed AI agent sessions; the agents produced the proof, the write-up and the formalization. Human review: none. Correctness rests on the Lean kernel check and Comparator; the informal proof was reviewed only by AI agents."
+        wall_time: about 2 days of agent sessions
+        spend_usd: subscription-based
+        hardware: API-only agents; local Lean checks on a desktop machine
+      prompting_notes: Session prompts directing an attempt on an open problem.
+  spend_usd: subscription-based
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 fidelity:
   divergences: >-
     Kabiya and Yuster (Section 2.4) prove the upper bound nu_3*(n) <= ceil(n(n-1)/6 - n/3)
@@ -132,14 +132,14 @@ fidelity:
     transitive triples are indexed by their unique (source, middle, sink) ordering.
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (informal proof)"
-    - "AI reviewer (statement audit)"
-  notes: >-
-    An AI agent audited the Lean statement. Section 2.4 of Kabiya and Yuster supplies the
-    matching upper bound, not the formalized lower bound. The informal
-    proof was reviewed by a separate AI agent. No human mathematical review.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    An AI agent audited the Lean statement. Section 2.4 of Kabiya and Yuster supplies the matching upper bound, not the formalized lower bound. The informal proof was reviewed by a separate AI agent. No human mathematical review.
 
 alignment:
   namespace: "FracTT3"

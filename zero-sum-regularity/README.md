@@ -49,8 +49,10 @@ scripts/verify-comparator.sh zero-sum-regularity
 
 All eight targets use only the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`. The eight deliberate placeholders belong to Challenge alone.
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
+Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+The Lean formalization received two independent reviews.
 
 Two independent AI reviewers checked the Lean proof and compared the statements with both editions. No human review claimed.

@@ -88,13 +88,15 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra"]
-      framework: "ChatGPT"
-      tool_setup: "Lean 4.36.0, Lake, Mathlib and Comparator."
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: ChatGPT
+      tool_setup: Lean 4.36.0, Lake, Mathlib and Comparator.
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 fidelity:
   divergences: >-
     Chains are the nonempty fibers of a label function. Uniqueness at
@@ -102,8 +104,13 @@ fidelity:
     required saturated chains. The padded coordinates use zero-based indices.
 review:
   status: agent-reviewed
-  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. Independent literature and Lean reviews completed on the proof package. No human review claimed."
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    The Lean formalization received two independent reviews. Independent literature and Lean reviews completed on the proof package. No human review claimed.
 alignment:
   namespace: Sagan
   statements:

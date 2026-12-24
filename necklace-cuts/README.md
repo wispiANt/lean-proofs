@@ -31,11 +31,13 @@ The [related formalizations](formalization.yaml) include local lemmas supporting
 | `NCK/Gadget.lean`, `NCK/Good.lean` | [The Omega Institute, trureturing, cbd74b3b5b67df5e9746534c59426268bb6e57a6](https://github.com/the-omega-institute/trureturing/blob/cbd74b3b5b67df5e9746534c59426268bb6e57a6/D5/S3/Combinatorics/FairDivision/Necklace/NecklaceExactlyOnceCutBound.lean), Apache-2.0. Its `result` refutes k + 2 (first part), and `four_cut_visit` and the timing of minimum rows precede this argument. No code copied or imported. |
 | Build files, comparator configuration and documentation | Project files, Apache-2.0. [Mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) is an external dependency. |
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization.
+Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Only comments changed in the Lean files. They clarify the equality conditions, positive period and distinct colours, and explain why the proof tracks bead 4. The statements, proofs and build inputs stayed the same. Development checks were separate. No human review is claimed.
+Two independent reviewers checked the Lean formalization.
+
+Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked earlier formalization inputs. The OpenAI reviewer checked all subsequent changes to the Lean files and build inputs through this release. Only comments changed in the Lean files. They clarify the equality conditions, positive period and distinct colours, and explain why the proof tracks bead 4. The statements, proofs and build inputs stayed the same. Development checks were separate. No human review is claimed.
 
 ## Verify
 

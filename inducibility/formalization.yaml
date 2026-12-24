@@ -47,26 +47,33 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra"]
-      framework: "OpenAI cloud coding agents"
-      tool_setup: "Lean 4, Lake and mathlib with parallel proof development."
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: OpenAI cloud coding agents
+      tool_setup: Lean 4, Lake and mathlib with parallel proof development.
       cost:
-        wall_time: "Not separately metered"
-        spend_usd: "Not tracked"
-        hardware: "Cloud CPU"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
+        wall_time: Not separately metered
+        spend_usd: Not tracked
+        hardware: Cloud CPU
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 fidelity:
   divergences: >-
     The witness is specialized to a clique with one edge removed, which is complete
     multipartite. The peaks are strict, non-global and interior. The profile uses
     the feasible-region formulation on page 2.
 review:
-  status: "agent-reviewed"
-  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "Independent AI reviews covered the Lean proof, prior work and final package. No human review claimed."
+  status: agent-reviewed
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent AI reviews covered the Lean proof, prior work and final package. No human review claimed.
 alignment:
   namespace: "Inducibility"
   statements:

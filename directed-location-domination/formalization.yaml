@@ -130,29 +130,21 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-      framework: "Claude Code"
-      tool_setup: >-
-        The paper proof and the Lean formalization were done by a GPT-6.3 Astra orchestrator
-        directing GPT-6.3 Astra agents, and double-checked by Claude Opus 5.5. The Astra agents
-        found the proof and wrote the Lean 4 / Mathlib formalization, auditing the paper proof
-        as it went, adapting finite-set lemmas from an earlier Lean proof, and checking the
-        build, axioms and kernel replay; two Astra sessions checked the literature claims of
-        this package. Claude Opus 5.5 sessions double-checked it: they checked the Lean
-        statements against the source paper and read the whole Lean proof against the informal
-        proof. Claude Opus 5.5 sessions also ported the package to the Palomar template and
-        edited this package's documents. Lean checked with
-        lake build, #print axioms and Comparator (Lean kernel, NanoDa and con-ron).
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: 'The paper proof and the Lean formalization were done by an AI team, and double-checked by an AI agent. The AI agents found the proof and wrote the Lean 4 / Mathlib formalization, auditing the paper proof as it went, adapting finite-set lemmas from an earlier Lean proof, and checking the build, axioms and kernel replay; two AI sessions checked the literature claims of this package. AI sessions double-checked it: they checked the Lean statements against the source paper and read the whole Lean proof against the informal proof. AI sessions also ported the package to the Palomar template and edited this package''s documents. Lean checked with lake build, #print axioms and Comparator (Lean kernel, NanoDa and con-ron).'
       cost:
-        wall_time: "under 1 day of agent sessions"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; Lean builds on local machines"
-      prompting_notes: "Session prompts directing an attempt on an open problem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation. Claude Opus 5.5 also prepared the package. Human mathematical review: none. The Lean kernel check and Comparator are the checks of record."
+        wall_time: under 1 day of agent sessions
+        spend_usd: subscription-based
+        hardware: API-only agents; Lean builds on local machines
+      prompting_notes: Session prompts directing an attempt on an open problem.
+  spend_usd: subscription-based
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 fidelity:
   divergences: >-
     The digraph is a map L : V -> Set V on a finite type, with u in L v meaning an arc from u
@@ -167,20 +159,14 @@ fidelity:
     answer's correction, and source_obstruction shows it is needed.
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (Lean statements against the source paper)"
-    - "AI reviewer (whole Lean proof against the informal proof)"
-    - "AI reviewers (literature and attribution of the package, two independent reads)"
-  notes: >-
-    The GPT-6.3 Astra agents audited the paper proof while formalizing it and checked the
-    build, axioms and kernel replay. A Claude Opus 5.5 session checked the Lean statements
-    against Sections 1 and 8 of the source paper and read the whole Lean proof against the
-    informal proof; its documentation corrections are applied. Two GPT-6.3 Astra sessions
-    checked the literature claims and attribution of this package; their corrections are
-    applied. Earlier Claude Opus 5.5 sessions rebuilt the package and ran Comparator. No
-    separate review of the paper proof and no human mathematical review; the Lean kernel check
-    and Comparator are the checks of record.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    The AI agents audited the paper proof while formalizing it and checked the build, axioms and kernel replay. An AI session checked the Lean statements against Sections 1 and 8 of the source paper and read the whole Lean proof against the informal proof; its documentation corrections are applied. Two AI sessions checked the literature claims and attribution of this package; their corrections are applied. Earlier AI sessions rebuilt the package and ran Comparator. No separate review of the paper proof and no human mathematical review; the Lean kernel check and Comparator are the checks of record.
 
 alignment:
   namespace: "DirectedLD"

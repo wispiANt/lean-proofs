@@ -24,8 +24,8 @@ lake build
 
 The solution theorem `CycleEdge.conjecture_6_4` depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The deliberate `sorry` is confined to `Challenge.lean`. [Comparator](https://github.com/leanprover/comparator), run with `comparator.json`, checks that `Solution.lean` proves exactly the Challenge statement with these axioms and replays the proof with the Lean kernel, NanoDa and con-ron.
 
-**AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+**AI disclosure.** Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-GPT-6.3 Astra and Claude Opus 5.5 collaborated on the mathematical proof and Lean formalization. GPT-6.2 Sol contributed literature review. See `formalization.yaml`.
+Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
 [Repository root](../)

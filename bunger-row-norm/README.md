@@ -29,7 +29,9 @@ The [proof](informal-proof.md) derives a weighted row estimate and follows its e
 |---|---|---|
 | `FixedPoint/Brouwer/` and `FixedPoint/Common/` | [The-Anh Vu-Le, lean4-fixed-point](https://github.com/vltanh/lean4-fixed-point/tree/5f650f00b1db63837a452696331a98ca886b94a8), [Apache-2.0](LICENSE) | Eight modules included unchanged. `Bunger/Equilibrium.lean` uses `Brouwer.exists_fixedPoint`. |
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation.
+Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
 Reviews included a formal proof review and two literature reviews, followed by a publication review. No human review.
 

@@ -30,11 +30,13 @@ The argument needs only an unbounded sequence of sizes. The [Komlós–Pintz–S
 
 For the relation between simplex volumes and determinants, see [Dmitrii Zakharov, Proposition 2.2](https://arxiv.org/pdf/2211.15715v4). Related work includes Ethan Hendren on [least minors](https://doi.org/10.5281/zenodo.25506959) and [Parseval frames](https://doi.org/10.5281/zenodo.25512715), Jordan D. Endres on [erasure robustness](https://doi.org/10.5281/zenodo.25509356) and Ilya Polyakov on [analog codes](https://doi.org/10.5281/zenodo.25424522). These four descriptions rely on the authors’ repository abstracts. Here the three missing coordinates give a bound on the least singular value itself.
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-The Lean formalization was independently reviewed by Claude Opus (version 5.6) and GPT-6.3 Astra.
+Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Two Lean comments have since been corrected. One describes the kernel of the coordinate map and the other identifies which results assume a geometric bound. The proof terms and statements are unchanged. Both expectations used the preprint. The journal text was checked separately during the Opus review.
+The Lean formalization received two independent reviews.
+
+Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked earlier formalization inputs. The OpenAI reviewer checked all subsequent changes to the Lean files and build inputs through this release. Two Lean comments have since been corrected. One describes the kernel of the coordinate map and the other identifies which results assume a geometric bound. The proof terms and statements are unchanged. Both expectations used the preprint. The journal text was checked separately during the AI review.
 
 ## Verify
 

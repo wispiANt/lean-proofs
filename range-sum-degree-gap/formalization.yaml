@@ -134,17 +134,19 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-      framework: "OpenAI cloud coding agents"
-      tool_setup: "Lean 4, Lake and Mathlib"
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: OpenAI cloud coding agents
+      tool_setup: Lean 4, Lake and Mathlib
       cost:
-        wall_time: "Not separately metered"
-        spend_usd: "Not tracked"
-        hardware: "Cloud CPU"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
+        wall_time: Not separately metered
+        spend_usd: Not tracked
+        hardware: Cloud CPU
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 fidelity:
   divergences: >-
     Problem 5.1 is read with nonconstancy since the constant 1 has range sum p.
@@ -153,10 +155,14 @@ fidelity:
     the floor while violating the exact rational inequality.
 review:
   status: agent-reviewed
-  reviewers: ["Claude Opus 5.5", "GPT-6.3 Astra"]
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
   notes: |-
-    The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
-    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    The Lean formalization received two independent reviews.
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked the same Lean files and build inputs as this release.
     Both reviews covered the five Lean targets and their correspondence to the source statements.
 alignment:
   namespace: RangeSumDegreeGap

@@ -191,19 +191,21 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
 automation:
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra"]
-      framework: "OpenAI cloud coding agents"
-      tool_setup: "Lean 4, Lake and mathlib with parallel proof development and kernel-checked finite certificates."
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: OpenAI cloud coding agents
+      tool_setup: Lean 4, Lake and mathlib with parallel proof development and kernel-checked finite certificates.
       cost:
-        wall_time: "Not separately metered"
-        spend_usd: "Not tracked"
-        hardware: "Cloud CPU"
+        wall_time: Not separately metered
+        spend_usd: Not tracked
+        hardware: Cloud CPU
 fidelity:
   divergences: >-
     The answer is a finite optimization. It does not classify all optimizers.
@@ -212,10 +214,14 @@ fidelity:
     circumradius. The cases k = 3, 4, 6 are excluded as in Kurz II.11.
 review:
   status: agent-reviewed
-  reviewers: ["Claude Opus 5.6", "GPT-6.3 Astra"]
-  notes: |
-    The Lean formalization was independently reviewed by Claude Opus 5.6 and GPT-6.3 Astra.
-    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs.
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    The Lean formalization received two independent reviews.
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked earlier formalization inputs. The OpenAI reviewer checked all subsequent changes to the Lean files and build inputs through this release.
     These reviews followed development checks. Later edits clarified Lean comments, the proof guide and attribution. The theorem statements, definitions, proofs and build configuration are unchanged. No human review is claimed.
 alignment:
   namespace: "PolygonHulls"

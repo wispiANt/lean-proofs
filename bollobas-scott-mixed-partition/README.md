@@ -53,7 +53,9 @@ lake build
 
 The default targets are `BollobasScott`, `Challenge` and `Solution`; `Supplement.Prices` is built as a dependency. All ten Solution theorems depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The deliberate `sorry`s are confined to `Challenge.lean`. [Comparator](https://github.com/leanprover/comparator), run with `comparator.json` (the ten targets above), checks that `Solution.lean` proves exactly the Challenge statements with these axioms and replays the proofs with the Lean kernel, NanoDa and con-ron.
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation. Reviews: a Claude Opus 5.5 whole-package Lean read (all ten statements and the full Lean proof, including rank four); a GPT-6.3 Astra read of the statements and the informal proof against the Lean; and GPT-6.3 Astra literature reads and re-reads of the claims. The package was revised following these reviews. There has been no human mathematical review. See `formalization.yaml`.
+Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
 Licensed under [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0), except `BollobasScott/RankFourFull/Box/`, which is under the MIT license.
 

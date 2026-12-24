@@ -132,24 +132,21 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol"]
-      framework: "Claude Code"
-      tool_setup: >-
-        Claude Opus 5.5 coordinated GPT-6.2 Sol. AI agent sessions found the proofs, wrote the
-        informal write-up and the Lean 4 / Mathlib proof, and ran small exact computations as
-        checks; separate agents reviewed the informal proof and the faithfulness of the Lean
-        statements. Lean checked locally with the kernel, NanoDa and con-ron (lake comparator)
-        and #print axioms.
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: 'AI agent sessions found the proofs, wrote the informal write-up and the Lean 4 / Mathlib proof, and ran small exact computations as checks; separate agents reviewed the informal proof and the faithfulness of the Lean statements. Lean checked locally with the kernel, NanoDa and con-ron (lake comparator) and #print axioms.'
       cost:
-        wall_time: "under one day of agent sessions"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; local Lean checks on a desktop machine"
-      prompting_notes: "Session prompts directing an attempt on an open problem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. The author (wispiANt) directed AI agent sessions; the agents produced the proofs, the write-up and the formalization. Human review: none. Correctness rests on the Lean kernel check and Comparator; the informal proof was reviewed only by AI agents."
+        wall_time: under one day of agent sessions
+        spend_usd: subscription-based
+        hardware: API-only agents; local Lean checks on a desktop machine
+      prompting_notes: Session prompts directing an attempt on an open problem.
+  spend_usd: subscription-based
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 fidelity:
   divergences: >-
     Orientations of K_{r,c} are Bool matrices on Fin r x Fin c, tournaments are relations on
@@ -166,14 +163,14 @@ fidelity:
     which give the same single-path probabilities.
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (informal proof)"
-    - "AI reviewer (statement audit)"
-  notes: >-
-    Separate AI agents read the informal proof and audited the faithfulness of the Lean
-    statements (twice: the fractional statements, then the integral statement). No human
-    mathematical review.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Separate AI agents read the informal proof and audited the faithfulness of the Lean statements (twice: the fractional statements, then the integral statement). No human mathematical review.
 
 alignment:
   namespace: "FracC4"

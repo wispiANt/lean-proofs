@@ -137,11 +137,16 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5", "GPT-6.2 Sol", "Gemini 4 Neon"]
-      framework: "Claude Code (Opus), Lean 4 and Lake"
-      tool_setup: "Finite probability, affine planes and a kernel checker for Python-generated data."
-      prompting_notes: "Resolve the asymptotic threshold and four-color case for complete multipartite hosts."
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Opus also prepared the isolated Challenge for this package using Claude Code."
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code, Lean 4 and Lake
+      tool_setup: Finite probability, affine planes and a kernel checker for Python-generated data.
+      prompting_notes: Resolve the asymptotic threshold and four-color case for complete multipartite hosts.
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 fidelity:
   divergences: >-
     The Lean host is finite and all parts are nonempty. The problem asks for a uniform bound. The transition characterizes sharpness
@@ -149,8 +154,13 @@ fidelity:
     color. The finite four-color result allows arbitrary colorings.
 review:
   status: agent-reviewed
-  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra."
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    The Lean formalization received two independent reviews.
 alignment:
   namespace: "Gap.Answer"
   statements:

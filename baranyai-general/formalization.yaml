@@ -96,23 +96,21 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol"]
-      framework: "Claude Code"
-      tool_setup: >-
-        Claude Opus 5.5 coordinated GPT-6.2 Sol. AI agent sessions planned the proof, wrote the informal outline and the Lean 4 /
-        Mathlib proof, ported the rounding lemma, and ran a brute-force search of small cases (Python) as a
-        sanity check; separate agents reviewed the statement and the Lean proof. Lean checked with the
-        kernel, #print axioms and Comparator (Lean, NanoDa, con-ron).
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: 'AI agent sessions planned the proof, wrote the informal outline and the Lean 4 / Mathlib proof, ported the rounding lemma, and ran a brute-force search of small cases (Python) as a sanity check; separate agents reviewed the statement and the Lean proof. Lean checked with the kernel, #print axioms and Comparator (Lean, NanoDa, con-ron).'
       cost:
-        wall_time: "about 2 hours of agent sessions"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; local Lean checks on a desktop machine"
-      prompting_notes: "Session prompts directing a formalization of a known theorem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. The author (wispiANt) directed AI agent sessions; the agents produced the proof, the write-up and the formalization. Human review: none. Correctness rests on the Lean kernel check and Comparator; the informal proof was reviewed only by AI agents."
+        wall_time: about 2 hours of agent sessions
+        spend_usd: subscription-based
+        hardware: API-only agents; local Lean checks on a desktop machine
+      prompting_notes: Session prompts directing a formalization of a known theorem.
+  spend_usd: subscription-based
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 fidelity:
   divergences: >-
     Vertices are Fin n and edges are the elements of powersetCard k of Fin n; a labelling is
@@ -121,14 +119,14 @@ fidelity:
     with the real floor and ceiling whenever a vertex exists (n > 0).
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (statement audit)"
-    - "AI reviewer (Lean proof)"
-  notes: >-
-    An AI agent checked the Lean statement against Brouwer-Schrijver Theorem 4 and checked in
-    Lean that it implies the k | n parallel-class case. A separate AI agent read and rebuilt
-    the Lean proof. No human mathematical review.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    An AI agent checked the Lean statement against Brouwer-Schrijver Theorem 4 and checked in Lean that it implies the k | n parallel-class case. A separate AI agent read and rebuilt the Lean proof. No human mathematical review.
 
 alignment:
   namespace: "Baranyai"

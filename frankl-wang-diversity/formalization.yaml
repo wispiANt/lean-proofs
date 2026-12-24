@@ -53,12 +53,14 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      framework: "Claude Code"
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation."
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 fidelity:
   divergences: >-
     Fin n labels the ground set from zero. Both targets assume k ≥ 2. For k = 1
@@ -66,8 +68,11 @@ fidelity:
     The conjecture asks for the inequality at n > 4k. Both targets include
     n = 4k, and the second extends the equality statement of Theorem 1.6.
 review:
-  status: "AI reviewers completed one review of the formal proof and two literature reviews. There was no human review."
-  reviewers: []
+  status: AI reviewers completed one review of the formal proof and two literature reviews. There was no human review.
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 alignment:
   namespace: "FranklWang"
   statements:

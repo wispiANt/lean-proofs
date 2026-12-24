@@ -85,18 +85,21 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-    - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-      framework: "Claude Code"
-      tool_setup: "Lean 4 and Mathlib with Lake."
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: Lean 4 and Mathlib with Lake.
       cost:
-        wall_time: "Total time unrecorded"
-        spend_usd: "Unrecorded"
-        hardware: "Cloud CPU"
-      prompting_notes: "Prove and formalize a partial answer to the minimum saturation question."
-  spend_usd: "Unrecorded"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
+        wall_time: Total time unrecorded
+        spend_usd: Unrecorded
+        hardware: Cloud CPU
+      prompting_notes: Prove and formalize a partial answer to the minimum saturation question.
+  spend_usd: Unrecorded
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 fidelity:
   divergences: >-
     Use s=r+1 with Conjecture 3's exponent. A nonempty omitted set must have r disjoint
@@ -104,10 +107,14 @@ fidelity:
     permitting the empty set once under a distinctness convention are outside scope.
 review:
   status: agent-reviewed
-  reviewers: ["Claude Opus 5.5", "GPT-6.3 Astra"]
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
   notes: |-
-    The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
-    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    The Lean formalization received two independent reviews.
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked the same Lean files and build inputs as this release.
     No human mathematical review is claimed.
 alignment:
   namespace: EK

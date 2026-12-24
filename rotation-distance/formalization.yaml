@@ -56,16 +56,15 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.2 Sol", "Claude Opus 5.5"]
-      framework: "Codex; Claude Code"
-      tool_setup: >-
-        GPT-6.2 Sol (through Codex) wrote the proof of the two bounds under the author's
-        direction. Claude Opus 5.5 (through Claude Code) wrote the statement and the bridge
-        from rotation paths to the rotation graph.
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. The author (wispiANt) directed the AI agents that wrote the Lean. Human review: none. Correctness rests on the Lean kernel check and Comparator."
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Codex; Claude Code
+      tool_setup: An AI agent (through Codex) wrote the proof of the two bounds under the author's direction. An AI agent (through Claude Code) wrote the statement and the bridge from rotation paths to the rotation graph.
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 fidelity:
   divergences: >-
     A tree with n internal nodes corresponds to a triangulation of a convex polygon with
@@ -76,13 +75,14 @@ fidelity:
     is connected.
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (statement and claims)"
-    - "AI reviewer (pre-publication scan)"
-  notes: >-
-    Independent AI reviews before submission checked the statement against the sources and
-    every claim, and scanned for errors and leaks. No human mathematical review.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent AI reviews before submission checked the statement against the sources and every claim, and scanned for errors and leaks. No human mathematical review.
 
 alignment:
   namespace: "RotDist"

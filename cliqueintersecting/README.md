@@ -25,9 +25,11 @@ Equality holds exactly when one fixed $t$-set works and $F$ contains **every** g
 | Lake and comparator configuration | Standard Lake package and comparator settings for the two targets. The manifest pins the dependencies. |
 | LICENSE | Copy of the repository's Apache-2.0 license. |
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. No human review is claimed.
+Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+The Lean formalization received two independent reviews. No human review is claimed.
 
 ## Verify
 

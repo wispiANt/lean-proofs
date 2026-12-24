@@ -72,13 +72,17 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      framework: "OpenAI coding agent, Claude Code (Opus), Lean 4 and Lake"
-      tool_setup: >-
-        Lean and Std implement the finite decision procedure and its correctness proof.
-        Comparator matches the solution to the program fixed in the standalone challenge.
-  notes: >-
-    Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: OpenAI coding agent, Claude Code, Lean 4 and Lake
+      tool_setup: Lean and Std implement the finite decision procedure and its correctness proof. Comparator matches the solution to the program fixed in the standalone challenge.
+  notes: |-
+    Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
     The project includes its own Ramsey, ordered field and valuation developments in EH25 and EH26.
 fidelity:
   divergences: >-
@@ -92,11 +96,13 @@ fidelity:
     property for positive lengths. Length zero follows as above.
 review:
   status: agent-reviewed
-  reviewers: ["Claude Opus 5.5", "GPT-6.3 Astra"]
-  notes: >-
-    The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
-    Both reviews covered the statement, proof and original documentation.
-    The detailed informal proof was added afterward and awaits independent verification.
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    The Lean formalization received two independent reviews. Both reviews covered the statement, proof and original documentation. The detailed informal proof was added afterward and awaits independent verification.
 alignment:
   namespace: "BM.Rational"
   statements:

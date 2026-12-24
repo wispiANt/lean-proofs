@@ -58,19 +58,25 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      framework: "Claude Code"
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation."
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 fidelity:
   divergences: >-
     The bound includes n = 10k and the rank-zero case, where only the empty family is admissible. For positive
     rank we express equality using equality of the two difference families.
     Containment in the same star makes this equivalent to equal cardinalities.
 review:
-  status: "One Lean read and two literature reads completed. No human review."
+  status: One Lean read and two literature reads completed. No human review.
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 alignment:
   namespace: "Papers.arxiv_2606_20043"
   statements:

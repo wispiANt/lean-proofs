@@ -46,10 +46,11 @@ For small configurations, [Rohan Arun](https://doi.org/10.5281/zenodo.24398279) 
 
 This package uses no code from the cited formalizations and has no external Lake dependencies. The [repository root](https://github.com/wispiANt/lean-proofs) supplies the Apache-2.0 licence.
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
-GPT-6 prepared the package and its proof adapters.
+Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization against the source question and proof account.
+Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Two independent reviewers checked the Lean formalization against the source question and proof account.
 
 ## Verify
 

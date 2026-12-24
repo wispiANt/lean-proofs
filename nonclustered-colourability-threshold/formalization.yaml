@@ -119,26 +119,21 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-      framework: "Claude Code"
-      tool_setup: >-
-        A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package. GPT-6.3 Astra agents found the construction and wrote the
-        Lean 4 / Mathlib proof. A Claude Opus 5.5 agent reviewed the statement against the
-        journal text and the proof, split the formalization into Challenge and Solution and
-        wrote the informal proof. Claude Opus 5.5 ported the package to the Palomar template,
-        checked the Lean definitions against the source paper, ran the build, the axiom check and
-        Comparator (with NanoDa and con-ron), checked the literature and edited this package's
-        documents.
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: AI agents found the construction and wrote the Lean 4 / Mathlib proof. An AI agent reviewed the statement against the journal text and the proof, split the formalization into Challenge and Solution and wrote the informal proof. An AI agent ported the package to the Palomar template, checked the Lean definitions against the source paper, ran the build, the axiom check and Comparator (with NanoDa and con-ron), checked the literature and edited this package's documents.
       cost:
-        wall_time: "about 1 day of agent sessions"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; Lean builds on local machines"
-      prompting_notes: "Session prompts directing an attempt on an open problem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. GPT-6.3 Astra developed the construction and wrote the Lean proof. Claude Opus 5.5 checked the definitions and proof, prepared the package and wrote the informal argument. Human review: none. The Lean kernel check and Comparator are the checks of record."
+        wall_time: about 1 day of agent sessions
+        spend_usd: subscription-based
+        hardware: API-only agents; Lean builds on local machines
+      prompting_notes: Session prompts directing an attempt on an open problem.
+  spend_usd: subscription-based
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 fidelity:
   divergences: >-
     Only s = 3 and r = 2 are formalized; one example at s = 3 answers the question as asked for
@@ -153,18 +148,14 @@ fidelity:
     Omega(p_H). The witness is not vertex-transitive; Problem 2.12 does not assume symmetry (A1).
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (Claude Opus 5.5, whole-package read: statement, full Lean proof, documents)"
-    - "AI reviewer (GPT-6.3 Astra, literature and claims read A)"
-    - "AI reviewer (GPT-6.3 Astra, literature and claims read B)"
-  notes: >-
-    A separate Claude Opus 5.5 session read the whole package (statement against the journal
-    and arXiv text, the full Lean proof, the documents); verdict: ready. The Lean proof is by
-    GPT-6.3 Astra agents, so this read is cross-model. Two GPT-6.3 Astra literature reads
-    checked the sources, quoted statements, bibliography and prior work; their corrections are
-    applied in this version. No human review; the Lean kernel check and Comparator are the
-    checks of record.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    A separate AI session read the whole package (statement against the journal and arXiv text, the full Lean proof, the documents); verdict: ready. The Lean proof is by AI agents, so this read is cross-model. Two AI literature reads checked the sources, quoted statements, bibliography and prior work; their corrections are applied in this version. No human review; the Lean kernel check and Comparator are the checks of record.
 
 alignment:
   namespace: "Friedgut212"

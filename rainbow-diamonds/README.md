@@ -13,11 +13,8 @@
 
 The Lean statement uses a fixed 21-colour palette for the whole range of maximum degrees at most six. It does not formalize sharpness or Wang's smaller bounds at smaller degrees.
 
-**AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+**AI disclosure.** Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-AI agent sessions (Claude Opus 5.5 working with GPT-6.2 Astra
-and GPT-6.2 Sol) found the proof, wrote the informal write-up
-and wrote this formalization, under human direction. A separate AI agent reviewed the
-informal proof. See `formalization.yaml`.
+Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
 [Repository root](../)

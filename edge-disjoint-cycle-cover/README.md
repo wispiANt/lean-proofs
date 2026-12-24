@@ -50,8 +50,8 @@ lake build
 
 The three Solution theorems depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The deliberate `sorry`s are confined to `Challenge.lean`. [Comparator](https://github.com/leanprover/comparator), run with `comparator.json`, checks that `Solution.lean` proves exactly the three Challenge statements with these axioms and replays the proofs with the Lean kernel, NanoDa and con-ron.
 
-**AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+**AI disclosure.** Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package. GPT-6.3 Astra agents found the counterexample and wrote the first Lean proof. Claude Opus 5.5 agents reviewed it (statement fidelity, and an independent exhaustive cycle check of the 12-vertex example in Python), generalized it to every k ≥ 3, added the strong-connectivity proof and wrote the package; Claude Opus 5.5 ported the package to this template and double-checked it (the Lean definitions against the paper, the build, the axioms and Comparator). Reviews: a Claude Opus 5.5 read of the whole Lean proof against the paper and the informal proof (ready; it is not cross-model for the parts Opus agents wrote, the family for every k ≥ 3 and the strong-connectivity proof), and two GPT-6.3 Astra literature reads, whose corrections are applied here. There was no human review. See `formalization.yaml`.
+Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
 [Repository root](../)

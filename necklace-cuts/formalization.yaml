@@ -165,26 +165,30 @@ status:
     comparator_config: comparator.json
 automation:
   methods:
-  - method: agent
-    models:
-    - Claude Opus 5.5
-    - GPT-6.2 Sol
-    - GPT-6.2/6.3 Astra
-    - Gemini 4 Neon
-    tool_setup: Lean 4.36.0 and Mathlib
-  notes: Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical
-    research, formalization, and verification.
+    - method: agent
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      tool_setup: Lean 4.36.0 and Mathlib
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 fidelity:
   divergences: Positions distinguish beads. Colours in the counterexamples are natural numbers. Every
     finite palette admits such a labelling. Taking a natural ceiling covers any proposed real constant.
     Empty words are allowed.
 review:
   status: agent-reviewed
-  reviewers: [Claude Opus, GPT-6.3 Astra]
-  notes: |
-    Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization.
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Only comments changed in the Lean files. They clarify the equality conditions, positive period and distinct colours, and explain why the proof tracks bead 4. The statements, proofs and build inputs stayed the same. Development checks were separate. No human review is claimed.
+    Two independent reviewers checked the Lean formalization.
+
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked earlier formalization inputs. The OpenAI reviewer checked all subsequent changes to the Lean files and build inputs through this release. Only comments changed in the Lean files. They clarify the equality conditions, positive period and distinct colours, and explain why the proof tracks bead 4. The statements, proofs and build inputs stayed the same. Development checks were separate. No human review is claimed.
 alignment:
   namespace: NecklaceCuts
   statements:

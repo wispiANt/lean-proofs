@@ -36,6 +36,8 @@ lake build
 
 The solution theorem `Alweiss.conjecture_6_4` has no hypotheses beyond its two natural-number parameters and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The deliberate `sorry` is confined to `Challenge.lean`. [Comparator](https://github.com/leanprover/comparator), run with `comparator.json`, checks that `Solution.lean` proves exactly the Challenge statement with these axioms. It replays the proof with the Lean kernel, NanoDa and con-ron.
 
-**AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. GPT-6.3 Astra directed the research and developed the counting argument. Claude Opus 5.5 audited the argument, wrote the Lean proof and checked its statement against the paper. See `formalization.yaml`. No human mathematical review was performed.
+**AI disclosure.** Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
 [Repository root](../)

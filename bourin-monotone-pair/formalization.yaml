@@ -169,23 +169,21 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-      framework: "Claude Code"
-      tool_setup: >-
-        AI agent sessions found the paper proof, audited it, wrote the Lean 4 / Mathlib
-        formalization, put it on the Palomar template (module headers, Challenge and Solution
-        files), checked the build, the axioms and Comparator, searched the literature and
-        wrote this package's documents.
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: AI agent sessions found the paper proof, audited it, wrote the Lean 4 / Mathlib formalization, put it on the Palomar template (module headers, Challenge and Solution files), checked the build, the axioms and Comparator, searched the literature and wrote this package's documents.
       cost:
-        wall_time: "under 1 day of agent sessions"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; Lean builds on local machines"
-      prompting_notes: "Session prompts directing an attempt on an open problem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation. Human mathematical review: none. The Lean kernel check and Comparator are the checks of record."
+        wall_time: under 1 day of agent sessions
+        spend_usd: subscription-based
+        hardware: API-only agents; Lean builds on local machines
+      prompting_notes: Session prompts directing an attempt on an open problem.
+  spend_usd: subscription-based
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 fidelity:
   divergences: >-
     Matrices are complex Fin n x Fin n matrices (Mat n). MonotonePair A B asks for a unitary Q
@@ -207,16 +205,14 @@ fidelity:
     lower bounds quantify over all dimensions n and a fixed k >= 1.
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (whole Lean package: statements, definitions, trust, proof against the informal proof)"
-    - "AI reviewer (literature: sources, quotations, theorem and page numbers, prior work)"
-    - "AI reviewer (second literature review: sources, quotations, theorem and page numbers, prior work)"
-  notes: >-
-    AI agents reviewed the whole Lean package and conducted two separate
-    literature reviews. Their corrections (docstrings, source types, the modulus identity,
-    citations) are applied. No human review; the Lean kernel check and Comparator are the
-    checks of record.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    AI agents reviewed the whole Lean package and conducted two separate literature reviews. Their corrections (docstrings, source types, the modulus identity, citations) are applied. No human review; the Lean kernel check and Comparator are the checks of record.
 
 alignment:
   namespace: "Bourin"

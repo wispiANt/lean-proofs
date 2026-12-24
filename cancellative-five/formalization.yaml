@@ -98,17 +98,26 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5", "GPT-6.2 Sol", "Gemini 4 Neon"]
-      framework: "Claude Code"
-      tool_setup: "Lean 4.36.0 with Lake and Mathlib."
-      prompting_notes: "Freeze the targets, check the finite certificates in the kernel and prove their real readings."
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Opus contributed Lean proofs, integrated the development and ported the package using Claude Code. Astra reviewed the literature and related formalizations and edited the package."
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: Lean 4.36.0 with Lake and Mathlib.
+      prompting_notes: Freeze the targets, check the finite certificates in the kernel and prove their real readings.
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 review:
   status: agent-reviewed
-  reviewers: ["Claude Opus 5.5", "GPT-6.3 Astra"]
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
   notes: |-
-    The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
-    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. The changes to Lean files corrected comments, including proof references and descriptions of support and link weights. The statements, proofs and build configuration stayed the same.
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    The Lean formalization received two independent reviews.
+    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked earlier formalization inputs. The OpenAI reviewer checked all subsequent changes to the Lean files and build inputs through this release. The changes to Lean files corrected comments, including proof references and descriptions of support and link weights. The statements, proofs and build configuration stayed the same.
     Both reviews covered the original package and identified documentation issues. No human review is claimed.
 fidelity:
   divergences: >-

@@ -43,10 +43,12 @@ scripts/verify-comparator.sh "$FOLDER"
 | Lake files, toolchain and Comparator configuration | Project configuration and Lake dependency manifest. [Mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) is an imported Apache-2.0 dependency. No external proof code is vendored. |
 | Documentation and metadata | Prepared for this package under Apache-2.0. |
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
 The [AFTD project](https://github.com/rainwangphy/aftd/tree/4ce63d775e9a69081685de7268ba83f6b4b322d3/lean/AFTD/Kb/Tcs) also formalizes the two maxima. Its `anti_ramsey_partition_bipartition_color_eq` proves that complementary sets have the same colour when there is no rainbow bipartition. Its `is_rainbow_zero_sum_free_const` treats constant residue colourings. We use no code from that project.
 
-Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization.
+Two independent reviewers checked the Lean formalization.
 
-Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Only comments changed in the Lean files. They now specify the degree and deficiency assumptions, the ranges and methods of the odd cases, and the attainment of c(m). The statements, proofs and build inputs stayed the same. No human review is claimed.
+Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Both reviewers checked earlier formalization inputs. The OpenAI reviewer checked all subsequent changes to the Lean files and build inputs through this release. Only comments changed in the Lean files. They now specify the degree and deficiency assumptions, the ranges and methods of the odd cases, and the attainment of c(m). The statements, proofs and build inputs stayed the same. No human review is claimed.

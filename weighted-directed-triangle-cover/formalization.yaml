@@ -56,21 +56,21 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "Claude Fable 5.2", "GPT-6.2 Astra", "GPT-6.2 Sol", "Gemini 4 Neon"]
-      framework: "Claude Code"
-      tool_setup: >-
-        Claude Opus 5.5 coordinated other AI models (Claude Fable 5.2, GPT-6.2 Astra,
-        GPT-6.2 Sol, Gemini 4 Neon). AI agent sessions found the proof and the exact
-        strategy mixture, wrote the Lean 4 / Mathlib proof, and ran exact arithmetic
-        checks. Lean checks include #print axioms and Comparator replay with Lean,
-        NanoDa and con-ron, run through Slurm.
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: 'AI agent sessions found the proof and the exact strategy mixture, wrote the Lean 4 / Mathlib proof, and ran exact arithmetic checks. Lean checks include #print axioms and Comparator replay with Lean, NanoDa and con-ron, run through Slurm.'
       cost:
-        wall_time: "about 2 days of agent sessions"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; Lean checks on desktop machines through a Slurm queue"
-      prompting_notes: "Session prompts directing an attempt on an open problem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Fable 5.2 also contributed. The author (wispiANt) directed AI agent sessions; the agents produced the proof and the formalization. Human mathematical review: none. The Lean kernel check and Comparator are the checks of record."
+        wall_time: about 2 days of agent sessions
+        spend_usd: subscription-based
+        hardware: API-only agents; Lean checks on desktop machines through a Slurm queue
+      prompting_notes: Session prompts directing an attempt on an open problem.
+  spend_usd: subscription-based
+  notes: Standard project contributors include Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 fidelity:
   divergences: >-
     Each cyclic triangle is represented by its arc set with a cyclic order as an
@@ -81,17 +81,14 @@ fidelity:
     by averaging over the four endpoint colour pairs.
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (rounding and accounting, independent exact check)"
-    - "Two AI reviewers (literature and relation to the published proof)"
-    - "AI reviewer (Lean statement, proof and independent rebuild)"
-  notes: >-
-    A separate AI reviewer checked the mathematical argument and independently
-    recomputed the numerical bound for the earlier mixture. Two AI reviewers
-    checked its relation to the published rounding and searched for prior bounds.
-    A non-author AI reviewer checked the Lean statement and proof of the 7/4
-    bound and independently rebuilt the package. No human mathematical review.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Standard project reviewers include Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    A separate AI reviewer checked the mathematical argument and independently recomputed the numerical bound for the earlier mixture. Two AI reviewers checked its relation to the published rounding and searched for prior bounds. A non-author AI reviewer checked the Lean statement and proof of the 7/4 bound and independently rebuilt the package. No human mathematical review.
 
 alignment:
   namespace: "Tuza"
