@@ -102,19 +102,24 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra"]
-      framework: "OpenAI cloud coding agents"
-      tool_setup: "Lean 4, Lake, mathlib and three parallel proof agents."
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: OpenAI cloud coding agents
+      tool_setup: Lean 4, Lake, mathlib and three parallel proof agents.
       cost:
-        wall_time: "Not separately metered"
-        spend_usd: "Not tracked"
-        hardware: "Cloud CPU"
-      prompting_notes: "Prove the spectral bound, rigidity and coloring transfer with an explicit threshold."
-  spend_usd: "Not tracked"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
+        wall_time: Not separately metered
+        spend_usd: Not tracked
+        hardware: Cloud CPU
+      prompting_notes: Prove the spectral bound, rigidity and coloring transfer with an explicit threshold.
+  spend_usd: Not tracked
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     Pairs include equal members. Ge's r and k correspond to k and t here.
@@ -125,9 +130,16 @@ fidelity:
     against a bound of four for t ≥ 2. No claim of stability, of t below
     4096, or of the case k = t − 1.
 review:
-  status: "agent-reviewed"
-  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. No human review claimed."
+  status: agent-reviewed
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the Lean formalization.
+
+    No human mathematical review is claimed.
 alignment:
   namespace: "Clique"
   statements:

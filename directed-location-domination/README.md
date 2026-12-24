@@ -50,8 +50,20 @@ lake build
 
 `two_thirds`, `two_thirds_source_free` and `source_obstruction` depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`; `isolated_hyp` uses only `propext` and `Quot.sound`. The finite example is checked by kernel `decide`. The deliberate `sorry`s are confined to `Challenge.lean`. [Comparator](https://github.com/leanprover/comparator), run with `comparator.json`, checks that `Solution.lean` proves exactly the four Challenge statements with these axioms and replays the proofs with the Lean kernel, NanoDa and con-ron.
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation. Claude Opus 5.5 also prepared the package.
+**AI contributions**
 
-All mathematical reviews were by AI. See [formalization.yaml](formalization.yaml) for individual roles.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+AI review covered the Lean statements and proofs.
+
+No human mathematical review is claimed.
+
+See [formalization.yaml](formalization.yaml).
 
 [Repository root](../)

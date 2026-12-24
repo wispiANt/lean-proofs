@@ -106,8 +106,16 @@ many two-equation systems in five variables for sufficiently large primes.
 
 ## Credit
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation.
+**AI contributions**
 
-## Review
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-AI reviewed the Lean formalization, conducted two literature reviews and reread the revised package. No human review.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+AI review covered the formal proof and related literature.
+
+No human mathematical review is claimed.

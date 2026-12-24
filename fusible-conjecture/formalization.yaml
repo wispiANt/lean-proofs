@@ -167,22 +167,26 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-    - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Astra", "GPT-6.3 Astra", "GPT-6.2 Sol"]
-      framework: "Claude Code"
-      tool_setup: >-
-        Claude Opus 5.5 coordinated other AI models (GPT-6.2 Astra, GPT-6.3 Astra, GPT-6.2 Sol).
-        AI agent sessions found the proof, wrote the informal write-up and the Lean 4 /
-        Mathlib proof; separate agents reviewed the written argument and audited the Lean statement.
-        Lean checked with the kernel and #print axioms.
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: 'AI agent sessions found the proof, wrote the informal write-up and the Lean 4 / Mathlib proof; separate agents reviewed the written argument and audited the Lean statement. Lean checked with the kernel and #print axioms.'
       cost:
-        wall_time: "about two weeks of agent sessions"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; Lean builds on local machines"
-      prompting_notes: "Session prompts directing an attempt on an open problem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Human review: none. Correctness rests on the Lean kernel check and Comparator; the written argument was reviewed only by AI agents."
+        wall_time: about two weeks of agent sessions
+        spend_usd: subscription-based
+        hardware: API-only agents; Lean builds on local machines
+      prompting_notes: Session prompts directing an attempt on an open problem.
+  spend_usd: subscription-based
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+    Human review: none. Correctness rests on the Lean kernel check and Comparator; the written argument was reviewed only by AI agents.
 fidelity:
   divergences: >-
     None in mathematical content. The formal-conjectures statement differs from the
@@ -196,12 +200,16 @@ fidelity:
     equivalent.
 
 review:
-  status: "agent-reviewed"
-  reviewers: ["Claude Opus 5.6", "GPT-6.3 Astra"]
-  notes: >-
-    The Lean formalization was independently reviewed by Claude Opus 5.6 and GPT-6.3 Astra.
-    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
-    The independent statement checks preceded the documentation revisions. No human mathematical review is claimed.
+  status: agent-reviewed
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "FusibleNumber"

@@ -58,13 +58,19 @@ The following comment labels identify steps in the adapted arguments. The links 
 
 ## Contributions and review
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+**AI contributions**
 
-The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 
-These reviews were separate from development checks. No human review claimed.
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+No human mathematical review is claimed.
 
 ## Verify
 

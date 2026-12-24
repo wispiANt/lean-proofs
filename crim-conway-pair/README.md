@@ -71,6 +71,18 @@ lake build
 
 The library imports Lean's `Std`, plus a meta import of `Lean.Elab.Term` for the `packed` numeral elaborator in `Q4/Packed.lean`; `Challenge.lean` imports `Mathlib.Init` and `Std`. A cold build replays the finite certificates in the kernel and takes several minutes (`lakefile.toml` limits Lean to two threads per file). The fifteen Solution theorems depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The deliberate `sorry`s are confined to `Challenge.lean`. [Comparator](https://github.com/leanprover/comparator), run with `comparator.json`, checks that `Solution.lean` proves exactly the fifteen Challenge statements with these axioms and replays the proofs with the Lean kernel, NanoDa and con-ron (about 15 minutes in our run).
 
-**AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation. All reviews were done by AI agents: a whole-package Lean read and two independent literature reads; their corrections are applied. There was no human mathematical review. See `formalization.yaml`.
+**AI contributions**
+
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+AI review covered the Lean statements and proofs.
+
+No human mathematical review is claimed.
 
 [Repository root](../)

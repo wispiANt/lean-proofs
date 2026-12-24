@@ -125,32 +125,24 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-      framework: "Claude Code"
-      tool_setup: >-
-        A GPT-6.3 Astra literature session proposed the route (random sampling, Nguyen's
-        density theorem and deletion). A GPT-6.3 Astra session directed the research: it wrote
-        the task briefs, chose the parameters and the counting route, and reviewed every
-        returned result. A further GPT-6.3 Astra session wrote the paper argument for the
-        short-cycle count (encoding a cycle at its largest vertex), with small exhaustive checks.
-        Further GPT-6.3 Astra sessions reviewed the finished package: one read of the statement
-        and of section 9, one read of the Lean proof and two literature reads.
-        Claude Opus 5.5 sessions audited Nguyen's density proof, reviewed the short-cycle
-        argument, wrote the Lean 4 / Mathlib proof module by module, checked the Lean statement
-        against the paper, rebuilt the proof independently from frozen sources, checked the
-        literature and prior work, ported the proof to the Palomar template and wrote this
-        package's documents. Lean checked with lake build, #print axioms and Comparator (Lean
-        kernel, NanoDa and con-ron).
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: 'An AI literature session proposed the route (random sampling, Nguyen''s density theorem and deletion). An AI session directed the research: it wrote the task briefs, chose the parameters and the counting route, and reviewed every returned result. A further AI session wrote the paper argument for the short-cycle count (encoding a cycle at its largest vertex), with small exhaustive checks. Further AI sessions reviewed the finished package: one read of the statement and of section 9, one read of the Lean proof and two literature reads. AI sessions audited Nguyen''s density proof, reviewed the short-cycle argument, wrote the Lean 4 / Mathlib proof module by module, checked the Lean statement against the paper, rebuilt the proof independently from frozen sources, checked the literature and prior work, ported the proof to the Palomar template and wrote this package''s documents. Lean checked with lake build, #print axioms and Comparator (Lean kernel, NanoDa and con-ron).'
       cost:
-        wall_time: "under 1 day of agent sessions"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; Lean builds on local machines"
-      prompting_notes: "Session prompts directing an attempt on an open problem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. GPT-6.3 Astra directed the research and developed the counting argument. Claude Opus 5.5 audited the argument, wrote the Lean proof and checked its statement against the paper. Human mathematical review: none. The Lean kernel check and Comparator are the checks of record."
+        wall_time: under 1 day of agent sessions
+        spend_usd: subscription-based
+        hardware: API-only agents; Lean builds on local machines
+      prompting_notes: Session prompts directing an attempt on an open problem.
+  spend_usd: subscription-based
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     Adjacency is stated as |x - y| = d^2 for an integer d != 0, which is the paper's relation
@@ -163,30 +155,16 @@ fidelity:
     since taking an induced subgraph cannot decrease girth.
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (audit of Nguyen's density proof)"
-    - "AI reviewer (short-cycle paper argument)"
-    - "AI reviewer (statement and build record of each Lean module)"
-    - "AI reviewer (Lean statement against the paper)"
-    - "AI reviewer (independent rebuild and target check)"
-    - "AI reviewer (statement and section 9, different model)"
-    - "AI reviewer (Lean proof and documentation, different model)"
-    - "AI reviewer (literature and sources, different model, two reads)"
-  notes: >-
-    The short-cycle paper argument, written by GPT-6.3 Astra, was reviewed by a separate
-    Claude Opus 5.5 session. A Claude Opus 5.5 session audited Nguyen's printed density proof and
-    flagged the points discussed in section 9 of informal-proof.md. The Lean proof was written
-    by Claude Opus 5.5 sessions. Separate Claude Opus 5.5 sessions checked the statement against
-    the paper and rebuilt the proof from frozen sources, proved a separately written target
-    from it and checked the axioms of every constant. The directing GPT-6.3 Astra session
-    checked each module's exported statement, source hashes and build record. A separate
-    GPT-6.3 Astra session checked the Lean statement against the paper (faithful) and the
-    account of Nguyen's proof in section 9. A separate GPT-6.3 Astra review compared the port
-    with the original Lean sources, checked the vendored files against upstream and reviewed
-    the statement, proof and documentation using the recorded kernel checks. Two further
-    GPT-6.3 Astra sessions checked the literature, the sources and this metadata. Their
-    corrections are applied in this version. No human mathematical review.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    AI review covered the Lean statements and proofs.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "Alweiss"

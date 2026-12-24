@@ -112,21 +112,31 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      framework: "OpenAI agent environment"
-      tool_setup: "Python and C++ for certificate generation and compression, Lean 4.36.0 and Mathlib for proof, Lake Comparator for replay."
-  notes: >-
-    Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
-    The proof uses kernel reduction for the embedded coordinates, blockers, geometric
-    clause maps and propositional refutations. CaDiCaL supplied untrusted traces.
-    The 22-site proof uses a shortened trace with 1,718,163 references.
-    Its packed checker verifies every reference against earlier rows.
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: OpenAI agent environment
+      tool_setup: Python and C++ for certificate generation and compression, Lean 4.36.0 and Mathlib for proof, Lake Comparator for replay.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+    The proof uses kernel reduction for the embedded coordinates, blockers, geometric clause maps and propositional refutations. CaDiCaL supplied untrusted traces. The 22-site proof uses a shortened trace with 1,718,163 references. Its packed checker verifies every reference against earlier rows.
 review:
   status: agent-reviewed
-  reviewers: ["Claude Opus", "GPT-6.3 Astra"]
-  notes: |
-    Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization.
-    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
 fidelity:
   divergences: >-
     The witness uses both colors as in the conjecture. The universal statements allow an unused color.

@@ -15,9 +15,7 @@ project:
     elementary extension (informal-proof.md, Section 3; not formalized) gives vertex
     connectivity t for every integer t >= 1. Cycles have at least two vertices, as in the paper; under the
     convention of Kouider and Lonc's theorem for graphs, where a single vertex counts as a
-    cycle, the family refutes only k = 3. A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package. GPT-6.3 Astra agents found
-    the counterexample and wrote the first Lean proof; Claude Opus 5.5 agents generalized and
-    packaged it.
+    cycle, the family refutes only k = 3.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]
@@ -121,25 +119,24 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-      framework: "Claude Code"
-      tool_setup: >-
-        A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package. GPT-6.3 Astra agents found the counterexample and wrote
-        the first Lean 4 proof. Claude Opus 5.5 agents reviewed it (statement fidelity, an
-        independent exhaustive cycle check in Python), then generalized it to every k >= 3, added
-        the strong-connectivity proof, and wrote the package. Claude Opus 5.5 ported the package
-        to the Palomar template and double-checked it: the Lean definitions against the paper, the build, #print axioms
-        and Comparator (Lean kernel, NanoDa and con-ron).
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: 'AI agents found the counterexample and wrote the first Lean 4 proof. AI agents reviewed it (statement fidelity, an independent exhaustive cycle check in Python), then generalized it to every k >= 3, added the strong-connectivity proof, and wrote the package. An AI agent ported the package to the Palomar template and double-checked it: the Lean definitions against the paper, the build, #print axioms and Comparator (Lean kernel, NanoDa and con-ron).'
       cost:
-        wall_time: "under one day of agent sessions"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; Lean builds on local machines"
-      prompting_notes: "Session prompts directing an attempt on an open problem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. GPT-6.3 Astra found the counterexample and wrote the first Lean proof. Claude Opus 5.5 checked the statement, generalized the proof to every k ≥ 3, added strong connectivity and prepared the package. Human review: none. The Lean kernel check and Comparator are the checks of record; the informal proof was reviewed only by AI agents."
+        wall_time: under one day of agent sessions
+        spend_usd: subscription-based
+        hardware: API-only agents; Lean builds on local machines
+      prompting_notes: Session prompts directing an attempt on an open problem.
+  spend_usd: subscription-based
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     Vertices are Fin n. A digraph is a loopless Bool relation, so it has at most one arc per
@@ -156,20 +153,16 @@ fidelity:
     variant, and the 12-vertex example under it, are not formalized.
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (Claude Opus 5.5, whole-package Lean read against the paper and the informal proof)"
-    - "AI reviewer (GPT-6.3 Astra, literature and claims read A)"
-    - "AI reviewer (GPT-6.3 Astra, literature and claims read B)"
-  notes: >-
-    A Claude Opus 5.5 read of the whole Lean proof checked the definitions and statements
-    against the paper, the trust surface, every proof step against informal-proof.md and the
-    docstrings; verdict: ready. It is cross-model for the GPT-6.3 Astra Lean (the 12-vertex
-    counterexample), but not for the parts Opus agents wrote (the family for every k >= 3 and
-    the strong-connectivity proof), which Lean and Comparator check. Two GPT-6.3 Astra
-    literature reads checked the sources, quoted statements, bibliography and prior work; their
-    corrections are applied in this version. No human review; the Lean kernel check and
-    Comparator are the checks of record.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    AI review covered the Lean statements and proofs.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "LPY"

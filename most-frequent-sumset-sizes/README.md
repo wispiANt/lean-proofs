@@ -68,6 +68,18 @@ The definitions and the lemmas in `RequestProject/` are from Saad A. Awan's Lean
 
 All other declarations and proofs are unchanged. The modules `Main` and `Additional/` are not included. The five definitions in `Challenge.lean` are verbatim copies from `Defs.lean`. The rest of the package is under Apache-2.0.
 
-**AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Reads: a whole-package Lean read by Claude Opus 5.5, literature reads by GPT-6.3 Astra, and a whole-package re-read by GPT-6.3 Astra. There was no human review. See `formalization.yaml`.
+**AI contributions**
+
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+AI review covered the Lean statements and proofs.
+
+No human mathematical review is claimed.
 
 [Repository root](../)

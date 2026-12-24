@@ -19,15 +19,23 @@ The earlier Lean theorem produces real weights. Here Lean passes to an integral 
 | Package files | Source and changes |
 | --- | --- |
 | Challenge, Solution and TT3Asymptotic/ | Statement, tournament encoding, averaging and integral rounding argument for this project, using the fractional project's conventions. |
-| FracTT3/Basic.lean | [wispiANt, fractional TT3](https://github.com/wispiANt/lean-proofs/blob/ad5fad1b7f33224c5897035505a39771da4c5588/fractional-tt3-packing/FracTT3/Basic.lean), Apache-2.0, unchanged. The earlier project also credits Claude Fable 5.2. |
+| FracTT3/Basic.lean | [wispiANt, fractional TT3](https://github.com/wispiANt/lean-proofs/blob/ad5fad1b7f33224c5897035505a39771da4c5588/fractional-tt3-packing/FracTT3/Basic.lean), Apache-2.0, unchanged. The earlier project also credits Fable 5.2. |
 | LeanPool/AsymptoticTrianglePacking/Internal/ | [Traverso Gianini’s standalone distribution](https://github.com/jtraverso/asymptotic-triangle-packing/tree/760e503972aad8ca9da7904ce72e5cce405f5991/LeanPool/AsymptoticTrianglePacking/Internal), Apache-2.0. Only WeightedBoundedEdges and its transitive local imports, 26 files unchanged. Some upstream comments mention declarations outside this subset. The proof uses none of those declarations. |
 | Same 26 files | [Lean Pool](https://github.com/LeanPool/lean-pool/tree/26ce45d3871e5560a8baffa4d49a8942b1d20a24/LeanPool/AsymptoticTrianglePacking), Apache-2.0. The standalone version changes the author lines. [NOTICE](NOTICE) preserves the original credits and applicable project entry. [LICENSE](LICENSE) matches the repository license. |
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+**AI contributions**
 
-The Lean formalization was independently reviewed by Claude Opus (version 5.6) and GPT-6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+No human mathematical review is claimed.
 
 ## Verify
 

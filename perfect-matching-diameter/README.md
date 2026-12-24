@@ -46,8 +46,18 @@ lake build
 
 The four Solution theorems depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The deliberate `sorry`s are confined to `Challenge.lean`. [Comparator](https://github.com/leanprover/comparator), run with `comparator.json`, checks that `Solution.lean` proves exactly the four Challenge statements with these axioms and replays the proofs with the Lean kernel, NanoDa and con-ron.
 
-**AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+**AI contributions**
 
-The paper proof and the Lean formalization were done by a GPT-6.3 Astra orchestrator directing GPT-6.3 Astra agents, under the direction of wispiANt. Claude Opus 5.5 sessions ported the package to this template, double-checked it (the Lean definitions against the paper, the build, axioms and Comparator, and the Lean proof against the informal proof) and edited the documents. All reviews were done by AI agents: a Claude Opus 5.5 read of the Lean package found it ready, and two GPT-6.3 Astra literature reads checked the sources and attribution. There was no human mathematical review. See `formalization.yaml`.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+AI review covered the Lean statements and proofs.
+
+No human mathematical review is claimed.
 
 [Repository root](../)

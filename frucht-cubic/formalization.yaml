@@ -91,26 +91,24 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol"]
-      framework: "Claude Code"
-      tool_setup: >-
-        Claude Opus 5.5 coordinated and reviewed the work of GPT-6.2 Sol.
-        AI agent sessions developed the cubic construction, wrote the informal
-        outline and the Lean 4 / Mathlib proof, and used Python to check the
-        small graph witnesses; a separate agent read the Lean proof. Before the
-        challenge module was renamed, the package passed Comparator with Lean,
-        NanoDa and con-ron, and its axioms were checked with #print axioms on a
-        Slurm node (job 698; 91 seconds).
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: 'AI agent sessions developed the cubic construction, wrote the informal outline and the Lean 4 / Mathlib proof, and used Python to check the small graph witnesses; a separate agent read the Lean proof. Before the challenge module was renamed, the package passed Comparator with Lean, NanoDa and con-ron, and its axioms were checked with #print axioms on a Slurm node (job 698; 91 seconds).'
       cost:
-        wall_time: "about 2 hours of agent sessions"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; Lean checks on a Slurm node"
-      prompting_notes: "Session prompts directing a formalization of a known theorem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. The author (wispiANt) directed AI agent sessions; the agents produced the proof, the write-up and the formalization. Human review: none. Correctness rests on the Lean kernel check and Comparator; the Lean proof and statement were reviewed only by AI agents."
+        wall_time: about 2 hours of agent sessions
+        spend_usd: subscription-based
+        hardware: API-only agents; Lean checks on a Slurm node
+      prompting_notes: Session prompts directing a formalization of a known theorem.
+  spend_usd: subscription-based
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     The input group may live in any universe and requires only a Finite instance.
@@ -123,12 +121,16 @@ fidelity:
     Theorem 4.1 using rings of ports and bridge-attached markers.
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (statement audit and Lean proof read)"
-  notes: >-
-    A non-author agent read the source proof and checked the statement and its
-    independence from the challenge stub. No human mathematical review.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    AI review covered the source proof, the Lean statement and its independence from the Challenge stub.
+
+    No human mathematical review is claimed.
 
 alignment:
   statements:

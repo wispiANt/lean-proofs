@@ -86,19 +86,24 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-      framework: "OpenAI agent environment"
-      tool_setup: "Lean 4, Mathlib and Lake."
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: OpenAI agent environment
+      tool_setup: Lean 4, Mathlib and Lake.
       cost:
-        wall_time: "not tracked"
-        spend_usd: "not tracked"
-        hardware: "Linux cloud environment"
-      prompting_notes: "Formalize the real operator construction and check the statements against Remark 4.4."
-  spend_usd: "not tracked"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: Linux cloud environment
+      prompting_notes: Formalize the real operator construction and check the statements against Remark 4.4.
+  spend_usd: not tracked
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     Complexification uses the product topology on pairs with the usual complex
@@ -107,8 +112,15 @@ fidelity:
     precisely two minimal nonzero closed complex invariant subspaces.
 review:
   status: agent-reviewed
-  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. No human mathematical review."
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the Lean formalization.
+
+    No human mathematical review is claimed.
 alignment:
   namespace: Badea
   statements:

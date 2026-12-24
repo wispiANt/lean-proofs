@@ -50,8 +50,18 @@ lake build
 
 The four Solution theorems depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The deliberate `sorry`s are confined to `Challenge.lean`. [Comparator](https://github.com/leanprover/comparator), run with `comparator.json`, checks that `Solution.lean` proves exactly the four Challenge statements with these axioms and replays the proofs with the Lean kernel, NanoDa and con-ron.
 
-**AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+**AI contributions**
 
-A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package. A GPT-6.3 Astra scouting agent found the conjecture and proposed the route, and GPT-6.3 Astra agents supplied the construction, proved the thinning bound and wrote the Lean formalization. A Claude Opus 5.5 agent checked the Lean statement against the paper, rebuilt the proof, recomputed the configuration for small cases and checked the literature; Claude Opus 5.5 agents wrote the informal proof and the documents, and Claude Opus 5.5 ported the package to this template and double-checked it (build, axioms, Comparator, literature). Reviews: a Claude Opus 5.5 read of the whole Lean proof against the paper and the informal proof (faithful; cross-model, as the Lean is by GPT-6.3 Astra agents) and two GPT-6.3 Astra literature reads, whose corrections are applied here. There was no human review. See `formalization.yaml`.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+AI review covered the Lean statements and proofs.
+
+No human mathematical review is claimed.
 
 [Repository root](../)

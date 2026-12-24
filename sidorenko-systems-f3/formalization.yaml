@@ -69,21 +69,24 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-      framework: "Claude Code"
-      tool_setup: >-
-        Lean v4.35.0-rc2, Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55,
-        Lake and Lean Comparator.
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: Lean v4.35.0-rc2, Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55, Lake and Lean Comparator.
       cost:
-        wall_time: "not tracked"
-        spend_usd: "not tracked"
-        hardware: "Local CPU for verification"
-      prompting_notes: "n/a"
-  spend_usd: "not tracked"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation."
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: Local CPU for verification
+      prompting_notes: n/a
+  spend_usd: not tracked
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     The count clears the denominator in Definition 1.6. Rank and irredundancy
@@ -96,9 +99,16 @@ fidelity:
     because lengths agree along edges. The block exclusion strengthens 5.4.
 
 review:
-  status: "AI-reviewed"
-  reviewers: ["AI"]
-  notes: "AI reviewed the Lean formalization, conducted two literature reviews and reread the revised package. No human review."
+  status: AI-reviewed
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    AI review covered the formal proof and related literature.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: KLM
@@ -113,5 +123,3 @@ alignment:
       module: KLM
       status: proved
       note: "The alternating cube presentation excludes forests with a common tuple length, including all trees."
-
-acknowledgements: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."

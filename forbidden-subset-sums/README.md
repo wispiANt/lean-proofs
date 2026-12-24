@@ -15,8 +15,20 @@ This is a formalization of a known proof, not a new mathematical result. It form
 
 The project pins Lean 4.35.0-rc2 and Mathlib in `lake-manifest.json`. Run `lake exe cache get` and `lake build` from this folder to build the solution and its library. The theorem’s axiom audit is in `Solution.lean`.
 
-**AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+**AI contributions**
 
-Claude Opus 5.5 coordinated GPT-6.2 Sol in formalizing, checking, and documenting the proof. The mathematical result and reduction are credited to the follow-up’s authors; see [`formalization.yaml`](formalization.yaml).
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+AI review covered the Lean statement and the Lev and Kneser steps.
+
+No human mathematical review is claimed.
+
+The mathematical result and reduction are credited to the follow-up’s authors; see [`formalization.yaml`](formalization.yaml).
 
 [Repository root](../)

@@ -76,18 +76,30 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      notes: "The original method record uses the label GPT-6 without a more specific model identifier."
-      framework: "OpenAI agent environment"
-      tool_setup: "Lean 4.36.0, Lake, Mathlib and bundled Comparator."
-      prompting_notes: "Prove both readings using a specified curve and a paired prefix."
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: OpenAI agent environment
+      tool_setup: Lean 4.36.0, Lake, Mathlib and bundled Comparator.
+      prompting_notes: Prove both readings using a specified curve and a paired prefix.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 review:
   status: agent-reviewed
-  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. Independent AI reviews covered the source statement, both path conventions and the Lean proofs. No human review claimed."
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the source statement, both path conventions and the Lean proofs.
+
+    No human mathematical review is claimed.
 fidelity:
   divergences: >-
     Two positive optima suffice for an arbitrarily large ratio. A path

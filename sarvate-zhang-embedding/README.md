@@ -24,9 +24,21 @@ We determine the least number of added points for every case left by Sarvate and
 
 **Related formalizations.** [`PALOMAR-2026-10-22-000017`, v2](https://palomar-registry.org/entry?id=PALOMAR-2026-10-22-000017&version=2) (Traverso, *Counting Steiner triple systems*): the vendored code is adapted from it. [`PALOMAR-2026-10-28-000003`](https://palomar-registry.org/entry?id=PALOMAR-2026-10-28-000003&version=1) (Traverso, *Kirkman’s theorem on Steiner triple systems*): the same existence statement, formalized separately; not reused.
 
-**Author:** wispiANt. **AI disclosure:** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+**Author:** wispiANt.
 
-Claude Opus 5.5 and GPT-6.2 Sol collaborated on the constructions, proofs and Lean formalization. See `formalization.yaml`.
+**AI contributions**
+
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+AI review covered the Lean statements and their correspondence with the companion write-up.
+
+No human mathematical review is claimed.
 
 ## References
 

@@ -39,11 +39,19 @@ The [Bünger package](https://github.com/wispiANt/lean-proofs/tree/1ada992384959
 
 In the proof summary in `FixedPoint/Brouwer/SmoothRetraction.lean` (lines 25–27), the polynomial is the integral over the ball of the signed Jacobian determinant. It equals the image volume for sufficiently small positive parameters.
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+**AI contributions**
 
-Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Only comments changed in the Lean files. In `Column.lean` and `Estimate.lean`, the corrections identify the relevant proof sections, specify which off-diagonal terms cancel and state the positivity hypotheses. The statements, proofs and build inputs stayed the same. Reviewers followed instructions to keep their work separate. Development checks were separate. No human review is claimed.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+No human mathematical review is claimed.
 
 ## Verify
 

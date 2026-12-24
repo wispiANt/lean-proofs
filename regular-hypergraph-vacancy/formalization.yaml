@@ -17,7 +17,6 @@ project:
     that fixes the uncovered set) with deterministic counting in place of the random greedy
     process and the entropy step: an energy drift count of good endpoints, grid completions,
     a one-block induction for perfect matchings, and a Holder inequality over uncovered sets.
-    Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]
@@ -162,14 +161,19 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-      tool_setup: "Lean 4 / Mathlib"
-      prompting_notes: "Session prompts directing an attempt on an open problem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      tool_setup: Lean 4 / Mathlib
+      prompting_notes: Session prompts directing an attempt on an open problem.
+  spend_usd: subscription-based
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 
 fidelity:
   divergences: >-
@@ -188,18 +192,16 @@ fidelity:
     lambda and the factor 1 + o(1) replaced by 1; CountBound bounds the remainder separately.
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (Claude Opus 5.5, whole-package Lean and statement read)"
-    - "AI reviewer (GPT-6.3 Astra, literature and attribution read)"
-    - "AI reviewer (GPT-6.3 Astra, second independent literature and attribution read)"
-    - "AI reviewer (GPT-6.3 Astra, whole-package re-read)"
-  notes: >-
-    A Claude Opus 5.5 read checked the five statements and the definitions against the paper
-    and the whole Lean proof against informal-proof.md. Two independent GPT-6.3 Astra reads
-    checked the literature, the attributions and the comparison with earlier work. A
-    GPT-6.3 Astra re-read checked the write-up against the Lean. Their corrections are applied. Checks also include the build, the axiom check and Comparator.
-    No human mathematical review.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    AI review covered the Lean statements and proofs.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "Lee"

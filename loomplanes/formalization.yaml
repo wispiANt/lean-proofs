@@ -120,13 +120,19 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-    - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-      framework: "ChatGPT"
-      tool_setup: "Lean 4.36.0, Lake and Mathlib. See README for upstream modules."
-      prompting_notes: "Formalize the two questions in Section 3 of Looms."
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: ChatGPT
+      tool_setup: Lean 4.36.0, Lake and Mathlib. See README for upstream modules.
+      prompting_notes: Formalize the two questions in Section 3 of Looms.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     Lower is a lower bound on the cost of every fractional cover.
@@ -136,11 +142,15 @@ fidelity:
     A triangle counts at rank two. Rank one has no plane convention.
 review:
   status: agent-reviewed
-  reviewers: ["Claude Opus 5.5", "GPT-6.3 Astra"]
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
   notes: |-
-    The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
-    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
-    Separate AI reviews examined the mathematical literature and related formalizations. No human review is claimed.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
 alignment:
   namespace: "Loom"
   statements:

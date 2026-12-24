@@ -39,11 +39,18 @@ established: literature searches are not a guarantee, and this is not a claim of
 - `Solution.lean`: the statement proved by the library.
 - `FracTT3/Basic.lean`: the proof.
 
-**AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Fable 5.2 also contributed.
+**AI contributions**
 
-AI agent sessions (Claude Opus 5.5 working with Claude Fable 5.2, GPT-6.2 Astra,
-GPT-6.2 Sol and Gemini 4 Neon) found the proof, wrote the informal write-up
-and wrote this formalization, under human direction. A separate AI agent reviewed the
-informal proof. See `formalization.yaml`.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+AI review covered the Lean statements and informal proof.
+
+No human mathematical review is claimed.
 
 [Repository root](../)

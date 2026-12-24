@@ -124,11 +124,13 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: [GPT-6.3 Astra, Claude Opus 5.5]
-      framework: "Claude Code"
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
       tool_setup: Lean 4.35.0-rc2 with Mathlib, Lake and Comparator
       cost:
         wall_time: not tracked
@@ -136,7 +138,10 @@ automation:
         hardware: not tracked
       prompting_notes: n/a
   spend_usd: not tracked
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. GPT-6.3 Astra led this work. During development, Claude Opus 5.5 checked an earlier Lean formalization against the mathematical statements and documentation. That check was separate from both independent reviews described below."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     Finite-dimensional operators represent matrices. Distinct labels can
@@ -151,13 +156,15 @@ fidelity:
     form. Complex projections use IsStarProjection.
 review:
   status: agent-reviewed
-  reviewers: [Claude Opus 5.5, GPT-6.3 Astra]
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
   notes: |-
-    The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
 
-    No human review.
+    No human mathematical review is claimed.
 alignment:
   namespace: Duchi
   statements:

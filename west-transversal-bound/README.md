@@ -99,9 +99,19 @@ The solution does not import it.
 
 ## Attribution and changes
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation.
+**AI contributions**
 
-The formal proof was reviewed once and the literature twice. No human review.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+AI review covered the formal proof and related literature.
+
+No human mathematical review is claimed.
 
 Code is distributed under [Apache 2.0](LICENSE). The mathematical adaptation
 credits Eli Berger and Ron Holzman, copyright 2026, paper linked above,

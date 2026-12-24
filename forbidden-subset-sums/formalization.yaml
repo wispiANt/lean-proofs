@@ -109,24 +109,24 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol"]
-      framework: "Claude Code"
-      tool_setup: >-
-        Claude Opus 5.5 coordinated GPT-6.2 Sol. AI agent sessions wrote the Lean 4
-        / Mathlib proofs of the Lev and finite Kneser steps, joined them to the
-        reused Lean code, ported the project to the current toolchain and wrote
-        the informal write-up; separate agents reviewed the Lev proof and the
-        Lean statement. Lean checked locally with the kernel and #print axioms.
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: 'AI agent sessions wrote the Lean 4 / Mathlib proofs of the Lev and finite Kneser steps, joined them to the reused Lean code, ported the project to the current toolchain and wrote the informal write-up; separate agents reviewed the Lev proof and the Lean statement. Lean checked locally with the kernel and #print axioms.'
       cost:
-        wall_time: "about 12 hours of agent sessions"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; local Lean checks on a desktop machine"
-      prompting_notes: "Session prompts directing the formalization of a known proof."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. The author (wispiANt) directed AI agent sessions; the agents produced the new Lean proofs and the write-up. The quarter-limit argument follows the cited preprint and uses the cited classical results. Human review: none. Correctness rests on the Lean kernel check and Comparator."
+        wall_time: about 12 hours of agent sessions
+        spend_usd: subscription-based
+        hardware: API-only agents; local Lean checks on a desktop machine
+      prompting_notes: Session prompts directing the formalization of a known proof.
+  spend_usd: subscription-based
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     F(M, n) is the maximum size of a finite set A ⊆ {1, …, M} for which every
@@ -135,16 +135,16 @@ fidelity:
     division with M = ⌊2n/3⌋ along n ≡ 6 (mod 12).
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (Lev and Kneser proof)"
-    - "AI reviewer (statement audit)"
-    - "AI reviewer (Lean read, two independent reads)"
-  notes: >-
-    A separate AI agent checked the proof of the Lev and Kneser steps, and
-    another audited the Lean statement against Problem 9.1. Two further agents
-    independently read the final Lean package and its attribution. No human
-    mathematical review.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    AI review covered the Lean statement and the Lev and Kneser steps.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "EStarQuarterLimit"

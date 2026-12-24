@@ -213,25 +213,24 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol"]
-      framework: "Claude Code"
-      tool_setup: >-
-        Claude Opus 5.5 coordinated and reviewed the work of GPT-6.2 Sol. AI agent sessions
-        mapped the proof and its imported papers, wrote the Lean 4 / Mathlib proof and this
-        write-up, parsed the paper's tables and searched for certificates with Python, and
-        read each finished part in a separate session. Lean was checked with the kernel,
-        #print axioms and Comparator (Lean, NanoDa, con-ron) on Linux compute nodes; Comparator took
-        about 80 minutes with a peak of about 13 GB.
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: 'AI agent sessions mapped the proof and its imported papers, wrote the Lean 4 / Mathlib proof and this write-up, parsed the paper''s tables and searched for certificates with Python, and read each finished part in a separate session. Lean was checked with the kernel, #print axioms and Comparator (Lean, NanoDa, con-ron) on Linux compute nodes; Comparator took about 80 minutes with a peak of about 13 GB.'
       cost:
-        wall_time: "about five days of agent sessions (2026-12-07 to 2026-12-12)"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; Lean builds and certificate searches on Linux compute nodes (up to 16 cores, 16 GB)"
-      prompting_notes: "Session prompts directing a formalization of a known theorem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. The author (wispiANt) directed AI agent sessions; the agents produced the proof, the write-up and the formalization. Human review: none. Correctness rests on the Lean kernel check and Comparator; the Lean proof and statement were reviewed only by AI agents."
+        wall_time: about five days of agent sessions (2026-12-07 to 2026-12-12)
+        spend_usd: subscription-based
+        hardware: API-only agents; Lean builds and certificate searches on Linux compute nodes (up to 16 cores, 16 GB)
+      prompting_notes: Session prompts directing a formalization of a known theorem.
+  spend_usd: subscription-based
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     Parity is a hypothesis of each theorem, rather than a conclusion of one unrestricted
@@ -244,15 +243,16 @@ fidelity:
     is existential, and n = 0 is allowed (empty matching, empty list).
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (statement audit, GPT-6.2 Sol)"
-    - "AI reviewer (statement audit and clean rebuild, Claude Opus 5.5)"
-    - "AI reviewers (source reads of each proof part, by an agent other than its author)"
-  notes: >-
-    Separate agents checked the statements against the paper's Theorem 1 and read each
-    proof part against its source; most reads were source reads, backed by independent
-    rebuilds. No human mathematical review.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    AI review covered the Lean statements and proofs.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "Alspach"

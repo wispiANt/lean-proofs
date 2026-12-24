@@ -19,9 +19,7 @@ project:
     steps through an explicit common neighbour, which with a factorization into two
     involutions gives connectivity and the upper bound; a block factorization of a full cycle,
     paired transpositions and a sign argument give the comparison and the strict bound; and
-    explicit matchings settle n = 3 and n = 4. The paper proof and the Lean formalization were
-    done by a GPT-6.3 Astra orchestrator directing GPT-6.3 Astra agents; Claude Opus 5.5
-    sessions ported the package to this template and double-checked it.
+    explicit matchings settle n = 3 and n = 4.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]
@@ -146,26 +144,24 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-      framework: "Claude Code"
-      tool_setup: >-
-        A GPT-6.3 Astra orchestrator directing GPT-6.3 Astra agents found the proof and wrote
-        the Lean 4 / Mathlib formalization, checking the build, the axioms, a fresh kernel replay
-        and an independent NanoDa check of an export, with a stand-alone finite enumeration
-        through n = 7 as a diagnostic. Claude Opus 5.5 sessions ported the package to the
-        Palomar template (namespace and layout), checked the Lean definitions against the
-        source paper, ran the build, the axiom check and Comparator, read the Lean proof against
-        the informal proof, checked the literature claims and wrote this package's documents.
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: An AI team found the proof and wrote the Lean 4 / Mathlib formalization, checking the build, the axioms, a fresh kernel replay and an independent NanoDa check of an export, with a stand-alone finite enumeration through n = 7 as a diagnostic. AI sessions ported the package to the Palomar template (namespace and layout), checked the Lean definitions against the source paper, ran the build, the axiom check and Comparator, read the Lean proof against the informal proof, checked the literature claims and wrote this package's documents.
       cost:
-        wall_time: "under 1 day of agent sessions"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; Lean builds on local machines"
-      prompting_notes: "Session prompts directing an attempt on an open problem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation. Claude Opus 5.5 also prepared the package. Human mathematical review: none. The Lean kernel check and Comparator are the checks of record."
+        wall_time: under 1 day of agent sessions
+        spend_usd: subscription-based
+        hardware: API-only agents; Lean builds on local machines
+      prompting_notes: Session prompts directing an attempt on an open problem.
+  spend_usd: subscription-based
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     A perfect matching of the complete graph on V is a fixed-point-free involution of V (its
@@ -184,23 +180,16 @@ fidelity:
     natural-number expression (a + b - 1) / b.
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (Lean statements against the source paper)"
-    - "AI reviewer (whole Lean proof against the informal proof)"
-    - "AI reviewer (Lean package read: statements, proof, toolchain; verdict ready)"
-    - "AI reviewer (literature and attribution, first read)"
-    - "AI reviewer (literature and attribution, second read)"
-  notes: >-
-    The GPT-6.3 Astra agents audited the paper proof while formalizing it and checked the
-    build, axioms, a fresh kernel replay and an independent NanoDa check. Claude Opus 5.5
-    sessions checked the Lean definitions against Definition 2 and Conjecture 30 of the source
-    paper, rebuilt the package, ran the axiom check and Comparator, and read the Lean proof
-    against the informal proof while writing it. A separate Claude Opus 5.5 read of the Lean
-    package (statements against the source, every module against the informal proof,
-    toolchain) found it ready. Two GPT-6.3 Astra literature and attribution reads checked the
-    sources and prior work; their corrections are applied. No human mathematical review; the
-    Lean kernel check and Comparator are the checks of record.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    AI review covered the Lean statements and proofs.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "MatchingDiameter"

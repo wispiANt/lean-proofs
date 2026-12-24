@@ -1,6 +1,18 @@
 # Noncommutative AM–GM inequalities for two, three and four factors
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation.
+**AI contributions**
+
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+AI review covered the formal proof and related literature.
+
+No human mathematical review is claimed.
 
 The seven families concern real symmetric and complex Hermitian positive semidefinite (PSD) matrices. Write $S=\sum_i A_i$ and $F_m$ for the sum of products over ordered, pairwise distinct indices. In the sampling inequalities the norm acts on the average. Recht–Ré (9) and averages of norms are separate questions.
 

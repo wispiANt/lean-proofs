@@ -36,11 +36,19 @@ In the hypergraph with arcs as vertices and cycle copies as edges, PaperLib’s 
 
 [Kalantarzadeh, Klein and Reis](https://arxiv.org/abs/2507.07943v1), *A Randomized Rounding Approach for DAG Edge Deletion*, §2, Lemmas 2.1–2.2 and Theorems 2.4–2.5, give the random vertex label rule for deleting paths in acyclic digraphs. Their uniform and tuned laws give factors $(2-\sqrt2)(k+1)$ and $0.549(k+1)$. Section 3 proves $\alpha>0.539$ by Fourier analysis and reports a stronger $0.542$ bound for the single-law game. The [proof here](informal-proof.md) adapts the threshold and Fourier arguments. Telescoping around a cycle replaces $k+1$ by $k$. Uniform labels already give $(2-\sqrt2)k$ by the same distribution calculation. In Lean, `upper_bound_sqrt` follows from the stronger numerical bound. A mixture gives the upper certificate, and finite-field graphs turn an obstruction for mixtures into actual lower examples. Priority is unknown.
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+**AI contributions**
 
-Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Only comments changed in the Lean files. They clarify the alphabet size and threshold for patterns, the rounding inequality and the notation in the mixing bound. The statements, proofs and build inputs stayed the same. Development checks were separate. No human review is claimed.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+No human mathematical review is claimed.
 
 ## Provenance
 

@@ -63,12 +63,16 @@ scripts/verify-comparator.sh pendant-wheel-bootstrap
 
 Only Challenge has deliberate placeholders. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-**AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+**AI contributions**
 
-For the original conditional package, a GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-- GPT-6.3 Astra agents picked the problem and the approach, found the proof and wrote the first Lean formalization;
-- Claude Opus 5.5 agents reviewed it, ported the C₆ bound, proved the bridge to it, added the Question 8.6 theorem and wrote this package;
-- Claude Opus 5.5 ported the package to this template and double-checked it (the Lean definitions against the papers, the build, the axioms and Comparator).
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 
-The earlier conditional package reported a Claude Opus 5.5 Lean review and two GPT-6.3 Astra literature reviews. Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization. Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+No human mathematical review is claimed.

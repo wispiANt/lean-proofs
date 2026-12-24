@@ -51,6 +51,20 @@ The search is finite but can be very large. No practical complexity bound is cla
 | `freeze.py` | Project script to check the standalone copy against the statement module and theorem signature. |
 | Lean and Std | [Lean 4.35.0-rc2](https://github.com/leanprover/lean4/tree/11acb17ec6b07a8f9e9173e6845197929540936b), Apache-2.0. Supplied by the toolchain. |
 
-Boris Bukh and Jiří Matoušek posed the question and proved the dimension-one result in Theorem 1.7. Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Priority for the general result is unknown. See [formalization.yaml](formalization.yaml) for scope and credit.
+Boris Bukh and Jiří Matoušek posed the question and proved the dimension-one result in Theorem 1.7.
 
-The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. Both reviews covered the statement, proof and original documentation. The detailed informal proof was added afterward and awaits independent verification.
+**AI contributions**
+
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the Lean statement, proof and original documentation. The detailed informal proof awaits independent verification.
+
+No human mathematical review is claimed.
+
+Priority for the general result is unknown. See [formalization.yaml](formalization.yaml) for scope and credit.

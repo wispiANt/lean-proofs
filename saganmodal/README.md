@@ -53,8 +53,16 @@ scripts/verify-comparator.sh saganmodal
 
 Only the two Challenge declarations have deliberate placeholders. Both solution proofs use only `propext`, `Classical.choice` and `Quot.sound`.
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+**AI contributions**
 
-The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-Independent literature and Lean reviews were completed by AI agents. No human mathematical review is claimed.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the Lean formalization.
+
+No human mathematical review is claimed.

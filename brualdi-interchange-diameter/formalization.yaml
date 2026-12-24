@@ -21,8 +21,7 @@ project:
     equivalence between the quarter-area bound for complementary matrices and a rectangle
     partition, exact distance rc/4 under uniform repetition in the stated range, and an exact
     partition when a crossing graph is a forest. Brualdi's exact conjecture i <= rc/4 remains
-    open. A GPT-6.3 Astra orchestrator directing GPT-6.3 Astra agents did the research and the
-    Lean; Claude Opus 5.5 ported the package and double-checked it.
+    open.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]
@@ -208,36 +207,31 @@ related_formalizations:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra"]
-      tool_setup: >-
-        A GPT-6.3 Astra orchestrator directing GPT-6.3 Astra agents did the research and the
-        Lean 4 / Mathlib formalization, checking the build, the axioms and Comparator.
-      prompting_notes: "Session prompts directing an attempt on an open problem: formalize the strongest feasible results and audit the statements."
-    - method: agent
-      models: ["Claude Opus 5.5"]
-      framework: "Claude Code"
-      tool_setup: >-
-        Claude Opus 5.5 ported the package to the Palomar template and double-checked it: a fresh
-        build with the pinned toolchain, the axiom check and Comparator. It also wrote this
-        package's documents.
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. The author (wispiANt) directed the AI agent sessions. A GPT-6.3 Astra orchestrator directing GPT-6.3 Astra agents did the research and the Lean; Claude Opus 5.5 ported the package and double-checked it. Human mathematical review: none. The Lean kernel check and Comparator are the checks of record."
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      tool_setup: 'An AI team did the research and the Lean 4 / Mathlib formalization, checking the build, the axioms and Comparator. An AI agent ported the package to the Palomar template and double-checked it: a fresh build with the pinned toolchain, the axiom check and Comparator. It also wrote this package''s documents.'
+      prompting_notes: 'Session prompts directing an attempt on an open problem: formalize the strongest feasible results and audit the statements.'
+      framework: Claude Code
+  spend_usd: subscription-based
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (Claude Opus 5.5, mathematical and package read of targets 1-15)"
-    - "AI reviewer (Claude Opus 5.5, cross-model whole-package Lean and statement read of all 19 targets)"
-    - "AI reviewer (GPT-6.3 Astra, literature and attribution read)"
-    - "AI reviewer (GPT-6.3 Astra, second independent literature and attribution read)"
-  notes: >-
-    A Claude Opus 5.5 read covered targets 1-15 of an earlier snapshot; a later Claude Opus 5.5
-    whole-package read covered all 19 targets, the definitions, the full proof and the
-    documents. Two independent GPT-6.3 Astra literature reads checked the attributions and the
-    comparison with earlier work; their corrections are applied. No human mathematical review;
-    the Lean kernel check and Comparator are the checks of record.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    AI review covered the Lean statements and proofs.
+
+    No human mathematical review is claimed.
 
 fidelity:
   divergences: >-

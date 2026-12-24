@@ -19,7 +19,7 @@ project:
     explicit automata proved correct as fixed points; value one on even words follows by
     strong induction from four inclusions between regular languages, each checked by a finite
     automaton certificate replayed in the Lean kernel; the counts follow from a
-    fourth-difference recurrence of the automata's path counts. Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+    fourth-difference recurrence of the automata's path counts.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]
@@ -182,22 +182,24 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-      framework: "Claude Code"
-      tool_setup: >-
-        AI agent sessions found and checked the proof,
-        wrote the Lean 4 formalization and its certificate generator, ran the build, the axiom
-        check and Comparator, checked the literature and wrote this package's documents.
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: AI agent sessions found and checked the proof, wrote the Lean 4 formalization and its certificate generator, ran the build, the axiom check and Comparator, checked the literature and wrote this package's documents.
       cost:
-        wall_time: "a few days of agent sessions"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; Lean builds on local machines"
-      prompting_notes: "Session prompts directing an attempt on an open problem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation. Human mathematical review: none. The Lean kernel check and Comparator are the checks of record."
+        wall_time: a few days of agent sessions
+        spend_usd: subscription-based
+        hardware: API-only agents; Lean builds on local machines
+      prompting_notes: Session prompts directing an attempt on an open problem.
+  spend_usd: subscription-based
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     A partition is a list of row lengths, positive and weakly decreasing (Partition); the
@@ -216,17 +218,16 @@ fidelity:
     number of cells; binom is the binomial coefficient by Pascal's rule.
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (whole-package Lean and statement read of all 15 targets)"
-    - "AI reviewer (literature and attribution read)"
-    - "AI reviewer (second independent literature and attribution read)"
-  notes: >-
-    A whole-package Lean read covered the 15 targets, the definitions, the full
-    proof and the documents, with an independent brute-force check of both nimbers on all
-    partitions with l1 + r <= 14. Two independent literature reads checked the
-    attributions and the comparison with earlier work. Their corrections are applied. No
-    human mathematical review; the Lean kernel check and Comparator are the checks of record.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    AI review covered the Lean statements and proofs.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "Crim"

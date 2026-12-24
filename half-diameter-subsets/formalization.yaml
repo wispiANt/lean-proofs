@@ -15,9 +15,7 @@ project:
     at its centre, is an elementary variant of known examples: at n = 6 it is the paper's
     pentagon with a centre point, and at n = 7k − 1 (k >= 2) Example 2 of Bezdek and
     Henderschedt, for discs of radius 1/4, already has the same rim and the same number of
-    central points; we prove the half-diameter bound directly and then thin to arbitrary n. A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package.
-    GPT-6.3 Astra agents found the proof and wrote the Lean formalization; Claude Opus 5.5
-    agents checked it and wrote the documents.
+    central points; we prove the half-diameter bound directly and then thin to arbitrary n.
   authors:
     - "wispiANt"
   license: "Apache-2.0"
@@ -110,28 +108,24 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-      framework: "Claude Code"
-      tool_setup: >-
-        A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package. A GPT-6.3 Astra scouting agent found the conjecture and
-        proposed the route (an odd polygon with a weighted centre). GPT-6.3 Astra agents supplied
-        the construction, the target bound and the thinning argument, and wrote the Lean 4 /
-        Mathlib proof. A Claude Opus 5.5 agent reviewed the Lean statement against the paper,
-        rebuilt the proof, recomputed the configuration for small cases and checked the
-        literature. A further Claude Opus 5.5 agent wrote the informal write-up and this
-        package's documents. Claude Opus 5.5 ported the package to this template,
-        double-checked it (build, axioms, Comparator, prior work) and revised the documents. Lean checked with lake build,
-        #print axioms and Comparator (Lean kernel, NanoDa and con-ron).
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: 'An AI scouting agent found the conjecture and proposed the route (an odd polygon with a weighted centre). AI agents supplied the construction, the target bound and the thinning argument, and wrote the Lean 4 / Mathlib proof. An AI agent reviewed the Lean statement against the paper, rebuilt the proof, recomputed the configuration for small cases and checked the literature. A further AI agent wrote the informal write-up and this package''s documents. An AI agent ported the package to this template, double-checked it (build, axioms, Comparator, prior work) and revised the documents. Lean checked with lake build, #print axioms and Comparator (Lean kernel, NanoDa and con-ron).'
       cost:
-        wall_time: "under 1 day of agent sessions"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; Lean builds on local machines"
-      prompting_notes: "Session prompts directing an attempt on an open problem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. GPT-6.3 Astra developed the construction and wrote the Lean proof. Claude Opus 5.5 checked the statement against the paper, rebuilt the proof and wrote the informal argument. Human review: none. Correctness rests on the Lean kernel check and Comparator; the informal proof was reviewed only by AI agents."
+        wall_time: under 1 day of agent sessions
+        spend_usd: subscription-based
+        hardware: API-only agents; Lean builds on local machines
+      prompting_notes: Session prompts directing an attempt on an open problem.
+  spend_usd: subscription-based
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     The Euclidean plane is represented by the complex numbers with their usual distance.
@@ -142,18 +136,16 @@ fidelity:
     eventual lower bound n/6 − C, which every reading of n/6 − O(1) implies.
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (Claude Opus 5.5, whole-proof Lean read, different model from the Lean author)"
-    - "AI reviewer (GPT-6.3 Astra, literature and claims read A)"
-    - "AI reviewer (GPT-6.3 Astra, literature and claims read B)"
-  notes: >-
-    GPT-6.3 Astra agents wrote the Lean proof. A further Claude Opus 5.5 session read the
-    whole Lean proof against the paper and the informal proof (statements, trust, every step,
-    docstrings) and found it faithful; an earlier Opus check recomputed the configuration for
-    k = 1..8 at 50-digit precision. Two GPT-6.3 Astra literature reads checked the sources,
-    quoted statements, bibliography and prior work; their corrections are applied in this
-    version. No human review; the Lean kernel check and Comparator are the checks of record.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    AI review covered the Lean statements and proofs.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "DL21"

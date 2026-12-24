@@ -38,10 +38,18 @@ This is the TT4 member of the same family as `fractional-tt3-packing` (transitiv
   certificate shards). `FracTT4/DualCert.lean`: the decidable certificate form of the local lemma.
 - `FracTT4/Main.lean`: the five theorems.
 
-**AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+**AI contributions**
 
-AI agent sessions (Claude Opus 5.5 coordinating GPT-6.2 Sol) found the proof, wrote the
-informal write-up and wrote this formalization, under human direction. A separate AI agent reviewed the
-informal proof, and another audited the Lean statement. See `formalization.yaml`.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+AI review covered the Lean statements and informal proof.
+
+No human mathematical review is claimed.
 
 [Repository root](../)

@@ -96,8 +96,18 @@ lake build
 
 The nineteen Solution theorems depend only on the axioms `propext`, `Classical.choice` and `Quot.sound` (`#print axioms` after `import Solution`). The deliberate `sorry`s are confined to `Challenge.lean`. [Comparator](https://github.com/leanprover/comparator), run with `comparator.json`, checks that `Solution.lean` proves exactly the nineteen Challenge statements with these axioms and replays the proofs with the Lean kernel and NanoDa.
 
-**AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+**AI contributions**
 
-A GPT-6.3 Astra orchestrator directing GPT-6.3 Astra agents did the research and the Lean, under the direction of wispiANt. Claude Opus 5.5 ported the package to this template, double-checked it (build, axioms and Comparator) and edited the documents. All reviews were done by AI agents: an earlier Claude Opus 5.5 read covered 15 of the 19 targets, and a later Claude Opus 5.5 whole-package read covered all 19. Two GPT-6.3 Astra literature reads checked the attributions and the comparison with earlier work. There was no human mathematical review. See `formalization.yaml`.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+AI review covered the Lean statements and proofs.
+
+No human mathematical review is claimed.
 
 [Repository root](../)

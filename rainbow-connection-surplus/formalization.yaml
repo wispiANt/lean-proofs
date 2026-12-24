@@ -22,7 +22,7 @@ project:
     Edges are coloured by whether they cross the cut. For each such nonedge at that scale,
     one edge of each two-edge witness path is selected using the risk bound at the larger
     scale K^8. Marked edges are flipped independently; a union bound over finite rational
-    weights finishes. Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+    weights finishes.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]
@@ -152,21 +152,24 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-      framework: "Claude Code"
-      tool_setup: >-
-        Lean 4 / Mathlib. Checks: the Lean
-        build, the axiom check and Comparator (Lean kernel, NanoDa and con-ron).
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+      tool_setup: 'Lean 4 / Mathlib. Checks: the Lean build, the axiom check and Comparator (Lean kernel, NanoDa and con-ron).'
       cost:
-        wall_time: "not recorded"
-        spend_usd: "subscription-based"
-        hardware: "API-only agents; Lean builds on local machines"
-      prompting_notes: "Session prompts directing an attempt on an open problem."
-  spend_usd: "subscription-based"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation. Human mathematical review: none. The Lean kernel check and Comparator are the checks of record."
+        wall_time: not recorded
+        spend_usd: subscription-based
+        hardware: API-only agents; Lean builds on local machines
+      prompting_notes: Session prompts directing an attempt on an open problem.
+  spend_usd: subscription-based
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     TwoRainbow G asks for a colouring c : Sym2 V -> Bool of unordered pairs such that every
@@ -186,19 +189,16 @@ fidelity:
     stated for every finite simple graph.
 
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "AI reviewer (Claude Opus 5.5, whole-package read: statements, full Lean proof, documents)"
-    - "AI reviewer (GPT-6.3 Astra, literature and claims read A)"
-    - "AI reviewer (GPT-6.3 Astra, literature and claims read B)"
-    - "AI reviewer (GPT-6.3 Astra, literature and claims re-read)"
-  notes: >-
-    Reads: a Claude Opus 5.5 whole-package Lean read (the Lean statements against Remark 1.2
-    and Conjecture 6.1 of the source paper, every module of the Lean proof, the documents;
-    verdict: ready after two docstring corrections); two GPT-6.3 Astra literature reads (the
-    sources, quoted statements, open questions and prior work) and a GPT-6.3 Astra re-read.
-    Their corrections are applied in this version. No human review; the Lean kernel check and
-    Comparator are the checks of record.
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    AI review covered the Lean statements and proofs.
+
+    No human mathematical review is claimed.
 
 alignment:
   namespace: "Rainbow"

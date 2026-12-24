@@ -156,23 +156,30 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      notes: "The original method record uses the label GPT-6 without a more specific model identifier."
-      framework: "OpenAI agent environment"
-      tool_setup: "Lean 4.36.0, Lake and mathlib"
-      prompting_notes: "Extend the published gauge inequality using Tau Ceti on Euclidean endomorphisms."
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: OpenAI agent environment
+      tool_setup: Lean 4.36.0, Lake and mathlib
+      prompting_notes: Extend the published gauge inequality using Tau Ceti on Euclidean endomorphisms.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 review:
   status: agent-reviewed
-  reviewers: ["Claude Opus 5.5", "GPT-6.3 Astra"]
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
   notes: |-
-    The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
 
-    Independent AI reviews covered the source statement and Lean proofs. No human review claimed.
+    No human mathematical review is claimed.
 fidelity:
   divergences: >-
     The common ordered eigenbasis is equivalent to the functional calculus

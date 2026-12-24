@@ -83,9 +83,16 @@ give related weight and partial spread formulations. We use direct point counts.
 | Lake layout, challenge and solution structure, `comparator.json`, metadata structure and `LICENSE` | [PalomarTemplate 0b86903f](https://github.com/PalomarRegistry/PalomarTemplate/tree/0b86903f2555fa132465c8a5c4d9f16d9051a2e0). Replaced sample theorem, library, metadata and toolchain pins. Lake generated the manifest. | [Apache-2.0](LICENSE) |
 | `PaperLib/Combinatorics/Additive/{BalogSzemerediGowers,CommonEnergy,PlunneckeRuzsa}.lean`, `PaperLib/LICENSE` | Google DeepMind, [formal-papers 6fbdced1](https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Additive). All three Lean files are unmodified. `PaperLib/LICENSE` copies the [repository-root licence](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/LICENSE) unchanged. | [Apache-2.0](PaperLib/LICENSE) |
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+**AI contributions**
 
-The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
-The literature reviews identified the small cases above and covered a limited
-selection of mathematical publications and formal libraries. No human review
-or priority claim is made.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the Lean statement and proof. The literature search was limited and no priority claim is made.
+
+No human mathematical review is claimed.

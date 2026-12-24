@@ -18,9 +18,19 @@ Related Lean statements include Wu–Feng’s vector bound below the cutoff for 
 
 The top omission layer consists of all $d$-sets on $rd-1$ points, the classical construction avoiding $r$ disjoint sets. The star conclusion for missing blocks is the classical Erdős–Ko–Rado rigidity phenomenon for ground size greater than twice the rank. We prove the needed statement directly. Priority is unknown.
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+**AI contributions**
 
-The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the Lean formalization.
+
+No human mathematical review is claimed.
 
 ## Code provenance
 

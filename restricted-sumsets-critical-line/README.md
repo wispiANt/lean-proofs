@@ -1,8 +1,18 @@
 # Restricted sumsets near the critical line
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation.
+**AI contributions**
 
-The AI reviewers conducted one formal proof review and two literature reviews. No human review.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+AI review covered the formal proof and related literature.
+
+No human mathematical review is claimed.
 
 For a fixed positive degree bound, the largest possible number of missing residues when the two sizes total at least the prime is **of logarithmic order**. Below that total, we determine the **exact maximum loss at or above a sufficient logarithmic cutoff**. The transition from logarithmic to bounded loss remains open.
 

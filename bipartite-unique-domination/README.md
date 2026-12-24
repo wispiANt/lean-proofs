@@ -85,10 +85,16 @@ scripts/verify-comparator.sh bipartite-unique-domination
 | `*.lean`, `KochNarayan/*.lean`, `compare_m.py`, documentation and package configuration | Written for this project. The comparison script checks examples independently of Lean. No third-party proof code was copied. | Apache-2.0 |
 | `lake-manifest.json` | Lake dependency lock for `lakefile.toml` and the toolchain above. [Mathlib](https://github.com/leanprover-community/mathlib4/tree/065356127b1dc0016f66b7283ce0ce2c4055aa55) is an unmodified dependency. | Mathlib is Apache-2.0 |
 
-**AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+**AI contributions**
 
-**Review.** The Lean formalization was independently reviewed by Claude Opus and GPT-6.3 Astra. The Opus reviewer used Claude Opus 5.6.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 
-Earlier development checks included a Lean review by Claude Opus 5.5 and two literature reviews by GPT-6.3 Astra. The independent reviews examined the statements, proofs, documentation and verification records. We corrected the exposition and expanded prior-work credit afterward. There has been no human review.
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+No human mathematical review is claimed.

@@ -160,12 +160,17 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      framework: "Claude Code"
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Claude Opus 5.5 double-checked the Lean formalisation against the mathematical statements and documentation."
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: Claude Code
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     The block question is resolved with corrected constants. Its equality
@@ -177,11 +182,16 @@ fidelity:
     includes a spectral cutoff and an inverse on the selected space.
 
 review:
-  status: "self-assessed"
-  notes: >-
-    One formal review and two literature reviews were followed by a comparison
-    of the sources, statements and exposition. No human review or priority
-    determination. Machine checks concern the formal statements.
+  status: self-assessed
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    AI review covered the formal proof and related literature.
+
+    No human mathematical review is claimed.
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
 
 acknowledgements: >-
   The Ky Fan arguments adapt sorting and trace weights from weighted-freewan-hayajneh

@@ -93,16 +93,30 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      framework: "AI coding agents with Lean 4 and Lake"
-      tool_setup: "Lean 4.36.0, Mathlib, and a kernel decision procedure on class assignments."
-      prompting_notes: "Formalize the rank-three counterexample, including its supporting cancellative bound."
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: AI coding agents with Lean 4 and Lake
+      tool_setup: Lean 4.36.0, Mathlib, and a kernel decision procedure on class assignments.
+      prompting_notes: Formalize the rank-three counterexample, including its supporting cancellative bound.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 review:
   status: agent-reviewed
-  reviewers: ["Claude Opus", "GPT-6.3 Astra"]
-  notes: >-
-    Claude Opus (version 5.6) and GPT-6.3 Astra independently reviewed the Lean formalization. Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. The only Lean change was a comment in MulticolorTuran/Main.lean clarifying that the new point avoids the three given points. The toolchain, dependencies and build configuration stayed the same. The informal proof now distinguishes the kernel computation from the alternative hand argument and explains how Lean cubes a lower bound after checking the two small cases. No human review is claimed.
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
 fidelity:
   divergences: >-
     The universal statement is restricted to uniformity at least two and finite

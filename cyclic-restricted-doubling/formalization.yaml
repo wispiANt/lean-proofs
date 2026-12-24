@@ -101,19 +101,24 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra"]
-      framework: "OpenAI coding agent"
-      tool_setup: "Lean, Mathlib, Lake, shell and kernel-checked tactics"
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: OpenAI coding agent
+      tool_setup: Lean, Mathlib, Lake, shell and kernel-checked tactics
       cost:
-        wall_time: "not tracked"
-        spend_usd: "not tracked"
-        hardware: "cloud CPU"
-      prompting_notes: "Prove the corrected formula with attainment, starting with the two lifts and Wang (2.6)."
-  spend_usd: "not tracked"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: cloud CPU
+      prompting_notes: Prove the corrected formula with attainment, starting with the two lifts and Wang (2.6).
+  spend_usd: not tracked
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     Replaces Conjecture 9's disproved case split. The ordinary result
@@ -121,8 +126,15 @@ fidelity:
     equivalently by taking minimum multiplicity.
 review:
   status: agent-reviewed
-  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. Two AI reviewers compared the statement with Conjecture 9 and examined the proof. No human review claimed."
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the Lean formalization.
+
+    No human mathematical review is claimed.
 alignment:
   namespace: Bajnok
   statements:

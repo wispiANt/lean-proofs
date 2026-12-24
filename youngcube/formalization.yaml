@@ -69,28 +69,40 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude Opus 5.5", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
-      notes: "Collective credit across research, formalization and verification."
-    - method: agent
-      models: ["GPT-6.3 Astra"]
-      framework: "OpenAI cloud coding agents"
-      tool_setup: "Lean 4, Lake, mathlib and three parallel proof agents."
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      framework: OpenAI cloud coding agents
+      tool_setup: Lean 4, Lake, mathlib and three parallel proof agents.
       cost:
-        wall_time: "Not separately metered"
-        spend_usd: "Not tracked"
-        hardware: "Cloud CPU"
-      prompting_notes: "Check the posed region and formalize the scalar, tensor and lattice arguments."
-  spend_usd: "Not tracked"
-  notes: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."
+        wall_time: Not separately metered
+        spend_usd: Not tracked
+        hardware: Cloud CPU
+      prompting_notes: Check the posed region and formalize the scalar, tensor and lattice arguments.
+  spend_usd: Not tracked
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
   divergences: >-
     The single target covers the full square including infinity as in (1.5).
     Remark 15 discusses finite inputs. The sharp constant and edge corollary
     support the answer. Other output exponents and reverse inequalities are excluded.
 review:
-  status: "agent-reviewed"
-  reviewers: ["GPT-6.3 Astra", "Claude Opus 5.5"]
-  notes: "The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. Independent AI reviews compared the Lean statement and proof with the source questions. No human review claimed."
+  status: agent-reviewed
+  reviewers:
+    - Claude Opus 5.5/5.6
+    - GPT-6.2/6.3 Astra
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the Lean formalization.
+
+    No human mathematical review is claimed.
 alignment:
   namespace: "YoungCube"
   statements:

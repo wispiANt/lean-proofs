@@ -101,12 +101,18 @@ NanoDa and con-ron kernels, using the supplied `comparator.json`. The permitted 
 are `propext`, `Classical.choice` and `Quot.sound`. The package pins Lean and Mathlib at
 `v4.35.0-rc2`.
 
-**AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+**AI contributions**
 
-The Lean formalization was independently reviewed by Claude Opus 5.6 and GPT-6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. The version supplied to Opus had the same Lean files and build inputs as this release. The version supplied to Astra had the same Lean files and build inputs as this release.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 
-The independent statement checks preceded the documentation revisions. No human mathematical review is claimed.
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+No human mathematical review is claimed.
 
 Author and maintainer: `wispiANt`. License: [Apache-2.0](../LICENSE).

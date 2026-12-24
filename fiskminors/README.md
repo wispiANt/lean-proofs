@@ -42,6 +42,16 @@ scripts/verify-comparator.sh fiskminors
 | lean-toolchain, lakefile.toml, lake-manifest.json, comparator.json | Same project layout as [perfect-matching-diameter](https://github.com/wispiANt/lean-proofs/tree/38d67714853f76063e81831c9ba1c70c79833a7e/perfect-matching-diameter), Apache-2.0. Package name, library list and comparison targets customized. |
 | Challenge.lean, Solution.lean, FiskMinors.lean and FiskMinors/ | Written for these results. The solution shares the challenge definitions and gives independent proofs of the targets. Apache-2.0. |
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+**AI contributions**
 
-The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra. No human review claimed.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the Lean formalization.
+
+No human mathematical review is claimed.

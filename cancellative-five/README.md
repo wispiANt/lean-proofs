@@ -43,10 +43,16 @@ scripts/verify-comparator.sh "$FOLDER"
 
 ## Contributions and review
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification. Opus contributed Lean proofs, integrated the development and ported the package using Claude Code. Astra reviewed the literature and related formalizations and edited the package.
+**AI contributions**
 
-The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
-Review basis: The two reviews used separate sessions. Each reviewer recorded the expected statement from the sources before seeing the Lean files. Opus reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. Astra reviewed an earlier revision. The closing review checked the subsequent changes to the formalization inputs. The changes to Lean files corrected comments, including proof references and descriptions of support and link weights. The statements, proofs and build configuration stayed the same.
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 
-Both reviews covered the original package and identified documentation issues. No human review is claimed.
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+No human mathematical review is claimed.

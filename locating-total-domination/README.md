@@ -31,8 +31,18 @@ lake build
 
 The solution theorem `FoucaudHenning.conjecture_1` depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The deliberate `sorry` is confined to `Challenge.lean`. [Comparator](https://github.com/leanprover/comparator), run with `comparator.json`, checks that `Solution.lean` proves exactly the Challenge statement with these axioms and replays the proof with the Lean kernel, NanoDa and con-ron.
 
-**AI disclosure.** Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+**AI contributions**
 
-The research was coordinated by a GPT-6.3 Astra orchestrator directing GPT-6.3 Astra agents (the proof, the informal write-up and this formalization), and double-checked by Claude Opus 5.5, under the direction of wispiANt. Claude Opus 5.5 sessions also ported the proof to this template and edited the documents. All reviews were done by AI agents; there was no human mathematical review. See `formalization.yaml`.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+AI review covered the mathematical proof and its case analysis.
+
+No human mathematical review is claimed.
 
 [Repository root](../)

@@ -65,6 +65,16 @@ The two designated statements in Challenge contain deliberate proof holes. Solut
 | LICENSE, lean-toolchain, lake-manifest.json, Lake configuration, comparator.json, metadata format, scripts/check-lean-sources.py, scripts/validate-formalization.rb, scripts/verify-comparator.sh | [PalomarTemplate at 0b86903](https://github.com/PalomarRegistry/PalomarTemplate/tree/0b86903f2555fa132465c8a5c4d9f16d9051a2e0). Project and target names and metadata are specific to this result. The verification script limits cache retrieval to the imported modules. | Apache-2.0 |
 | Mathlib imports | [mathlib4 at b19a33d](https://github.com/leanprover-community/mathlib4/tree/b19a33db3379b26e9dd8e640ee93c4f0548fca0a), fetched by Lake | Apache-2.0 |
 
-Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+**AI contributions**
 
-The Lean formalization was independently reviewed by Claude Opus 5.5 and GPT-6.3 Astra.
+Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+**Independent review**
+
+Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+Independent review covered the Lean formalization.
+
+No human mathematical review is claimed.
