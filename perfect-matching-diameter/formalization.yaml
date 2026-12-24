@@ -19,9 +19,7 @@ project:
     steps through an explicit common neighbour, which with a factorization into two
     involutions gives connectivity and the upper bound; a block factorization of a full cycle,
     paired transpositions and a sign argument give the comparison and the strict bound; and
-    explicit matchings settle n = 3 and n = 4. The paper proof and the Lean formalization were
-    done by a GPT-6.3 Astra orchestrator directing GPT-6.3 Astra agents; Claude Opus 5.5
-    sessions ported the package to this template and double-checked it.
+    explicit matchings settle n = 3 and n = 4.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]

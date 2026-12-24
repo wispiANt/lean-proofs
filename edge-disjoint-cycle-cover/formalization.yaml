@@ -15,9 +15,7 @@ project:
     elementary extension (informal-proof.md, Section 3; not formalized) gives vertex
     connectivity t for every integer t >= 1. Cycles have at least two vertices, as in the paper; under the
     convention of Kouider and Lonc's theorem for graphs, where a single vertex counts as a
-    cycle, the family refutes only k = 3. A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package. GPT-6.3 Astra agents found
-    the counterexample and wrote the first Lean proof; Claude Opus 5.5 agents generalized and
-    packaged it.
+    cycle, the family refutes only k = 3.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]

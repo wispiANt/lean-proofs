@@ -17,7 +17,6 @@ project:
     that fixes the uncovered set) with deterministic counting in place of the random greedy
     process and the entropy step: an energy drift count of good endpoints, grid completions,
     a one-block induction for perfect matchings, and a Holder inequality over uncovered sets.
-    Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]

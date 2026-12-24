@@ -20,7 +20,7 @@ project:
     of these two matrices (for normal Z, |ZAB| = |(ABZ)*|) together with a
     variational form of the Ky Fan norms; Hahn-Banach passes to symmetric gauges, and Cao's
     staircase gives the lower bound. The method adapts Cao's harmonic-mean compression and
-    shared-modulus contraction. Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+    shared-modulus contraction.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]

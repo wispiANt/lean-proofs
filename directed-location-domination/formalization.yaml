@@ -17,10 +17,7 @@ project:
     the number j of repeated classes, then minimizes its non-sources. A projection argument
     bounds the non-sources of D by k; single-vertex additions and twin-freeness show that the
     outside vertices number at most 2k, so n <= 3k + sigma; and leaving one
-    vertex of each nonempty class outside gives T with |T| = n - k. The paper proof and the Lean
-    formalization were done by a GPT-6.3 Astra orchestrator directing GPT-6.3 Astra agents,
-    and double-checked by Claude Opus 5.5; Claude Opus 5.5 sessions also ported the package
-    to this template.
+    vertex of each nonempty class outside gives T with |T| = n - k.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]

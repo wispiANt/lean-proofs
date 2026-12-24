@@ -19,7 +19,7 @@ project:
     explicit automata proved correct as fixed points; value one on even words follows by
     strong induction from four inclusions between regular languages, each checked by a finite
     automaton certificate replayed in the Lean kernel; the counts follow from a
-    fourth-difference recurrence of the automata's path counts. Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+    fourth-difference recurrence of the automata's path counts.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]

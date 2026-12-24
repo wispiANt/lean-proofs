@@ -19,7 +19,7 @@ project:
     on at least 1/8 of assignments, and a union bound n^2 7^t < 8^t) meets all demands at once;
     the cases are all degrees at least n/16, one vertex of degree below n/16, and a second
     vertex of degree below n/5, with a split into two dominating classes when either low-degree vertex has just
-    one neighbour outside the pair. Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+    one neighbour outside the pair.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]

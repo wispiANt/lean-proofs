@@ -15,9 +15,7 @@ project:
     dominating set of size n - k, where k counts the classes. A second set keeps at most k(S)
     coordinates of S, the rest of D, the singleton classes and at most one reserved vertex per
     repeated class, and has size at most 2k. One of the two sets has size at most 2n/3. This package
-    contains the full Lean proof and its informal counterpart. The proof was found and
-    formalized by GPT-6.3 Astra agents directed by a GPT-6.3 Astra orchestrator, and
-    double-checked by Claude Opus 5.5.
+    contains the full Lean proof and its informal counterpart.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]

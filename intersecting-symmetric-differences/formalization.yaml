@@ -97,6 +97,5 @@ alignment:
       module: "Challenge"
       status: "complete"
 acknowledgements: >-
-  Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
   The configuration adapts the Apache-2.0 template at
   https://github.com/wispiANt/lean-proofs/tree/887d2d58d2833728642036324a6c688a1ec9da48/erdos-matching-three

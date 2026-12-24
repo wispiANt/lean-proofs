@@ -15,9 +15,7 @@ project:
     at its centre, is an elementary variant of known examples: at n = 6 it is the paper's
     pentagon with a centre point, and at n = 7k − 1 (k >= 2) Example 2 of Bezdek and
     Henderschedt, for discs of radius 1/4, already has the same rim and the same number of
-    central points; we prove the half-diameter bound directly and then thin to arbitrary n. A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package.
-    GPT-6.3 Astra agents found the proof and wrote the Lean formalization; Claude Opus 5.5
-    agents checked it and wrote the documents.
+    central points; we prove the half-diameter bound directly and then thin to arbitrary n.
   authors:
     - "wispiANt"
   license: "Apache-2.0"

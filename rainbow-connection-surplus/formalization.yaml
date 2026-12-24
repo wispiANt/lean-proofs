@@ -22,7 +22,7 @@ project:
     Edges are coloured by whether they cross the cut. For each such nonedge at that scale,
     one edge of each two-edge witness path is selected using the risk bound at the larger
     scale K^8. Marked edges are flipped independently; a union bound over finite rational
-    weights finishes. Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+    weights finishes.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]

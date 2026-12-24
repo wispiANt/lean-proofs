@@ -19,7 +19,7 @@ project:
     hypotheses; and a finite rank-four estimate with one exceptional vertex. The rank-four
     proof reduces to a finite expectation problem, solved by contradiction with a
     self-consistent stationary law on hub signs (a fixed point via the cubical Sperner lemma)
-    and exact polynomial certificates. Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+    and exact polynomial certificates.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]

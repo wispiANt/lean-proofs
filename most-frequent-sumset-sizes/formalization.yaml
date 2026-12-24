@@ -18,7 +18,7 @@ project:
     a packing count; explicit primitive rows and the authors' gap lemma give the lower bounds;
     a weighted count and truncation in h give the threshold; and exact cubic counts on three
     residue classes mod 12 give the peaks. It builds on the authors' Lean formalization, five
-    modules of which are vendored. Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+    modules of which are vendored.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]

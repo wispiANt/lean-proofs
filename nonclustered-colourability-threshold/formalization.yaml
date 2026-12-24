@@ -16,9 +16,7 @@ project:
     when any vertex is deleted, plus a Latin-square triple system that makes the sequence
     nonclustered. The obstructions grow with the hypergraph, while (A4) controls only sets of
     bounded size. This example addresses neither the strengthened (polynomial-saving) version
-    the authors suggest nor a vertex-transitive version. A GPT-6.3 Astra orchestrator directed GPT-6.3 Astra agents, and a Claude Opus 5.5 orchestrator directed Claude Opus 5.5 agents; Claude Opus 5.5 also ported and double-checked the package. GPT-6.3 Astra
-    agents found the construction and wrote the Lean formalization; Claude Opus 5.5 agents
-    reviewed it and wrote the informal proof.
+    the authors suggest nor a vertex-transitive version.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]

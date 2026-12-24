@@ -119,4 +119,3 @@ alignment:
       lean: "Dow.question42_exact"
       module: "Challenge"
       status: "complete"
-acknowledgements: "Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification."

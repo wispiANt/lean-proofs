@@ -16,7 +16,7 @@ project:
     analogue, without the condition rp >= 1. The proof bounds determinants of compressions to
     k-frames, interpolates them with Hadamard's three-lines theorem, cancels the inner
     geometric-mean factors in a product of three interpolated factors, and then uses two
-    prefix comparisons and a Hahn-Banach supporting functional. Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon collaborated on the mathematical research, formalization, and verification.
+    prefix comparisons and a Hahn-Banach supporting functional.
   authors: ["wispiANt"]
   license: "Apache-2.0"
   responsible_maintainers: ["wispiANt"]
