@@ -1,0 +1,117 @@
+version: "v0.4"
+project:
+  name: "A counterexample at the exact tripartite triangle threshold"
+  description: >-
+    For every odd q, we exhibit a balanced tripartite graph with 4q vertices per part
+    and degree 3q into each other part at every vertex that has no triangle
+    decomposition. The construction refutes the exact r = 3 conjecture.
+  authors: [wispiANt]
+  responsible_maintainers: [wispiANt]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C70]
+sources:
+  - title: "Why triangles cannot partition the edges"
+    type: other
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: "Companion proof of both results."
+  - title: "Clique decompositions of multipartite graphs and completion of Latin squares"
+    authors: [Ben Barber, Daniela Kühn, Allan Lo, Deryk Osthus, Amelia Taylor]
+    contributors:
+      - {name: Ben Barber, role: problem-proposer}
+      - {name: Daniela Kühn, role: problem-proposer}
+      - {name: Allan Lo, role: problem-proposer}
+      - {name: Deryk Osthus, role: problem-proposer}
+      - {name: Amelia Taylor, role: problem-proposer}
+    id: "arXiv:1603.01043v1"
+    type: paper
+    location: "https://arxiv.org/abs/1603.01043v1"
+    relationship: adapts
+    note: "The authors stated Conjecture 1.3 on p. 2 and describe it as implicit in Gustavsson’s work. This project supplies the counterexample for r = 3. Proposition 3.1 gives examples one neighbour below the bound. Corollary 1.6 gives a transfer with positive slack."
+    author_endorsement: not-contacted
+  - title: "A Proof of Nash-Williams’ Conjecture"
+    authors: [Michelle Delcourt, Luke Postle]
+    id: "arXiv:2606.11178v1"
+    type: paper
+    location: "https://arxiv.org/abs/2606.11178v1"
+    relationship: adapts
+    note: "Transfers the congruence of Lemma 13.20 (iii′), p. 82, from ordinary graphs to the tripartite construction."
+    author_endorsement: not-contacted
+  - title: "Beyond Nash-Williams: Counterexamples to Clique Decomposition Thresholds for All Cliques Larger than Triangles"
+    authors: [Michelle Delcourt, Cicely Henderson, Thomas Lesgourgues, Luke Postle]
+    type: paper
+    id: "arXiv:2508.20819v2"
+    location: "https://arxiv.org/abs/2508.20819v2"
+    relationship: background
+    note: "Conjecture 1.5, p. 3, restates the triangle case. Theorem 1.7 treats larger cliques."
+    author_endorsement: not-contacted
+  - title: "Improved bounds on completion of partial Latin squares"
+    authors: [Jack Allsop, Candida Bowtell, Thomas Lesgourgues, Kalina Petrova]
+    type: paper
+    id: "arXiv:2609.37877v1"
+    location: "https://arxiv.org/abs/2609.37877v1"
+    relationship: background
+    note: "Conjecture 1.1, p. 2, restates the triangle case and the following discussion distinguishes Latin square completion. Theorem 1.3 concerns fractional decompositions. Proposition 1.5 and §5 use weights +2 and −1 one degree below the bound and credit the construction to Wanless."
+    author_endorsement: not-contacted
+  - title: "A Generalisation of Transversals for Latin Squares"
+    authors: [Ian M. Wanless]
+    type: paper
+    location: "https://doi.org/10.37236/1629"
+    relationship: background
+    note: "Theorem 2, Case 1, supplies the construction cited by Allsop et al. in §5. Theorem 2 concerns uncompletable k-plexes with k > n/4."
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/jtraverso/multipartite-clique-decompositions/blob/9151e9d6aedda016cecd0919cba8ca103e4c724e/BKLOTGeneralSolution.lean#L106"
+    relationship: other
+    note: "BKLOT2017General.proposition_3_1 specializes at r = 3 to parts of size 8t and degree 6t − 1. It excludes even fractional decompositions one neighbor below the threshold. Here the degree is exactly 3n/4."
+  - id: "https://github.com/jtraverso/triangle-decompositions-tripartite/blob/fd5c713e00cc03454878cdfc3acd8a7c9b0c19de/BKLOTSolution.lean#L85"
+    relationship: other
+    note: "BKLOT2017.corollary_1_6 transfers a fractional threshold to integral decompositions with positive slack. It leaves equality open."
+  - id: "https://github.com/jtraverso/fractional-triangle-decompositions-tripartite/blob/d2331132eac8b9c9c1891ba14162745d567ebfdb/ABLPSolution.lean#L208"
+    relationship: other
+    note: "ABLP2026.theorem_1_3 proves a fractional existence bound below 0.769. Our obstruction concerns integral decompositions at 0.75."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/da9b15ab8c9721efc19d9b9763e6ece65ddc7db7/PaperLib/Combinatorics/LatinSquare/TriangleDecomposition.lean"
+    relationship: independent
+    note: "SimpleGraph.HasTriangleDecomposition uses finite vertex sets. Our transversal encoding is independent. No code imported."
+status:
+  scope: "The full exact triangle disproof and family for odd q. Other orders, fractional decompositions and Latin square completion are outside the scope. Counts refer to Solution."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      tool_setup: "Lean 4 and Mathlib. Python enumeration checked small cases separately."
+      prompting_notes: "Research sessions followed by a solo formalization."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+fidelity:
+  divergences: >-
+    A clique is given by one vertex index per part. Every r-clique has this form by partiteness.
+    The integer degree inequality clears the positive denominator r + 1.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development. No human mathematical review is claimed.
+alignment:
+  namespace: TripartiteNW
+  statements:
+    - source: "informal-proof.md, opening theorem"
+      lean: TripartiteNW.family
+      module: Challenge
+      status: complete
+      note: "All odd q, including 1."
+    - source: "Barber et al., Conjecture 1.3 for r = 3"
+      lean: TripartiteNW.disproof
+      module: Challenge
+      status: complete
+      note: "Negation of the eventual exact threshold claim."
+acknowledgements: "Lean 4 and Mathlib. The Lake configuration follows the repository layout. No third-party Lean proof code was copied."

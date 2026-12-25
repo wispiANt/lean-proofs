@@ -54,6 +54,7 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 | [rainbow-path-q5](rainbow-path-q5/) | Every properly edge-coloured subgraph of the five-dimensional cube with no rainbow path of five edges has at most 64 edges (Crawford–King–Spiro Conjecture 2, five-edge path in dimension five) | [PALOMAR-2026-12-07-000048](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000048&version=1) |
 | [square-difference-graph](square-difference-graph/) | The graph on the integers joining numbers that differ by a nonzero square has finite induced subgraphs of arbitrarily large chromatic number and girth (Alweiss’s Conjecture 6.4) | [PALOMAR-2026-12-20-000091](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000091&version=1) |
 | [tree-switching-zero](tree-switching-zero/) | A single switching makes every distinct adjacency eigenvalue main for any finite tree on at least three vertices. This settles the tree case of Problem 1.6 and leaves the connected regular graph case outside its scope | Pending submission |
+| [tripartite-nw](tripartite-nw/) | For every odd q, a tripartite graph with 4q vertices per part and exactly 3q neighbors in each other part at every vertex has no triangle decomposition. This refutes the triangle case of Conjecture 1.3 of Barber, Kühn, Lo, Osthus and Taylor. | Pending submission |
 
 </details>
 

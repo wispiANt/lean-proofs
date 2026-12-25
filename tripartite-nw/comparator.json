@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["TripartiteNW.family", "TripartiteNW.disproof"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
