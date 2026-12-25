@@ -1,0 +1,125 @@
+version: "v0.4"
+project:
+  name: "Long boards and stability for the Brualdi–Shen conjecture"
+  description: >-
+    A balanced m by n sign board with positive even dimensions m ≤ n tiles by alternating rectangles
+    if m⁶ ≤ 2n. For sufficiently large m every counterexample is within 390 mn m^(−1/400000)
+    edits of a balanced paired signed staircase.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C70"]
+sources:
+  - title: "Packing 4-cycles in Eulerian and bipartite Eulerian tournaments with an application to distances in interchange graphs"
+    authors: ["Raphael Yuster"]
+    contributors:
+      - name: "Richard A. Brualdi"
+        role: problem-proposer
+      - name: "Jian Shen"
+        role: problem-proposer
+    type: paper
+    id: "arXiv:math/0310411v1"
+    location: "Page 1, conjecture attributed to [5]"
+    relationship: background
+    note: "Source for the all-dimensions conjecture and its attribution. The original 2002 text was unavailable."
+    author_endorsement: not-contacted
+  - title: "Directed 4-cycle decompositions of Eulerian bipartite tournaments"
+    authors: ["Danni Li", "Bin Wang"]
+    type: paper
+    id: "arXiv:2612.27174v1"
+    location: "Section 1.1, p. 1, Theorem 1.2, p. 2 and Section 4"
+    relationship: adapts
+    note: "The long-board proof adapts the construction for n ≥ 2m⁷, including signed trails and anchor switches. The threshold and stability conclusion here differ."
+    author_endorsement: not-contacted
+  - title: "Directed 4-cycle decompositions of Eulerian bipartite tournaments"
+    authors: ["Danni Li", "Bin Wang"]
+    type: paper
+    id: "arXiv:2612.27174v2"
+    location: "Theorem 1.3, page 2"
+    relationship: background
+    note: "Covers all m ≤ 6 and also every case with n ≥ 2m⁷."
+    author_endorsement: not-contacted
+  - title: "On the balanced case of the Brualdi-Shen conjecture on 4-cycle decompositions of Eulerian bipartite tournaments"
+    authors: ["Rafael Del Valle Vega"]
+    type: paper
+    id: "10.5614/ejgta.2015.3.2.7"
+    location: "Corollary 5.1, pp. 195–196"
+    relationship: background
+    note: "Reports the square case. Neither proof here uses that claim."
+    author_endorsement: not-contacted
+  - title: "Exact Directed 4-Cycle Packing in Eulerian Bipartite Tournaments and Regular Tournaments: Involution Tilings, Circulant Book Duals, and the Cycle-Density Paradox"
+    authors: ["Lluis Eriksson"]
+    type: paper
+    id: "https://airr.science/papers/ARR-2026-0WZAHR9X25913A4S"
+    location: "Version 1, Section 2.1 and Theorem 2.2"
+    relationship: background
+    note: "Complementary columns give exact decompositions for two and four rows."
+    author_endorsement: not-contacted
+  - title: "From column matchings to a staircase"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "Guide to the two Lean proofs."
+related_formalizations:
+  - id: "https://github.com/wispiANt/lean-proofs/blob/992680939774713dfe054c0bd2accfcdba1dce92/directed-c4-packing/Challenge.lean"
+    relationship: other
+    note: "FracC4.Bipartite.fractional_c4_eulerian and FracC4.Bipartite.c4_packing_eulerian give fractional and approximate guarantees."
+  - id: "https://github.com/wispiANt/lean-proofs/blob/af56dafe56eb48fc846301c1ff38ec003f4ee361/brualdi-interchange-diameter/Challenge.lean"
+    relationship: other
+    note: "BipartiteFeedback.forest_decomposition gives an exact result under an extra structural hypothesis."
+  - id: "https://github.com/wispiANt/lean-proofs/blob/623a5ef8adf6da787df4e0ec08dd14bd1ce6c46e/brualdi-interchange-diameter/Brualdi/EdgeColour.lean"
+    relationship: other
+    note: "Earlier regular_edge_colouring argument. Shen.Long.Reserves.Regular proves the factorization for a matrix of multiplicities by Hall induction."
+  - id: "https://github.com/google-deepmind/formal-papers/tree/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Topology/BorsukUlam"
+    relationship: other
+    note: "Eight unchanged PaperLib modules supply Borsuk–Ulam for the halving proof. See THIRD_PARTY.md."
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti"
+    relationship: other
+    note: "Three unchanged modules for equivariant homotopy and ball actions used by PaperLib."
+status:
+  scope: "Partial answer. The remaining edit neighborhood is unresolved."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "BrualdiShen.long_board"
+      file: "Pilot/LongBoard.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "BrualdiShen.counterexample_stability"
+      file: "Shen/Structure/Crossing.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      tool_setup: "Lean 4.36.0, Mathlib and Lake."
+      prompting_notes: "Formalize exact long-board decomposition and a structural restriction on large counterexamples."
+  notes: >-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon. AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: >-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra. Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development. No human mathematical review is claimed.
+fidelity:
+  divergences: >-
+    The conjecture concerns all Eulerian bipartite tournaments. We prove a sufficient size condition
+    and an asymptotic necessary condition on counterexamples. Signs encode directed edges, and the
+    integral edit inequality is equivalent to the real bound because m is positive.
+alignment:
+  namespace: BrualdiShen
+  statements:
+    - source: "Long-board subrange of the conjecture in Li and Wang §1.1. Positive even m ≤ n and m⁶ ≤ 2n."
+      lean: "BrualdiShen.long_board"
+      module: Challenge
+      status: complete
+    - source: "Necessary condition for a counterexample to the same conjecture for sufficiently large m. Both the aspect and edit bounds hold."
+      lean: "BrualdiShen.counterexample_stability"
+      module: Challenge
+      status: complete
