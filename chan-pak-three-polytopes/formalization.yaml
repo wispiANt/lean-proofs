@@ -1,0 +1,101 @@
+version: "v0.4"
+project:
+  name: "Alexandrov–Fenchel equality with three distinct TU polytopes"
+  description: >-
+    Any polynomial-hierarchy language that decides Alexandrov–Fenchel equality on
+    the specified binary inputs forces the entire hierarchy to collapse to one
+    fixed level. The three pairwise distinct totally unimodular polytopes have
+    dimensions n, n and n−1 in even ambient dimension n at least four.
+    The proof passes through extension ratios and counts of perfect three-dimensional matchings.
+  authors: [wispiANt]
+  responsible_maintainers: [wispiANt]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO, cs.CC]
+  msc2020: ["52A40", "06A07", "68Q15"]
+sources:
+  - title: "Equality cases of the Alexandrov–Fenchel inequality are not in the polynomial hierarchy"
+    authors: [Swee Hong Chan, Igor Pak]
+    contributors:
+      - name: Swee Hong Chan
+        role: problem-proposer
+      - name: Igor Pak
+        role: problem-proposer
+    id: "arXiv:2309.05764v3"
+    type: paper
+    location: "arXiv v3, §10.8, p. 29, unnumbered question following Conjecture 10.1"
+    relationship: adapts
+    note: >-
+      The authors ask whether three distinct polytopes suffice in their hardness theorem.
+      The proof uses the relative extension counts of §4.2 and adapts the comparison
+      gadget of Lemma 7.3. The repeated body in the reduction has codimension one.
+    author_endorsement: not-contacted
+  - title: "Counting linear extensions of restricted posets"
+    authors: [Samuel Dittmer, Igor Pak]
+    id: "arXiv:1802.06312v1"
+    type: paper
+    location: "§7.1, pp. 21–22, equation (7.1)"
+    relationship: background
+    note: "Related denominator formula for graph incidence orders. The proof here interpolates counts for triples."
+  - title: "Alexandrov–Fenchel equality with three distinct TU polytopes"
+    type: other
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: "Proof of the implication with the binary promise and the interpolation argument."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/tree/a83cc06f548cf3e81555fba2de928e8d66fbe8e5"
+    relationship: other
+    note: >-
+      PaperLib supplies Convex.mixedVolume, Order.linearExtensionCount and
+      Computability.inPH_inPOracleClass_PP, among other imports.
+      Challenge.lean adapts selected definitions from this revision under Apache-2.0.
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8"
+    relationship: other
+    note: "Imported Matrix.isTotallyUnimodular_of_col_eq_indicator_sub_indicator."
+  - id: "https://github.com/xttglobal/alexandrov-fenchel-equality/tree/35a6b97569f3ea5f1fc1ce87af6aec5d96c257f5"
+    relationship: other
+    note: "AFEquality.alexandrov_fenchel_equality_iff gives a geometric equality criterion without a complexity bound. No code reused."
+  - id: "https://github.com/Li-FengChen/alexandrov-fenchel-equality-general/tree/df517309648b6b32e99c9e4500ea1b3cdd74c27e"
+    relationship: other
+    note: "AFLean/AFEquality/PolytopalEndpointExteriorAssembly.lean, theorem_ten_one, characterizes equality by certificates without a complexity bound. No code reused."
+status:
+  scope: "Full implication for the three-polytope question in §10.8 with a codimension-one repeated body."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: ChanPak.three_polytope
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      tool_setup: "Lean 4.37.0 with Lake, Mathlib, Tau Ceti and PaperLib."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+fidelity:
+  divergences: >-
+    Hardness on a restricted family suffices. The decision language is unconstrained outside
+    the promise. All rows use signed unit coordinates, with right sides from zero through three.
+    The dimension determines the number of repetitions. Conjecture 10.1 is separate.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development. No human mathematical review is claimed.
+alignment:
+  namespace: ChanPak
+  statements:
+    - source: "Chan and Pak, arXiv:2309.05764v3, §10.8 p. 29, question about three distinct polytopes"
+      lean: ChanPak.three_polytope
+      module: Challenge
+      status: complete
+      note: "Solution.lean proves that any correct PH language for the promised inputs implies a uniform finite collapse."
+acknowledgements: "Mathlib, PaperLib and Tau Ceti. See README.md for source and license details."

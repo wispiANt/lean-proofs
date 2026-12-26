@@ -1,0 +1,16 @@
+name = "chanpak"
+defaultTargets = ["ChanPak", "Challenge", "Solution"]
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers"
+rev = "a83cc06f548cf3e81555fba2de928e8d66fbe8e5"
+[[lean_lib]]
+name = "ChanPak"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
