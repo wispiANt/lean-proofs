@@ -1,0 +1,91 @@
+version: "v0.4"
+project:
+  name: "Kato–Kosuda–Tokushige Conjecture 2 with equality"
+  description: >-
+    For r at least three, the polynomial F minus G of Kato, Kosuda and
+    Tokushige is nonnegative on every nonnegative real tuple. It vanishes
+    exactly on constant tuples. The proof compares geometric sums after
+    logarithmic normalization and handles zeros separately.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+classification:
+  arxiv: ["math.CO", "math.CA"]
+  msc2020: ["26D05", "05E05"]
+sources:
+  - title: "Extending Muirhead’s inequality"
+    authors: ["Mitsuo Kato", "Masashi Kosuda", "Norihide Tokushige"]
+    id: "doi:10.1007/s00373-021-02356-z"
+    type: paper
+    location: "https://n-tokushige.github.io/x/MI_final.pdf, pp. 4–5, (5)–(8) and Conjecture 2"
+    relationship: adapts
+    note: >-
+      Kato, Kosuda and Tokushige posed Conjecture 2 on p. 5 and report
+      computer verification for ranks 3 through 11 on p. 11 of the author PDF. We use their polynomial identity and
+      prove the full statement including equality.
+    author_endorsement: not-contacted
+  - title: "A product inequality and its application to cross-intersecting families"
+    authors: ["Toshihiro Shimizu", "Norihide Tokushige"]
+    id: "arXiv:2609.33187v1"
+    type: paper
+    location: "Version 1, Theorem 1 on p. 1, normalization and Lemmas 1 and 2 on p. 2, balancing on pp. 2–3 and lemma proofs on pp. 3–5"
+    relationship: adapts
+    note: >-
+      The authors prove Conjecture 1 on the open unit cube. We adapt their
+      logarithmic normalization, curvature argument, reduction to one negative
+      argument and balancing step to unrestricted positive inputs. We prove
+      the comparison by a different induction on cross products and handle
+      product one separately.
+    author_endorsement: not-contacted
+  - title: "Kato–Kosuda–Tokushige Conjecture 2 with equality"
+    type: other
+    relationship: other
+    location: "informal-proof.md"
+    note: "Companion proof following the Lean argument."
+related_formalizations: []
+status:
+  scope: >-
+    All r >= 3 and all nonnegative real inputs, including the equivalence
+    characterizing equality. Counts cover Solution and its library.
+    Challenge contains one intentional placeholder.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "kato_kosuda_tokushige"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      tool_setup: "Lean 4.36.0, Lake and mathlib. The proof uses finite sums and real analysis."
+  notes: >-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon. AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+fidelity:
+  divergences: >-
+    Fin r indexes inputs from zero. Each elementary symmetric polynomial
+    sums over subsets of the given size. The range for j includes r-2.
+    Internally m = r-1 and B denotes G. No restriction on the product.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+alignment:
+  statements:
+    - source: "Kato, Kosuda and Tokushige, Extending Muirhead’s inequality, author PDF p. 5, Conjecture 2"
+      lean: "kato_kosuda_tokushige"
+      module: "Challenge"
+      status: "complete"
+      note: "The inequality and the characterization of equality are proved together in Solution.lean."
+acknowledgements: >-
+  The project uses Lean and mathlib. Its Lake and comparator configuration
+  follows the Apache-2.0 repository example perfect-matching-diameter.
+  The proof was developed for this project without vendored proof code.
