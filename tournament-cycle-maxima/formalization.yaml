@@ -1,0 +1,151 @@
+version: "v0.4"
+project:
+  name: "Maximum cycle counts in tournaments of odd order"
+  description: "Every maximizer is doubly regular for fixed m ≥ 5 with 4 ∤ m and sufficiently large n ≡ 3 modulo 4 admitting such a tournament. At n ≡ 1 modulo 4 we bound the six-cycle gap by 5n(n−1)(n−5)/96 for n ≥ 9 admitting a nearly doubly regular tournament."
+  authors: [wispiANt]
+  responsible_maintainers: [wispiANt]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C20, 05C35]
+sources:
+  - title: Counting directed cycles by collisions
+    type: other
+    relationship: other
+    location: informal-proof.md
+  - title: On 5-cycles and strong 5-subtournaments in a tournament of odd order n
+    authors: [S. V. Savchenko]
+    contributors:
+      - name: S. V. Savchenko
+        role: problem-proposer
+    id: arXiv:2403.19555v1
+    type: paper
+    relationship: adapts
+    note: S. V. Savchenko poses conjecture (14). This package proves the doubly regular branch for fixed m ≥ 5 with 4 ∤ m and gives a cubic gap bound at six on the nearly doubly regular branch. Theorem 1, p. 11, already implies strict comparison at five by its sharp bound for odd n ≥ 5 with equality exactly for doubly regular tournaments. Pages 3–4 credit Kendall and Babington Smith for triples. Pages 14–15 report a regular six-cycle bound in [28, Theorem 4] and evidence at seven in [29]. These historical credits are indirect.
+    author_endorsement: not-contacted
+  - title: On the number of 8-cycles for two particular regular tournaments of order n with diametrically opposite local properties
+    authors: [S. V. Savchenko]
+    id: arXiv:2403.07629v1
+    type: paper
+    relationship: background
+    location: pp. 2–3, including footnote 1
+    note: Describes the prime-order quadratic residue tournament and the local near regularity condition. The separate question about an unrestricted six-cycle upper bound motivates the auxiliary polynomial estimate.
+  - title: Cycles of a given length in tournaments
+    authors: [Andrzej Grzesik, Daniel Král’, László Miklós Lovász, Jan Volec]
+    id: arXiv:2008.06577v3
+    type: paper
+    relationship: background
+    location: Theorem 1, p. 2
+    note: The limiting ratio of the unrestricted maximum to the random expectation is one for fixed lengths ≥ 3 excluding multiples of four. This leaves the lower-order differences undetermined.
+  - title: On the Number of 5-Cycles in a Tournament
+    authors: [Natasha Komarov, John Mackey]
+    id: arXiv:1410.6828v3
+    type: paper
+    relationship: background
+    location: Theorem 2.1 and Corollary 2.2
+    note: Edge-score formula and upper bound at five. Savchenko uses this formula in the argument for Theorem 1. The present proof uses collision counts.
+related_formalizations:
+  - id: https://github.com/wispiANt/lean-proofs/tree/31548c412710d7f8e7f8e1c2e967cbbb8e7190e6/savchenko-tournament-cycles
+    relationship: adapts
+    note: PALOMAR-2026-12-24-000216. Solution.lean already proves SavchenkoEight.cycleCount_sequences and SavchenkoEight.exists_doublyRegular_of_prime. SavchenkoEight.seven_cycles_upper and SavchenkoEight.seven_cycles_le cover regular competitors from order 17. We share definitions, rotation counting and the prime construction and adapt matrix arguments. MCycles/Six and NearMax also use our finite six-cycle work and our five-cycle local degree and finite search arguments.
+  - id: https://github.com/google-deepmind/formal-papers/tree/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Combinatorics/Digraph
+    relationship: other
+    note: DoublyRegularTournament.lean, Digraph.IsDoublyRegularTournament.card_eq gives n = 4q + 3 via common successors. AntiTraceable.lean, Digraph.isTournament_paleyTournament proves the field orientation. SubdigraphCount.lean, Digraph.subdigraphCount_mul_autCount_eq_ismCount gives the general symmetry factor.
+  - id: https://github.com/TauCetiProject/TauCeti/tree/f5dcd9f0769ee52f239c814bed2c5e5ada20dfb5/TauCeti/Combinatorics/Digraph/Tournament
+    relationship: other
+    note: Paley.lean, TauCeti.isTournament_paleyTournament_iff concerns the field orientation. The prime witness here also requires local regularity.
+  - id: https://github.com/google-deepmind/formal-papers-2025/tree/2b76adaaed316373e74e4d8467083fc1f8d8b6c7/arxiv/2502.12090/Papers/arxiv_2502_12090
+    relationship: other
+    note: Formalization of Shohei Satake, arXiv:2502.12090v2. In Papers.arxiv_2502_12090, Defs.lean gives equivalent IsDoublyRegularTournament and IsNearlyDoublyRegularTournament predicates on the stated ranges. TournamentLemmas.lean includes lem_ND1_iff and isNearlyDoublyRegularTournament_tabibNine. Existence at nine is separate from the gap bound.
+  - id: https://github.com/google-deepmind/formal-papers-2026/tree/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv/2609.25282/Papers/arxiv_2609_25282
+    relationship: other
+    note: DoublyRegular.lean, Papers.arxiv_2609_25282.isDoublyRegularTournament_iff_matrix_eq gives a matrix characterization of double regularity.
+  - id: https://github.com/aliromman/math/tree/a287b97f4b89a8bcf8eba0d9c5994b817793a453/conjectures/SavchenkoSix
+    relationship: other
+    note: Ali Romman, SavchenkoSix.gap and SavchenkoSix.resolution compare regular tournaments from below with the carousel at six, using rooted counts. The present upper bound allows arbitrary competitors.
+  - id: https://github.com/aliromman/math/tree/ef01461f069ad1180b5857de04db8e7799612d50/conjectures/SavchenkoSix
+    relationship: adapts
+    note: MCycles/Six/Walks6.lean adapts repeated-vertex sums from Repeated.lean and TupleSums.lean (SavchenkoSix.repeated_count). See the license and notice.
+status:
+  scope: Partial answer to (14) under the stated restrictions. The exact result has no explicit threshold. The six-cycle approximation holds from order nine. Counts exclude deliberate Challenge placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: SavchenkoEight.cycleCount_sequences
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: SavchenkoEight.doublyRegular_order
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: SavchenkoEight.exists_doublyRegular_of_prime
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: SavchenkoEight.cycles_lt_doublyRegular
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: SavchenkoEight.most_cycles_doublyRegular
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: SavchenkoEight.savchenko_14_three_mod_four
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: SavchenkoEight.most_cycles_attained
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: SavchenkoEight.six_cycles_ndr_gap
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: SavchenkoEight.savchenko_14_partial
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+fidelity:
+  divergences: Excludes m = 3. At orders one modulo four only the length-six gap is bounded. This package leaves exact equality there unresolved. The strict comparison strengthens the restricted equality of maxima.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+alignment:
+  namespace: SavchenkoEight
+  statements:
+    - source: Savchenko (14), p. 15
+      lean: SavchenkoEight.savchenko_14_three_mod_four
+      module: Challenge
+      status: partial
+      note: Fixed m ≥ 5 excluding multiples of four, sufficiently large n ≡ 3 modulo 4 with a doubly regular tournament.
+    - source: Savchenko (14), p. 15
+      lean: SavchenkoEight.savchenko_14_partial
+      module: Challenge
+      status: partial
+      note: Adds the gap between actual maxima at six for n ≥ 9 congruent to one modulo four admitting a nearly doubly regular tournament.
