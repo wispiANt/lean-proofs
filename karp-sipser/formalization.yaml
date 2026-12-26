@@ -1,0 +1,159 @@
+version: "v0.4"
+project:
+  name: "Exact Karp–Sipser bounds and giant core parity"
+  description: >-
+    In sparse independent-edge graphs with fixed c ≥ 0 away from e, the
+    Karp–Sipser isolate counts give the exact maximum bipartite matching
+    size and the exact maximum number of vertices covered by disjoint
+    edges and cycles in an ordinary graph, with high probability. For
+    fixed c > e the order of the giant component of the ordinary
+    Karp–Sipser core is asymptotically even or odd with equal probability.
+    Its parity is asymptotically independent of the pair of cycle counts.
+    We also prove convergence in probability of the live core fraction.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C80", "05C70"]
+
+sources:
+  - title: "The exact rank of sparse random graphs"
+    type: paper
+    authors: ["Margalit Glasgow", "Matthew Kwan", "Ashwin Sah", "Mehtaab Sawhney"]
+    contributors:
+      - name: "Margalit Glasgow"
+        role: problem-proposer
+      - name: "Matthew Kwan"
+        role: problem-proposer
+      - name: "Ashwin Sah"
+        role: problem-proposer
+      - name: "Mehtaab Sawhney"
+        role: problem-proposer
+    id: "https://arxiv.org/abs/2303.05435v1"
+    location: "Section 13.1, p. 42. Theorem 1.2, p. 4, Definitions 1.4–1.5, p. 5, Lemma 4.3(A), p. 13, and Corollary 5.2, p. 15."
+    relationship: adapts
+    note: >-
+      Glasgow, Kwan, Sah and Sawhney pose the three predictions in prose.
+      This project translates the exact equalities for Corollary 5.2(B)
+      and the upper bound for σ in (A), called (A2) in §13.1, together with
+      the equidistribution of giant core parity into Lean
+      and proves them. We also formalize the adjacent independence assertion
+      and the established vertex-count part of Lemma 4.3(A), p. 13.
+      Both subcritical equalities follow from Lemmas 4.4 and 5.1.
+  - title: "A central limit theorem for the matching number of a sparse random graph"
+    type: paper
+    authors: ["Margalit Glasgow", "Matthew Kwan", "Ashwin Sah", "Mehtaab Sawhney"]
+    id: "https://arxiv.org/abs/2402.05851v2"
+    location: "Theorem 2.2, p. 3"
+    relationship: background
+    note: "Restates the positive core density result."
+  - title: "Perfect matchings in random graphs with prescribed minimal degree"
+    type: paper
+    authors: ["Alan Frieze", "Boris Pittel"]
+    id: "https://doi.org/10.1007/978-3-0348-7915-6_11"
+    location: "Theorem 2, as described in Zbl 1055.05135"
+    relationship: background
+    note: "Indirect comparison via the review. The matching formula can leave one additional vertex unmatched."
+  - title: "Perfect matchings in random bipartite graphs with minimal degree at least 2"
+    type: paper
+    authors: ["Alan Frieze"]
+    id: "https://doi.org/10.1002/rsa.20044"
+    location: "Abstract"
+    relationship: background
+    note: "The balanced minimum-degree model differs from the potentially unequal sides of the peeled core."
+    author_endorsement: not-contacted
+  - title: "Exact Karp–Sipser bounds and giant core parity"
+    type: other
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: "A guide to the Lean arguments and their correspondence with the three predictions."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Combinatorics/RandomBipartite/TwoCorePeeling.lean"
+    relationship: other
+    note: "KLeftRegularConfig.exists_subcritical_twoCore_typical_prob_le treats the 2-core in a left-regular configuration model. Here an ordinary peeling step removes both the leaf and its neighbour."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Probability/ConfigurationModel/GiantComponent.lean"
+    relationship: other
+    note: "tendsto_largestComponentVertices_of_supercritical studies giant order in the configuration model. The present parity law concerns the giant after Karp–Sipser peeling."
+
+status:
+  scope: >-
+    Five asymptotic results in the binomial models G(n,n,c/n) and G(n,c/n).
+    The two exact bounds hold for fixed nonnegative c different from e.
+    For fixed c greater than e we prove fair parity, its joint independence
+    from the two cycle statistics and the positive limiting core density.
+    We leave open here the critical case, independence between the counts
+    and limiting rank discrepancies.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5/5.6", "Claude Fable 5.2", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "AI-assisted research and Lean proof development with local compilation and axiom checks."
+      prompting_notes: "The maintainer selected the mathematical scope and requested unconditional Lean proofs."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+fidelity:
+  divergences: >-
+    Each side of the bipartite graph has n vertices. A permutation on a
+    subset encodes disjoint edges and cycles, counting covered vertices.
+    Isolates are counted after all leaf steps and before discarding them.
+    All completed peeling orders are quantified. Capping the edge probability
+    at one for small n leaves the limits unchanged. The parity event
+    requires a unique component of linear order containing more than half
+    the live vertices, with at most ε n vertices outside it for any fixed
+    ε > 0. The independence target uses the largest component even on
+    exceptional graphs. Its joint law approaches the product of a fair
+    bit and the finite-size pair distribution in total variation. We treat
+    both s(G) and s(core(G)). The density target asserts existence of a
+    positive constant. CoreOrder.lean also supplies its formula.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus 5.5/5.6", "GPT-6.2/6.3 Astra"]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent reviewers compared all five statements and their definitions with the source, examined the main proof arguments and checked the verification logs. They sampled supporting proofs. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+
+alignment:
+  namespace: KarpSipser
+  statements:
+    - source: "Glasgow et al., arXiv:2303.05435v1, §13.1 p. 42, equality in Corollary 5.2(B)"
+      lean: KarpSipser.bipartite_matching
+      module: Challenge
+      status: complete
+      note: "With high probability the maximum matching has n − max(i₁,i₂) edges."
+    - source: "Glasgow et al., arXiv:2303.05435v1, §13.1 p. 42, Corollary 5.2(A), upper bound for σ (referred to as (A2) in §13.1)"
+      lean: KarpSipser.ordinary_coverage
+      module: Challenge
+      status: complete
+      note: "With high probability disjoint edges and cycles cover a maximum of n − i vertices."
+    - source: "Glasgow et al., arXiv:2303.05435v1, §13.1 p. 42, giant component parity"
+      lean: KarpSipser.giant_order_parity
+      module: Challenge
+      status: complete
+      note: "For c > e either prescribed parity of the giant core component has limiting probability 1/2."
+    - source: "Glasgow et al., arXiv:2303.05435v1, Lemma 4.3(A), p. 13, vertex count"
+      lean: KarpSipser.positive_core_density
+      module: Challenge
+      status: complete
+      note: "Supporting result for c > e. The live core fraction converges in probability to a positive constant."
+    - source: "Glasgow et al., arXiv:2303.05435v1, §13.1 p. 42, joint independence and fair parity"
+      lean: KarpSipser.parity_cycle_independence
+      module: Challenge
+      status: complete
+      note: "The largest component parity approaches an independent fair bit jointly with isolated odd and special cycle counts."
+
+acknowledgements: "Lean 4 and Mathlib. The proofs use project code with Mathlib as a dependency. No code from the related formalizations was incorporated."

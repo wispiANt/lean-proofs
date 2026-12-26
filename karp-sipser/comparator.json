@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "KarpSipser.bipartite_matching",
+    "KarpSipser.ordinary_coverage",
+    "KarpSipser.giant_order_parity",
+    "KarpSipser.positive_core_density",
+    "KarpSipser.parity_cycle_independence"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

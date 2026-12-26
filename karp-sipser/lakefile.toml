@@ -1,0 +1,20 @@
+name = "KSFinite"
+version = "1.0.0"
+defaultTargets = ["KSFinite", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+
+[[lean_lib]]
+name = "KSFinite"
+roots = ["KarpSipserJoint", "CoreOrder", "CycleBias", "JBalance", "JBalanceCount", "JBig", "JDefs", "JEvents", "JHigh", "JHighEdge", "JLimit", "JReverse", "JReverseCount", "JReverseLocal", "KSApprox", "KSAssembly", "KSAttachment", "KSBasic", "KSBridge", "KSConcentration", "KSCore", "KSDeficit", "KSDouble", "KSDoubleConditional", "KSDoublePartition", "KSDoubleWitness", "KSExposure", "KSHall", "KSLeaf", "KSLocal", "KSLocalClean", "KSLocalMoment", "KSLocalProtect", "KSLocalTest", "KSMoment", "KSRandom", "KSRect", "KSRectLabels", "KSRectLimit", "KSRectMass", "KSRectRare", "KSRectRates", "KSRectSplit", "KSRectWords", "KSReduction", "KSScalar", "KSSelect", "KSStability", "KSStar", "KSStarLaw", "KSStatement", "KSTerminal", "KSU", "KSUBoost", "KSULarge", "KSUModels", "KSUMoment", "KSUPick", "KSUPin", "KSUPins", "KSUPred", "KSUShift", "KSUSwitch", "KSUSwitchCore", "KSUThin", "KSUcolor", "KSUcomponent", "KSUex", "KSUforce", "KSUforward", "KSUglobal", "KSUlocal", "KSUlocalBoxes", "KSUlocalCollision", "KSUlocalCrude", "KSUlocalDense", "KSUlocalInternal", "KSUlocalJoint", "KSUlocalMoment", "KSUlocalNear", "KSUlocalNearLabels", "KSUlocalNearLimit", "KSUlocalNearMass", "KSUlocalOrient", "KSUlocalPair", "KSUlocalTilt", "KSUlocalWeighted", "KSUlocalWords", "KSUordMass", "KSUordWords", "KSUordinary", "KSUrank", "KSUrect", "KSUrectAttach", "KSUrectAugment", "KSUrectBase", "KSUrectBound", "KSUrectContact", "KSUrectExclude", "KSUrectFinish", "KSUrectLaw", "KSUrectPacket", "KSUrectRoles", "KSUrectSelect", "KSUrectSplit", "KSUrectStable", "KSUrectStats", "KSUrectTransfer", "KSUrole", "KSUstatement", "KSUtest", "KSWarning", "KarpSipser", "KarpSipserOrdinary", "KarpSipserParity", "MarkedCycles", "Original", "PBalance", "PBase", "PEstimate", "PFlow", "PGiant", "PGiantBridge", "PGiantResample", "PGiantSmall", "PInterpret", "PLimit", "PSize", "PSizeIso", "PSizeLaw", "PSizeLocal", "PSizeMoment", "PSwitch", "PSwitchCore", "PSwitchCount", "PSwitchDefs", "PSwitchInverse", "PSwitchReplay", "Triple", "VerifyKS", "VerifyOrdinary", "VerifyParity"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
