@@ -2,6 +2,8 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
+    "Hypergraph.not_weakLovaszMatchingConjectureFor_of_three_le",
+    "Hypergraph.exists_deletion_profile",
     "Hypergraph.not_weakLovaszMatchingConjectureFor_three",
     "Hypergraph.exists_deletion_costs_three_five"
   ],

@@ -15,7 +15,7 @@ public import Mathlib.Data.Set.Card
 @[expose] public section
 
 /-!
-# Conjecture 4.3 of Clow, Haxell and Mohar fails in rank three
+# Conjecture 4.3 of Clow, Haxell and Mohar fails in every rank at least three
 
 A. Clow, P. Haxell, B. Mohar, arXiv:2505.05339v2, Conjecture 4.3 (p. 13):
 
@@ -24,7 +24,7 @@ A. Clow, P. Haxell, B. Mohar, arXiv:2505.05339v2, Conjecture 4.3 (p. 13):
 
 `Hypergraph.WeakLovaszMatchingConjectureFor r` is the assertion for one rank `r` and all finite `H`
 with at least one edge. (Without an edge the assertion fails trivially, so this is the charitable
-reading.) Only rank three is refuted here.
+reading.)
 -/
 
 namespace Hypergraph
@@ -79,6 +79,25 @@ def WeakLovaszMatchingConjectureFor (r : ℕ) : Prop :=
 least element is the cost `D(k)`. -/
 def deletionSizes (H : Hypergraph V) (k : ℕ) : Set ℕ∞ :=
   {d | ∃ S ⊆ V(H), S.encard = d ∧ (H.deleteVertices S).matchingNum + k ≤ H.matchingNum}
+
+/-- Sizes of vertex covers, with the same convention as deletionSizes. -/
+def coverSizes (H : Hypergraph V) : Set ℕ∞ :=
+  {d | ∃ S ⊆ V(H), S.encard = d ∧ ∀ e ∈ E(H), ∃ v ∈ e, v ∈ S}
+
+/-- In each rank a single witness defeats all k from 1 to r-1. -/
+theorem not_weakLovaszMatchingConjectureFor_of_three_le {r : ℕ} (hr : 3 ≤ r) :
+    ¬ WeakLovaszMatchingConjectureFor r := by
+  sorry
+
+/-- One hypergraph realizes the entire sharp profile, including the cost of
+destroying every edge. The last summand in the size condition is ceil(C/(r-1)). -/
+theorem exists_deletion_profile {r C n : ℕ} (hr : 3 ≤ r) (hc : 1 ≤ C)
+    (hn : r * (C-1) + 1 + C + (C + (r-1) - 1) / (r-1) - 1 ≤ n) :
+    ∃ H : Hypergraph (Fin (r*n)), V(H) = Set.univ ∧ H.IsPartite r ∧ E(H).Nonempty ∧
+      H.matchingNum = ↑(n-C) ∧ IsLeast H.coverSizes (↑n : ℕ∞) ∧
+      ∀ k : ℕ, 1 ≤ k → k ≤ n-C →
+        IsLeast (H.deletionSizes k) (↑(min (r*k) (C+k)) : ℕ∞) := by
+  sorry
 
 /-- Conjecture 4.3 of Clow, Haxell and Mohar is false for `r = 3`. -/
 theorem not_weakLovaszMatchingConjectureFor_three : ¬ WeakLovaszMatchingConjectureFor 3 := by

@@ -1,10 +1,11 @@
 version: "v0.4"
 project:
-  name: "A rank-three counterexample to the matching deletion conjecture of Clow, Haxell and Mohar"
+  name: "Matching deletion in every rank at least three"
   description: >-
-    In a tripartite 3-uniform hypergraph on 33 vertices with matching number 8,
-    the fewest vertices whose deletion lowers the matching number by at least one
-    or at least two are respectively 3 and 5. This refutes Conjecture 4.3 at rank three.
+    For each r ≥ 3 a single finite r-partite r-uniform hypergraph defeats all
+    choices in Conjecture 4.3 of Clow, Haxell and Mohar. The construction
+    realizes D(k) = min(rk, C+k) for every positive k up to the matching number,
+    with C equal to the difference between the cover and matching numbers.
   authors: ["wispiANt"]
   responsible_maintainers: ["wispiANt"]
   license: Apache-2.0
@@ -12,7 +13,7 @@ classification:
   arxiv: ["math.CO"]
   msc2020: ["05C65", "05C70"]
 sources:
-  - title: "Matching deletion in three parts"
+  - title: "Matching deletion in every rank at least three"
     type: other
     relationship: other
     location: "informal-proof.md"
@@ -27,7 +28,7 @@ sources:
     id: "arXiv:2505.05339v2"
     relationship: adapts
     location: "Conjecture 4.3, p. 13"
-    note: "Clow, Haxell and Mohar refute the original Lovász conjecture and propose Conjecture 4.3 allowing a choice of k. This package supplies a 33-vertex rank-three counterexample to their weakening for both k = 1 and k = 2."
+    note: "Clow, Haxell and Mohar refute the original Lovász conjecture and propose Conjecture 4.3 allowing a choice of k. This package supplies counterexamples to their weakening for every rank at least three, including a 33-vertex rank-three example defeating both k = 1 and k = 2."
     author_endorsement: not-contacted
   - title: "Infinitely many counterexamples to a conjecture of Lovász"
     authors: ["Aida Abiad", "Frederik Garbe", "Xavier Povill", "Christoph Spiegel"]
@@ -36,6 +37,13 @@ sources:
     relationship: background
     location: "Theorems 2 and 3, p. 3, and section 5, p. 10"
     note: "The cubic family obstructs the one-step requirement. Section 5 discusses the weakening."
+  - title: "An explicit covering bound for four-partite hypergraphs"
+    authors: ["Peiwei Wu", "Qian Peng"]
+    type: paper
+    id: "doi:10.5281/zenodo.24991258"
+    relationship: background
+    location: "9 December 2026, §7, Theorem 15 and §7.1, pp. 16–17, and §8, p. 21"
+    note: "Wu and Peng give four-partite examples with D(1) = 4 for every matching number at least 120. They leave open the rank-four question with at most 3k deletions and positive matching number. Our profile with r = 4, C = 7 and n = 35 gives costs 4, 8 and 10 for k = 1, 2 and 3."
   - title: "A counterexample to Ryser’s covering conjecture"
     authors: ["OpenAI"]
     type: paper
@@ -55,13 +63,21 @@ sources:
     relationship: background
     location: "Version 1, abstract"
     note: "Reports intersecting examples with cover number r at large ranks. Only the abstract was checked."
+  - title: "Graph-Theory-LLM-Proofs, matching blockers and the p-fold-cover lemma"
+    type: other
+    relationship: background
+    location: "https://github.com/graph-theory-AI/Graph-Theory-LLM-Proofs/blob/346c3b2a7166fac13e12bda4bea4f7588f4ec9f7/attacks/2505.05339__02/output.md"
+    note: "Sections 2 and 3 give the rk and cover bounds, the latter at p = 1. Hypergraph.deletion_from_cover proves the bound for any cover."
 related_formalizations:
+  - id: "https://github.com/wispiANt/lean-proofs/tree/52c464d724b3a280b8df9ef1b246b602466b0471/matching-deletion"
+    relationship: other
+    note: "The earlier package supplies Hypergraph.deletionSizes and the statements of Hypergraph.not_weakLovaszMatchingConjectureFor_three and Hypergraph.exists_deletion_costs_three_five. MatchingDeletion.General.Graph adapts the row interface of MatchingDeletion.Example."
   - id: "https://github.com/kyleglsn22-spec/open-problems-lab/blob/a378d849dad3fffa4328d3b8d6bf3bf4f4cb23e8/Lab/LovaszRyser/Main.lean"
     relationship: other
     note: "OpenProblemsLab.LovaszRyser.not_lovaszConjecture3 obstructs k = 1 using GP(11,2). Four deletions suffice for k = 2 there."
   - id: "https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2"
     relationship: other
-    note: "OAI.RyserCoveringCounterexample.exists_prime_eventually_counterexampleRank in Construction/Main.lean gives large-rank obstructions via matching number one and cover number r."
+    note: "OAI.RyserCoveringCounterexample.exists_prime_eventually_counterexampleRank in Construction/Main.lean gives obstructions in infinitely many ranks via matching number one and cover number r."
   - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Hypergraph/PartiteMatching.lean"
     relationship: other
     note: >-
@@ -70,12 +86,24 @@ related_formalizations:
       in Challenge and MatchingDeletion.Defs. See README.md for the three source files.
 status:
   scope: >-
-    Rank three and the exact deletion costs of one example. The two placeholders in
+    Every rank r ≥ 3. For C ≥ 1 and n ≥ r(C-1)+C+ceil(C/(r-1)), one hypergraph
+    on rn vertices has matching number n-C, cover number n and attained minimum
+    deletion costs min(rk,C+k) for 1 ≤ k ≤ n-C. The four placeholders in
     Challenge are excluded from the solution counts.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
+    - declaration: "Hypergraph.not_weakLovaszMatchingConjectureFor_of_three_le"
+      file: "MatchingDeletion/General.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Hypergraph.exists_deletion_profile"
+      file: "MatchingDeletion/General.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
     - declaration: "Hypergraph.not_weakLovaszMatchingConjectureFor_three"
       file: "Solution.lean"
       sorry_count: 0
@@ -89,13 +117,8 @@ status:
 automation:
   methods:
     - method: agent
-      models:
-        - Claude Opus 5.5/5.6
-        - Claude Fable 5.2
-        - GPT-6.2 Sol
-        - GPT-6.2/6.3 Astra
-        - Gemini 4 Neon
-      tool_setup: Lean 4, Mathlib and Lake.
+      models: ["Claude Opus 5.5/5.6", "Claude Fable 5.2", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      tool_setup: "Lean 4, Mathlib and Lake."
   notes: |-
     Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
 
@@ -107,9 +130,7 @@ fidelity:
     The size is exactly k(r-1), and the inequality adds k to the remaining matching number.
 review:
   status: agent-reviewed
-  reviewers:
-    - Claude Opus 5.5/5.6
-    - GPT-6.2/6.3 Astra
+  reviewers: ["Claude Opus 5.5/5.6", "GPT-6.2/6.3 Astra"]
   notes: |-
     Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
@@ -119,6 +140,16 @@ review:
 alignment:
   namespace: Hypergraph
   statements:
+    - source: "Clow, Haxell and Mohar, Conjecture 4.3, p. 13, refutation for each r ≥ 3"
+      lean: "Hypergraph.not_weakLovaszMatchingConjectureFor_of_three_le"
+      module: Challenge
+      status: complete
+      note: "For every r ≥ 3 one finite nonempty hypergraph defeats every permitted k."
+    - source: "Supporting construction of this package"
+      lean: "Hypergraph.exists_deletion_profile"
+      module: Challenge
+      status: complete
+      note: "For every eligible r, C and n the same witness attains all minimum costs, including the full cover cost."
     - source: "Clow, Haxell and Mohar, Conjecture 4.3, p. 13, refutation for r = 3"
       lean: "Hypergraph.not_weakLovaszMatchingConjectureFor_three"
       module: Challenge

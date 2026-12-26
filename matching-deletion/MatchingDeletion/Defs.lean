@@ -15,7 +15,7 @@ public import Mathlib.Data.Set.Card
 @[expose] public section
 
 /-!
-# Conjecture 4.3 of Clow, Haxell and Mohar fails in rank three
+# Conjecture 4.3 of Clow, Haxell and Mohar fails in every rank at least three
 
 A. Clow, P. Haxell, B. Mohar, arXiv:2505.05339v2, Conjecture 4.3 (p. 13):
 
@@ -24,7 +24,7 @@ A. Clow, P. Haxell, B. Mohar, arXiv:2505.05339v2, Conjecture 4.3 (p. 13):
 
 `Hypergraph.WeakLovaszMatchingConjectureFor r` is the assertion for one rank `r` and all finite `H`
 with at least one edge. (Without an edge the assertion fails trivially, so this is the charitable
-reading.) Only rank three is refuted here.
+reading.)
 -/
 
 namespace Hypergraph
