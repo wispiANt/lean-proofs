@@ -198,6 +198,7 @@ These projects give new bounds, special cases or extensions. Some asymptotic con
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
+| [cancellative-counterexamples](cancellative-counterexamples/) | For every r ≥ 8, a cancellative family of r-sets on 4r−2 points exceeds the balanced r-partite bound conjectured by Bollobás. For each fixed r ≥ 9, the bound fails for all sufficiently large orders. See [Shearer’s construction and related work](cancellative-counterexamples/#mathematical-sources). | Pending submission |
 | [cancellative-five-exact](cancellative-five-exact/) | For every n, the largest cancellative family of five-element subsets has size $\prod_{i=0}^4\lfloor(n+i)/5\rfloor$. Equality holds precisely for the complete balanced five-partite family up to relabeling. See the [prior attribution](cancellative-five-exact/#source-and-scope). | Pending submission |
 | [cancellative-five](cancellative-five/) | Cancellative five-uniform hypergraphs have Turán density 24/625. The balanced complete five-partite construction is optimal whenever 5 divides n and for all sufficiently large n. See [the all-order theorem](cancellative-five-exact/) for the exact value and equality cases. | Pending submission |
 | [asymptotic-tt3-packing](asymptotic-tt3-packing/) | Every sufficiently large tournament admits arc-disjoint transitive triples covering all but a vanishing fraction of its arcs. | Pending submission |
