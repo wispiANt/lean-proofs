@@ -149,6 +149,7 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 | [evenhulls](evenhulls/) | Exact maximum convex hull area, in units of one cell, for n regular congruent k-gons connected along full edges with disjoint interiors, for every n ≥ 1 and even k ≥ 8 | Pending submission |
 | [half-diameter-subsets](half-diameter-subsets/) | For every n ≥ 2 there is an n-point planar set of diameter 1 in which every subset of diameter at most 1/2 has at most ⌈(n + 1)/7⌉ points, so Conjecture 21 of Dumitrescu and Lángi, g(n) = n/6 − O(1), is false; the construction is close to Bezdek and Henderschedt's Example 2 | Pending submission |
 | [kurz](kurz/) | Kurz’s Conjecture 11.13 on splitting binary divisible point sets into disjoint subspaces for a multiplier tending to infinity | Pending submission |
+| [rado-plane-selection](rado-plane-selection/) | Pairwise disjoint selections cover at least 100/829 of the union area for axis-parallel squares and 5/39 for disks of arbitrary radii (Dall’Ara–Dumitrescu, §7.2(3)) | Pending submission |
 | [separableballs](separableballs/) | Minimum convex hull volume for totally separable unit balls in dimensions 3–41 (Bezdek–Lángi, Conjecture 3, with 5–41 following from Stolzenberg) | Pending submission |
 
 </details>

@@ -1,0 +1,121 @@
+version: v0.4
+project:
+  name: Disjoint selections for squares and disks
+  description: For finite indexed families, pairwise disjoint members cover at least 100/829 of the union area for closed axis-parallel squares of positive half-side and at least 5/39 for closed Euclidean disks of nonnegative radius.
+  authors:
+  - wispiANt
+  responsible_maintainers:
+  - wispiANt
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  msc2020:
+  - 52C15
+sources:
+- title: 'Rado’s covering problem for cubes and balls: a survey'
+  authors:
+  - Gian Maria Dall’Ara
+  - Adrian Dumitrescu
+  contributors:
+  - name: Richard Rado
+    role: problem-proposer
+  - name: Gian Maria Dall’Ara
+    role: problem-proposer
+  - name: Adrian Dumitrescu
+    role: problem-proposer
+  type: paper
+  id: arXiv:2604.17509v3
+  location: Definition 3.3 and preceding paragraph, p. 4, cubes and balls, p. 5, and §7.2(3), p. 13
+  relationship: background
+  note: The survey credits Richard Rado for the general problem. Dall’Ara and Dumitrescu ask for improvements for squares and disks. Both theorems allow varying sizes and answer the corresponding clauses.
+  author_endorsement: not-contacted
+- title: On Covering Problems of Rado
+  authors:
+  - Sergey Bereg
+  - Adrian Dumitrescu
+  - Minghui Jiang
+  type: paper
+  id: doi:10.1007/s00453-009-9298-z
+  location: Author manuscript of 17 February 2009, Theorems 3 and 4, p. 2
+  relationship: background
+  note: The earlier fractions are 1/8.3539… for disks and 1/8.4797… for squares. These historical comparisons are external to the Lean statements.
+  author_endorsement: not-contacted
+- title: Disjoint selections for squares and disks
+  type: original-proof
+  relationship: other
+  location: informal-proof.md
+  note: For squares the proof counts missing strips and corners. For disks three rays locate disjoint neighbors. A quadratic bound on radial reach controls the area discarded at each step.
+related_formalizations:
+- id: https://github.com/Balllvin/no-more-guessing/blob/4b0db284834dfae00dd17e387191b5fbec3ec168/problems/math/math-10136-rado-325/proof_unsolved_science.lean#L2313
+  relationship: other
+  note: Balllvin’s RadoCovering325.rado_covering_closed_squares proves 3/25 for arbitrary closed axis-parallel squares. The square result here improves this by 13/20725. No Lean code copied or imported.
+- id: https://github.com/tomato414941/truth-mines/blob/4d6dade46b8c48ee822f05f86506f092bc8bb82e/TruthMines/Results/RadoBallCovering/ExponentialBound.lean
+  relationship: other
+  note: ballCoveringRatio_reflected_proof gives 2/27 in the plane. No Lean code copied or imported.
+- id: https://github.com/truth-mines/rado-unit-ball-covering/blob/ea28bfdc63831dfc0dd4dbc499704a5c0a0aa18a/RadoLatticeCovering/Main.lean
+  relationship: other
+  note: Toru Tanaka’s RadoBallCovering.rado_ball_covering_bounds gives 571/2500 for unit disks. No Lean code copied or imported.
+status:
+  scope: Complete for both clauses of §7.2(3). Optimality and equality with congruent constants are outside the results.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: SquareSelection.hundred_over_829
+    file: RadoSquare/Step.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: DiskSelection.five_thirty_ninths
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus 5.5/5.6
+    - Claude Fable 5.2
+    - GPT-6.2 Sol
+    - GPT-6.2/6.3 Astra
+    - Gemini 4 Neon
+    framework: OpenAI agent environment
+    tool_setup: Lean 4.37.1, Lake and mathlib. Separate modules handle square strips and corners, polar integration, three-ray selection, area estimates and induction. RadoSquare/Base.lean adapts the disk normalization, induction and discard arguments.
+    prompting_notes: Prove and verify explicit lower bounds for disjoint selections of squares and disks.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development. No human mathematical review is claimed.
+fidelity:
+  divergences: Square half-sides are positive. The disk theorem extends positive radii to nonnegative radii since finite unions of zero-radius disks have zero area. Both statements allow repetitions and the empty family. Boundary contact counts as intersection.
+alignment:
+  namespaces: [SquareSelection, DiskSelection]
+  statements:
+  - source: Dall’Ara and Dumitrescu, survey v3, §7.2(3), square clause, p. 13
+    lean: SquareSelection.hundred_over_829
+    module: Challenge
+    status: complete
+    note: An explicit selection guarantee of 100/829 for every finite family of closed axis-parallel squares of positive half-side.
+  - source: Dall’Ara and Dumitrescu, survey v3, §7.2(3), disk clause, p. 13
+    lean: DiskSelection.five_thirty_ninths
+    module: Challenge
+    status: complete
+    note: An explicit selection guarantee of 5/39 for every finite family of closed planar disks of nonnegative radius.
