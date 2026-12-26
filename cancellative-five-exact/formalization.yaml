@@ -1,0 +1,130 @@
+version: "v0.4"
+project:
+  name: "The exact size and equality cases for cancellative five-uniform hypergraphs"
+  description: >-
+    For every n, the largest family of five-subsets of an n-set in which union with
+    a fixed member is injective on the family has size product_{i=0}^4 floor((n+i)/5).
+    Equality holds precisely for all transversals of a partition into five nearly equal
+    parts. This resolves the rank-five case of the closing conjecture of Bollobás.
+  authors: [wispiANt]
+  responsible_maintainers: [wispiANt]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05D05", "05C65"]
+sources:
+  - title: "Three-graphs without two triples whose symmetric difference is contained in a third"
+    authors: ["Béla Bollobás"]
+    contributors:
+      - name: "Béla Bollobás"
+        role: problem-proposer
+    id: "doi:10.1016/0012-365X(74)90105-8"
+    type: paper
+    location: "Discrete Mathematics 8 (1974), 21–24, closing conjecture on p. 24"
+    relationship: adapts
+    note: >-
+      Bollobás proposes the product bound and characterizes equality for general rank.
+      This package proves both assertions for rank five alone.
+    author_endorsement: not-contacted
+  - title: "Stability theorems for cancellative hypergraphs"
+    authors: ["Peter Keevash", "Dhruv Mubayi"]
+    id: "https://homepages.math.uic.edu/~mubayi/papers/stabilityf.pdf"
+    type: preprint
+    location: "1 December 2002 manuscript, p. 2 after Theorem 1.2"
+    relationship: background
+    note: >-
+      Attributes the rank-five result, including uniqueness, to Kleitman and Sidorenko (unpublished).
+      We have no proof by them to compare. Priority is unknown.
+  - title: "Stability theorems for cancellative hypergraphs"
+    authors: ["Peter Keevash", "Dhruv Mubayi"]
+    id: "doi:10.1016/j.jctb.2004.05.003"
+    type: paper
+    location: "JCTB 92 (2004), 163–175, p. 164 after Theorem 1.2"
+    relationship: background
+    note: "The corresponding journal paragraph omits the rank-five attribution."
+  - title: "Asymptotically sharp bounds for cancellative and union-free hypergraphs"
+    authors: ["Miao Liu", "Chong Shangguan", "Chenyang Zhang"]
+    id: "arXiv:2411.07908v1"
+    type: preprint
+    location: "p. 2, paragraph preceding the asymptotic bounds"
+    relationship: background
+    note: "Reports Frankl and Füredi's exact size for ranks r with r ≤ n ≤ 2r, including n = 5 through 10 here. We could not verify equality cases in the original."
+  - title: "Exact size and equality in rank five"
+    type: other
+    relationship: other
+    location: "informal-proof.md"
+    note: "Companion proof guide for this package."
+related_formalizations:
+  - id: "https://github.com/wispiANt/lean-proofs/tree/52c464d724b3a280b8df9ef1b246b602466b0471/cancellative-five"
+    relationship: builds-on
+    note: >-
+      The earlier CancellativeFive.sharp, multiples, density and eventual results
+      leave the all-order classification open. Foundation.lean also provides
+      CancellativeFive.balanced for every n and CancellativeFive.belowFive,
+      CancellativeFive.five and CancellativeFive.six for the small maxima.
+      We reuse the project's library under
+      Apache-2.0 with qualified imports. See README.md for the file list.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/ExtremalGraphTheory/CancellativeTuran.lean"
+    relationship: other
+    note: "TauCeti.UniformHypergraph.IsCancellative.card_edges_le_balancedTripartiteCount states the balanced bound in rank three. IsCancellative.card_edges_eq_balancedTripartiteCount_iff_isIso characterizes equality there. This rank-three result served as an interface reference only. No code was copied."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/SetFamily/CancellativePairs.lean"
+    relationship: other
+    note: "Finset.IsCancellativePair specializes to the cancellation condition when both families coincide. Finset.IsCancellativePair.card_le_pow_sub gives the small-order bound on the diagonal."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Hypergraph/PositiveCodegree/Families.lean"
+    relationship: other
+    note: "TauCeti.UniformHypergraph.isFree_sigmaFamily_iff excludes a cancellation obstruction for two edges overlapping in all but one vertex. Cancellation excludes this obstruction for any two distinct edges."
+  - id: "https://github.com/xliu2022/singleton-transfer-lean/blob/c425fe4dbb47504170dacc565177cc22900f43bb/SingletonTransfer/Structure/Cancellative.lean"
+    relationship: other
+    note: "SingletonTransfer.KGraph.Cancellative uses the same union condition at any rank. No code reused."
+  - id: "https://github.com/xliu2022/singleton-transfer-lean/blob/c425fe4dbb47504170dacc565177cc22900f43bb/SingletonTransfer/Structure/CancellativeLagrangian.lean"
+    relationship: other
+    note: "SingletonTransfer.KGraph.Cancellative.edges_card_le_cube_div_twenty_seven bounds the number of triples. No code reused."
+  - id: "https://github.com/tomato414941/truth-mines/blob/6d350a40c44b63405e867563c8aa1c9f6fc659ee/TruthMines/CancellativeDensity/Maximum.lean"
+    relationship: other
+    note: "TruthMines.Cancellative.Density.sandwich bounds the maximum product for a pair. Taking identical five-uniform families at n = 10 gives size at most 32, without classification. No code reused."
+status:
+  scope: >-
+    All natural orders, including empty parts, at rank five. Counts describe the
+    solution and library. Challenge contains one deliberate theorem placeholder.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: CancellativeFive.exact_five
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      tool_setup: "Interactive agent sessions with Lean 4, Lake, Mathlib and shell tools."
+      prompting_notes: "Research and formalize the rank-five case and check the resulting package."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+fidelity:
+  divergences: >-
+    The symmetric difference of B and C lies in A exactly when A union B equals A union C.
+    Finsets exclude repeated edges. A single equivalence transports the five indexed parts
+    to Fin n, including all vertices. The theorem also expresses attainment by a finite maximum.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the Lean statements, definitions, main proof arguments, build configuration and standalone Challenge file. Review of the reused library included its statements and selected proof arguments. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+alignment:
+  namespace: CancellativeFive
+  statements:
+    - source: "Bollobás (1974), p. 24, closing conjecture restricted to r = 5"
+      lean: CancellativeFive.exact_five
+      module: Challenge
+      status: complete
+      note: "Maximum, bound and equality in both directions at every order."
+acknowledgements: "Lean 4 and Mathlib."
