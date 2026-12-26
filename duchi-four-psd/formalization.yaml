@@ -1,0 +1,120 @@
+version: "v0.4"
+project:
+  name: Four draws from four positive semidefinite matrices
+  description: >-
+    For four labels, the mean operator norm of a product over permutations
+    is at most its mean over unrestricted words. We give a gap bound,
+    characterize equality and prove a stability estimate.
+  authors: [wispiANt]
+  license: Apache-2.0
+  responsible_maintainers: [wispiANt]
+classification:
+  arxiv: [math.FA, math.PR]
+  msc2020: ["15A60", "47A30", "60E15"]
+sources:
+  - title: 'Commentary on “Towards a Noncommutative Arithmetic-Geometric Mean Inequality” by B. Recht and C. Ré'
+    type: paper
+    authors: [J. C. Duchi]
+    contributors:
+      - name: J. C. Duchi
+        role: problem-proposer
+    id: https://proceedings.mlr.press/v23/duchi12/duchi12.pdf
+    location: "COLT 2012, JMLR W&CP 23, p. 11.25, sampling definitions and (2) with (3)"
+    relationship: adapts
+    note: J. C. Duchi proposed (2) with (3). We prove the case of four draws from four labels and add a gap bound, equality and stability.
+  - title: Random Reshuffling is Not Always Better
+    type: paper
+    authors: [Christopher De Sa]
+    id: https://papers.nips.cc/paper/2020/file/42299f06ee419aa5d9d07798b56779e2-Paper.pdf
+    location: "NeurIPS 2020, Conjecture 2 (p. 2) and §2.3 (p. 5)"
+    relationship: background
+    note: De Sa disproves the general comparison for six draws from six labels.
+  - title: "A Graph-Theoretic Approach to Matrix AM-GM: Counterexamples and Sharp Exponential Bounds"
+    type: paper
+    authors: [Zehua Liu]
+    id: "arXiv:2611.07649v1"
+    location: "Theorem 6.1"
+    relationship: background
+    note: Counterexamples for each fixed draw count of at least six and sufficiently many labels.
+  - title: An arithmetic-geometric mean inequality for products of three matrices
+    type: paper
+    authors: [Arie Israel, Felix Krahmer, Rachel Ward]
+    id: "arXiv:1411.0333v4"
+    location: "Theorem 1.4 (2), p. 3 and Proposition 3.2, p. 5"
+    relationship: background
+    note: Two and three draws for unitarily invariant norms.
+  - title: An exact rank one certificate for four matrix products
+    type: paper
+    authors: [Mantra Patel]
+    id: https://github.com/mantrakp04/research-papers/blob/c0505c4261045f1ab5760a024f1dfc4fb8f725a8/rank_one_four_matrix_note.md
+    location: Theorem 1, 10 October 2026
+    relationship: background
+    note: Rank at most one for arbitrary unitarily invariant norms.
+  - title: Expected norms of ordered products
+    type: other
+    authors: [wispiANt]
+    id: https://github.com/wispiANt/lean-proofs/blob/623a5ef8adf6da787df4e0ec08dd14bd1ce6c46e/duchi-expected-norm-amgm/informal-proof.md
+    location: Four-draw projection argument
+    relationship: adapts
+    note: The proof pairs a singular path with its reverse.
+  - title: Four draws from four positive semidefinite matrices
+    type: other
+    authors: [wispiANt]
+    location: duchi-four-psd/informal-proof.md
+    relationship: other
+    note: Proof of the gap, equality and stability.
+related_formalizations:
+  - id: https://github.com/wispiANt/lean-proofs/blob/623a5ef8adf6da787df4e0ec08dd14bd1ce6c46e/duchi-expected-norm-amgm/Duchi/Results.lean
+    relationship: other
+    note: Duchi.projection_classification covers projections. Duchi.psd_short and Duchi.psd_negative cover the other positive draw counts and population sizes. Only the Lake and Comparator configuration templates were adapted. This project imports no Lean code from that library.
+status:
+  scope: >-
+    Four draws from four equally likely labels, in every finite dimension over
+    the real or complex field. The norm is inside the expectation.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      framework: Lean 4
+      tool_setup: Lean 4.35.0-rc2, Mathlib and Lake
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: not tracked
+      prompting_notes: n/a
+  spend_usd: not tracked
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+fidelity:
+  divergences: >-
+    Duchi asks for real matrices. We specialize to four draws from four
+    labels, include complex matrices, and add a quantitative bound, equality
+    and stability. Dimension zero has no unit vector and is stated separately.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+alignment:
+  namespace: Four.Matrices
+  statements:
+    - source: "Duchi (2012), p. 11.25, (2) with (3), k = n = 4"
+      lean: Four.Matrices.comparison
+      module: FourPSD.Conclusion
+      status: proved
+      note: The operator norm comparison, strengthened by a quantitative gap and equality criterion.
+    - source: "Four draws from four positive semidefinite matrices, informal-proof.md, Stability"
+      lean: Four.Matrices.stability
+      module: FourPSD.Conclusion
+      status: proved
+      note: A supporting consequence for normalized tuples.
+acknowledgements: Lean and Mathlib. The proof uses the Euclidean operator norm and spectral theory from Mathlib.
