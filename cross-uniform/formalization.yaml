@@ -1,0 +1,221 @@
+version: "v0.4"
+project:
+  name: "A complete intersection theorem for two uniform families"
+  description: >-
+    For 1 ≤ t ≤ k ≤ n, the largest product of the sizes of two
+    cross-t-intersecting families of k-sets on n points equals the square
+    of the largest threshold model size. The proof gives attainment and
+    all maximizing ordered pairs, including ties and the complement case.
+  authors: ["wispiANt"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["wispiANt"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05"]
+sources:
+  - title: "A semidefinite programming approach to cross 2-intersecting families"
+    authors: ["Hajime Tanaka", "Norihide Tokushige"]
+    contributors:
+      - {name: "Hajime Tanaka", role: problem-proposer}
+      - {name: "Norihide Tokushige", role: problem-proposer}
+    id: "arXiv:2503.14844v2"
+    type: paper
+    location: "Section 1, p. 1, question defining f(n,k,t), and Theorem 2, p. 2"
+    relationship: adapts
+    note: >-
+      Tanaka and Tokushige ask for the equal-rank product and prove the
+      sharp star-range result for t = 2. They credit Pyber for t = 1
+      and Tokushige for the star conjecture. We answer the question over
+      the entire range, with all equality cases.
+    author_endorsement: not-contacted
+  - title: "Asymptotic upper bounds on the shades of t-intersecting families"
+    authors: ["James Hirschorn"]
+    contributors:
+      - {name: "James Hirschorn", role: problem-proposer}
+    id: "arXiv:0808.1434v1"
+    type: paper
+    location: "Section 3, pp. 6–7, (29), (30) and Conjecture 4 on p. 7"
+    relationship: adapts
+    note: >-
+      Hirschorn proposed a product formula and an extremizer assertion.
+      We restrict to equal ranks and use diagonal threshold models for
+      the value. We classify all maximizers, allowing arbitrary halves
+      at t = 1 and n = 2k. The README gives a four-point counterexample
+      to the structural clause using this exception. Bulgakov, Kozachinskiy
+      and Vyalyi disprove the value for some unequal ranks.
+    author_endorsement: not-contacted
+  - title: "Extremal Problems for Finite Sets"
+    authors: ["Peter Frankl", "Norihide Tokushige"]
+    contributors:
+      - {name: "Peter Frankl", role: problem-proposer}
+      - {name: "Norihide Tokushige", role: problem-proposer}
+    id: "Student Mathematical Library 86, AMS, 2018"
+    type: book
+    location: "Section 12.3, Problem 12.10, p. 75"
+    relationship: background
+    note: "The general problem includes the question here when r = 2 and the two ranks coincide."
+  - title: "Uniform cross-t-intersecting families: proving Hirschorn's conjecture up to polynomial factor"
+    authors: ["Georgii P. Bulgakov", "Alexander Kozachinskiy", "Mikhail N. Vyalyi"]
+    id: "arXiv:2102.10277v1"
+    type: paper
+    location: "Corollary 4 and Proposition 5, p. 5"
+    relationship: background
+    note: "An n² approximation and counterexamples to the proposed value for unequal ranks 2 and n−2 at t = 1."
+  - title: "The complete intersection theorem for systems of finite sets"
+    authors: ["Rudolf Ahlswede", "Levon H. Khachatrian"]
+    id: "European Journal of Combinatorics 18 (1997), 125–136"
+    type: paper
+    location: "As reported in Hirschorn, arXiv:0808.1434v1, (10), p. 3"
+    relationship: background
+    note: "One internally t-intersecting family. A maximizing family paired with itself supplies a product lower bound."
+  - title: "A new generalization of the Erdős–Ko–Rado theorem"
+    authors: ["L. Pyber"]
+    id: "Journal of Combinatorial Theory A 43 (1986), 85–90"
+    type: paper
+    location: "As credited by Tanaka and Tokushige, arXiv:2503.14844v2, p. 1"
+    relationship: background
+    note: "Product bound for t = 1 and n ≥ 2k."
+  - title: "The exact bound in the Erdős-Ko-Rado theorem for cross-intersecting families"
+    authors: ["Makoto Matsumoto", "Norihide Tokushige"]
+    id: "Journal of Combinatorial Theory A 52 (1989), 90–97"
+    type: paper
+    location: "As reported in Hirschorn, arXiv:0808.1434v1, Theorem 2"
+    relationship: background
+    note: "Two ranks at t = 1 and n at least twice the larger rank."
+  - title: "Upper-shadow comparisons on the slice and the Frankl–Tokushige product conjectures"
+    authors: ["Fan Chang", "Hong Liu", "Miao Liu"]
+    id: "arXiv:2607.21589v2"
+    type: paper
+    location: "Theorem 1.8, p. 5"
+    relationship: background
+    note: "Specialize to r = 2 and equal ranks for t = 1, n ≥ 2k, including all equality cases."
+  - title: "The maximum product of sizes of cross-t-intersecting uniform families"
+    authors: ["Peter Borg"]
+    id: "arXiv:1312.3255v1"
+    type: paper
+    location: "Theorem 1.1, pp. 2–3"
+    relationship: background
+    note: "Two ranks for sufficiently large n, addressing Hirschorn’s Conjecture 3."
+  - title: "On a conjecture of Tokushige for cross-t-intersecting families"
+    authors: ["Huajun Zhang", "Biao Wu"]
+    id: "arXiv:2410.22792v1"
+    type: paper
+    location: "Theorem 1.6, p. 3"
+    relationship: background
+    note: "Equal ranks for t ≥ 3 and n ≥ (t+1)(k−t+1), with equality characterization."
+  - title: "On cross-2-intersecting families"
+    authors: ["Y. Chen", "A. Li", "B. Wu", "H. Zhang"]
+    id: "arXiv:2503.15971v1"
+    type: paper
+    location: "Theorem 1.4, p. 2"
+    relationship: background
+    note: "Two ranks for t = 2 and n ≥ 3.38k with k the larger rank."
+  - title: "The maximum product of sizes of cross-t-intersecting families"
+    authors: ["Jingjun Bao", "Lijun Ji"]
+    id: "arXiv:2510.11724v1"
+    type: paper
+    location: "Theorem 1.9, p. 4"
+    relationship: background
+    note: "For t ≥ 3, allows unequal ranks and ground sizes when the smaller size is at least (t+1)(k−t+1) for larger rank k."
+  - title: "Proof of a Conjecture of Tokushige on Cross-2-intersecting Families"
+    authors: ["Jingjun Bao", "Lijun Ji", "Qing Xiang"]
+    id: "arXiv:2612.11128v2"
+    type: paper
+    location: "Theorem 1.9, p. 5"
+    relationship: background
+    note: "Allows unequal ranks and ground sizes at t = 2 when the smaller size is at least 3(k−1) for larger rank k."
+  - title: "A complete intersection theorem for two uniform families"
+    type: other
+    relationship: other
+    location: "informal-proof.md (in this package)"
+    note: "Companion proof following the Lean argument."
+related_formalizations:
+  - id: "google-deepmind/formal-conjectures@d3dbc6f0a6e87ee69238d653b045db30ca5a6c63"
+    relationship: other
+    note: "FormalConjectures/ErdosProblems/83.lean states Erdos83.erdos_83 and its variants.extremal and variants.ahlswede_khachatrian with placeholders."
+  - id: "git:57589b5c6cb282987ccff65eccab38b025489bdd"
+    relationship: other
+    note: "skhakim, proofs/Erdos83.erdos_83.variants.ahlswede_khachatrian.lean, AKProof.ahlswede_khachatrian_proof. Diagonal upper bound for t ≥ 2. The source imports a problem file with placeholders. Its dependencies have not been independently verified here."
+  - id: "PALOMAR-2026-12-24-000327"
+    relationship: other
+    note: "Inaccessible-Aleph/erdos-83-ak-proofs@d4bfab2963ec2fec0964765ab20d19925f82e154, Erdos83.erdos_83.variants.ahlswede_khachatrian. Upper bound for a single family at t ≥ 2."
+  - id: "plby/lean-proofs@8822f7ddef30fadbd92e1c6ab4ed897af356af5e"
+    relationship: other
+    note: "Erdos83.erdos_83 gives the diagonal upper bound at (4m,2m,2)."
+  - id: "PALOMAR-2026-12-05-000071"
+    relationship: other
+    note: "ChironTheCentaur/formal-conjectures-proofs@6ae55c74e39741652d5c8a33a0b3fd84185253c7, Erdos83.erdos_83.variants.extremal. Matching construction for (4m,2m,2)."
+  - id: "leanprover-community/mathlib4@28937b8d861110361b10e1743d8059f5ce64e728"
+    relationship: other
+    note: "Finset.erdos_ko_rado bounds one intersecting family when 2k ≤ n. This comparison uses a separate revision from the project dependency."
+  - id: "TauCetiProject/TauCeti@97a439ed295d98f5ea38737ce535ea895a6b6d7c"
+    relationship: other
+    note: "TauCeti.card_le_of_isIndepSet_kneserGraph and TauCeti.indepNum_kneserGraph give the corresponding one-family result in graph form."
+  - id: "google-deepmind/formal-papers@a83cc06f548cf3e81555fba2de928e8d66fbe8e5"
+    relationship: other
+    note: "PaperLib. For t = 1, Finset.min_card_le_choose_pred_of_sized_crossIntersecting bounds the smaller family for n ≥ 2k. Finset.exists_eq_starFamily_of_crossIntersecting_of_add_lt forces a common star at prescribed star sizes for equal ranks k ≥ 2 and n > 2k. Finset.card_add_card_le_choose_of_sized_crossIntersecting_fin gives a sum bound sufficient for the product bound at n = 2k. Finset.card_mul_card_le_of_crossIntersecting_powersetCardLe_fin treats bounded ranks. For general intersection parameters, Finset.card_le_choose_sub_of_sized_isTIntersecting and Finset.card_le_max_of_sized_isTIntersecting_sub_two_fin treat single families in the star range and at t = k−2, respectively."
+  - id: "google-deepmind/formal-papers-2024@386f845dce130a8604f86e8df99303918c544a9f"
+    relationship: other
+    note: "Papers.arxiv_2411_09490.card_add_card_le_choose_of_powersetCard_subset_crossIntersecting is another sum estimate using PaperLib."
+  - id: "google-deepmind/formal-papers-2025@2b76adaaed316373e74e4d8467083fc1f8d8b6c7"
+    relationship: other
+    note: "Papers.arxiv_2508_19723.IsCrossTIntersecting.coordShift preserves cross-intersection under shifting. No code from this lemma was used."
+  - id: "google-deepmind/formal-papers-2026@f9d1bd914e884d4f49573abc7aa3f2ba82fec413"
+    relationship: other
+    note: "Papers.arxiv_2602_01692.card_le_choose_of_isTCrossIntersecting gives separate factor estimates under a large-ground-set hypothesis. Papers.arxiv_2607_26871.biasedMeasure_mul_le_of_crossIntersecting and Papers.arxiv_2606_15618.tokushige_three_cross_intersecting_product concern biased measures."
+  - id: "lluiseriksson/frontier-knowledge-hub@76ac81abf595c32e01d114b0056a05b0d451aa53"
+    relationship: other
+    note: "TokushigeCrossTwoIntersecting.tm_equals_baoji_t2 and TokushigeCrossTwoIntersecting.tokushige_1989_symmetry are arithmetic comparisons only."
+status:
+  scope: >-
+    Every 1 ≤ t ≤ k ≤ n, both ranks k, with exact maximum, attainment
+    and the equivalence characterizing all maximizing ordered pairs.
+    Counts cover Solution and its library. Challenge contains one
+    intentional placeholder.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "CrossUniform.theoremOne"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      tool_setup: "Lean 4.36.0, Lake and mathlib. Finite sums use rational weights. The tail estimate uses real arithmetic."
+  notes: >-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon. AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+fidelity:
+  divergences: >-
+    Fin n labels the ground set from zero. We maximize the square of
+    a diagonal threshold size over fitting blocks. Nonfitting blocks
+    contribute zero. The classification includes all ties and the
+    complement exception. The question for unequal ranks lies outside
+    this theorem.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development. No human mathematical review is claimed.
+alignment:
+  statements:
+    - source: "Tanaka and Tokushige, arXiv:2503.14844v2, p. 1, question defining f(n,k,t)"
+      lean: "CrossUniform.theoremOne"
+      module: "Challenge"
+      status: "complete"
+      note: "The theorem answers the product question and adds all equality cases."
+    - source: "Hirschorn, arXiv:0808.1434v1, Conjecture 4, p. 7"
+      lean: "CrossUniform.theoremOne"
+      module: "Challenge"
+      status: "partial"
+      note: "Equal ranks only, with the corrected classification. No unequal-rank assertion."
+acknowledgements: >-
+  Lean and mathlib. The author adapted the swap and exchange arguments
+  in Shift, Reverse and Exchange from their own weighted-family work.
+  Lake and comparator configuration follow the perfect-matching-diameter
+  package from the same repository.
