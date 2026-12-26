@@ -214,7 +214,7 @@ private theorem center_cube (M E J : Matrix V V ℚ) (n : ℚ)
   ring
 
 /-- The deficit of an NDR tournament from the universal polynomial upper bound. -/
-private theorem ndr_deficit (S : Tournament V) (hS : S.NearlyDoublyRegular) :
+theorem ndr_deficit (S : Tournament V) (hS : S.NearlyDoublyRegular) :
     (ord V + 1) * ord V * (ord V - 1) * (ord V - 3) * (ord V ^ 2 - 6 * ord V + 3)
       - 384 * (S.cycleCount 6 : ℚ) ≤ 20 * ord V * (ord V - 1) * (ord V - 5) := by
   obtain ⟨reg, off⟩ := (nearlyDoublyRegular_iff S).mp hS

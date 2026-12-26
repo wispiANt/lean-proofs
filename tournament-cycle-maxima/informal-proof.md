@@ -1,4 +1,4 @@
-# Counting directed cycles by collisions
+# Extremal cycle counts in tournaments
 
 ## 1. The comparison estimate
 
@@ -109,7 +109,7 @@ Substituting gives D(n) − 384c₆(S) = (3n−21) tr(E²) + tr(E³). Symmetry g
 
 Both classes are finite and nonempty. Taking a maximizer in each and dividing by 384 gives the claimed upper bound on the gap. Inclusion gives its lower bound of zero.
 
-## Appendix A. Why the polynomial upper bound holds for n ≥ 9
+## Appendix A. Why the polynomial upper bound holds for n ≥ 7
 
 ### A.1 Walk counts
 
@@ -132,6 +132,72 @@ Write e = ‖M−nI+J‖² using squared Frobenius norm. Expanding gives tr(M²)
 
 Instead use ‖AM−(21/2)A‖² ≥ 0. This bounds the first term below by −n(n−1)(n−21/2)². Completing the same score squares leaves a quadratic lower bound with quadratic coefficient 27/n−3 and linear coefficient 6n³−48n²+84n−66−(3n−15)n(n−1). At 10 each row sum is odd, so n ≤ σ ≤ n(n²−1)/3. Substitution gives strict positivity throughout this interval. At 9 one obtains 384c₆ ≤ 129762−312σ, hence c₆ ≤ 337 by integrality, which suffices since D(9) = 129600.
 
-The Lean helper `SixGap.six_cycles_upper` proves the polynomial bound for n ≥ 7. Only its restriction to n≥9 is needed here. At eight the same even-order estimate uses 8≤σ≤168 and the quadratic is positive there.
+The Lean helper `SixGap.six_cycles_upper` proves the polynomial bound for n ≥ 7. Section 4 uses only its restriction to n ≥ 9. At eight the same even-order estimate uses 8≤σ≤168 and the quadratic is positive there.
 
 At seven each six-cycle misses one vertex. Relabeling each deletion reduces the problem to at most five Hamiltonian cycles on six vertices. Fix vertex zero as the start, list the 120 permutations of the remaining vertices, and encode each arc i→j by 6i+j. Branch over the 15 unordered pairs, discarding the orders using the forbidden direction and stopping once at most five remain. The Lean kernel evaluates `SixGap.ham_check` for this bound and `SixGap.mem_orders6` for coverage of all distinct orders. The lemma `SixGap.atMostFive_sound` justifies pruning because no compatible order can use a forbidden arc. The proof injects the valid rooted sequences into the surviving lists, so at seven there are at most 7·5 = 35 = D(7)/384 cycles.
+
+
+### A.4 Equality and sharpness
+
+At nine the polynomial is not divisible by 384. At eight and ten we have strict inequality. From eleven equality forces σ = e = 0 by A.2. The neighborhood calculation in §3 identifies this condition with double regularity. Conversely substituting M = nI−J and s = 0 gives equality. In particular a prime-order witness from §3 can be chosen beyond any prescribed order and eight, giving unbounded attainment. At seven, reversing the triangle 0 → 1 → 3 → 0 in the quadratic residue tournament gives the matrix in Tie.lean. Its Gram entries fail the doubly regular test and the six-cycle formula gives 35. For (15) subtract D(n) from (n+1)n(n−1)(n−2)(n−3)(n−4). The difference is 5(n+1)n(n−1)(n−3) > 0, proving the strict comparison at six.
+
+## Appendix B. Five-cycle extremizers
+
+### B.1. From cycles to a trace
+
+For a tournament T let B be its adjacency matrix and A = B − Bᵀ. Write J for the all-ones matrix. Then 2B = J + A − I. A directed simple cycle is a permutation cycling its vertices and fixing the rest. Pairing the permutation with a moved vertex gives an injective cyclic listing by iteration. Conversely the listing specifies the starting vertex and successor permutation. Thus for length m ≥ 2 the number of listings is m times the count.
+
+Every closed directed walk of length five is simple. A repetition would give a closed part of length one or two by taking the shorter cyclic gap, contradicting looplessness or orientation. Thus tr(B⁵) = 5c₅.
+
+Put s = A1, σ = sᵀs, τ = ‖As‖², M = AAᵀ and S₄ = tr(M²). Expand tr((J+A−I)⁵) by cyclicity. A factor J converts a trace to a sum of entries and separates adjacent blocks of powers of A. The sums of entries of A through A⁴ are 0, −σ, 0, τ by skew symmetry. Odd traces vanish, tr(A²) = −n(n−1) and tr(A⁴) = S₄. Collecting terms gives
+
+    160c₅ = n⁵ − 5n⁴ + 10n³ − 6n − (5n²−20n+30)σ − 5S₄ + 5τ.
+
+### B.2. The equality class
+
+A regular tournament has s = 0 and conversely. Near regularity means all row sums have absolute value one. Indeed each sum is the order minus one minus twice the indegree, and the sums total zero, forcing equal multiplicities. Adding a vertex whose incident signs cancel those sums makes a regular tournament. Deleting one vertex from a regular tournament reverses the construction. This includes deletion from a singleton.
+
+In a regular tournament, restrict row y to the out-neighbours of v when v beats y, or to the in-neighbours when y beats v. Expanding the neighbourhood indicator using A and excluding v gives twice the restricted row sum equal to 1+Mᵥᵧ or −1−Mᵥᵧ respectively. Hence near regularity on both sides is equivalent to (Mᵥᵧ+1)² = 4 for all distinct pairs, or entries 1 and −3 as the two allowed values. For a nonempty nearly doubly regular tournament the two neighbourhoods each have size (n−1)/2, necessarily even.
+
+### B.3. Controlling the deficit
+
+Let E be the sum of (Mᵢⱼ+1)² over ordered distinct pairs. Since M has diagonal n−1 and total sum σ, S₄ = n²(n−1) − 2σ + E. Substitution gives the proposed numerator minus 160c₅ as
+
+    D = 5(E−4n(n−1)) + (5n²−20n+20)σ − 5τ.
+
+This vanishes on the equality class at every order. Now assume n ≡ 1 modulo four. Each row sum is even. Let r count those congruent to two modulo four, so 4r ≤ σ. For distinct i,j, sum the identity xy ≡ x+y−1 modulo four for the two signs in each column outside i,j. The two omitted entries cancel by skew symmetry. Hence Mᵢⱼ ≡ sᵢ+sⱼ−n+2 modulo four. When the even row sums agree modulo four, Mᵢⱼ+1 is two modulo four. Each such ordered pair contributes at least four, giving E ≥ 4(n(n−1)−2r(n−r)).
+
+For any vector v, w = Av is orthogonal to v. When both are nonzero, projecting each row of A onto these two directions and summing yields
+
+    ‖A‖²_F ≥ ‖w‖²/‖v‖² + ‖Aw‖²/‖w‖² ≥ 2‖w‖²/‖v‖²,
+
+by Cauchy–Schwarz and vᵀAw = −‖w‖². The zero cases are immediate after clearing denominators. Taking v = s gives 2τ ≤ n(n−1)σ. For n ≥ 13 subtracting at most 40nr ≤ 10nσ for the mixed pairs leaves D ≥ (5n²/2−55n/2+20)σ ≥ σ.
+
+At n = 9 the positive term is 245σ. If σ ≤ 8 then evenness gives 2Σ|sᵢ| ≤ σ, hence τ ≤ 9σ²/4 and 5τ ≤ 90σ. Also 40r(9−r) ≤ 320r ≤ 80σ. Otherwise integrality gives σ ≥ 9 and 5τ ≤ 180σ. For r = 0, 1, 2 the mixed loss is at most 560 ≤ 64σ. For r ≥ 3 it is at most 240r ≤ 60σ. Again D ≥ σ.
+
+Thus equality forces regularity. Now every summand of E is at least four and equality forces each to be four. Section B.2 gives the converse characterization. Clearing denominators transfers the calculation to integers. Applying the value formula to any nearly doubly regular tournament of the same order gives the direct comparison.
+
+### B.4. Attainment
+
+On residues modulo nine orient i toward j for j−i in {2,3,4,8}. This is Savchenko’s example in [arXiv:2403.07629v1, p. 13](https://arxiv.org/pdf/2403.07629v1#page=13). Modulo thirteen use {1,2,3,5,6,9}. Each list selects one of each pair of opposite nonzero residues. For each example Lean checks every row sum and each off-diagonal scalar product using finite sign functions equal to the corresponding matrix entries. Section B.2 therefore applies. Substitution yields 180 and 1482, so the upper bounds are maxima at these two orders.
+
+### B.5 The doubly regular case
+
+Adding 20n(n−1) to the deficit in B.3 gives 5(e+(n−2)²σ−τ), using the same deviation e as in A.2. By 2τ ≤ n(n−1)σ this is at least 5e + (5/2)(n²−7n+8)σ. From seven the coefficient is positive. Equality holds exactly when e = σ = 0, which characterizes double regularity. For a nearly doubly regular comparator of order at least seven the order is one modulo four by B.2, hence at least nine. Thus B.3 and this comparison give both clauses of five_cycles_extremizers.
+
+## Appendix C. Joint bound and maxima
+
+Set b = n(n−1), P = b(n³−4n²+n−14) and X = (P−160c₅)/5. The off-diagonal sum in B.3 is e since the diagonal of M−nI+J vanishes. Consequently X = e−4b+(n−2)²σ−τ at every order.
+
+Let Q denote the second term of A.2 and put L = ‖AM−(n+4)A‖². Expand L as tr(M³)−2(n+4)tr(M²)+(n+4)²b. Substitute tr(M²) = nb−2σ+e in the six-cycle deficit. Collecting terms gives
+
+    D(n) − 384c₆ − 4b(2n−17) − (2n−13)X
+      = L + [Q − (2n³−21n²+70n−75)σ] + (6n+3)σ + (2n−13)τ.
+
+All four terms on the right are nonnegative for n ≥ 9 by A.2. Multiplying by five yields joint_cycles with no congruence assumption. At n ≡ 1 modulo four B.3 gives X ≥ 0, yielding six_cycles_refined even if there is no nearly doubly regular tournament.
+
+For a nearly doubly regular S, X(T) = 32(c₅(S)−c₅(T)). Subtract the lower bound on the deficit of T from the upper bound 20b(n−5) on that of S in §4. Divide by four to obtain
+
+    96(c₆(T)−c₆(S)) + 8(2n−13)(c₅(S)−c₅(T)) ≤ b(3n−8).
+
+By B.3 the second term is nonnegative. Drop it, then take a maximizer separately in each nonempty finite class as in §4. Inclusion gives the lower bound zero. The coefficient improves by 2n−17 over §4. The proof does not imply equality of maxima. Combining this estimate with §3 gives savchenko_14_strengthened.

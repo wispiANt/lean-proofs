@@ -1,22 +1,18 @@
-# Which tournaments maximize the number of directed cycles?
+# Extremal cycle counts in tournaments
 
-Fix a length m ≥ 5 with 4 ∤ m. For all sufficiently large n ≡ 3 modulo 4 admitting a doubly regular tournament, **every maximizer is doubly regular**. In fact every doubly regular tournament beats every outsider. This does not assert that all doubly regular tournaments tie.
+How much can a tournament gain at six cycles if it loses at five? Write cₘ for the count of simple directed m-cycles up to rotation. Let T be any tournament of order n ≥ 9 and S a nearly doubly regular tournament of that order. Then
 
-This answers part of [S. V. Savchenko's conjecture (14), p. 15](https://arxiv.org/pdf/2403.19555v1#page=15). [Theorem 1 of the same paper, p. 11](https://arxiv.org/pdf/2403.19555v1#page=11), already proves the five-cycle bound for every odd n ≥ 5, with equality exactly for doubly regular tournaments. The sharp upper bound there is (n+1)n(n−1)(n−2)(n−3)/160. It already implies the strict comparison at length five whenever a doubly regular tournament exists in that range.
+> 96(c₆(T) − c₆(S)) + 8(2n−13)(c₅(S) − c₅(T)) ≤ n(n−1)(3n−8).
 
-The equality of maxima is `SavchenkoEight.savchenko_14_three_mod_four`. The proof gives no numerical threshold for a given m. The general comparison omits m = 3 and gives no finite-order classification. Mathematical and formal priority are unknown.
+The five-cycle loss is nonnegative. Thus the gap between the unrestricted and nearly doubly regular six-cycle maxima is **at most n(n−1)(3n−8)/96**. The [previous version](https://github.com/wispiANt/lean-proofs/tree/d08d54b76ac066c16177b15cf8d1d7f68ba0538e/tournament-cycle-maxima) gave 5n(n−1)(n−5)/96 and already contained the unrestricted polynomial bound at six. We retain its nine targets. [Joint.lean](MCycles/Six/Joint.lean) proves the stronger comparison.
 
-[Challenge](Challenge.lean) defines a cycle by its successor permutation, so rotations count once. Double regularity requires equal in- and out-degrees at every vertex, also within every in- and out-neighborhood. [Solution](Solution.lean) proves the counting identity, the order restriction for n ≥ 2, existence for primes congruent to 3 modulo 4, strict comparison, the maximizer criterion, equality of maxima and attainment at unbounded orders. See the [proof](informal-proof.md).
+## Exact results and open cases
 
-## The six-cycle gap at orders one modulo four
+- **Five.** At n ≡ 1 modulo 4 from nine, 160c₅ ≤ n(n−1)(n³−4n²+n−14), with equality precisely for nearly doubly regular tournaments. This extends [Savchenko (12), p. 13](https://arxiv.org/pdf/2403.19555v1#page=13) to arbitrary competitors. The formula fails at five. We prove maxima of 180 and 1,482 at nine and thirteen. [Savchenko, p. 13](https://arxiv.org/pdf/2403.19555v1#page=13) already reports that the unrestricted and regular maxima agree at nine by computer search. From seven onwards, whenever the appropriate class exists, its members are exactly the five-cycle maximizers. The doubly regular case follows already from Savchenko's Theorem 1.
+- **Six.** For every n ≥ 7, 384c₆ ≤ (n+1)n(n−1)(n−3)(n²−6n+3). From eight, equality characterizes doubly regular tournaments. At seven a second example ties at 35. [Savchenko 2016](https://doi.org/10.1002/jgt.21914) covers regular competitors and identifies the exceptional tie. We read the [question on p. 3](https://arxiv.org/pdf/2403.07629v1#page=3) as a polynomial comparison even when there is no doubly regular tournament. The result includes even orders. It also implies the strict random-expectation comparison in (15) at six.
+- **General lengths.** Fix m ≥ 5 with 4 ∤ m. At all sufficiently large n ≡ 3 modulo 4 admitting a doubly regular tournament, each such tournament beats every outsider. The threshold depends on m and is not explicit. Ties within the class are not asserted. At orders 1 modulo 4, the five-cycle result settles the comparison. At six we bound the gap, without proving eventual equality. For m ≥ 7 with 4 ∤ m, the comparison at these orders remains outside our results.
 
-For n = 4q + 1 ≥ 9, suppose there is a nearly doubly regular tournament on n vertices. Such a tournament is regular and each in- and out-neighborhood has q vertices of internal indegree q and q of internal indegree q−1. Let M₆(n) be the maximum number of directed six-cycles over all tournaments of that order, and N₆(n) the maximum over nearly doubly regular ones. Then
-
-> 0 ≤ M₆(n) − N₆(n) ≤ 5n(n−1)(n−5)/96.
-
-The upper bound holds even if we replace N₆(n) by the number of six-cycles in any one nearly doubly regular tournament. At nine the bound allows a gap of 15 cycles. This package leaves eventual equality on this branch unresolved. The proof combines the general six-cycle bound with the matrix characterization of near double regularity used in the five-cycle argument.
-
-The two parts appear together in `SavchenkoEight.savchenko_14_partial`. Its second clause uses actual maxima over nonempty classes. The pointwise comparison is `SavchenkoEight.six_cycles_ndr_gap`. The proof takes a maximizer within the nearly doubly regular class and does not assume that all members have the same count.
+[Challenge](Challenge.lean) gives the definitions and 22 statements. [Solution](Solution.lean) proves them. See the [mathematical argument](informal-proof.md) and [alignment](formalization.yaml). The main comparison is `SavchenkoEight.joint_ndr_comparison`. The combined result is `SavchenkoEight.savchenko_14_strengthened`. No priority claim is made.
 
 ## Prior results
 
@@ -24,7 +20,7 @@ Savchenko asks for equality of maxima for each fixed eligible length at all suff
 
 Our earlier [seven- and eight-cycle project](https://github.com/wispiANt/lean-proofs/tree/31548c412710d7f8e7f8e1c2e967cbbb8e7190e6/savchenko-tournament-cycles) (PALOMAR-2026-12-24-000216) already proves the rooted-sequence identity and prime-order existence. Its seven-cycle comparison covers regular competitors from n = 17 with an explicit value. The comparison here includes irregular competitors. Length eight lies outside (14).
 
-[Related Lean results](formalization.yaml) include PaperLib’s order formula, Paley constructions in PaperLib and Tau Ceti, and a formalization of Satake’s local conditions with an order-nine example. Ali Romman’s six-cycle minimum compares regular tournaments with the carousel from below. Here we bound the excess over any nearly doubly regular tournament from above, allowing arbitrary competitors.
+[Related Lean results](formalization.yaml) include PaperLib’s order formula, Paley constructions in PaperLib, Tau Ceti and LeanPool, and a formalization of [Satake’s work](https://arxiv.org/pdf/2502.12090v2#page=2) with nearly doubly regular examples at orders nine and thirteen. These examples supply witnesses for attainment once the five-cycle bound is known. [Ali Romman’s six-cycle minimum](https://aliromman.com/math/savchenko-six) compares regular tournaments with the carousel from below. Here we bound the excess over any nearly doubly regular tournament from above, allowing arbitrary competitors.
 
 ## Provenance
 

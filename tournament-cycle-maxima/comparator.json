@@ -10,7 +10,20 @@
     "SavchenkoEight.savchenko_14_three_mod_four",
     "SavchenkoEight.most_cycles_attained",
     "SavchenkoEight.six_cycles_ndr_gap",
-    "SavchenkoEight.savchenko_14_partial"
+    "SavchenkoEight.savchenko_14_partial",
+    "SavchenkoEight.five_cycles_upper",
+    "SavchenkoEight.five_cycles_extremizers",
+    "SavchenkoEight.five_cycles_max",
+    "SavchenkoEight.six_cycles_upper",
+    "SavchenkoEight.six_cycles_eq_iff",
+    "SavchenkoEight.six_cycles_tie_seven",
+    "SavchenkoEight.joint_cycles",
+    "SavchenkoEight.six_cycles_refined",
+    "SavchenkoEight.joint_ndr_comparison",
+    "SavchenkoEight.six_cycles_sharper_gap",
+    "SavchenkoEight.six_cycles_attained",
+    "SavchenkoEight.six_cycles_below_random_next",
+    "SavchenkoEight.savchenko_14_strengthened"
   ],
   "permitted_axioms": [
     "propext",

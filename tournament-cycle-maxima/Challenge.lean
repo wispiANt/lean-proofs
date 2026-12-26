@@ -144,4 +144,87 @@ theorem savchenko_14_partial :
         L ≤ M ∧ 384 * ((M : ℤ) - L) ≤ 20 * (n : ℤ) * ((n : ℤ) - 1) * ((n : ℤ) - 5)) := by
   sorry
 
+/- Additional results on Savchenko (12), (14), and the six-cycle polynomial. -/
+theorem five_cycles_upper {V : Type*} [Fintype V] (T : Tournament V)
+    (n : ℤ) (hn : n = Fintype.card V) (h4 : n % 4 = 1) (h9 : 9 ≤ n) :
+    160 * (T.cycleCount 5 : ℤ) ≤ n * (n - 1) * (n ^ 3 - 4 * n ^ 2 + n - 14) ∧
+    (160 * (T.cycleCount 5 : ℤ) = n * (n - 1) * (n ^ 3 - 4 * n ^ 2 + n - 14) ↔
+      T.NearlyDoublyRegular) := by
+  sorry
+
+theorem five_cycles_extremizers {n : ℕ} (hn : 7 ≤ n) (T D : Tournament (Fin n)) :
+    (D.DoublyRegular → T.cycleCount 5 ≤ D.cycleCount 5 ∧
+      (T.cycleCount 5 = D.cycleCount 5 ↔ T.DoublyRegular)) ∧
+    (D.NearlyDoublyRegular → T.cycleCount 5 ≤ D.cycleCount 5 ∧
+      (T.cycleCount 5 = D.cycleCount 5 ↔ T.NearlyDoublyRegular)) := by
+  sorry
+
+theorem five_cycles_max :
+    IsGreatest {c | ∃ T : Tournament (Fin 9), T.cycleCount 5 = c} 180 ∧
+    IsGreatest {c | ∃ T : Tournament (Fin 13), T.cycleCount 5 = c} 1482 := by
+  sorry
+
+theorem six_cycles_upper {V : Type*} [Fintype V] (T : Tournament V)
+    (n : ℤ) (hn : n = Fintype.card V) (h7 : 7 ≤ n) :
+    384 * (T.cycleCount 6 : ℤ) ≤ (n + 1) * n * (n - 1) * (n - 3) * (n ^ 2 - 6 * n + 3) := by
+  sorry
+
+theorem six_cycles_eq_iff {V : Type*} [Fintype V] (T : Tournament V)
+    (n : ℤ) (hn : n = Fintype.card V) (h8 : 8 ≤ n) :
+    384 * (T.cycleCount 6 : ℤ) = (n + 1) * n * (n - 1) * (n - 3) * (n ^ 2 - 6 * n + 3) ↔
+      T.DoublyRegular := by
+  sorry
+
+theorem six_cycles_tie_seven :
+    ∃ T : Tournament (Fin 7), ¬ T.DoublyRegular ∧ T.cycleCount 6 = 35 := by
+  sorry
+
+theorem joint_cycles {V : Type*} [Fintype V] (T : Tournament V)
+    (n : ℤ) (hn : n = Fintype.card V) (h9 : 9 ≤ n) :
+    1920 * (T.cycleCount 6 : ℤ) +
+      (2*n-13) * (n*(n-1)*(n^3-4*n^2+n-14) - 160 * (T.cycleCount 5 : ℤ)) ≤
+      5 * ((n+1)*n*(n-1)*(n-3)*(n^2-6*n+3) - 4*n*(n-1)*(2*n-17)) := by
+  sorry
+
+theorem six_cycles_refined {V : Type*} [Fintype V] (T : Tournament V)
+    (n : ℤ) (hn : n = Fintype.card V) (h4 : n % 4 = 1) (h9 : 9 ≤ n) :
+    384 * (T.cycleCount 6 : ℤ) + 4*n*(n-1)*(2*n-17) ≤
+      (n+1)*n*(n-1)*(n-3)*(n^2-6*n+3) := by
+  sorry
+
+theorem joint_ndr_comparison {n : ℕ} (T S : Tournament (Fin n))
+    (hS : S.NearlyDoublyRegular) (hn : 9 ≤ n) :
+    96 * ((T.cycleCount 6 : ℤ) - S.cycleCount 6) +
+      8 * (2*(n : ℤ)-13) * ((S.cycleCount 5 : ℤ) - T.cycleCount 5) ≤
+      (n : ℤ) * ((n : ℤ)-1) * (3*(n : ℤ)-8) := by
+  sorry
+
+theorem six_cycles_sharper_gap {n : ℕ} (T S : Tournament (Fin n))
+    (hS : S.NearlyDoublyRegular) (hn : 9 ≤ n) :
+    96 * ((T.cycleCount 6 : ℤ) - S.cycleCount 6) ≤
+      (n : ℤ) * ((n : ℤ)-1) * (3*(n : ℤ)-8) := by
+  sorry
+
+theorem six_cycles_attained (N : ℕ) : ∃ n, N ≤ n ∧ ∃ D : Tournament (Fin n),
+    D.DoublyRegular ∧ (∀ T : Tournament (Fin n), T.cycleCount 6 ≤ D.cycleCount 6) ∧
+    384 * (D.cycleCount 6 : ℤ) =
+      ((n : ℤ) + 1) * n * (n - 1) * (n - 3) * ((n : ℤ) ^ 2 - 6 * n + 3) := by
+  sorry
+
+theorem six_cycles_below_random_next {V : Type*} [Fintype V] (T : Tournament V)
+    (n : ℤ) (hn : n = Fintype.card V) (h7 : 7 ≤ n) :
+    384 * (T.cycleCount 6 : ℤ) < (n+1)*n*(n-1)*(n-2)*(n-3)*(n-4) := by
+  sorry
+
+theorem savchenko_14_strengthened :
+    (∀ m : ℕ, 5 ≤ m → ¬ 4 ∣ m →
+      ∃ n₀ : ℕ, ∀ n, n₀ ≤ n → n % 4 = 3 → (∃ D : Tournament (Fin n), D.DoublyRegular) →
+        ∃ M : ℕ, IsGreatest {c | ∃ T : Tournament (Fin n), T.cycleCount m = c} M ∧
+          IsGreatest {c | ∃ T : Tournament (Fin n), T.DoublyRegular ∧ T.cycleCount m = c} M) ∧
+    (∀ n : ℕ, 9 ≤ n → n % 4 = 1 → (∃ S : Tournament (Fin n), S.NearlyDoublyRegular) →
+      ∃ M L : ℕ, IsGreatest {c | ∃ T : Tournament (Fin n), T.cycleCount 6 = c} M ∧
+        IsGreatest {c | ∃ T : Tournament (Fin n), T.NearlyDoublyRegular ∧ T.cycleCount 6 = c} L ∧
+        L ≤ M ∧ 96 * ((M : ℤ) - L) ≤ (n : ℤ) * ((n : ℤ) - 1) * (3 * (n : ℤ) - 8)) := by
+  sorry
+
 end SavchenkoEight
