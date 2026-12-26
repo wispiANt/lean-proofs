@@ -1,0 +1,123 @@
+version: "v0.4"
+project:
+  name: "Expansion and spectral gap of doubly stochastic matrices"
+  description: "For every n ≥ 2 the infimum of expansion divided by positive spectral gap lies between 1/(4n) and 2/n."
+  authors: [wispiANt]
+  license: Apache-2.0
+  responsible_maintainers: [wispiANt]
+classification:
+  arxiv: [math.CO]
+  msc2020: ["15B51", "15A18"]
+sources:
+  - title: "Combinatorial and Algebraic Properties of Nonnegative Matrices"
+    authors: ["Jenish C. Mehta"]
+    contributors:
+      - name: "Jenish C. Mehta"
+        role: problem-proposer
+    id: "arXiv:2301.08181v1"
+    type: thesis
+    location: "https://arxiv.org/pdf/2301.08181v1"
+    relationship: adapts
+    note: >-
+      Mehta posed Question 2 on p. 8. Definitions 2.2, 2.3 and 4.1 specify the quantities.
+      Theorem 4.30 on pp. 81–82 gives the Chet argument assuming nonnegativity.
+      We use the proved premise, an orbit basis and an odd-size estimate.
+      A resolvent proof improves the lower constant of Theorem 1.2 and Lemma 4.2
+      for doubly stochastic matrices. Priority is undetermined.
+    author_endorsement: not-contacted
+  - title: "Edge Expansion and Spectral Gap of Nonnegative Matrices"
+    authors: ["Jenish C. Mehta", "Leonard J. Schulman"]
+    id: "arXiv:1909.12497v1"
+    type: preprint
+    location: "https://arxiv.org/abs/1909.12497v1"
+    relationship: background
+    note: "Theorem 16 (p. 12) gives a different family with gap one and expansion between 1/(6√n) and 1/√n."
+    author_endorsement: not-contacted
+  - title: "Why the ratio has order 1/n"
+    authors: [wispiANt]
+    type: other
+    relationship: other
+    location: "informal-proof.md"
+    note: "Chet witness, characteristic polynomial, prefix cut and resolvent argument."
+related_formalizations:
+  - id: "https://github.com/wispiANt/lean-proofs/tree/bc850a113f23b1bee551d18dce51ab2cd98e88b1/chet"
+    relationship: builds-on
+    note: >-
+      The Apache-2.0 Chet library, including Chet.nonnegative and Chet.uniform_first,
+      is included unchanged with its integer generator. Mehta.characteristic adapts
+      the basis in Chet.trace_one. The upstream targets Chet.conjecture437 and
+      Chet.exists_construction establish nonnegativity and existence of parameters.
+      The upstream challenge and solution are excluded.
+  - id: "google-deepmind/formal-papers@a83cc06f548cf3e81555fba2de928e8d66fbe8e5"
+    relationship: other
+    note: >-
+      Compare Matrix.markovSpectralGap_def for the generator A−I and
+      Matrix.IsUnichain.kemenyConstant_eq_trace_fundamentalMatrix_sub_one for a trace identity.
+      ProbabilityTheory.Kernel.Invariant.spectralGap_le_two_mul_bottleneckRatio uses a variational gap.
+  - id: "TauCetiProject/TauCeti@97a439ed295d98f5ea38737ce535ea895a6b6d7c"
+    relationship: other
+    note: >-
+      ProbabilityTheory.Kernel.trace_fundamentalMatrix_eq_sum_roots relates a fundamental
+      matrix trace to roots. Here the trace estimate uses a positive shift.
+  - id: "google-deepmind/formal-papers-2023@b88130070ffb844bc77a5c0ce553e87c8954dea7"
+    relationship: other
+    note: >-
+      In the project for arXiv:2307.01962, kemenyConstant_eq_sum_eigenvalue_inv_re_multiset
+      also removes one stationary root in a reciprocal sum for directed graphs.
+status:
+  scope: "All n ≥ 2, real doubly stochastic matrices with positive gap, constant-factor bounds only."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      framework: OpenAI API
+      tool_setup: "Lean, Lake, Mathlib and kernel-checked integer certificates."
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: Linux cloud environment
+      prompting_notes: "Formalize the Chet expansion estimate and investigate the converse bound."
+  spend_usd: not tracked
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+fidelity:
+  divergences: >-
+    We exclude empty cuts and undefined quotients. Exactly one copy of the Perron root
+    is removed. We take the floor at odd sizes. The Chet border uses the summation index
+    in the formula on p. 79. No bound for arbitrary nonnegative matrices is claimed.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development. No human mathematical review is claimed.
+alignment:
+  namespace: Mehta
+  statements:
+    - source: "Question 2, p. 8"
+      lean: Mehta.separation
+      module: Solution
+      status: proved
+      note: "A doubly stochastic witness has gap one and both bounds for each n ≥ 2."
+    - source: "Theorem 4.30, parts 2–4, pp. 81–82"
+      lean: Mehta.gamma_upper
+      module: Solution
+      status: proved
+      note: "The infimum is at most 2/n without a nonnegativity hypothesis on the construction."
+    - source: "Lemma 4.2, p. 50, lower bound"
+      lean: Mehta.gamma_lower
+      module: Solution
+      status: proved
+      note: "The lower bound is strengthened to 1/(4n)."
+    - source: "Question 2 and Definition 4.1, pp. 8 and 49–50"
+      lean: Mehta.question_two
+      module: Solution
+      status: proved
+      note: "Combined bounds with the lower constant of Theorem 1.2."
+acknowledgements: "Mathlib supplies the matrix and polynomial theory. The Chet configuration derives from PalomarTemplate under Apache-2.0."
