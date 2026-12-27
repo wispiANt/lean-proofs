@@ -1,0 +1,123 @@
+version: "v0.4"
+project:
+  name: "A counterexample to Shan’s linear intersecting transversal inequality"
+  description: >-
+    A finite linear intersecting 5544-uniform hypergraph on 29028692 vertices
+    with 94249 edges has transversal number at least 5273. This disproves
+    the universal inequality in Problem 8.3.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C65", "05B05"]
+sources:
+  - title: "Upper bounds on the transversal number of intersecting hypergraphs and applications to finite geometry"
+    authors: ["Erfang Shan"]
+    contributors:
+      - name: "Erfang Shan"
+        role: problem-proposer
+    type: paper
+    id: "arXiv:2612.20621v1"
+    location: "Problem 8.3, p. 32, first question"
+    relationship: adapts
+    note: >-
+      Shan asks whether (r+1)τ ≤ n+m for all linear intersecting r-uniform
+      hypergraphs with r ≥ 6. This project gives a counterexample at rank 5544.
+      Corollary 6.5 and Theorem 6.10 cover small edge counts and ranks 6 and 7.
+      Theorem 6.6 gives the asymptotic limit. Section 2.3 discusses earlier
+      coefficient bounds.
+    author_endorsement: not-contacted
+  - title: "Transversals of linear intersecting 8-uniform hypergraphs: the case r = 8 of Shan’s Problem 8.3"
+    authors: ["Matthew Fong"]
+    type: preprint
+    id: "https://github.com/matthewfongappdev-lgtm/shan-transversal-r8/blob/aaeaa4ef855158b8aad5b063af0a5d1ed14788fa/paper/Fong-Shan-8.3-r8.pdf"
+    location: "19 December 2026, Theorem, p. 1"
+    relationship: background
+    note: "Proves 9τ ≤ n+m at rank eight."
+  - title: "The symmetric transversal coefficient at uniformity nine"
+    authors: ["Open Math Lab"]
+    type: preprint
+    id: "https://github.com/ZenzerJs/shan-transversal-r9/blob/9161c3dc622752c6e7c77e8121e587ff148d7f6a/preprints/The-symmetric-transversal-coefficient-at-uniformity-nine-December-22-2026/paper.pdf"
+    location: "22 December 2026, Theorem 1, p. 1"
+    relationship: background
+    note: "The overview states 10τ ≤ n+m at rank nine and leaves finite checks to Lean."
+  - title: "A note on a problem of Henning and Yeo about the transversal number of uniform linear systems whose 2-packing number is fixed"
+    authors: ["Carlos A. Alfaro", "Adrián Vázquez-Ávila"]
+    type: article
+    id: "https://www.dmlett.com/archive/DML20_v3_p61_66.pdf"
+    location: "Discrete Mathematics Letters 3 (2020), Theorem 3.1, p. 64"
+    relationship: background
+    note: "States the inequality for τ = r, r ≥ 3. We do not rely on the proof, which uses Lemma 3.1."
+  - title: "Intersecting and 2-intersecting hypergraphs with maximal covering number: the Erdős-Lovász theme revisited"
+    authors: ["János Barát"]
+    type: paper
+    id: "arXiv:2011.04444v1"
+    location: "Matrix after Corollary 7.5, pp. 12–13"
+    relationship: background
+    note: "The example contradicts the maximum degree assertion in Alfaro and Vázquez-Ávila’s Lemma 3.1 while satisfying the transversal inequality."
+  - title: "Covering an affine plane with translated difference sets"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "Companion proof of the finite counterexample using a reversible count."
+related_formalizations:
+  - id: "https://github.com/matthewfongappdev-lgtm/shan-transversal-r8/blob/aaeaa4ef855158b8aad5b063af0a5d1ed14788fa/Problems/P034.lean"
+    relationship: other
+    note: "Matthew Fong’s P034.main_theorem covers rank eight. No import or code reuse."
+  - id: "https://github.com/ZenzerJs/shan-transversal-r9/blob/9161c3dc622752c6e7c77e8121e587ff148d7f6a/lean/src/RankNineCoefficientFinal22.lean"
+    relationship: other
+    note: "Open Math Lab’s ShanRankNineArithmetic.AcceptanceAudit.rank_nine_coefficient covers rank nine. No import or code reuse."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Combinatorics/Hypergraph/Transversal.lean"
+    relationship: other
+    note: "Hypergraph.IsVertexCover uses nonempty intersections, equivalent here to the elementwise predicate. No import or code reuse."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Combinatorics/SetFamily/TTransversal.lean"
+    relationship: other
+    note: >-
+      Finset.isTTransversal_one_iff identifies ordinary transversals as
+      1-transversals. This package uses an equivalent elementwise definition
+      on finite families. No import or code reuse.
+status:
+  scope: "A negative answer to the universal inequality. No exact coefficient or exact transversal number asserted."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "ShanLinear.counterexample"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5/5.6", "Claude Fable 5.2", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.36.0, Lake and Mathlib, with a frozen challenge and axiom checks."
+      prompting_notes: "Formalize the finite disproof, including the counting argument."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus 5.5/5.6", "GPT-6.2/6.3 Astra"]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+fidelity:
+  divergences: >-
+    The existential statement gives a particular rank, vertex and edge counts
+    and a strict violation for every transversal. The whole vertex set is
+    a transversal, so the finite minimum also violates the bound.
+alignment:
+  namespace: ShanLinear
+  statements:
+    - source: "Erfang Shan, arXiv:2612.20621v1, Problem 8.3, p. 32. Negative answer at rank 5544."
+      lean: "ShanLinear.counterexample"
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib. Lake and comparator files adapt perfect-matching-diameter (Apache-2.0) with new project and target names. See README.md for the pinned source."
