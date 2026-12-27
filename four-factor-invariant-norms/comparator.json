@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "UI4.four_factor_norm",
+    "UI4.four_factor_ky",
+    "UI4.four_factor_eq_iff",
+    "UI4.relative_sandwich"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "definition_names": []
+}
