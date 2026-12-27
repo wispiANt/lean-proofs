@@ -1,7 +1,7 @@
 version: v0.4
 project:
-  name: Concave Hamming costs at densities one half and one quarter
-  description: Every subcube of codimension one or two minimizes the ordered pair
+  name: Concave Hamming costs at four densities
+  description: Every subcube of codimension one, two, three or four minimizes the ordered pair
     sum of any nonnegative nondecreasing discretely concave Hamming cost among families
     of its size.
   authors:
@@ -16,11 +16,11 @@ classification:
   - 05D05
   - 05C65
 sources:
-- title: Concave Hamming costs at densities one half and one quarter
-  type: original-proof
+- title: Concave Hamming costs at four densities
+  type: other
   relationship: other
   location: informal-proof.md
-  note: Walsh comparison for the two largest densities.
+  note: Walsh comparison for all four densities. Priority is unknown.
 - title: Average pairwise Hamming distance of a subset in a hypercube
   authors:
   - Yijia Fang
@@ -32,11 +32,32 @@ sources:
     role: problem-proposer
   id: arXiv:2610.40486v1
   type: paper
-  relationship: background
+  relationship: adapts
   location: https://arxiv.org/pdf/2610.40486v1#page=6
   note: Ordered sum on p. 6 and Question 3.2 on p. 7. The introduction traces
-    the average-distance problem to Ahlswede and Katona.
+    the average-distance problem to Ahlswede and Katona. Fang and Huang posed the question. This package proves all four cases. The authors prove the linear
+    one-eighth case with equality characterization. We adapt the trigonometric
+    majorant of Lemma 2.3 (p. 3) with a changed constant for concave costs.
+    The Lean conclusion permits ties.
   author_endorsement: not-contacted
+- title: Contributions to the geometry of Hamming spaces
+  authors: [Rudolf Ahlswede, Gyula O. H. Katona]
+  type: paper
+  relationship: background
+  location: https://doi.org/10.1016/0012-365X(77)90017-6
+  note: Section 3, problem (1), pp. 9–10, concerns the linear antecedent.
+- title: An “average distance” inequality for large subsets of the cube
+  authors: [Ingo Althöfer, Torsten Sillke]
+  type: paper
+  relationship: background
+  location: https://doi.org/10.1016/0095-8956(92)90024-R
+  note: Bound sharp at half size, cited via Fang and Huang p. 1.
+- title: 'On Average Distance, Level-1 Fourier Weight, and Chang’s Lemma'
+  authors: [Lei Yu]
+  type: paper
+  relationship: background
+  location: https://arxiv.org/pdf/2504.02593v2#page=29
+  note: Problem 2 asks about the linear case at one eighth.
 - title: The influence of variables on Boolean functions
   authors: [Jeff Kahn, Gil Kalai, Nathan Linial]
   type: paper
@@ -45,12 +66,13 @@ sources:
   note: Half-size result cited via Rashtchian and Raynaud below.
 - title: Edge Isoperimetric Inequalities for Powers of the Hypercube
   authors: [Cyrus Rashtchian, William Raynaud]
-  id: arXiv:1909.10435
-  location: https://arxiv.org/pdf/1909.10435
+  id: arXiv:1909.10435v2
+  location: https://arxiv.org/pdf/1909.10435v2
   type: paper
   relationship: background
   note: Equation (3) recalls Kahn, Kalai and Linial's all-radius half-size theorem.
-    It implies the entire half-size claim by summing increments.
+    It implies the entire half-size claim by summing increments. Theorem 1
+    credits Harper, Lindsey, Bernstein and Hart for edge isoperimetry, which gives cap two.
 - title: 'Edge-Isoperimetric Inequalities and Ball-Noise Stability: Linear Programming and Probabilistic Approaches'
   authors: [Lei Yu]
   id: arXiv:2002.03296v2
@@ -77,17 +99,57 @@ sources:
   type: web post
   relationship: background
   note: Prior reduction to capped distances and cumulative pair counts.
+- title: Fourier analysis on the hypercube, the coefficient problem, and applications
+  authors: [Ganesh Ajjanagadde]
+  type: other
+  relationship: background
+  location: https://hdl.handle.net/1721.1/127011
+  note: MIT dissertation (2020), Theorem 2, equations (2.4) and (2.7). Half size
+    and a binary quarter-size result with alternating higher differences.
+    Equation (2.6) requires an alphabet larger than binary.
+    Conjecture 1 (pp. 70–71) proposes binary subcube optimality for n ≥ 4 and
+    k = 3, 4 for negations of completely monotone functions. An additive shift
+    makes these potentials nonnegative without changing the minimizers. Their
+    higher-difference conditions restrict this earlier question to a narrower class.
+- title: The Fang–Huang conjecture and the average Hamming distance of sets of density 1/16
+  authors: [Maxwell Koegler]
+  type: paper
+  relationship: adapts
+  location: https://doi.org/10.5281/zenodo.24963700
+  license: CC BY 4.0
+  note: Theorem 1.2 supplies the sign bound. Theorem 1.3 and Corollary 1.4
+    concern linear distance at one sixteenth. See README for the Lean adaptations.
+  author_endorsement: not-contacted
+- title: Subcube Optimality for the Ahlswede–Katona Average Hamming Distance Problem at Density 1/16 and a Proof of Fang–Huang Conjecture 3.1
+  authors: [Kias Henry]
+  type: paper
+  relationship: background
+  location: https://doi.org/10.5281/zenodo.25112641
+  note: Theorem 1.2 gives the linear bound at one sixteenth with equality cases.
+- title: Four-Bit Quantization at High Noise and Fixed-Size Quantization at Low Noise
+  authors: [Tomás Correia]
+  type: paper
+  relationship: background
+  location: https://doi.org/10.5281/zenodo.25361396
+  note: The first single-cell bound reported in the abstract implies the linear
+    lower bound at density 1/16. We have not verified the manuscript proof.
 related_formalizations:
-- id: https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2610.40486/Papers/arxiv_2610_40486/ConcludingRemarks.lean
+- id: https://doi.org/10.5281/zenodo.24963700
+  relationship: adapts
+  note: Adapted Base/Defs.lean, Base/Rademacher.lean and Base/RegimeL.lean
+    from Zenodo v2 under CC BY 4.0. Hamming.regimeL becomes FangHuang.Koegler.regimeL.
+    Module headers, imports and a heartbeat limit changed.
+- id: https://github.com/google-deepmind/formal-papers-2026/blob/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv/2610.40486/Papers/arxiv_2610_40486/ConcludingRemarks.lean
   relationship: other
   note: Papers.arxiv_2610_40486.concaveWeightedSubcubeMinQuestion states all four
     cases. isAllDimWeightedSubcubeMinimizer_const proves the constant case.
-    avgHammingDist_ge_of_density_one_sixteenth is conditional and linear.
-- id: https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2610.40486/Papers/arxiv_2610_40486/MainTheorem.lean
+    avgHammingDist_ge_of_density_one_sixteenth assumes
+    densityOneSixteenthSignSumConjecture and concerns linear distance.
+- id: https://github.com/google-deepmind/formal-papers-2026/blob/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv/2610.40486/Papers/arxiv_2610_40486/MainTheorem.lean
   relationship: other
   note: avgHammingDist_ge_of_card_eq_two_pow_sub_three treats linear cost
     at one eighth with an equality characterization.
-- id: https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2610.40486/Papers/arxiv_2610_40486/Basic.lean
+- id: https://github.com/google-deepmind/formal-papers-2026/blob/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv/2610.40486/Papers/arxiv_2610_40486/Basic.lean
   relationship: other
   note: isSubcubeWithDim_iff_exists_fixed relates dimension to fixed coordinates.
 - id: https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Computability/CommunicationComplexity/BooleanFourier.lean
@@ -95,11 +157,30 @@ related_formalizations:
   note: walsh_parseval and fourier_parseval use two normalizations.
 - id: https://github.com/MaxwellKoegler/fang-huang-hamming-density-1-16/blob/c53cde4dabb78e7c4ccc63360e97757ce9032103/lean/Base/Main.lean
   relationship: other
-  note: hamming_avgDist treats linear cost at density one sixteenth.
+  note: Hamming.hamming_avgDist treats linear cost at density one sixteenth.
+    That project uses two native certificate checks outside the three adapted modules.
+- id: https://github.com/dvgyl/math-and-theory/blob/35f81bf23648b1b12fc9388e0b2c177c7f443298/papers/mathematics/sharp-eighth/SharpEighth.lean
+  relationship: other
+  note: SharpEighth.average_distance_eighth and exact_eighth_distance_optimum
+    use indicator weights on vertices with linear distance at one eighth.
+- id: https://github.com/TauCetiProject/TauCeti/blob/28c6021624fd8a34249cc749e8da87bafa2424b2/TauCeti/Analysis/Fourier/BooleanCube/EdgeIsoperimetric.lean
+  relationship: other
+  note: sum_card_filter_add_single_mem_le_card_mul_logb bounds directed
+    internal edges and implies the cap-two case after relabeling binary coordinates.
+- id: https://github.com/google-deepmind/formal-papers-2024/blob/386f845dce130a8604f86e8df99303918c544a9f/arxiv/2409.14398/Papers/arxiv_2409_14398/HypercubeCorollary.lean
+  relationship: other
+  note: hypercubeGraph_edgeBoundary_ge implies the cap-two case by regularity.
+- id: https://github.com/rainwangphy/aftd/blob/06b2e65846484e970406159cf9bbb5f7ea9a991e/lean/AFTD/Kb/Tcs/MinAvgPairwiseHammingDistDensityOneSixteenthNEqFour.lean
+  relationship: other
+  note: min_avg_pairwise_hamming_dist_density_one_sixteenth_n_eq_four
+    gives the singleton linear case at one sixteenth.
+- id: https://github.com/rainwangphy/aftd/blob/06b2e65846484e970406159cf9bbb5f7ea9a991e/lean/AFTD/Kb/Tcs/MinAvgPairwiseHammingDistDensityOneSixteenthNEqFive.lean
+  relationship: other
+  note: min_avg_pairwise_hamming_dist_density_one_sixteenth_n_eq_five
+    gives the two-point linear case at one sixteenth.
 status:
-  scope: Question 3.2 for k = 1, 2 only, all n >= k.
+  scope: Question 3.2 for k = 1, 2, 3, 4 and all n >= k.
   # Counts cover the solution. Challenge.lean holds three designated holes.
-  # Only firstTwo is a Comparator target.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -108,6 +189,22 @@ status:
   - Quot.sound
   main_results:
   - declaration: FangHuang.firstTwo
+    file: Solution.lean
+    comparator_config: comparator.json
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: FangHuang.firstThree
+    file: Solution.lean
+    comparator_config: comparator.json
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: FangHuang.question32
     file: Solution.lean
     comparator_config: comparator.json
     sorry_count: 0
@@ -137,17 +234,15 @@ automation:
 
     AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
 fidelity:
-  divergences: Two of four sizes. The weight extends to all natural numbers with hypotheses
+  divergences: The weight extends to all natural numbers with hypotheses
     only through n.
 review:
   status: agent-reviewed
-  reviewers:
-    - Claude Opus 5.5/5.6
-    - GPT-6.2/6.3 Astra
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
   notes: |-
     Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
 
-    Independent review covered the statement and proof of the two-density result.
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
 
     No human mathematical review is claimed.
 alignment:
@@ -158,5 +253,15 @@ alignment:
     module: Solution
     status: proved
     note: Question 3.2 for k = 1, 2 only, all n >= k.
-acknowledgements: Lean and mathlib. No code from the related formalizations is included.
-  The build setup follows the repository's knesergrundy package.
+  - source: Fang and Huang, Question 3.2, pp. 6–7
+    lean: FangHuang.firstThree
+    module: Solution
+    status: proved
+    note: Question 3.2 for k = 1, 2, 3 and all n >= k.
+  - source: Fang and Huang, Question 3.2, pp. 6–7
+    lean: FangHuang.question32
+    module: Solution
+    status: proved
+    note: All four sizes at all admissible dimensions, ties allowed.
+acknowledgements: Lean, mathlib and Maxwell Koegler’s Lean sources under CC BY 4.0.
+  The build setup follows the repository's kneser-grundy package.

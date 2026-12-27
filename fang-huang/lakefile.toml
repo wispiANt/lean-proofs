@@ -18,3 +18,12 @@ roots = ["Challenge"]
 name = "Solution"
 roots = ["Solution"]
 
+
+[[lean_lib]]
+name = "OneEighth"
+globs = ["OneEighth.+"]
+
+[[lean_lib]]
+name = "OneSixteenth"
+moreLeanArgs = ["-j1"]
+globs = ["OneSixteenth.+"]
