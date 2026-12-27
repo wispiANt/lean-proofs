@@ -90,6 +90,9 @@ jobs:
             lake exe cache get
           fi
           "$GITHUB_WORKSPACE/scripts/check-challenge.sh" .
+          if [ "$FOLDER" = kato-square-root ]; then
+            lake cache get --package=TauCeti --mappings-only
+          fi
           lake build
       - name: Check axioms of comparator targets and supporting results
         run: '"$RUNNER_TEMP/palomar-venv/bin/python" -I scripts/axiom-probe.py "$FOLDER"'
