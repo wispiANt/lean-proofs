@@ -1,0 +1,300 @@
+version: "v0.4"
+project:
+  name: "Agreement in products and intersection with unequal probabilities"
+  description: >-
+    Proves Pach–Tardos Conjecture 3 for all alphabet sizes at least two and
+    classifies all maximizing word pairs. Answers Wu–Feng Problem 4.2 for
+    probabilities at most one half with all equality cases, and includes an independent instance
+    of the known failure of the unrestricted inequality. Includes the two-family set product
+    for integer reciprocals and t ≥ 2, one-row words and tie criteria.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05D40"]
+sources:
+  - title: "Cross-Intersecting Families of Vectors"
+    authors: ["János Pach", "Gábor Tardos"]
+    contributors:
+      - {name: "János Pach", role: problem-proposer}
+      - {name: "Gábor Tardos", role: problem-proposer}
+    type: paper
+    id: "arXiv:1405.2805v2"
+    location: "Conjecture 3, p. 4. Definitions and Theorem 1, pp. 2–3. Section 5, p. 18."
+    relationship: adapts
+    note: >-
+      Pach and Tardos pose Conjecture 3 and treat the one-agreement case.
+      Theorems 4, 7 and 8 and Lemma 10 give structure, restricted cases and compression. The package proves both parts of the conjecture and classifies all
+      maximizing pairs, including binary exceptions.
+    author_endorsement: not-contacted
+  - title: "The Suda–Tanaka-Tokushige conjecture for p-biased intersecting families"
+    authors: ["Yongjiang Wu", "Lihua Feng"]
+    contributors:
+      - {name: "Yongjiang Wu", role: problem-proposer}
+      - {name: "Lihua Feng", role: problem-proposer}
+    type: paper
+    id: "arXiv:2606.26521v1"
+    location: "Problem 4.2, p. 11. Definitions and Theorem 1.2, pp. 1–2."
+    relationship: adapts
+    note: >-
+      Wu and Feng ask for the maximum and propose an upper bound for all
+      positive biases below one. This project gives the maximum and equality
+      cases up to one half. FlareZ123/sniper previously refuted the proposed
+      bound with the same four-point family. This proof uses different biases. The authors' star theorem concerns a restricted range.
+    author_endorsement: not-contacted
+  - title: "A unified complete t-intersection theorem for multiply intersecting families"
+    authors: ["Andrey Kupavskii", "Yakov Shubin"]
+    type: paper
+    id: "arXiv:2612.36093v1"
+    location: "Lemma 2.2 and its proof in §6"
+    relationship: adapts
+    note: "Projection strategy for the one-family argument. The unequal probabilities require weighted rank comparisons."
+    author_endorsement: not-contacted
+  - title: "Probabilities for intersecting systems and random subsets of finite sets"
+    authors: ["P. Fishburn", "P. Frankl", "D. Freed", "J. Lagarias", "A. Odlyzko"]
+    type: paper
+    id: "doi:10.1137/0607009"
+    location: "Abstract"
+    relationship: background
+    note: "For one common point the abstract reports complete solutions when the second probability is at most one half, covering the t = 1 maximum here for n ≥ 2, and when all probabilities exceed one half, covering the example. See also Wu and Feng, p. 2. No priority claim."
+    author_endorsement: not-contacted
+  - title: "Cross-intersecting integer sequences"
+    authors: [Peter Borg]
+    type: paper
+    id: "arXiv:1212.6955v3"
+    location: "Theorem 1.1"
+    relationship: background
+    note: "Independent one-agreement bound and uniqueness when the smallest alphabet has more than two letters."
+    author_endorsement: not-contacted
+  - title: "Ahlswede–Khachatrian Theorems: Weighted, Infinite, and Hamming"
+    authors: [Yuval Filmus]
+    type: paper
+    id: "arXiv:1610.00756v1"
+    location: "Theorem 2.2, p. 4"
+    relationship: background
+    note: "Single-family maximum for a common bias. Here inclusion probabilities may differ."
+    author_endorsement: not-contacted
+  - title: "Rigidity and stability for biased cross-intersecting families"
+    authors: [Yongjiang Wu, Lihua Feng]
+    type: paper
+    id: "arXiv:2607.26871v1"
+    location: "Theorem 1.3, p. 4"
+    relationship: background
+    note: "Sharp one-point cross product with two possibly distinct capped vectors."
+    author_endorsement: not-contacted
+  - title: "A complete solution to the Tokushige measure conjecture and its stability"
+    authors: [Yongjiang Wu, Lihua Feng]
+    type: paper
+    id: "arXiv:2608.29512v1"
+    location: "Section 1.2 and Theorem 1.6, p. 5"
+    relationship: background
+    note: "Equal-alphabet cross bound for m ≥ t+1 and equality for m > t+1. Section 1.2 attributes the equal-alphabet single-family maximum to Ahlswede and Khachatrian and independently to Frankl and Tokushige."
+    author_endorsement: not-contacted
+  - title: "The maximum sum and maximum product of sizes of cross-intersecting families"
+    authors: [Peter Borg]
+    type: paper
+    id: "arXiv:1102.0667v2"
+    location: "Theorem 5.5, p. 14"
+    relationship: background
+    note: "Restates the Matsumoto–Tokushige product bound for cross t-intersecting set families on the whole Boolean lattice. This is the fair case of the set product bound."
+    author_endorsement: not-contacted
+  - title: "Towards extending the Ahlswede–Khachatrian theorem to cross t-intersecting families"
+    authors: [Sang June Lee, Mark Siggers, Norihide Tokushige]
+    type: paper
+    id: "arXiv:1509.02249v1"
+    location: "Theorem 1"
+    relationship: background
+    note: "Common bias in the radius-one interval for t ≥ 200."
+    author_endorsement: not-contacted
+  - title: "AK-type stability theorems on cross t-intersecting families"
+    authors: [Sang June Lee, Mark Siggers, Norihide Tokushige]
+    type: paper
+    id: "arXiv:1807.02252v4"
+    location: "Theorem 2, p. 2"
+    relationship: background
+    note: "Fixed radius and sufficiently large t, with a common bias in the corresponding interval."
+    author_endorsement: not-contacted
+  - title: "Wu–Feng Problem 4.2: exact codimension-core optimum and failure of Frankl optimality"
+    authors: ["FlareZ123/sniper"]
+    type: other
+    id: "https://github.com/FlareZ123/sniper/blob/45f5eec7cb99ce77184f13448005e822bca3db9c/problems/nonuniform-biased-complete-intersection/results/codimension-core-formula-agent3.md"
+    location: "Exact formula and complexity, and closed formulas for codimension at most three"
+    relationship: background
+    note: "Written reduction over self-dual downsets and counterexamples for every t at n = t+3. The capped equality classification here is a separate result."
+    author_endorsement: not-contacted
+  - title: "A semidefinite programming approach to cross 2-intersecting families"
+    type: paper
+    authors: ["Hajime Tanaka", "Norihide Tokushige"]
+    id: "arXiv:2503.14844v2"
+    location: "Theorem 4, p. 3"
+    relationship: background
+    note: "Common bias through one third at t = 2, including equality and the boundary tie in dimension at least four."
+    author_endorsement: not-contacted
+  - title: "Agreement in products and intersection with unequal probabilities"
+    type: other
+    relationship: other
+    location: "informal-proof.md"
+    note: "Companion account of the ten statements and their proofs."
+related_formalizations:
+  - id: "https://github.com/wispiANt/lean-proofs/blob/6edad83d33810ad7c6a44effe5f5b983a7c74fa2/lee-siggers-tokushige/LST/Finite.lean"
+    relationship: builds-on
+    note: >-
+      All 48 LST modules are included unchanged under Apache-2.0. The fair
+      case uses LST.fixed_dimension_proof at bias one half. Other inputs
+      include LST.star_product, LST.endpoint and shift lemmas.
+      PachTardos/Unshift.lean adapts the LST/Reverse.lean seed argument
+      to unequal radii.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Combinatorics/SetFamily/KleitmanDiameter.lean"
+    relationship: independent
+    note: "Finset.card_le_kleitmanBallBound_of_hammingDist_le. Binary one-row bound at diameter n−t. Source comparison only. No reuse or independent build."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Combinatorics/SetFamily/KleitmanUniqueness.lean"
+    relationship: independent
+    note: "Finset.exists_eq_symmDiffBall_of_symmDiff_le_of_card_eq. Binary one-row equality for even n and even t from 2 to n−2. Source comparison only. No reuse or independent build."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Combinatorics/SetFamily/BorgCrossIntersecting.lean"
+    relationship: independent
+    note: "Finset.sum_weight_mul_sum_weight_le_sq_of_crossIntersecting_antitone. Antitone integer layer weights imply the constant rational bias bound for p ≤ 1/2 at t = 1 after clearing denominators. Source comparison only. No reuse or independent build."
+  - id: "https://github.com/FlareZ123/sniper/blob/9adc9a83023689c8f86334d9fa0eac96e7bda980/problems/tian-wu-rainbow-stability/sims/NonuniformAK115.lean.gz"
+    relationship: independent
+    note: "NonuniformAK115.problem42_counterexample. Prior Lean refutation with the same four-point family and probabilities (3/4,5/8,5/8,5/8). No code reuse."
+  - id: "https://github.com/FlareZ123/sniper/blob/45f5eec7cb99ce77184f13448005e822bca3db9c/problems/nonuniform-biased-complete-intersection/lean/WuFengCounterexample3.lean"
+    relationship: independent
+    note: "WuFengCounterexample3.strict_failure together with example_is_two_intersecting and exact_measures gives a different counterexample at t = 2."
+  - id: "https://github.com/FlareZ123/sniper/blob/45f5eec7cb99ce77184f13448005e822bca3db9c/problems/nonuniform-biased-complete-intersection/lean/WuFengCore12.lean"
+    relationship: independent
+    note: "WuFengCore12.maximal_core_equiv and maximal_core_selfdual give core reductions for the general optimization problem."
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv/2607.26871/Papers/arxiv_2607_26871/ProductBound.lean"
+    relationship: independent
+    note: "Papers.arxiv_2607_26871.main_product_theorem specializes to the capped one-family bound and equality cases at t = 1. Source comparison only."
+status:
+  scope: >-
+    Finite products with 1 ≤ t ≤ n. The set product theorem requires t ≥ 2
+    and integer reciprocals. Its numerical pair tie test allows real
+    positive probabilities at most one half. No general maximum above
+    one half is claimed for one family.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "PT.conjecture3"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PT.words"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PT.oneFamily"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PT.twoFamilies"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PT.withZeros"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PT.aboveHalf"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PT.pairTies"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PT.threeWay"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PT.singleTies"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PT.oneRow"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.36.0, Lake, Mathlib and a separate Comparator challenge."
+      prompting_notes: "Formalize the agreement and intersection theorems, including attainment, equality cases, ties and the unrestricted counterexample."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the ten Lean statements, their definitions, the standalone Challenge file, the build configuration, the main proof arguments and selected supporting proofs. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+fidelity:
+  divergences: >-
+    Coordinates and letters start at zero. Words use a dependent product.
+    Finite cardinalities in the quantitative results are cast to real numbers.
+    The conjecture itself uses arbitrary alphabet order and natural products.
+    Its sorted strengthening orders the alphabet sizes increasingly.
+    The single-family problem uses decreasing probabilities. The zero extension
+    is separate, as is the counterexample to the unrestricted bound.
+alignment:
+  namespace: PT
+  statements:
+    - source: "Pach–Tardos Conjecture 3, p. 4. Some maximizing pair consists of balls, and every maximizing pair does if each alphabet has at least three letters."
+      lean: PT.conjecture3
+      module: Challenge
+      status: complete
+    - source: "Sorted word classification. For t ≥ 2 the maximum is Q² max P with ball and parity cases. At t = 1 it is Q²/b₁² with stars or binary pattern pairs."
+      lean: PT.words
+      module: Challenge
+      status: complete
+    - source: "Wu–Feng Problem 4.2, p. 11, for 0 < pᵢ ≤ 1/2. The maximum is max G with every equality case and the t = 1 index rule."
+      lean: PT.oneFamily
+      module: Challenge
+      status: complete
+    - source: "For t ≥ 2 and pᵢ = 1/bᵢ with integer bᵢ ≥ 2 the two-family maximum product is max P, exactly for balanced cuts on a common winning best block."
+      lean: PT.twoFamilies
+      module: Challenge
+      status: complete
+    - source: "Allow zero probabilities. Below t positive coordinates every feasible family has mass zero. Otherwise take any family between an optimal support trace and its cylinder."
+      lean: PT.withZeros
+      module: Challenge
+      status: complete
+    - source: "Another instance of the known counterexample to the unrestricted Wu–Feng bound in Problem 4.2, p. 11. At (17/20,7/10,7/10,7/10) an intersecting family has mass 1757/2000 above both candidates."
+      lean: PT.aboveHalf
+      module: Challenge
+      status: complete
+    - source: "For positive capped real biases and t ≥ 2 at most three lengths win for P. Odd offsets have a neighbor test and confine all winners to distance one when they win. Without them the winners correspond to those of G."
+      lean: PT.pairTies
+      module: Challenge
+      status: complete
+    - source: "For integer reciprocals and t ≥ 2 the three-way tie occurs exactly under the successive-odds and prefix-sum conditions, with lengths t, t+1 and t+2."
+      lean: PT.threeWay
+      module: Challenge
+      status: complete
+    - source: "For positive capped probabilities and t ≥ 2 any two winning G indices differ by at most one."
+      lean: PT.singleTies
+      module: Challenge
+      status: complete
+    - source: "One agreeing row has maximum size Q max G. The winners are best-block balls for t ≥ 2 and the identical-row one-agreement cases for t = 1."
+      lean: PT.oneRow
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib. This project reuses its scalar product formalization as documented in README.md."

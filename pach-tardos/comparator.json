@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PT.conjecture3",
+    "PT.words",
+    "PT.oneFamily",
+    "PT.twoFamilies",
+    "PT.withZeros",
+    "PT.aboveHalf",
+    "PT.pairTies",
+    "PT.threeWay",
+    "PT.singleTies",
+    "PT.oneRow"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
