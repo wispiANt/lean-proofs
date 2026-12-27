@@ -54,3 +54,33 @@ Poly parametrizes the intervals with linear factors and clears denominators. A s
 Each shifted winner is now a listed block or layout. Together with §1 this proves both bounds. Start from all entries at the greatest value, with arbitrary allowable placements. To undo a shift from v to u, require u < v and both rows already stable for this shift. A vertex in a row is a base S avoiding both labels with S+u present and S+v absent. Flip selected vertices by moving their u copy to v. Between opposite rows join vertices whose bases meet in t−1 points. Only such pairs could lose a required common point, and they do so exactly when one endpoint flips. Hence the choices must agree along every edge. This test is sufficient, and reversing any actual shift satisfies it. Finite chains, including length zero, give exactly the winners. For a block and t ≥ 2 the boundary choices are linked by common neighbors between the two ranks. Reversing a shift therefore preserves block form up to relabeling.
 
 Finally shifts preserve both the masses and the whole-ground-set first moments. Inactive coordinates contribute zero to the centered moments. If the unshifted winner has N active labels, the single-coordinate bounds transport an excess of at least Nδ to the shifted non-block on m labels. The shifted bound already applies to E = mδ+ρ(t−1) ≥ mδ+1. If Nδ ≤ E it bounds Nδ as well. Otherwise the transported inequalities permit the same cutoff with D = Nδ because D > E ≥ mδ+t−1. Splitting the integer cases m ≤ 10 and m ≥ 11, with δ < 1/8, gives N < 1/(2δ²). This last bound applies even after all inverse shifts.
+
+## 7. Why blocks alone fail
+
+**The construction.** Write C = t−1 and take m ≥ C of the same parity as C. Set h = (m+C)/2. Use m core labels and two more labels. Both rows accept above h core points and reject below h. At h, require at least one more label in A and both in B. For t = 2 this takes the two tests of Bulgakov, Kozachinskiy and Vyalyi (arXiv:2102.10277v1, pp. 5–6) with m = 2k+1 and drops the fixed ranks. Two boundary sets meet in at least 2h−m = C core labels and at least one extra label. Otherwise the core alone supplies t.
+
+**Exact comparison.** Take m = 21, t = 2, p = 14/29 and q = 4999999/10000000. For a bias a/b multiply each row mass by b²³. The weight of a set of size k becomes the integer aᵏ(b−a)²³⁻ᵏ. Group the sets by the two counts, choosing core and extra points independently. For a block of length L use its binomial sum and multiply by b^(23−L) to account for the free labels. The common positive denominator cancels. The kernel checks strict inequality for i from 0 through 21 and j from 0 through 21−i. These 253 ordered budget pairs cover every length L = 2+i+j ≤ 23. The finite maxima exist by §1, so the best block falls strictly below the optimum.
+
+**A benchmark for fixed t ≥ 2.** Now take p = 1/2−(2C+1)/(4m) and q = 1/2−(2C−1)/(4m). Eventually both are strictly between zero and one half. Write T(x,k) for the probability of at least k successes among m labels at bias x, and b(x) for the probability of exactly h. The benchmark B = T(p,h)T(q,h+1) is a block since the thresholds sum to m+t. Its modification has score
+
+    W = (T(p,h)−R)(T(q,h+1)+A),    R = b(p)(1−p)²,    A = b(q)q².
+
+Let c = √(2/π). Wallis bounds the fair central atom for both parities. Comparing neighboring atoms and bounding the tilt from half gives √m b(x) → c and m(b(x)−b₀) → 0, where b₀ is the fair atom at ⌊m/2⌋, for x = p,q. Differentiating the binomial sum telescopes to one boundary term. The mean value theorem between p and q gives √m (T(q,h)−T(p,h)) → c/2. Thus m(A−R) → 0 and √m R, √m A → c/4. Expanding,
+
+    W−B = T(p,h)(A−R) + R(b(q)−(T(q,h)−T(p,h))−A).
+
+Multiplication by m gives the limit (c/4)(c−c/2−c/4) = 1/(8π).
+
+**Optimizing over every block length.** For fixed biases put u = max(p,q). Weight each binomial sum by powers of (1−u)/u. Since the two thresholds sum to L+t, their tail product is at most (4u(1−u))^L. It decays to zero, so a positive best value is attained at a finite length. Choose maximizing lengths L and thresholds r,s for each m. Their products P are at least B.
+
+Suppose the asserted eventual comparison or error bound fails arbitrarily far out. Take an ultrafilter concentrating on those failures and tending to infinity. B tends to 1/4. Bounded L would allow a constant choice of L,r,s along the ultrafilter, whose fair product is strictly below 1/4 by balancing and t ≥ 2. Hence L tends to infinity. Write z = √(L/m). An unbounded z is also impossible. For any fixed D ≥ 1 and sufficiently large z, raise both biases to 1/2−D/√(Lm). Balancing at this common bias and estimating the median tail by its derivative gives √m(P−1/4) ≤ −Dc/4, contradicting the finite first-order benchmark limit for large D. Thus z has a finite limit along the ultrafilter.
+
+Comparing adjacent tails by pairing their binomial terms allows the thresholds to move toward each other without decreasing the product until their difference is bounded. The bound uses bounded L/m. Select a fixed integer difference d = r−s along the ultrafilter. For bounded |2k−L| and L(1−2x), reflection at half, central atom ratios and the mean value theorem give, for the length-L tail,
+
+    √L (T_L(x,k)−1/2) = −c((2k−L−1)/2 + L(1/2−x)) + O(1/L).
+
+With a = cC/2, multiplying the expansions gives
+
+    L(P−1/4) + √L a(1+z²) = a²(1+z²)² − c²(d+z²/2)²/4 + o(1).
+
+The benchmark has z = 1 and d = −1. Comparing first-order terms on the √L scale gives 1+z² ≤ 2z in the limit, forcing z → 1. At second order the length penalty √L a(1−z)² is nonnegative and every integer d satisfies (d+1/2)² ≥ 1/4, attained by −1. Consequently 0 ≤ L(P−B) → 0 and m(P−B) → 0. Subtracting from the benchmark gap gives m(W−P) → 1/(8π). Its positivity and the prescribed error tolerance contradict the chosen failures. Since the unrestricted maximum dominates every fitting block, Theorem 1 must select an extra entry in these instances.

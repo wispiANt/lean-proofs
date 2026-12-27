@@ -2,7 +2,8 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "CrossBiased.theorem_one"
+    "CrossBiased.theorem_one",
+    "CrossBiased.theorem_two"
   ],
   "permitted_axioms": [
     "propext",

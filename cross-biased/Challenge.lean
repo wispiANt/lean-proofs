@@ -127,4 +127,36 @@ def TheoremOne : Prop := BlockTheorem ∧
         ((active T).card : ℝ) < 1/(2*(1-p-q)^2)
 
 theorem theorem_one : TheoremOne := by sorry
+
+/-- The two-label construction adapted from Bulgakov, Kozachinskiy and Vyalyi. -/
+def witness (m t : ℕ) : Rows (m+2) :=
+  let S : Point (m+2) := univ.filter fun i => i.val < m
+  let h := (m+(t-1))/2
+  (univ.filter fun x => h < (x ∩ S).card ∨ (h = (x ∩ S).card ∧ 1 ≤ (x \ S).card),
+   univ.filter fun x => h < (x ∩ S).card ∨ (h = (x ∩ S).card ∧ 2 ≤ (x \ S).card))
+
+def FiniteExample : Prop :=
+  let p : ℝ := 14/29
+  let q : ℝ := 1/2-1/10^7
+  Cross 2 (witness 21 2) ∧
+    ∃ b w, IsGreatest (blocks 23 2 p q) b ∧ IsGreatest (products 23 2 p q) w ∧
+      b < score p q (witness 21 2) ∧ score p q (witness 21 2) ≤ w
+
+def bias (t m : ℕ) (a : ℝ) : ℝ := 1/2 - (2*((t : ℝ)-1)+a)/(4*m)
+def unrestricted (t : ℕ) (p q : ℝ) : Set ℝ := {w | ∃ i j, bp t p q i j = w}
+
+/-- Epsilon form of the scaled gap along the specified parity subsequence. -/
+def AsymptoticExample : Prop :=
+  ∀ t : ℕ, 2 ≤ t → ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ m : ℕ, N ≤ m →
+    m % 2 = (t-1) % 2 →
+    let p := bias t m 1
+    let q := bias t m (-1)
+    let W := score p q (witness m t)
+    Domain (m+2) t p q ∧ Cross t (witness m t) ∧
+    ∃ b, IsGreatest (unrestricted t p q) b ∧ b < W ∧
+      |(m : ℝ)*(W-b) - 1/(8*Real.pi)| < ε
+
+def TheoremTwo : Prop := FiniteExample ∧ AsymptoticExample
+
+theorem theorem_two : TheoremTwo := by sorry
 end CrossBiased

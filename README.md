@@ -83,7 +83,7 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
 | [cliqueintersecting](cliqueintersecting/) | Sharp size bound and equality cases for clique-intersecting k-uniform hypergraphs on n vertices when n ≥ t ≥ 4096 and 3 ≤ k ≤ t − 2 (Fang–Huang, Question 7.2) | Pending submission |
-| [cross-biased](cross-biased/) | Exact maximum product and all maximizing pairs of cross-t-intersecting families for 1 ≤ t ≤ n and two Bernoulli biases strictly between zero and one half. | Pending submission |
+| [cross-biased](cross-biased/) | Exact maximum product and all maximizing pairs of cross-t-intersecting families for 1 ≤ t ≤ n and two Bernoulli biases strictly between zero and one half. Examples on 23 points and for every fixed t ≥ 2 show why blocks alone do not suffice. | Pending submission |
 | [cross-uniform](cross-uniform/) | For every 1 ≤ t ≤ k ≤ n, the exact maximum product for two cross-t-intersecting families of k-sets and all maximizing pairs, including ties and the complement case. | Pending submission |
 | [erdos-frankl-cross](erdos-frankl-cross/) | Sharp product bounds and equality cases for r ≥ 3 cross t-intersecting families on the full cube, for counting and common bias 0 < p ≤ 1/2. | Pending submission |
 | [erdos-frankl-three](erdos-frankl-three/) | The sharp Erdős–Frankl bound for three-wise t-intersecting families of subsets of an n-set, with all equality cases for 1 ≤ t ≤ n. | [PALOMAR-2026-12-21-000130](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000130&version=1) |
