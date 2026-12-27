@@ -1,0 +1,228 @@
+version: "v0.4"
+project:
+  name: "Partitions meeting many edges in every class"
+  description: >-
+    We prove the Bollobás–Thomason bound rm/(2r−1) for every positive rank
+    and positive edge count, including repeated edges. We prove a weighted
+    mixed-size bound and characterize equality. A triple star refutes the
+    simultaneous asymptotic bound of Bollobás and Scott for four classes.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C65", "05C35"]
+sources:
+  - title: "Judicious partitions and related problems"
+    authors: ["Alex Scott"]
+    contributors:
+      - {name: "Béla Bollobás", role: problem-proposer}
+      - {name: "Andrew Thomason", role: problem-proposer}
+    type: paper
+    location: "https://people.maths.ox.ac.uk/scott/Papers/bccsurvey.pdf#page=20"
+    relationship: adapts
+    note: "Section 4.2, Conjecture 4.7, printed p. 114. Scott attributes the question for r ≥ 3 to Bollobás and Thomason. This package supplies the proof."
+    author_endorsement: not-contacted
+  - title: "Judicious partitions of 3-uniform hypergraphs"
+    authors: ["Béla Bollobás", "A. D. Scott"]
+    contributors:
+      - {name: "Béla Bollobás", role: problem-proposer}
+      - {name: "Andrew Thomason", role: problem-proposer}
+    type: paper
+    location: "https://people.maths.ox.ac.uk/scott/Papers/3uniform.pdf"
+    relationship: adapts
+    note: "Author manuscript, abstract and p. 2. States the Bollobás–Thomason conjecture for r ≥ 1. Lemma 2, pp. 4–5, gives bipartition coefficients h/(h+1) for h ≥ 2 with a separate (m₁−1)/3 term. The proof here handles all ranks."
+    author_endorsement: not-contacted
+  - title: "Problems and results on judicious partitions"
+    authors: ["Béla Bollobás", "A. D. Scott"]
+    contributors:
+      - {name: "Béla Bollobás", role: problem-proposer}
+      - {name: "Alex Scott", role: problem-proposer}
+    type: paper
+    location: "https://people.maths.ox.ac.uk/scott/Papers/judprob.pdf#page=16"
+    relationship: adapts
+    note: "Author copy, pp. 15–16. This package refutes the authors’ unnumbered fixed r,k simultaneous meeting conjecture on p. 16 by a triple star with four classes."
+    author_endorsement: not-contacted
+  - title: "Bounds for pairs in partitions of graphs"
+    authors: ["Jie Ma", "Xingxing Yu"]
+    type: paper
+    relationship: background
+    location: "https://yu.math.gatech.edu/Papers/new2sets.pdf#page=2"
+    note: "Author manuscript, pp. 2–3 after Problem 1.1. The star and complement identity imply an upper bound m/2 at (2,3), already refuting the proposed 5m/9 asymptotic benchmark. The Lean example uses (3,4)."
+    author_endorsement: not-contacted
+  - title: "Partitions meeting many edges in every class"
+    type: other
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: "Companion argument including the weighted theorem, equality and the finite example."
+  - title: "Judicious partitions of 3-uniform hypergraphs"
+    authors: ["John Haslegrave"]
+    type: preprint
+    relationship: background
+    id: "arXiv:0911.0563v1"
+    location: "https://arxiv.org/pdf/0911.0563v1"
+    note: "Theorem 16 gives 3m/5 for triples."
+    author_endorsement: not-contacted
+  - title: "Judicious partitions of uniform hypergraphs"
+    authors: ["John Haslegrave"]
+    type: preprint
+    relationship: background
+    id: "arXiv:1701.05855v1"
+    location: "https://arxiv.org/pdf/1701.05855v1"
+    note: "Theorem 5 allows repeated edges and gives rm/(3r−4) for r ≥ 4."
+    author_endorsement: not-contacted
+  - title: "Judiciously 3-partitioning 3-uniform hypergraphs"
+    authors: ["Hunter Spink", "Marius Tiba"]
+    type: preprint
+    relationship: background
+    id: "arXiv:1810.01731v1"
+    location: "https://arxiv.org/pdf/1810.01731v1"
+    note: "Theorem 1.1 gives the asymptotic leading coefficient 19/27 for simple triples in three classes."
+    author_endorsement: not-contacted
+  - title: "On several judicious partitioning problems of graphs and hypergraphs"
+    authors: ["Siwei Lin", "Qinghou Zeng"]
+    type: preprint
+    relationship: background
+    id: "arXiv:2610.19800v1"
+    location: "https://arxiv.org/pdf/2610.19800v1"
+    note: "Theorem 1.10 states the leading coefficient 37/64 for simple 4-graphs in four classes."
+    author_endorsement: not-contacted
+  - title: "Judicious r-partitions of r-uniform hypergraphs"
+    authors: ["Siwei Lin", "Qinghou Zeng"]
+    type: preprint
+    relationship: background
+    id: "arXiv:2611.13660v1"
+    location: "https://arxiv.org/pdf/2611.13660v1"
+    note: "Theorem 1.2 gives (11−√13)/18 for weighted r-graphs of total weight one, r ≥ 2."
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/shaivsaga/formal-math-shelf/blob/a8a5134fcd93555c2f250a28d88a53df8576947f/results/judicious/Solution.lean"
+    relationship: other
+    note: >-
+      In Arxiv.«2611.13660», bollobas_thomason_sparse and bollobas_thomason_degree_squares
+      prove simple cases under bounds on the sum of squared degrees. The variants
+      bollobas_thomason_max_degree and bollobas_thomason_intersecting_pairs use maximum
+      degree or intersecting pairs. Some coefficients are stronger under these restrictions.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Arxiv/2611.13660/JudiciousPartitions.lean"
+    relationship: other
+    note: >-
+      Arxiv.«2611.13660».bollobas_thomason states the simple case for r ≥ 2 with a placeholder.
+      Index by the edge set for positive m. A constant colouring handles m = 0.
+  - id: "https://github.com/google-deepmind/formal-papers-2025/blob/2b76adaaed316373e74e4d8467083fc1f8d8b6c7/arxiv/2507.05827/Papers/arxiv_2507_05827/Partitions.lean"
+    relationship: other
+    note: >-
+      Papers.arxiv_2507_05827.exists_isMaxKCut and IsMaxKCut.vertexWeightTo_le
+      give graph infrastructure. Summing the local inequalities on either side of
+      a maximum cut bounds twice its internal weight by the crossing weight,
+      implying the two-colour graph bound.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Combinatorics/SimpleGraph/MultiwayCut/Objectives.lean"
+    relationship: other
+    note: >-
+      PaperLib.SimpleGraph.judiciousPartitionObj and optimalJudiciousPartition
+      concern maximum internal weight, complementary to minimum meeting weight for two classes.
+  - id: "https://github.com/wispiANt/lean-proofs/blob/aa5d9c9edc738d66d935960a5584619fcf32fb82/bollobas-scott-mixed-partition/Solution.lean"
+    relationship: other
+    note: >-
+      BollobasScott.not_bollobas_scott concerns display (19), a mixed bipartition question.
+      BollobasScott.positive controls edges contained in individual classes through rank three.
+      With four classes an edge missed by one class can span several others.
+status:
+  scope: >-
+    Every listed statement is proved. The counts exclude the intentional Challenge
+    placeholders. The disproof of the Bollobás–Scott asymptotic conjecture uses r = 3 and k = 4, leaving the restriction
+    k ≤ r outside this result.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: BollobasThomason.bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: BollobasThomason.mixed
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: BollobasThomason.optimality
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: BollobasThomason.characterization
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: BollobasThomason.finiteStar
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: BollobasThomason.counterexample
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: BollobasThomason.surveyFalse
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      tool_setup: "Lean 4, Mathlib and Lake on Linux."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+fidelity:
+  divergences: >-
+    The uniform bound requires m ≥ 1 and gives a surjective colouring. At m = 0 the inequality is trivial with empty classes allowed. Distinct indices permit equal edges.
+    The weighted extension assumes positive total weight. The Bollobás–Scott asymptotic conjecture is
+    specialized to simple triples and four colours, allowing empty classes. Its fixed
+    positive deficit rules out every vanishing relative error.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+alignment:
+  namespace: BollobasThomason
+  statements:
+    - source: "Scott, Conjecture 4.7, p. 114 and Bollobás–Scott, 3-uniform paper, pp. 1–2. The Lean statement covers every rank r ≥ 1 and m ≥ 1 and also allows repeated edges."
+      lean: BollobasThomason.bound
+      module: Challenge
+      status: complete
+    - source: "Weighted extension in this package. Each edge of size h ≥ k contributes weight times h/(h+k−1) to the common target."
+      lean: BollobasThomason.mixed
+      module: Challenge
+      status: complete
+    - source: "Sharpness in this package. All r-subsets of 2r−1 points."
+      lean: BollobasThomason.optimality
+      module: Challenge
+      status: complete
+    - source: "Equality in this package. Positive edges have size k and there are 2k−1 active vertices of equal weighted degree."
+      lean: BollobasThomason.characterization
+      module: Challenge
+      status: complete
+    - source: "Finite triple-star estimate in this package for every N ≥ 2."
+      lean: BollobasThomason.finiteStar
+      module: Challenge
+      status: complete
+    - source: "Bollobás–Scott, Problems and results, p. 16. Arbitrarily large simple triple stars give a gap of 1/64 for four colours."
+      lean: BollobasThomason.counterexample
+      module: Challenge
+      status: complete
+    - source: "Bollobás–Scott, Problems and results, p. 16. Negation of the simultaneous asymptotic statement at (3,4)."
+      lean: BollobasThomason.surveyFalse
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib. Comparisons with related formalizations are by source inspection. The project wrote the proof library without reusing their code or vendoring third-party Lean sources."

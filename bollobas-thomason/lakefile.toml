@@ -1,0 +1,19 @@
+name = "bollobas_thomason"
+version = "0.1.0"
+defaultTargets = ["BollobasThomason", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "BollobasThomason"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

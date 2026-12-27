@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BollobasThomason.bound",
+    "BollobasThomason.mixed",
+    "BollobasThomason.optimality",
+    "BollobasThomason.characterization",
+    "BollobasThomason.finiteStar",
+    "BollobasThomason.counterexample",
+    "BollobasThomason.surveyFalse"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
