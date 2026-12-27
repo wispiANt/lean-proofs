@@ -293,6 +293,15 @@ Some of these proofs differ from the published arguments. Each folder explains t
 
 </details>
 
+<details>
+<summary>Elliptic operators</summary>
+
+| Folder | Result | Palomar ID |
+| --- | --- | --- |
+| [kato-square-root](kato-square-root/) | Auscher, Hofmann, Lacey, McIntosh and Tchamitchian’s Kato square root theorem on ℝⁿ. The square root has domain H¹ and its L² norm is equivalent to the gradient norm. | Pending submission |
+
+</details>
+
 ## Reading a proof
 
 Each folder is a self-contained Lake project based on [PalomarTemplate](https://github.com/PalomarRegistry/PalomarTemplate).

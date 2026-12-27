@@ -1,0 +1,20 @@
+name = "Kato"
+defaultTargets = ["Kato", "Challenge", "Solution"]
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "f4d86a5ada6bf2f8ccef9ea25041e6aafa12a58b" # tag main-2026-12-25
+
+[[lean_lib]]
+name = "Kato"
+globs = ["Kato.+"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
