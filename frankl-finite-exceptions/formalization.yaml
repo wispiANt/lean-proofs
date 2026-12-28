@@ -1,0 +1,154 @@
+version: "v0.4"
+project:
+  name: Frankl's uniform intersection conjecture for all but finitely many parameter pairs
+  authors: [wispiANt]
+  responsible_maintainers: [wispiANt]
+  license: Apache-2.0
+  description: >-
+    For all but finitely many pairs (r,t) with r >= 3 and t >= 1, simultaneously
+    for all t <= k <= (r-1)n/r, we give the maximum size of an r-wise
+    t-intersecting family of k-sets and classify all maximizers. The finitely
+    many pairs left open are unidentified and no numerical bound is supplied.
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05D05"]
+sources:
+  - title: Frankl's uniform intersection conjecture for all but finitely many parameter pairs
+    type: other
+    relationship: other
+    location: informal-proof.md (in the submitted package)
+    note: Companion proof outline with the reduction to two uniformity statements.
+  - title: The Erdős-Frankl conjecture on multiple intersections in the Boolean cube
+    authors: [Yulai Ma]
+    contributors:
+      - name: Peter Frankl
+        role: problem-proposer
+    type: preprint
+    id: arXiv:2612.29659v1
+    relationship: adapts
+    location: Page 2, paragraph before Theorem 1.2
+    note: >-
+      Ma states Frankl's uniform conjecture. We prove its maximum and add the
+      equality cases outside an unidentified finite set of pairs. We use Ma's
+      Theorem 1.2 and Lemma 3.2(2), and adapt methods of Section 7 and Appendix A.
+  - title: On Samuels’ conjecture
+    authors: [Zhi Ling]
+    id: arXiv:2608.18392v2
+    type: preprint
+    location: Section 2, Proposition 2.3
+    relationship: adapts
+    note: The probability argument adapts a reduction to two-point distributions.
+  - title: On r-wise t-intersecting uniform families
+    authors: [Peter Frankl, Jian Wang]
+    id: arXiv:2409.19344v1
+    type: preprint
+    location: Conjecture 1.2, equation (1.2), p. 2 and reference [7]
+    relationship: background
+    note: Cites Frankl’s 1977 thesis. We follow Ma for the index cap, which differs from the printed cap on page 1 of this preprint.
+  - title: A unified complete t-intersection theorem for multiply intersecting families
+    authors: [Andrey Kupavskii, Yakov Shubin]
+    id: arXiv:2612.36093v1
+    type: preprint
+    location: Theorem 1.1(ii)
+    relationship: background
+    note: Covers the range 2k ≤ n+t+r−3 independently of Ma.
+  - title: A proof of Frankl’s conjecture on cross-union families
+    authors: [Stijn Cambie, Jaehoon Kim, Hong Liu, Tuan Tran]
+    id: arXiv:2202.10365v2
+    type: preprint
+    location: Theorem 2.1
+    relationship: background
+    note: States Frankl’s union theorem. Complementation gives the t=1 case including uniqueness since r≥3.
+  - title: Beyond the Erdős Matching Conjecture
+    authors: [Peter Frankl, Andrey Kupavskii]
+    id: arXiv:1901.09278v4
+    type: preprint
+    location: Definitions 3–4 and Conjecture 2 on page 2
+    relationship: background
+    note: Complementary bounded-union formulation in the overlapping range.
+  - title: On three-uniform families with bounded edge unions
+    authors: [Mingyang Guo, Hongliang Lu, Xuechun Zhang]
+    id: arXiv:2612.32984v2
+    type: preprint
+    location: Corollary 1.5
+    relationship: background
+    note: Covers the bounded-union size question for triples.
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-papers/tree/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Combinatorics/SetFamily
+    relationship: other
+    note: >-
+      RWiseUnion.lean, Finset.card_le_choose_sub_one_of_isRWiseUnion and
+      Finset.card_eq_choose_sub_one_iff_exists_avoidStarFamily give t=1 by complements.
+      Wilson.lean, Finset.card_le_choose_sub_of_sized_isTIntersecting gives the star
+      bound at n ≥ (t+1)(k−t+1). Under strict inequality WilsonRigidity.lean,
+      Finset.card_eq_choose_sub_iff_exists_trivialIntersectingStar gives equality cases.
+  - id: https://github.com/google-deepmind/formal-papers-2026/tree/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv
+    relationship: other
+    note: >-
+      Papers.arxiv_2606_31075.IsRWiseTIntersecting gives the intersection predicate
+      without uniformity. Papers.arxiv_2606_15618.uniform_prod_limsup_le and
+      uniform_prod_stability address asymptotic t=1 cross products and stability.
+  - id: https://github.com/rainwangphy/aftd-platform/blob/f1ba6b8db11e3df85d11c00d21c61e5ce2910eb3/lean/AFTD/Kb/Tcs/IsRWiseTIntersecting.lean
+    relationship: other
+    note: is_r_wise_t_intersecting uses the same repeated-choice predicate without a uniform layer.
+  - id: https://github.com/Inaccessible-Aleph/erdos-83-ak-proofs/blob/d4bfab2963ec2fec0964765ab20d19925f82e154/Erdos83AKProofs/AK/Solution.lean
+    relationship: other
+    note: Erdos83.erdos_83.variants.ahlswede_khachatrian treats the pairwise maximum for t≥2. The feasible class is larger and yields a weaker upper bound.
+  - id: https://github.com/wispiANt/lean-proofs/tree/2d6a137bc45420d9817a3e6c8a2541d3e42f2f2f/tokushige-near-half
+    relationship: other
+    note: NearHalf.general_uniform gives the classification for each fixed pair near half at large n, with a restriction on the maximizing indices.
+  - id: https://github.com/wispiANt/lean-proofs/tree/e399de45aabba1cc9b60b85ad78aae737f24bf19/erdos-frankl-cross
+    relationship: other
+    note: EF.product_theorem concerns cross families on the cube. Adaptations of shifting and biased-measure code are listed in README.md.
+status:
+  scope: The finite-exceptions theorem is complete. The full conjecture remains open here. Counts exclude the deliberate Challenge hole.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Frankl.finite_exceptions
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      framework: Claude Code and OpenAI agents
+      tool_setup: Lean 4.37.1 with Mathlib, Lake, an axiom probe and Comparator with con-ron, NanoDa and Lean.
+      cost:
+        wall_time: 2 h 32 min for the successful verification sequence, total research time unmeasured
+        spend_usd: subscription-based
+        hardware: Linux with four CPU equivalents and 16 GiB memory for verification
+      prompting_notes: Research and formalize the uniform intersection problem and verify the result.
+  spend_usd: subscription-based
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+fidelity:
+  divergences: >-
+    Fin n relabels [n]. A function on Fin r permits repeated choices.
+    The natural-number inequality r*k <= (r-1)*n includes equality.
+    The maximum is taken over all feasible block sizes, with arbitrary block
+    labels allowed at equality. Finiteness concerns pairs admitting even one
+    counterexample. No particular pair is settled by this quantifier alone.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+alignment:
+  namespace: Frankl
+  statements:
+    - source: Ma arXiv:2612.29659v1 p. 2, Frankl's uniform conjecture before Theorem 1.2
+      lean: Frankl.finite_exceptions
+      module: Challenge
+      status: complete
+      note: Complete proof of the stated finite-exceptions result with equality cases, partial answer to the full question.
+acknowledgements: Lean and Mathlib. See README.md for prior code and Challenge.lean for mathematical credits.
