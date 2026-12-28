@@ -1,0 +1,129 @@
+version: "v0.4"
+project:
+  name: "A counterexample to Kalai’s cascade conjecture"
+  description: >-
+    A set of 117 distinct points in real dimension 13 has shifted dimension
+    sum at most 116. The implication at order ten also fails.
+  authors: [wispiANt]
+  responsible_maintainers: [wispiANt]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO, math.MG]
+  msc2020: [52A35, 52C35]
+sources:
+  - title: "Helly-type Problems"
+    authors: ["Imre Bárány", "Gil Kalai"]
+    contributors:
+      - name: "Gil Kalai"
+        role: problem-proposer
+    type: paper
+    id: "https://arxiv.org/abs/2108.08804v2"
+    location: "Section 5.1, p. 23, Conjecture 5.1"
+    relationship: adapts
+    note: "Gil Kalai posed the inequality. Bárány and Kalai credit Akiva Kadari for dimensions at most two. This project gives a counterexample for finite sets."
+    author_endorsement: not-contacted
+  - title: "Basic Notions Seminar is Back! Helly Type Theorems and the Cascade Conjecture"
+    authors: ["Gil Kalai"]
+    contributors:
+      - name: "Gil Kalai"
+        role: problem-proposer
+    type: other
+    id: "https://gilkalai.wordpress.com/2017/11/25/basic-notions-seminar-is-back-helly-type-theorems-and-the-cascade-conjecture/"
+    location: "Blog post of 25 November 2017, section “The Cascade Conjecture”, Conjecture 2 and the sum formulation immediately below it"
+    relationship: adapts
+    note: "Kalai states the implication and the sum. This project supplies a single counterexample to both."
+    author_endorsement: not-contacted
+  - title: "Tverberg cores and Kalai’s cascade conjecture"
+    authors: ["Pablo Soberón"]
+    type: paper
+    id: "https://arxiv.org/abs/2605.21305v2"
+    location: "Theorem 4, p. 3"
+    relationship: background
+    note: "The inequality holds in positive ambient dimension when the Radon region has dimension at most zero."
+    author_endorsement: not-contacted
+  - title: "Tverberg’s theorem is 50 years old: a survey"
+    authors: ["Imre Bárány", "Pablo Soberón"]
+    type: paper
+    id: "https://arxiv.org/abs/1712.06119v2"
+    location: "Section 4.5, Conjectures 4.14–4.16, pp. 23–24"
+    relationship: background
+    note: "The survey distinguishes the general-position and convexified variants and reports results of Reay and Roudneff under position assumptions."
+    author_endorsement: not-contacted
+  - title: "Enclosing Depth and other Depth Measures"
+    authors: ["Patrick Schnider"]
+    type: paper
+    id: "https://arxiv.org/abs/2103.08421v2"
+    location: "Section 3, Theorem 10"
+    relationship: background
+    note: "Super-additive depth measures with compact convex depth regions are cascading."
+    author_endorsement: not-contacted
+  - title: "Updates: December 9–23, 2026."
+    authors: ["Gil Kalai"]
+    type: other
+    id: "https://gilkalai.wordpress.com/2026/12/25/updates-december-9-december-23-2026/"
+    location: "25 December 2026, item 14, A chunk of the cascade conjecture"
+    relationship: background
+    note: "Kalai reports a ChatGPT assertion at r(d+1) points without a proof. This project does not rely on it."
+    author_endorsement: not-contacted
+  - title: "A cascade counterexample from the projective plane of order three"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "An account of this project's argument."
+status:
+  scope: "Both unrestricted finite-set formulations fail. Only upper bounds on the dimensions are needed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Cascade.cascade_false
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Cascade.prefix_false
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      tool_setup: "Lean 4.37.1, Lake, Mathlib v4.37.1 and kernel reduction for incidence facts."
+      prompting_notes: "Disprove both formulations using explicit coordinates and counting."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+fidelity:
+  divergences: >-
+    Finite sets suffice even when repetitions are permitted. The upper limit is
+    the cardinality because all subsequent regions are empty. A nonempty region
+    is a finite union of polytopes and uses Hausdorff dimension. The empty region
+    contributes zero. The C in the second summand of the blog is read as X.
+alignment:
+  namespace: Cascade
+  statements:
+    - source: "Negation of Bárány and Kalai, Conjecture 5.1, p. 23, and Kalai's sum after Conjecture 2"
+      lean: Cascade.cascade_false
+      module: Challenge
+      status: complete
+    - source: "Negation of Kalai's Conjecture 2, 25 November 2017"
+      lean: Cascade.prefix_false
+      module: Challenge
+      status: complete
+    - source: "Explicit witness and order-ten failure in this proof"
+      lean: [Cascade.counterexample, Cascade.failure_at_ten, Cascade.dim_nine, Cascade.only_zero, Cascade.empty_high, Cascade.beyond]
+      module: Solution
+      status: complete
+acknowledgements: "Mathlib supplies convex hull and Hausdorff dimension theory through unchanged imports. No third-party Lean code is vendored or adapted."
