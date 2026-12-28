@@ -1,0 +1,113 @@
+module
+
+public import FastQuote
+public import LowPriceChunk
+
+@[expose] public section
+
+open TwoColours.Reduced
+namespace AllColours.Bounded.Block
+open PricePilot
+set_option maxHeartbeats 180000000
+set_option maxRecDepth 30000
+
+-- 3704 leaves
+def LowPriceR4B64I41S0P108Strip : Strip :=
+  ⟨4, Fr.frac 41 23, Fr.frac 21 11, Fr.nat 0, Fr.frac 14293 10000, Fr.frac 1 256, Fr.frac 261934331 268435456⟩
+
+theorem LowPriceR4B64I41S0P108StripPart256 : LowPriceR4B64I41S0P108Strip.Valid 0 16 0 16 :=
+  LowPriceR4B64I41S0P108Strip.piece 0 16 0 16 0x30e0c20bb082c0e03b820b0c3830eee0c20b820b080eec0e03b0c20b83082ee0c38302ec20b082e082c20bbbb0c20b83082ec20b080ee082c0e0c3bb80b082e082c20bb080ec30e0c3b80e0c3b0c38302eeec30e0c3b0c20b820b082ee0c383082ec20b082e082c20bbb082c20b820b080eec20f082e0c3830ef082c20b820f03830eee820b03830ee080ec30e0c3bb0c3830ec3082e0c20bb830e0c3b082c20b820b082eeee0c20b80b082ec20b082e082c203bb820b082e082c20bb082c0e0c3b8203b0c3830eeec0e0c3b0c3830ee0c3830ec30e0c3bb0c0b83082ec20b082e082c20bb80b082e082c20bb082c20b820b082eee0c3830ec302e0c20bb830e0c3b02c20b820b082eec20b082e082c20bb082c20b820b080eee082c20b820b082ec20b03830ee080ec30e0c3bbbbb820b080ee082c0e0c3bb0c3830ec3082e082c20bb830e0c20bb082c20b820b082eee0380ec30e0c3b830e0c3b0c20b80b082eec0b082e082c20bb082c203b820b03830eee082c20b820b080eec0e03b0c3830ee0c3830ec30e0c20bbbbb082c20b820b080eec0e0c3b0c3830ee0c3830ec30e0c0bbb820b0c3830ee0380ec30e0c3bb0c3830ec3082e082c20bb8302e0c20bb082c20b820b082eeec3082e0c20bb082c20b820b082ee082c20b820b082ec20b082e082c20bbb082c20b820b0380eec0e0c3b0c3830ee0c3830ec30e0c3bb820b0c3830ee03830ec30e0c3bb0c3830ec30e0c3b830e0c3b0c20b80b082eeee082c20b820b082ec20b080ee082c30e0c3bb820b082e082c203bb03830ec30e0c3b830e0c3b0c3830eeec30e0c3b0c3830ee0c3830ec30e0c3bb0c383082ec20b082e082c20bb80b082e082c20bb082c20b820b082eee0c3830ec3082e082c20bb8302e0c20bb082c20b820b082eec20b082e082c20bb082c20b820b082ee082c20b820b082ec20b080ee082c0e0c3bbbbb830e0c3b0c38302ee0c3830ec3082e082c20bbb082c20b820b082ec20b082e082c20bb820b082e082c20bb082c0e0c3b8203b0c3830eeee0c0b83082ec20b082e082c20bb820b082e082c20bb082c20b820b080eeec20b080ee082c0e0c3bb0c3830ec30e0c3b830e0c3b0c38302eee03830ec30e0c3b830e0c3b0c3830eec30e0c3b02c20b820b082ee0c20b820b082ec20b082e082c20bbbbb080ec30e0c3b80e0c3b0c3830eec30e0c3b0c38302ee0c3830ec0b082e082c20bbb830e0c3b0c3830ee0c3830ec302e0c20bbb0c20b820b082ec20b082e082c20bb820b082e082c20bb082c20b820b082eeec20b082e082c20bb082c20b820b082ee082c20b820b082ec20b082e082c203bbb082c20b820b0380eec0e0c3b0c3830ee0c3830ec30e0c3bb8203b0c3830ee0c3830ec30e0c3bb0c3830ec30e0c3b830e0c3b0c383082eeee082c20b820b082ec20b03830ee03830ec30e0c3bb820b03830ee080ec30e0c3bb0c3830ec30e0c3b830e0c3b0c3830eeec30e0c3b0c3830ee0c3830ec30e0c0bbb0c38302ec20b082e082c20bb80b082e082c20bb082c20b820b082eee0c3830ec3082e082c20bb83082e082c20bb082c20b820b082eec20b082e082c20bb082c20b820b082ee082c20b820b082ec20b082e082c0e0c3bbbbb830e0c20bb082c20b820b082ee082c20b820b082ec20b082e082c20bbb082c20b820b082ec20b080ee080ec30e0c3bb820b082e082c0e0c3bb0c3830ec30e0c3b830e0c3b0c3830eeee082c20b820b082ec20b082e082c0e0c3bb820b082e082c203bb0380ec30e0c3b830e0c3b0c3830eeec0e0c3b0c3830ee0c3830ec30e0c3bb0c3830ec30e0c20bb830e0c20bb082c20b820b082eee0c3830ec30e0c0bb830e0c0bb02c20b820b082eec0b082e082c20bb082c20b820b082ee082c20b820b082ec20b082e082c20bbbbb0c3830ec30e0c3b9c30e0c3b0c20b80b082ee79c20b082e082c20bb082c20b820b082ee7082c20b820b081eec0e0c3b0c3830ee0c3871ec30e1c7bb9e79eeee
+    (by decide) (by norm_num [LowPriceR4B64I41S0P108Strip,Fr.frac]) (by norm_num [LowPriceR4B64I41S0P108Strip,Fr.frac])
+    (by decide +kernel)
+
+theorem LowPriceR4B64I41S0P108StripPart257 : LowPriceR4B64I41S0P108Strip.Valid 0 16 1 16 :=
+  LowPriceR4B64I41S0P108Strip.piece 0 16 1 16 0x20b0c0b83082ee0380ec3082e082c20bbb0c38203bc20b082e082c0e0c3bb80e03b0c30e80b082ee0c3830ec20b082e082c20bbbc30e0c3b0c3830ee0c3830ec30e0c20bbb0c20b820b082ec20b0c3830ee080ec30e0c3bb820b082e082c203bb03830ec30e0c3b830e0c3b0c3830eeee0c3830ec0b082e082c20bb80e03b083c203ba0c3830ec302e0c20bbbc20b03830ee0380ec30e0c3bb0c3830ec30e0c3b830e0c3b0c38302eee0c3830ec30e0c3b830e082f0c3830eec30e0c3b0c20b820b082ee0c0b83082ec20b082e082c20bbbbba
+    (by decide) (by norm_num [LowPriceR4B64I41S0P108Strip,Fr.frac]) (by norm_num [LowPriceR4B64I41S0P108Strip,Fr.frac])
+    (by decide +kernel)
+
+theorem LowPriceR4B64I41S0P108StripPart129 : LowPriceR4B64I41S0P108Strip.Valid 1 16 0 8 :=
+  LowPriceR4B64I41S0P108Strip.piece 1 16 0 8 0xb038302ee080ec3082e082c0e03bbb
+    (by decide) (by norm_num [LowPriceR4B64I41S0P108Strip,Fr.frac]) (by norm_num [LowPriceR4B64I41S0P108Strip,Fr.frac])
+    (by decide +kernel)
+
+theorem LowPriceR4B64I41S0P108StripPart65 : LowPriceR4B64I41S0P108Strip.Valid 0 8 1 8 :=
+  LowPriceR4B64I41S0P108Strip.piece 0 8 1 8 0x3a0c203bb02c0e0c3b80e082f0c0b83082eec3082e082c0e0c3bb0c3830ec0b082e082c0e03bb8302e0c20bb082c30e0c3b80e03b0c3830eeee080ec30e0c3b80e0c3b0c0b83082eec0b082e082c203bb03830ec30e0c3b830e0c3b0c20b83082eee082c0e0c3b8203b0c3830eec30e0c3b02c20b820b082ee0c383082ec20b082e082c0e03bbbbba
+    (by decide) (by norm_num [LowPriceR4B64I41S0P108Strip,Fr.frac]) (by norm_num [LowPriceR4B64I41S0P108Strip,Fr.frac])
+    (by decide +kernel)
+
+theorem LowPriceR4B64I41S0P108StripPart33 : LowPriceR4B64I41S0P108Strip.Valid 1 8 0 4 :=
+  LowPriceR4B64I41S0P108Strip.piece 1 8 0 4 0xe0203bb
+    (by decide) (by norm_num [LowPriceR4B64I41S0P108Strip,Fr.frac]) (by norm_num [LowPriceR4B64I41S0P108Strip,Fr.frac])
+    (by decide +kernel)
+
+theorem LowPriceR4B64I41S0P108StripPart17 : LowPriceR4B64I41S0P108Strip.Valid 0 4 1 4 :=
+  LowPriceR4B64I41S0P108Strip.piece 0 4 1 4 0x30802ec0b0383080eee0383082ec203b0c0b83080eee038302ec20b03830ee0380ec302e0c20bbbbba
+    (by decide) (by norm_num [LowPriceR4B64I41S0P108Strip,Fr.frac]) (by norm_num [LowPriceR4B64I41S0P108Strip,Fr.frac])
+    (by decide +kernel)
+
+theorem LowPriceR4B64I41S0P108StripPart9 : LowPriceR4B64I41S0P108Strip.Valid 1 4 0 2 :=
+  LowPriceR4B64I41S0P108Strip.piece 1 4 0 2 0x0
+    (by decide) (by norm_num [LowPriceR4B64I41S0P108Strip,Fr.frac]) (by norm_num [LowPriceR4B64I41S0P108Strip,Fr.frac])
+    (by decide +kernel)
+
+theorem LowPriceR4B64I41S0P108StripPart5 : LowPriceR4B64I41S0P108Strip.Valid 0 2 1 2 :=
+  LowPriceR4B64I41S0P108Strip.piece 0 2 1 2 0xbbba
+    (by decide) (by norm_num [LowPriceR4B64I41S0P108Strip,Fr.frac]) (by norm_num [LowPriceR4B64I41S0P108Strip,Fr.frac])
+    (by decide +kernel)
+
+theorem LowPriceR4B64I41S0P108StripPart3 : LowPriceR4B64I41S0P108Strip.Valid 1 2 0 1 :=
+  LowPriceR4B64I41S0P108Strip.piece 1 2 0 1 0x0
+    (by decide) (by norm_num [LowPriceR4B64I41S0P108Strip,Fr.frac]) (by norm_num [LowPriceR4B64I41S0P108Strip,Fr.frac])
+    (by decide +kernel)
+
+def LowPriceR4B64I41S0P108 : Quote := LowPriceR4B64I41S0P108Strip.quote (by norm_num [LowPriceR4B64I41S0P108Strip,Fr.frac])
+  (Strip.left (i := 0) (m := 1) (j := 0) (n := 1) (Strip.right (i := 0) (m := 2) (j := 0) (n := 1) (Strip.left (i := 0) (m := 2) (j := 0) (n := 2) (Strip.right (i := 0) (m := 4) (j := 0) (n := 2) (Strip.left (i := 0) (m := 4) (j := 0) (n := 4) (Strip.right (i := 0) (m := 8) (j := 0) (n := 4) (Strip.left (i := 0) (m := 8) (j := 0) (n := 8) (Strip.right (i := 0) (m := 16) (j := 0) (n := 8) LowPriceR4B64I41S0P108StripPart256 LowPriceR4B64I41S0P108StripPart257) LowPriceR4B64I41S0P108StripPart129) LowPriceR4B64I41S0P108StripPart65) LowPriceR4B64I41S0P108StripPart33) LowPriceR4B64I41S0P108StripPart17) LowPriceR4B64I41S0P108StripPart9) LowPriceR4B64I41S0P108StripPart5) LowPriceR4B64I41S0P108StripPart3)
+
+-- 892 leaves
+def LowPriceR4B64I41S10P108Tree : PriceTree :=
+  ⟨Fr.frac 9210733 500000000, Fr.frac 4927 10000, Fr.frac 18216795 134217728, Fr.nat 0,
+    0x3b02820c03bb0c28202c0bb0832eee80e00e8082ef0302e80b0c30e80b0380eeec0e0c203bb02c203b80e0c0bb0c0b820b080eeee080ec30e0c20bb830e082f02c203b820f03830eeec20b080ee080ec30e0c3bb03830ec30e0c3b830e0c0bb02c0b820b082eee0c3830ec30e0c20bb830e0c3b0c20b83082eec20b082e082c20bb082c20b820b082ee082c20b820b082ec20b082e082c20bbbbb0830ec20c3b820b082e0830ec20c3bb082c3820b082eec20b20c832cb830e0c3b0c3830ee02c0b820b082ec30e0c3bb0c832c20b830e0c3b082ee082c20b820b082ec20b0e0c3b820b082e082c23b0c3830eec30e0cb082e0c832c20bbb0c832c38320cb0eee80e03b082c3082e0c20bb820b0c20b8308eee0382c20b0c380ee0c23bb0380ec3082e0c20bb80e03b0c20b83082eec30e082f0c20b8308ee082c20b820b082ef082c20b820b082ec20b082e08c23b830e082f0c3830eee80e0b0c23830ee082c0e0bb082c20b82308ec20b082e08c23b830e0c3b0c3832eec230e0c3b0c3830ee0c3830ec320bb082c23820b0ee083c20b8320bc230e0c3bb0c832c3820b0ee823082e0c3b082c20b8308ee08c23b082c23830ec230e820b086eeeee⟩
+
+def LowPriceR4B64I41S10P108 : Quote := Quote.make 4 (Fr.frac 41 23) (Fr.frac 21 11) LowPriceR4B64I41S10P108Tree
+  (by decide) (by norm_num [Fr.frac]) (by norm_num [Fr.frac]) (AllColours.PricePilot.PriceTree.fast_ok (by decide) (by decide) (by decide) (by decide) (by decide +kernel))
+
+-- 890 leaves
+def LowPriceR4B64I41S11P108Tree : PriceTree :=
+  ⟨Fr.frac 1621089 40000000, Fr.frac 3371 10000, Fr.frac 54039747 268435456, Fr.nat 0,
+    0x2f0c003bb0280e00ec20c0bbb0c28202c0bb082eee800ee0082e80282ef02c0b038302ee80e00bb082c202f0c38302ee80e03b082c0e0c3b820b0c3830eeeec0b082e0830ec30e02c20bbb0830ec20c3b80b02e080ec20c3bb082c20b820c3b0832eee02c20b820b03830eec203b03830ee0c3830ec30e0c0bbb80e082f0c3830ee082c20b820b082ef0c3830ec0b082e082c20bb830e082f082c20b8308eeec30e0c3b0c3830ee0c0b820b082ec0b02e082c20bbb0c3830ec30e0c3b80b0e082c3b0c3830eee082c20b820b082ec20b082e082c20bb820b082e08c23b082c23830eec20b0e08c3b0c3830ee0c3830ec30e0c3bbbb0830ec20b820b0e082c20bb0c832ec320cb8320cb082e0c832c20bb0c830ee0c832c20b820b082ec320cbb082c8232ee83082e0c20bb0c3830ec20b0c3830ee082c30e0c3bb830e03b082c0e0b83082eee0c2382c20b0c382e0c3bb082c20b820b082ec20b082e082c20bb823082e0c3b082c20b82308eec30e082f0c3830ee082c20b8230ef0c3830ec320b820f082ee830e0b0c3830ee082c20bb0c382c320b820b082eec20b0e0c3b0c82e0c3823c20bb0c832e8308e0b0c382e0c23b0c82c32823086eeeee⟩
+
+def LowPriceR4B64I41S11P108 : Quote := Quote.make 4 (Fr.frac 41 23) (Fr.frac 21 11) LowPriceR4B64I41S11P108Tree
+  (by decide) (by norm_num [Fr.frac]) (by norm_num [Fr.frac]) (AllColours.PricePilot.PriceTree.fast_ok (by decide) (by decide) (by decide) (by decide) (by decide +kernel))
+
+-- 911 leaves
+def LowPriceR4B64I41S12P108Tree : PriceTree :=
+  ⟨Fr.frac 89159897 1000000000, Fr.frac 1051 5000, Fr.frac 80153899 268435456, Fr.nat 0,
+    0x80ef00ec02c0c0bbb0280e08302ec202c0bbb0c8202c3b02eee830383080eee0c0b0380ee830282ef0802ec0e03c20bb02c0b820c3b0c380b082eee83080ee082c0e0c0bbb0c20b820b080eec0f082e0c0b83082ef082c20c3b830e082f0c3830eee820b03830ee082c30e0c3bb0c20b820b082ec20b082e082c20bb820b082e08c20bb082c20b820b082eeeec20c3b0830ee0c0b820b0830eec20b082e0830ec20c3bbb0830ec20c3b820b082e0830ec20cbb02c3820b082eee0c3830ec30e0c3b830e0c3b0c380b082eec30e0c3b0c3830ee0c3820b082ec30e0c3bb830e082f082c20b82308ee082c20b820b082ef082c23830ec30e0c3b830e082f0c3830eeec30e0c3b0c3830ee0c3830ec30e0c3bb082c20b820b082ee0c3830ec30e0cb830e0cb0c82ec20b082e082c3bbb0832c0b8320c3b082ec20b830e0c3b082e0c3832c20bb0c82ee820b0c20b830ee082c0e0bb082c30e03b820b0382ec3082e0c3b082c20b823082ee0c380ec30e0c3bb823082e0c3b082c20b8308eee0c2382c23082e0bb082c20b820b082ec20b082e08c3b830e0c3b0c3832ec20f082e0c82f0c3830ee820b082e08c3b082c23830eec320b0e08c3b082e820b082e0c3b082c28309eeeee⟩
+
+def LowPriceR4B64I41S12P108 : Quote := Quote.make 4 (Fr.frac 41 23) (Fr.frac 21 11) LowPriceR4B64I41S12P108Tree
+  (by decide) (by norm_num [Fr.frac]) (by norm_num [Fr.frac]) (AllColours.PricePilot.PriceTree.fast_ok (by decide) (by decide) (by decide) (by decide) (by decide +kernel))
+
+-- 1050 leaves
+def LowPriceR4B64I41S7P108Tree : PriceTree :=
+  ⟨Fr.frac 43251 25000000, Fr.frac 9713 10000, Fr.frac 11165237 268435456, Fr.nat 0,
+    0xb0280b08302eeee802f0802ec300ee00ec302e02c0e03bbb0380b0830eec203b0832e0c0b80b082ec0b2082cbb80e0c3b0c20b820b03830eee0c20b820b080eec203b0c38302ee0c3830ec3082e082c20bbbb03830ec30e0c3b830e0c0bb0c3820b02eec20cb0e0c832c3b80b082e082c20bb082c20b820b082ee082c20b8203b0c3830eec20b082e0832c20bbb0c832c3830e0c3b0eeee8080ee0c082e0c20bbb082c2082f0c0b83082ee80e03b082c0e0c3b820b0c0b83082eeec20b0c3830ee0380ec30e0c3bb0c383082ec20b082e082c0e03bb80b082e082c20bb082c30e0c3b820b0c3830eeee0c3820bc30e0c0bb820b0280ee082c0e0bbc20b082e082c20bb082c30e0c3b820b0c380eee082c20b830a0c3bc20b082e082c20bbbb0c3830ec30e0c3b830e0c3b0c3830eec320cb082e0c832c20bb830e0c3b0c3830ee0c3830ec30e0c3bb0c832c20b8320cb082eec30e0c3b0e0c832c3b830e0c3b0c3830ee0c3830ec320bb082c20b820b082ee0c82c20b820b082ec20b08e082c3bb0c832c38320cb0eee80e0c20bb082c3082e0c20bb820b0c3830eee0c2380ec20b0c380ee08c23bb082c20b820b082ec30e0c3b0c2830ee0382c30e0bb820b082e082c20bb082c20b820b082eec20b082e0c2832f08c3830ee082c20b820b082ef0c832c3820f0ee823082e0c3b082c20b830ee038c30e0bb082c20b830ec320cb830e0b0c3831eeeeeee⟩
+
+def LowPriceR4B64I41S7P108 : Quote := Quote.make 4 (Fr.frac 41 23) (Fr.frac 21 11) LowPriceR4B64I41S7P108Tree
+  (by decide) (by norm_num [Fr.frac]) (by norm_num [Fr.frac]) (AllColours.PricePilot.PriceTree.fast_ok (by decide) (by decide) (by decide) (by decide) (by decide +kernel))
+
+-- 908 leaves
+def LowPriceR4B64I42S10P108Tree : PriceTree :=
+  ⟨Fr.frac 9210733 500000000, Fr.frac 2481 5000, Fr.frac 18216795 134217728, Fr.nat 0,
+    0x3b02820c03bb0c28202c0bb080b2eee80e028082ef002e80b00e830280eeec0e0c0bb02c203b80e0c0bb0c0b820b080eeee082c0e0c0bb80e0c3b0c20b820b0380eeec0b082e080ec0e0c3bb03830ec30e0c3b830e0c0bb02c20b820b082eee03830ec30e0c0bb830e0c3b0c20b80b082eec0b082e082c20bb082c20b820b082ee082c20b820b082ec20b082e082c20bbbbb0830ec320c3b820b082e0830ec20c3bb082c0b820cb082eec20b20c832c3b830e0c3b0c3830ee082c20b820b082ec20b0e082c3bb0c830ec20b830e0c3b082ee082c20b820b082ec20b082e082c3b820b082e082c20bb082c3820b0eec30e0c3b082e0c3830ec20bbb0c832c38320cb0eee8203b082c02e0c20bb820b0c20b8308eee0382c20b0c382e0c23bb080ec20f0c3830ee80e03b0c20b83082eec30e0c3b08c20b8308ee0c3820bc30e0c3bb082c20b820b082ec20b082e082c20bb830e0c3b0c3830eee820b0c3830ee082c0e0bb082c20b823082ec30e082f0c382e830e0c3b0c3830eeec20b082e08c3b0c3830ee0c3830ec30e0cbb0c832c20b820b08ee0c82c20b8230ec230e0c3bb0c832c3820b0ee823082e0c3b082c20b8308ee08c23b082c32830ec20b0e820b086eeeee⟩
+
+def LowPriceR4B64I42S10P108 : Quote := Quote.make 4 (Fr.frac 21 11) (Fr.frac 43 21) LowPriceR4B64I42S10P108Tree
+  (by decide) (by norm_num [Fr.frac]) (by norm_num [Fr.frac]) (AllColours.PricePilot.PriceTree.fast_ok (by decide) (by decide) (by decide) (by decide) (by decide +kernel))
+
+-- 928 leaves
+def LowPriceR4B64I42S11P108Tree : PriceTree :=
+  ⟨Fr.frac 1621089 40000000, Fr.frac 208 625, Fr.frac 54039747 268435456, Fr.nat 0,
+    0xf0c003bb0280e02c20c0bbb02c28202c0bb0832eee800ee002e80282ef0c0b08302ee8203b082c0b03830ee80e03b082c3082e820b03830eeeec302e0830ec30e02c20bbb0830ec20c3b80b082e080ec20c3bb082c20b820c3b0830eeee0c20b820b080eec20b03830ee0c3830ec30e0c3bb8203b0c3830ee03820bc30e0c3bb0c3830ec3082e082c20bb830e0c3b082c20b83082eeec30e0c3b0c3830ee0c0b820b082ec20b082e082c20bbb0c380b0ec30e0c3b820b082e082c20bb02c3820b0eee082c20b820b082ec20b082e082c20bb820b082e082c20bb082c20b820b08eec20b082e082c20bb082c3830ee082c23830ec30e0c3bbbb0c830ec20cb820b02e0832c20bb0c80b0eec32082cb830e0c3b082e0c3830ec20bb082c3820b0ee0c3830ec20b830e0cb082ec20b0e0c3bb082c820b2ee83082e0c20bb0380ec20b0c3830ee082c30e03bb80e03b082c20b83082eee0c382c20b0c382e03bb082c20b820b082ec30e082f0c3830ee83082e0c3b082c20b823082eec30e0c3b0c3830ee0c3820bc30e0bb0c3830ec30e0cb8320b082ee830e0b0c3830ee082c20bb0c3832c230e820b082eec20b08e08c3b0c832e0c3832c20bb08c832e8308e0b08c382e0c23b0c82c32823086eeeee⟩
+
+def LowPriceR4B64I42S11P108 : Quote := Quote.make 4 (Fr.frac 21 11) (Fr.frac 43 21) LowPriceR4B64I42S11P108Tree
+  (by decide) (by norm_num [Fr.frac]) (by norm_num [Fr.frac]) (AllColours.PricePilot.PriceTree.fast_ok (by decide) (by decide) (by decide) (by decide) (by decide +kernel))
+end AllColours.Bounded.Block

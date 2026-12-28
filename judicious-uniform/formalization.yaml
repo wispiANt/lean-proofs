@@ -1,0 +1,180 @@
+version: "v0.4"
+project:
+  name: "Judicious partitions of uniform hypergraphs"
+  description: >-
+    For every positive rank r, positive number of colors k and positive
+    epsilon, a sufficiently large simple r-uniform hypergraph admits a
+    coloring with at most m/k^r + epsilon m edges in each color class,
+    where m is the total number of edges.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C65", "05C15"]
+sources:
+  - title: "Judicious partitions of uniform hypergraphs"
+    type: other
+    relationship: other
+    location: "informal-proof.md"
+    note: "Companion explanation of the weighted split argument, certificates and recursion."
+  - title: "Problems and results on judicious partitions"
+    authors: ["Béla Bollobás", "Alexander D. Scott"]
+    contributors:
+      - name: "Béla Bollobás"
+        role: problem-proposer
+      - name: "Alexander D. Scott"
+        role: problem-proposer
+    id: "doi:10.1002/rsa.10062"
+    type: paper
+    relationship: adapts
+    location: "Section 3, display (14), p. 11 of https://people.maths.ox.ac.uk/scott/Papers/judprob.pdf and Theorem 10"
+    note: "The uniform conjecture and the reduction to high-degree vertices. We include all positive ranks."
+  - title: "Judicious partitions of hypergraphs"
+    authors: ["Béla Bollobás", "Alexander D. Scott"]
+    id: "doi:10.1006/jcta.1996.2744"
+    type: paper
+    relationship: background
+    location: "Theorem 1, Corollary 2 and Section 5, Conjecture 8, p. 19 of https://people.maths.ox.ac.uk/scott/Papers/hyperjud.pdf"
+    note: "This paper treats triples. The earlier author copy prints 3-uniform with variable exponent r. We follow the explicit uniform formulation of 2002."
+  - title: "The O(m^(2/3)) error term for judicious partitions of 3-uniform hypergraphs"
+    authors: ["Siwei Lin", "Qinghou Zeng"]
+    id: "arxiv:2610.09864v1"
+    type: paper
+    relationship: background
+    location: "Theorem 1.4"
+    note: "A quantitative bound for triples."
+  - title: "On several judicious partitioning problems of graphs and hypergraphs"
+    authors: ["Siwei Lin", "Qinghou Zeng"]
+    id: "arxiv:2610.19800v1"
+    type: paper
+    relationship: background
+    location: "Theorem 1.5"
+    note: "Prescribed proportions through rank three."
+  - title: "Maximum Cuts and Judicious Bipartitions of 3-Uniform Hypergraphs"
+    authors: ["Zhanping Yang", "Qinghou Zeng"]
+    id: "arxiv:2612.39569v1"
+    type: paper
+    relationship: adapts
+    location: "Lemma 2.1"
+    note: "We adapt the pair-rounding method to control the cost of fractional weighted traces."
+  - title: "Greedy colorings of uniform hypergraphs"
+    authors: ["András Pluhár"]
+    id: "doi:10.1002/rsa.20267"
+    type: paper
+    relationship: adapts
+    note: "Random greedy ordering for Property B, as described by Grill and Linzmayer. Here the decisions are provisional probabilities."
+  - title: "Improved Lower Bounds for Property B"
+    authors: ["Karl Grill", "Daniel Linzmayer"]
+    id: "arxiv:2403.05674v3"
+    type: paper
+    relationship: background
+    location: "Section 2"
+    note: "Description of Pluhár's method."
+  - title: "Judicious partitions and related problems"
+    authors: ["Alex Scott"]
+    type: paper
+    relationship: background
+    id: "doi:10.1017/CBO9780511734885.006"
+    location: "Conjecture 4.3, p. 19 of https://people.maths.ox.ac.uk/scott/Papers/bccsurvey.pdf"
+    note: "Restates the uniform conjecture from rank three."
+  - title: "On judicious partitions of uniform hypergraphs"
+    authors: ["Jianfeng Hou", "Shufei Wu", "Guiying Yan"]
+    type: paper
+    relationship: background
+    id: "doi:10.1016/j.jcta.2016.02.004"
+    note: "Indirect credit for a weaker general bound via Yang and Zeng, arXiv:2612.39569v1, p. 2 following Conjecture 1.1."
+  - title: "Erratum: The Bollobás–Scott Conjecture for 4-Uniform Hypergraphs"
+    authors: ["J. Hou", "S. Wu", "Q. Zeng", "W. Zhu"]
+    type: paper
+    relationship: background
+    id: "doi:10.1137/20M1360505"
+    location: "Abstract"
+    note: "The authors report the failure of Lemma 4 of their earlier paper (doi:10.1137/17M1128484)."
+  - title: "Partitioning dense uniform hypergraphs"
+    authors: ["Shufei Wu", "Jianfeng Hou"]
+    type: paper
+    relationship: background
+    id: "doi:10.1007/s10878-017-0153-x"
+    location: "Theorem 1.3"
+    note: "The uniform asymptotic bound under a density hypothesis for fixed rank at least three and at least two colors."
+  - title: "Judicious bisection of hypergraphs"
+    authors: ["Yu Cong Tang", "Xin Xu", "Guang Hui Wang"]
+    type: paper
+    relationship: background
+    id: "doi:10.1007/s10114-016-4736-8"
+    location: "Theorem 1.2"
+    note: "Mixed bisections under additional density or degree hypotheses."
+  - title: "A note on judicious partition of hypergraphs"
+    authors: ["Qiming Hu", "Baogang Xu"]
+    type: paper
+    relationship: background
+    id: "doi:10.1016/j.disc.2026.115349"
+    location: "Theorem 1.4 and Remark 1"
+    note: "Mixed bisection with an allowance of half the maximum degree on one side."
+  - title: "Judicious Partitions in Edge-Weighted Graphs with Bounded Maximum Weighted Degree"
+    authors: ["G. Gutin", "M. A. Nielsen", "A. Yeo", "Y. Zhou"]
+    type: paper
+    relationship: background
+    id: "arxiv:2507.05827v1"
+    note: "Weighted graph result compared via the Lean statement below."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2025/blob/2b76adaaed316373e74e4d8467083fc1f8d8b6c7/arxiv/2507.05827/Papers/arxiv_2507_05827/KPartition.lean"
+    relationship: other
+    note: "Papers.arxiv_2507_05827.judicious_kPartition gives the graph case with sublinear maximum degree by taking unit weights. Source comparison only. No code reused."
+  - id: "https://github.com/wispiANt/lean-proofs/tree/84d323e8465874e4c10fa6729771c6b25b151dec/scott-exact"
+    relationship: other
+    note: >-
+      Scott.exact_bipartition in Solution.lean proves an eventual exact two-color bound from rank four.
+      We reuse its Apache-2.0 weighted proof including TwoColours.weighted_low,
+      TwoColours.weighted_from_30 and their certificate data. We extend Balance,
+      Trace and Weighted for asymptotic splits and update some deprecated names.
+  - id: "https://github.com/wispiANt/lean-proofs/tree/6af2a86f1d0a9388c62f449014dc23251c5522af/bollobas-scott-mixed-partition"
+    relationship: other
+    note: "In Solution.lean, BollobasScott.positive covers mixed sizes through three for all k ≥ 2 and BollobasScott.positive_four covers two colors through rank four. Companion.sharp_threshold requires a pair-codegree condition for its positive case, and core_threshold and dense_threshold give conditional results. No import."
+  - id: "https://github.com/wispiANt/lean-proofs/tree/17a43fbefcac5901573da2367b536625dfbef534/judicious-five-uniform"
+    relationship: other
+    note: "RankFive.partition in Solution.lean allows an additive 4 m^(4/5) for five-uniform families. No import."
+status:
+  scope: "All positive fixed ranks and color counts with uniform sublinear error. Counts exclude the one intentional Comparator placeholder in Challenge.lean."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: AllColours.bollobas_scott
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Python and C++ proposed numerical witnesses. Lean checks the explicit data with exact arithmetic and kernel reduction."
+      prompting_notes: "Prove the uniform asymptotic conjecture for all color counts by recursion on certified equal and unequal splits."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+fidelity:
+  divergences: >-
+    The threshold depends only on rank, color count and tolerance. We allow isolated
+    vertices and empty classes. We include all positive ranks and give no explicit
+    error rate or threshold. The result concerns simple families of a single rank.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development. No human mathematical review is claimed.
+acknowledgements: "Lean and Mathlib, the cited problem proposers and authors, and the contributors to the project proof and certificate checks."
+alignment:
+  namespace: AllColours
+  statements:
+    - source: "Bollobás and Scott (2002), Section 3, display (14), with all positive ranks included"
+      lean: AllColours.bollobas_scott
+      module: Challenge
+      status: complete
+      note: "One coloring works simultaneously for every class. The independent statement uses only Mathlib."
