@@ -1,0 +1,119 @@
+module
+
+public import Myers.LimitRectData0_2
+public import Myers.LimitRectData0_3
+public import Myers.LimitRectData0_4
+public import Myers.LimitRectData0_5
+public import Myers.LimitRectData0_6
+public import Myers.LimitRectData0_7
+public import Myers.LimitRectData0_8
+public import Myers.LimitRectData0_9
+public import Myers.LimitRectData0_10
+public import Myers.LimitRectData0_11
+public import Myers.LimitRectData0_12
+public import Myers.LimitRectData0_13
+public import Myers.LimitRectData0_14
+public import Myers.LimitRectData0_15
+public import Myers.LimitRectData0_16
+public import Myers.LimitRectData0_17
+public import Myers.LimitRectData0_18
+public import Myers.LimitRectData0_19
+public import Myers.LimitRectData0_20
+public import Myers.LimitRectData0_21
+public import Myers.LimitRectData0_22
+public import Myers.LimitRectData0_23
+public import Myers.LimitRectData0_24
+public import Myers.LimitRectData0_25
+public import Myers.LimitRectData0_26
+public import Myers.LimitRectData0_27
+public import Myers.LimitRectData0_28
+public import Myers.LimitRectData1_2
+public import Myers.LimitRectData1_3
+public import Myers.LimitRectData1_4
+public import Myers.LimitRectData1_5
+public import Myers.LimitRectData1_6
+public import Myers.LimitRectData1_7
+public import Myers.LimitRectData1_8
+public import Myers.LimitRectData1_9
+public import Myers.LimitRectData1_10
+public import Myers.LimitRectData1_11
+public import Myers.LimitRectData1_12
+public import Myers.LimitRectData1_13
+public import Myers.LimitRectData1_14
+public import Myers.LimitRectData1_15
+public import Myers.LimitRectData1_16
+public import Myers.LimitRectData1_17
+public import Myers.LimitRectData1_18
+public import Myers.LimitRectData1_19
+public import Myers.LimitRectData1_20
+public import Myers.LimitRectData1_21
+public import Myers.LimitRectData1_22
+public import Myers.LimitRectData1_23
+public import Myers.LimitRectData1_24
+public import Myers.LimitRectData1_25
+public import Myers.LimitRectData1_26
+public import Myers.LimitRectData1_27
+public import Myers.LimitRectData1_28
+
+@[expose] public section
+
+namespace Myers.K7.Limit.Rect
+
+theorem allBooks (o : Bool) (s : ℕ) (hs : 2 ≤ s) (hs' : s ≤ 28) : Book o s := by
+  cases o <;> interval_cases s
+  · exact data_0_2
+  · exact data_0_3
+  · exact data_0_4
+  · exact data_0_5
+  · exact data_0_6
+  · exact data_0_7
+  · exact data_0_8
+  · exact data_0_9
+  · exact data_0_10
+  · exact data_0_11
+  · exact data_0_12
+  · exact data_0_13
+  · exact data_0_14
+  · exact data_0_15
+  · exact data_0_16
+  · exact data_0_17
+  · exact data_0_18
+  · exact data_0_19
+  · exact data_0_20
+  · exact data_0_21
+  · exact data_0_22
+  · exact data_0_23
+  · exact data_0_24
+  · exact data_0_25
+  · exact data_0_26
+  · exact data_0_27
+  · exact data_0_28
+  · exact data_1_2
+  · exact data_1_3
+  · exact data_1_4
+  · exact data_1_5
+  · exact data_1_6
+  · exact data_1_7
+  · exact data_1_8
+  · exact data_1_9
+  · exact data_1_10
+  · exact data_1_11
+  · exact data_1_12
+  · exact data_1_13
+  · exact data_1_14
+  · exact data_1_15
+  · exact data_1_16
+  · exact data_1_17
+  · exact data_1_18
+  · exact data_1_19
+  · exact data_1_20
+  · exact data_1_21
+  · exact data_1_22
+  · exact data_1_23
+  · exact data_1_24
+  · exact data_1_25
+  · exact data_1_26
+  · exact data_1_27
+  · exact data_1_28
+
+end Myers.K7.Limit.Rect

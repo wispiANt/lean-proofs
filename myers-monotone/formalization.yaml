@@ -1,0 +1,163 @@
+version: "v0.4"
+project:
+  name: "The minimum number of monotone subsequences"
+  description: >-
+    For positive k and n, the minimum number of monotone subsequences of
+    length k+1 in a permutation of n elements is the sum of the binomial
+    counts in k blocks whose sizes differ by at most one.
+    The theorem proves the lower bound and its attainment.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A05", "05C35"]
+sources:
+  - title: "The minimum number of monotone subsequences"
+    authors: ["Joseph Samuel Myers"]
+    contributors:
+      - {name: "Joseph Samuel Myers", role: problem-proposer}
+      - {name: "Mike Atkinson", role: problem-proposer}
+      - {name: "Michael Albert", role: problem-proposer}
+      - {name: "Derek Holton", role: problem-proposer}
+    id: "https://doi.org/10.37236/1676"
+    type: paper
+    location: "Electronic Journal of Combinatorics 9(2), R4 (2002), pp. 2–3, Conjecture 2"
+    relationship: adapts
+    note: >-
+      Myers credits Mike Atkinson, Michael Albert and Derek Holton with the counting problem.
+      Myers gave the balanced construction on p. 2 and posed the lower bound on p. 3.
+      This formalization proves the conjecture and includes attainment in the same statement.
+    author_endorsement: not-contacted
+  - title: "On the number of monotone sequences"
+    authors: ["Wojciech Samotij", "Benny Sudakov"]
+    id: "arXiv:1405.6894v1"
+    type: paper
+    location: "Page 2, Conjecture 1.2 and Theorem 1.3"
+    relationship: background
+    note: "An earlier exact result for a restricted range of parameters."
+  - title: "Minimum number of monotone subsequences of length 4 in permutations"
+    authors: ["József Balogh", "Ping Hu", "Bernard Lidický", "Oleg Pikhurko", "Balázs Udvari", "Jan Volec"]
+    id: "arXiv:1411.3024v1"
+    type: paper
+    location: "Page 4, Theorems 3 and 4"
+    relationship: background
+    note: "Earlier bounds for length four. The formal proof handles every order."
+  - title: "Analytic Methods in Combinatorics"
+    authors: ["Jan Volec"]
+    id: "https://doi.org/10.82444/warw.33696946"
+    type: thesis
+    location: "September 2014, p. iv and Chapter 3, Theorems 3.21 and 3.24, pp. 56 and 58"
+    relationship: background
+    note: >-
+      Exact bounds at lengths five and six for sufficiently large orders.
+      Joint work with József Balogh, Ping Hu, Bernard Lidický, Oleg Pikhurko and Balázs Udvari.
+  - title: "A combinatorial problem in geometry"
+    authors: ["Paul Erdős", "George Szekeres"]
+    id: "https://www.numdam.org/item/CM_1935__2__463_0/"
+    type: paper
+    location: "Compositio Mathematica 2 (1935), 463–470, as cited by Myers, Theorem 1"
+    relationship: background
+    note: "Existence above the square threshold gives a partial count by repeated deletion."
+  - title: "Packing densities of layered permutations and the minimum number of monotone sequences in layered permutations"
+    authors: ["Josefran de Oliveira Bastos", "Leonardo Nagami Coregliano"]
+    id: "arXiv:1510.07312v3"
+    type: paper
+    location: "Page 5, Theorem 1.9"
+    relationship: background
+    note: "Limiting density for layered permutations."
+  - title: "The minimum number of monotone subsequences"
+    type: other
+    location: "informal-proof.md (in this package)"
+    relationship: other
+    note: "A guide to the proof, including the finite checks and their coverage."
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4/blob/bf6a63fdaf00496fe3be30eef35c168b7ee5da9d/Archive/Wiedijk100Theorems/AscendingDescendingSequences.lean"
+    relationship: independent
+    note: "Theorems100.erdos_szekeres gives existence above the threshold."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Order/Monotone/ErdosSzekeres.lean"
+    relationship: independent
+    note: "exists_strictMono_or_strictAnti_succ_of_sq_le_of_injective gives the square threshold. The construction exists_injective_not_monotone_and_not_antitone_sub gives sharpness by ranking. The two bounds on the block example are not_exists_monotone_erdosSzekeresExtremalSeq and not_exists_antitone_erdosSzekeresExtremalSeq."
+  - id: "https://github.com/google-deepmind/formal-papers-2024/blob/386f845dce130a8604f86e8df99303918c544a9f/arxiv/2411.17875/Papers/arxiv_2411_17875/PermutationGame.lean"
+    relationship: independent
+    note: "Papers.arxiv_2411_17875.erdos_szekeres and Papers.arxiv_2411_17875.exists_perm_avoids_monotone establish occurrence and avoidance thresholds."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Logic/Temporal/CameronPermutations.lean"
+    relationship: independent
+    note: "The private lemma PaperLib.Temporal.erdos_szekeres in this file proves existence for injections into the rationals."
+  - id: "https://github.com/LeanPool/lean-pool/blob/a879220b5004d95aebe041948b493dca9e623472/LeanPool/GoodmanSupersaturation/Goodman.lean"
+    relationship: independent
+    note: "SimpleGraph.goodman_bound_of_even_card implies the sharp lower bound for k=2 and even n by coloring pairs by ascent or descent. SimpleGraph.goodman_bound gives a weaker general estimate."
+  - id: "https://github.com/yooeonwoo/perm-erdos-szekeres-lean/blob/9b94defe1efa02d095aab84a3fa24541a597ceef/PermErdosSzekeres/Rank.lean"
+    relationship: independent
+    note: "PermErdosSzekeres.erdos_szekeres_av_zero in PALOMAR-2026-11-29-000105 counts avoiding permutations. Zero avoiders above the square threshold gives existence in every permutation."
+  - id: "https://github.com/leanprover-community/mathlib/blob/65a1391a0106c9204fe45bc73a039f056558cb83/archive/wiedijk_100_theorems/ascending_descending_sequences.lean"
+    relationship: independent
+    note: "theorems_100.erdos_szekeres is the Lean 3 threshold theorem for injections."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Combinatorics/PermutationPattern/Defs.lean"
+    relationship: independent
+    note: "PatternPerm.embeddingCount_eq_card and PatternPerm.embeddingCount_le_choose concern embeddings of one pattern. Summing the counts for the two monotone patterns gives the statistic here."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/GM16/ErdosSzekeres.lean"
+    relationship: independent
+    note: "PaperLib.GraphMinor.GM16.erdos_szekeres and erdos_szekeres_subsequence give a monotone subsequence of length m among m² entries."
+  - id: "https://github.com/kevin132046-ui/erdos-szekeres-lean/blob/318df3b851228ccbabce896af689004dd2a6226d/ErdosSzekeres/Sharpness.lean"
+    relationship: independent
+    note: "ErdosSzekeres.erdos_szekeres_sharp, extremal_inc_le and extremal_dec_le give rectangular avoidance examples on distinct lists. Ranking gives permutations."
+  - id: "https://github.com/facebookresearch/atlas-lean/blob/9ebeb19a9e4818311937402378aa05fcad01a6b3/MathlibExt/Combinatorics/Words/LayeredRankGridExtremizer.lean"
+    relationship: independent
+    note: "RankGrid.extremal in pull request 38506 gives the rectangular block example with sharp longest lengths."
+  - id: "https://github.com/google-deepmind/formal-papers-2021/blob/44d59df0aa601f2129f6a1eab8d44caedfddbccc/arxiv/2109.10094/Papers/arxiv_2109_10094/MainTheorems.lean"
+    relationship: independent
+    note: "Papers.arxiv_2109_10094.perm_exists_monotone_subseq gives the square-root lower bound on the longest monotone subsequence."
+  - id: "https://github.com/cslib-community/cslib-frontier/blob/756540bd7c17164cccebb24a63613d475762a801/CslibFrontier/Foundations/Combinatorics/ErdosSzekeres.lean"
+    relationship: independent
+    note: "Cslib.ForMathlib.exists_strictMonoOn_or_strictAntiOn_of_mul_lt gives the rectangular threshold."
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/400c973755de58fa2b4774520d5ba0c5e58c7359/TauCeti/Combinatorics/Young/LongestSubsequence.lean"
+    relationship: independent
+    note: "TauCeti.exists_sortedLT_sublist_length_iff_le_length_headD_robinsonSchensted_fst relates increasing subsequence existence to a tableau row length."
+status:
+  scope: >-
+    All positive k and n in Myers' Conjecture 2, with an attaining permutation.
+    There is no claim to classify all minimizers. The isolated Challenge placeholder
+    is excluded from the proof counts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Myers.myers"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5/5.6", "Claude Fable 5.2", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      framework: "AI coding agents with Lean 4 and Lake"
+      tool_setup: "Lean 4.37.1 and Mathlib. Python generated finite certificates checked in Lean."
+      prompting_notes: "Prove the exact minimum and attainment for every positive pair of parameters."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon. AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+    This project uses rational inequalities and exhaustive searches with soundness proofs in Lean.
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus 5.5/5.6", "GPT-6.2/6.3 Astra"]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+fidelity:
+  divergences: >-
+    The theorem conjoins the conjectured lower bound with Myers' upper bound.
+    Lean counts position sets and uses strict order in either direction on those sets.
+alignment:
+  namespace: "Myers"
+  statements:
+    - source: "Myers (2002), Conjecture 2 on p. 3 and the construction on p. 2"
+      lean: "Myers.myers"
+      module: "Challenge"
+      status: complete
+      note: "Fin n has values 0 through n−1. The theorem uses the original floor and ceiling formula."
+acknowledgements: "Mathlib supplies general mathematical infrastructure. The project developed the Lean proofs and generated certificates."

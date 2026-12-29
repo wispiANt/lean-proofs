@@ -184,10 +184,11 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 </details>
 
 <details>
-<summary>Partitions, compositions and fusible numbers</summary>
+<summary>Permutations, partitions, compositions and fusible numbers</summary>
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
+| [myers-monotone](myers-monotone/) | Myers’ Conjecture 2. For every positive k and n, the minimum number of monotone subsequences of length k+1 in a permutation of n elements is attained by k balanced decreasing blocks. | Pending submission |
 | [anti-ramsey-partitions](anti-ramsey-partitions/) | Exact maximum number of colours on the proper nonempty subsets of an r-element set that avoids a rainbow partition, for every r ≥ 5 (Janjić, Kamčev and Tukara, Question 6.1) | Pending submission |
 | [necklace-cuts](necklace-cuts/) | For every constant C, some k-colour necklace requires more than k + C cuts at a step of every fair flipping sequence (Alon et al., Question 4.11, second part) | Pending submission |
 | [crim-conway-pair](crim-conway-pair/) | In CRIM, a partition has Conway pair (1,0) exactly when its boundary word lies in an explicit three-family regular language (Bašić–Gottlieb–Krnc Question 4), with the counts by boundary length and normal value one on all even boundaries | [PALOMAR-2026-12-20-000090](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000090&version=1) |
