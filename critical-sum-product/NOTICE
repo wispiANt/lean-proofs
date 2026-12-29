@@ -1,0 +1,24 @@
+Critical-sum products
+This distribution contains modified Lean code from wispiANt/lean-proofs
+at b69371785baa3823f46c8fb8cc584c3c501b9a66 under Apache-2.0.
+For file links and earlier origins see README.md. The family definitions
+in Critical/Basic.lean were extracted from positive-drift-product/Challenge.lean.
+Critical/Shift.lean combines parts of positive-drift-product/Many with
+reduced dependencies, scope and updated rewrites. The original change
+notices for those modules follow.
+
+Union
+-- Adapted from erdos-frankl-cross EF.Union (Apache-2.0). Local imports and reduced scope.
+
+Prefix
+-- Adapted from erdos-frankl-cross EF.Prefix (Apache-2.0). Local dependency.
+
+Weight
+-- Trimmed copy for the unequal-bias theorem: balanced-cap products removed.
+-- Adapted from erdos-frankl-cross EF.Weight (Apache-2.0). Local imports and reduced scope.
+
+Shift
+-- Adapted from EF.Shift and EF.Compression (Apache-2.0). Retain only right shifts.
+
+Sections
+-- Adapted from EF.Sections (Apache-2.0). Local dependencies, only biased interfaces.

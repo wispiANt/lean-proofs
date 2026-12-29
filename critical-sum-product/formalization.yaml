@@ -1,0 +1,129 @@
+version: "v0.4"
+project:
+  name: Cross-intersecting families at the critical sum
+  description: >-
+    Suppose r ≥ 2, t ≥ 1, 0 < pᵢ < 1 and ∑(1−pᵢ) = 1. For families on n labels in
+    which each transversal has at least t common elements, determine the limit
+    of the maximum product of the row measures. For t ≥ r the value is a
+    Gaussian maximum and every finite tuple falls strictly short. For all t
+    finite score tables give certified bounds and approaching families.
+  authors: [wispiANt]
+  responsible_maintainers: [wispiANt]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05D05"]
+sources:
+  - title: Cross-intersecting families at the critical sum
+    type: original-proof
+    relationship: other
+    location: informal-proof.md
+    note: Statements 1 and 2 and their proofs.
+  - title: Extremal Problems for Finite Sets
+    authors: [Peter Frankl, Norihide Tokushige]
+    contributors:
+      - {name: Peter Frankl, role: problem-proposer}
+      - {name: Norihide Tokushige, role: problem-proposer}
+    type: book
+    relationship: background
+    location: "AMS Student Mathematical Library 86 (2018), §12.3, p. 75, Problem 12.11, doi:10.1090/stml/086"
+    note: The question asks for fixed n and arbitrary row probabilities. Read in transcription. We give a critical-sum limit and bounds on finite values.
+    author_endorsement: not-contacted
+  - title: A sharp p-biased product bound for r-cross-intersecting families
+    authors: [Fan Chang, Hong Liu, Miao Liu]
+    id: arXiv:2606.15618v1
+    type: paper
+    relationship: background
+    location: Theorem 1.1, p. 2 and Lemma 3.1, p. 7.
+    note: For n ≥ 1, t = 1 and common bias p ≤ (r−1)/r the maximum is pʳ. The endpoint is the equal-bias case of the critical sum.
+  - title: Upper-shadow comparisons on the slice and the Frankl–Tokushige product conjectures
+    authors: [Fan Chang, Hong Liu, Miao Liu]
+    id: arXiv:2607.21589v2
+    type: paper
+    relationship: background
+    location: Theorem 1.9, p. 6.
+    note: Their t = 1 range meets the critical hyperplane only at equal biases.
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Combinatorics/SetFamily/CrossIntersectingTuple.lean
+    relationship: other
+    note: BooleanFunction.prod_pBiasedMeasure_critical_le_of_isCrossIntersectingTuple gives the t = 1 equal-bias critical upper bound. Set.isCrossIntersectingTuple_const_star and BooleanFunction.prod_pBiasedMeasure_const_star give the witness. No code reused.
+  - id: https://github.com/google-deepmind/formal-papers-2026/blob/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv/2606.15618/Papers/arxiv_2606_15618/ExtremalProduct.lean
+    relationship: other
+    note: Papers.arxiv_2606_15618.prod_pBiasedMeasure_le_pow covers t = 1 for common p ≤ (r−1)/r, including the equal-bias endpoint. No code reused.
+  - id: https://github.com/google-deepmind/formal-papers-2026/blob/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv/2606.31075/Papers/arxiv_2606_31075/AdditiveBound.lean
+    relationship: other
+    note: Papers.arxiv_2606_31075.sum_vecBiasedMeasure_le_sub_one_of_isRCrossIntersecting gives a sum bound for r ≥ 2 and t = 1 with one vector of coordinate biases in [0,(r−1)/r] shared by all rows. No code reused.
+  - id: https://github.com/google-deepmind/formal-papers-2026/blob/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv/2607.26871/Papers/arxiv_2607_26871/ProductBound.lean
+    relationship: other
+    note: Papers.arxiv_2607_26871.main_product_theorem treats two rows at t = 1 with both vectors of coordinate biases in (0,1/2] and a coordinate maximizing their pointwise product. Constant biases on the critical hyperplane then both equal one half. No code reused.
+  - id: https://github.com/wispiANt/lean-proofs/tree/aca0f3d62fcecd01d8f77e482754a68e93530b56/unequal-bias
+    relationship: adapts
+    note: Unequal.unequal_product treats r ≥ 3, 1 ≤ t ≤ n and total omission probability at least 5/2. Earlier source of finite primitives through positive-drift-product.
+  - id: https://github.com/wispiANt/lean-proofs/tree/c8c8678908e28698bc4533ba47be4830cf580685/biased-many
+    relationship: adapts
+    note: EF.product_bound treats r ≥ 3, 1 ≤ t ≤ n and common p above one half with total omission probability at least 5/2. Earlier source of the Many code through unequal-bias.
+  - id: https://github.com/wispiANt/lean-proofs/tree/b69371785baa3823f46c8fb8cc584c3c501b9a66/positive-drift-product
+    relationship: adapts
+    note: CrossMany.formula treats strictly positive drift. Critical.Basic and Critical.Shift reuse the family definitions, shifts and sections recorded in README. No positive-drift estimate enters either target.
+status:
+  scope: >-
+    Partial answer to Problem 12.11. Two limit theorems on the critical hyperplane.
+    The unrestricted finite maximum remains outside these statements.
+    Novelty is unknown. Counts exclude the two Challenge goals.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Critical.large
+      file: Critical/Large.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Critical.all
+      file: Critical/All.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models:
+        - Claude Opus 5.5/5.6
+        - Claude Fable 5.2
+        - GPT-6.2 Sol
+        - GPT-6.2/6.3 Astra
+        - Gemini 4 Neon
+      tool_setup: Lean 4.36.0, Lake and Mathlib.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+fidelity:
+  divergences: >-
+    The book asks for the maximum at fixed n for arbitrary probabilities.
+    Here the sum of omission probabilities is one and the exact value is
+    for the limit in n. Each row has a single inclusion probability. Repetition
+    across rows is allowed. An empty family makes the product zero.
+alignment:
+  namespace: Critical
+  statements:
+    - source: Statement 1 of informal-proof.md
+      lean: Critical.large
+      module: Challenge
+      status: complete
+      note: Gaussian limit, strict finite bound, uniqueness and common blocks for t ≥ r.
+    - source: Statement 2 of informal-proof.md
+      lean: Critical.all
+      module: Challenge
+      status: complete
+      note: Score tables, explicit window error and their realization for all t ≥ 1.
+acknowledgements: Lean, Mathlib and the family and shifting code listed in README.

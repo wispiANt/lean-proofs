@@ -237,6 +237,7 @@ These projects give new bounds, special cases or extensions. Some asymptotic con
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
 | [biased-many](biased-many/) | For common bias p > 1/2 and 1 ≤ t ≤ n, the sharp product and equality cases for r cross t-intersecting families when r(1−p) ≥ 5/2. The single-family maximum and equality cases hold for all residues when r(1−p) ≥ 5. | Pending submission |
+| [critical-sum-product](critical-sum-product/) | Frankl–Tokushige Problem 12.11 when the omission probabilities sum to one. Score tables determine the limiting product for every t ≥ 1. For t ≥ r it equals a Gaussian maximum that no finite tuple attains. | Pending submission |
 | [erdos-kleitman-four](erdos-kleitman-four/) | Chi and Wang’s Conjecture 1.4 in the case s = 4, n = 4k + 1: the exact maximum size of a family of subsets of a (4k+1)-set with no four pairwise disjoint members, with every maximizer classified | [PALOMAR-2026-12-20-000087](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000087&version=1) |
 | [erdos-kleitman-saturation](erdos-kleitman-saturation/) | For sufficiently large r, the Erdős–Kleitman saturation bound holds with both equality cases for families invariant under permutations within r blocks of size at least r. | Pending submission |
 | [fang-huang](fang-huang/) | Subcubes minimize every nonnegative nondecreasing concave Hamming cost at densities 1/2, 1/4, 1/8 and 1/16 (Fang–Huang, Question 3.2) | Pending submission |
