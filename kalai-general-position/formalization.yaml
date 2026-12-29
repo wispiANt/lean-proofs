@@ -1,0 +1,141 @@
+version: "v0.4"
+project:
+  name: "Reay’s dimension bound and Kalai’s cascade inequality in general position"
+  description: >-
+    For a finite set of points in ordinary general position, the locus of
+    order r Tverberg points has the predicted lower bound on its Hausdorff
+    dimension. Summing the bounds gives Kalai’s inequality.
+  authors: [wispiANt]
+  responsible_maintainers: [wispiANt]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO, math.MG]
+  msc2020: [52A35, 52C35]
+sources:
+  - title: "Tverberg’s theorem is 50 years old: a survey"
+    authors: ["Imre Bárány", "Pablo Soberón"]
+    contributors:
+      - name: "Gil Kalai"
+        role: problem-proposer
+      - name: "J. R. Reay"
+        role: problem-proposer
+    type: paper
+    id: "https://arxiv.org/abs/1712.06119v2"
+    location: "Theorem 1.1, p. 1, and Section 4.5, Conjectures 4.14 and 4.16, pp. 23–24"
+    relationship: adapts
+    note: "Theorem 1.1 credits Helge Tverberg for the k=0 case. Kalai posed the dimension sum and Reay the individual bound. This project proves both with the general-position convention specified by Roudneff."
+    author_endorsement: not-contacted
+  - title: "Partitions of Points into Simplices with k-dimensional Intersection. Part I: The Conic Tverberg’s Theorem"
+    authors: ["Jean-Pierre Roudneff"]
+    contributors:
+      - name: "J. R. Reay"
+        role: problem-proposer
+    type: paper
+    id: "https://doi.org/10.1006/eujc.2000.0493"
+    location: "Page 733, definition of general position and Conjecture 1.2. Section 5, Theorem 5.1"
+    relationship: adapts
+    note: "Roudneff proves the three- and four-part cases. Every subset of at most d+1 points must be affinely independent. The locus is a finite union of convex intersections, so its largest cell gives the partition version of the bound."
+    author_endorsement: not-contacted
+  - title: "Helly-type Problems"
+    authors: ["Imre Bárány", "Gil Kalai"]
+    type: paper
+    id: "https://arxiv.org/abs/2108.08804v2"
+    location: "Sections 5.1–5.2, Conjectures 5.1 and 5.2, pp. 23–24"
+    relationship: background
+    note: "Kalai’s unrestricted sum in Conjecture 5.1 is false, as shown in the separate kalai-cascade package. For sets of size at least d+1 the hyperplane condition agrees with the independence convention. The latter also constrains smaller sets."
+    author_endorsement: not-contacted
+  - title: "Tverberg cores and Kalai’s cascade conjecture"
+    authors: ["Pablo Soberón"]
+    type: paper
+    id: "https://arxiv.org/abs/2605.21305v2"
+    location: "Theorem 4, p. 3 and Section 6"
+    relationship: background
+    note: "Proves the sum in positive ambient dimension when the second locus has dimension at most zero."
+    author_endorsement: not-contacted
+  - title: "Kalai’s Cascade Conjecture: Two Small-Excess Results"
+    type: paper
+    id: "https://github.com/ship-ship-1/icm-1994-geom-242/tree/4b2d8cbeeb72f52456264e412e9101809b6fd23b"
+    location: "paper/kalai_cascade.tex, thm:main"
+    relationship: background
+    note: "Unverified manuscript claiming the sum for spanning labelled configurations of size n=d+4 for d≥1, or (d,n)=(3,8),(4,9)."
+    author_endorsement: not-contacted
+  - title: "Dimensions of Tverberg loci in general position"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "An account of this project’s proof."
+related_formalizations:
+  - id: "https://github.com/wispiANt/lean-proofs/blob/a20b216f3a21956ebabafc118227dd5b3ace5b8e/kalai-cascade/Challenge.lean"
+    relationship: builds-on
+    note: "The declarations Cascade.Point, Cascade.T, Cascade.shifted and Cascade.prefixSum are reused without changes. That package refutes the unrestricted sum in Cascade.cascade_false. This package proves it under general position with a separate proof."
+  - id: "https://github.com/savvakumov/AffineTverberg/tree/4848b4a96897d8829b9db3a12e2db34f42d802c3"
+    relationship: independent
+    note: "AffineTverberg.mainTheorem concerns images of disjoint faces. The finite-point affine Tverberg theorem used here is proved separately. No code is imported from that project."
+  - id: "https://github.com/sneed-and-feed/lean-theorems-1/blob/d932843c58b449bfc1172686ddeef94945eb3c57/Formalization/TverbergsTheorem.lean"
+    relationship: independent
+    note: "PALOMAR-2026-09-03-000003 registers TverbergsTheorem.tverbergs_theorem at exact size. The same file gives TverbergsTheorem.tverbergs_theorem_of_card_ge for larger finite sets as well. Covers k=0 only here. No code reused."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Geometry/Convex/Tverberg.lean"
+    relationship: independent
+    note: "Convex.tverberg_partition. Applies to indexed families, allowing repetitions. Covers k=0 only here. No code reused."
+  - id: "https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/Geometry/Convex/Tverberg.lean"
+    relationship: independent
+    note: "MathlibExt.Geometry.Convex.TverbergWanted.tverberg. Ordinary partition existence at the threshold. Covers k=0 only here. No code reused."
+  - id: "https://github.com/math-proof/lemma/blob/78409ec218ebc4aeec95b9262d38b11c6b6c5fe6/Lemma/Set/Convex/Tverberg.lean"
+    relationship: independent
+    note: "MathlibExt.Geometry.Convex.TverbergWanted.tverberg. Ordinary partition existence at the threshold. Covers k=0 only here. No code reused."
+  - id: "https://github.com/cslib-community/cslib-frontier/blob/a32c0e1c2628882e570307ebc4d9c00bfe7d4d1a/CslibFrontier/Foundations/Combinatorics/Convexity/OrderedFieldTverbergAndZonotopeEhrhart/TverbergKirchbergerRado.lean"
+    relationship: independent
+    note: "Cslib.Combinatorics.OrderedFieldConvexity.tverberg_partition. Indexed hulls over an ordered field. Covers k=0 only here. No code reused."
+status:
+  scope: "Both bounds for finite sets in ordinary general position in every real dimension."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Cascade.reay_general_position
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Cascade.kalai_general_position
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      tool_setup: "Lean 4.37.1, Lake, Mathlib v4.37.1 and kernel reduction for interval certificates."
+      prompting_notes: "Prove the general-position bounds and verify all finite and unbounded estimates in Lean."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+fidelity:
+  divergences: >-
+    Reay’s bound is stated with a lower threshold on the size and min(k,d)
+    for arbitrary natural k. The exact-size result implies this by restriction.
+    The empty locus contributes zero after shifting dimensions by one.
+    General position includes all subsets with at most d+1 points.
+alignment:
+  namespace: Cascade
+  statements:
+    - source: "Bárány and Soberón, Conjecture 4.16, p. 24, with Roudneff’s convention on p. 733"
+      lean: Cascade.reay_general_position
+      module: Challenge
+      status: complete
+    - source: "Bárány and Soberón, Conjecture 4.14, p. 23, with the same convention"
+      lean: Cascade.kalai_general_position
+      module: Challenge
+      status: complete
+acknowledgements: "Mathlib supplies convexity, linear algebra and Hausdorff dimension theory via unchanged imports. The shared definitions come from the Apache-2.0 kalai-cascade package."
