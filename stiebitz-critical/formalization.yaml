@@ -1,0 +1,97 @@
+version: "v0.4"
+project:
+  name: "Small critical graphs containing a prescribed subgraph"
+  description: >-
+    For k ≥ 4, every n-vertex graph with n ≥ 1 that embeds as a subgraph of
+    a k-critical graph occurs as an induced subgraph of a k-critical graph
+    of order at most (5k + 13)n.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15"]
+sources:
+  - title: "Graph Coloring Problems"
+    authors: ["Tommy R. Jensen", "Bjarne Toft"]
+    contributors:
+      - name: "Michael Stiebitz"
+        role: problem-proposer
+    type: book
+    id: "ISBN:0-471-02865-7"
+    location: "1995, §5.10, p. 104 and criticality definition on pp. 8–9"
+    relationship: adapts
+    note: "Jensen and Toft attribute the question to Stiebitz. We prove a stronger induced conclusion with an explicit coefficient for positive order."
+    author_endorsement: not-contacted
+  - title: "Brooks’ Theorem: Graph Coloring and Critical Graphs"
+    authors: ["Michael Stiebitz", "Thomas Schweser", "Bjarne Toft"]
+    contributors:
+      - name: "Michael Stiebitz"
+        role: problem-proposer
+    type: book
+    id: "https://doi.org/10.1007/978-3-031-50065-7_4"
+    location: "Springer, 2024, §4.9 Notes, Problem 4.67, p. 224 and Theorem 4.22, p. 188"
+    relationship: adapts
+    note: "Stiebitz asks for a linear order bound. We assume positive order and strengthen containment to induced containment. We prove the necessary direction of Theorem 4.22 directly. The notes on p. 224 credit Greenwell and Lovász [431] and Müller [764, 765] for qualitative work, Toft [1023] for the bound 2n + cₖ for (k−2)-colorable graphs, and Sachs and Stiebitz [885–887] for a high-vertex realization under additional coloring hypotheses. We rely on the book for these attributions."
+    author_endorsement: not-contacted
+  - title: "Two paths detecting a monochromatic edge"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "Companion argument for the induced linear bound."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Combinatorics/SimpleGraph/ChromaticCritical.lean"
+    relationship: other
+    note: "SimpleGraph.isChromaticCritical_iff_isVertexCritical_and_isEdgeChromaticCritical relates the criticality tests. SimpleGraph.isChromaticCritical_top covers complete graphs. SimpleGraph.exists_subgraph_isChromaticCritical extracts a critical subgraph without requiring it to retain a prescribed copy. Here minimal edge sets and their incident vertices give a separate proof with prescribed edges. No code reuse."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Combinatorics/SimpleGraph/EdgeCritical.lean"
+    relationship: other
+    note: "SimpleGraph.colorable_succ_of_colorable_deleteEdges restores a deleted edge with one extra color. We restore a vertex directly. No code reuse."
+  - id: "https://github.com/google-deepmind/formal-papers-2025/blob/2b76adaaed316373e74e4d8467083fc1f8d8b6c7/arxiv/2508.08703/Papers/arxiv_2508_08703/CriticalOrder.lean"
+    relationship: other
+    note: >-
+      In Papers.arxiv_2508_08703, the private lemma isChromaticCritical_succ_iff_vc_ec gives a deletion criterion.
+      Theorems isChromaticCritical_wheelGraph and isChromaticCritical_join_top_fin_one supply criticality for constructions covering edgeless inputs.
+      Theorem isChromaticCritical_hajosJoin proves closure under a Hajós join.
+      Iterating it with complete graphs would remove unwanted edges inside a copy, but the resulting order still depends on the original host. This application is an inference from the lemma. No code reuse.
+status:
+  scope: "Full induced bound for positive order and k ≥ 4."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Stiebitz.linear_host"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.37.1, Lake, Mathlib and kernel replay."
+      prompting_notes: "Check the two-path construction and prove the explicit bound with induced containment."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development. No human mathematical review is claimed.
+fidelity:
+  divergences: >-
+    The question asks for some coefficient depending only on k and ordinary containment.
+    Problem 4.67 permits a literal zero-order counterexample under the book’s
+    conventions (Remark 1.4 and Appendix C.2). We take n positive, give coefficient 5(k−1)+18 and preserve nonedges as well.
+alignment:
+  namespace: Stiebitz
+  statements:
+    - source: "Jensen and Toft (1995), §5.10, p. 104 and Stiebitz, Schweser and Toft (2024), Problem 4.67, p. 224. A linear order bound for k-critical hosts, strengthened to induced containment for n ≥ 1."
+      lean: "Stiebitz.linear_host"
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib. The mathematical construction and Lean proofs are project work."

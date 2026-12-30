@@ -32,6 +32,7 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
+| [stiebitz-critical](stiebitz-critical/) | For k ≥ 4 and n ≥ 1, every n-vertex subgraph of a k-critical graph occurs as an induced subgraph of a k-critical graph with at most (5k + 13)n vertices (Stiebitz, Problem 4.67). | Pending submission |
 | [cubic-trd](cubic-trd/) | Every connected cubic graph has a total restrained dominating set of size at most half its order (Henning and Yeo, Conjecture 18.16). | Pending submission |
 | [disjoint-trees](disjoint-trees/) | A tree with a rows and b columns embeds on prescribed shores if each host row has at least b neighbours and there are more than (a−1) times as many edges as host columns. The row bound is sharp for b ≥ 2. | Pending submission |
 | [perfect-divisibility](perfect-divisibility/) | A finite odd-hole-free graph in which deleting any perfect induced subgraph leaves a maximum clique intact. This disproves Hoàng’s Conjecture 4.1 and answers Problem 8.2. | Pending submission |
