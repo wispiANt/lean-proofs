@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OrderGap.measurable_orbit",
+    "OrderGap.ae_simple",
+    "OrderGap.unlabelled_gap",
+    "OrderGap.exponential_gap"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -158,6 +158,7 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
+| [goaoc-order](goaoc-order/) | Goaoc’s Question 6, for every n ≥ 2⁸⁸. For n independent samples from any planar probability measure giving every line mass zero, some unlabelled order type has probability strictly greater than 2ⁿ times that of another realizable type. | Pending submission |
 | [brass-three-four](brass-three-four/) | Lopez-Campos’s prediction that the Brass number Br(3,4) is infinite: for every m there is a finite set in ℝ⁴ whose diameter graph stays non-3-colourable after deleting any set of at most m points | [PALOMAR-2026-12-20-000085](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000085&version=1) |
 | [bukh-matousek](bukh-matousek/) | Bukh and Matoušek’s Question 2. A terminating algorithm decides the Erdős–Szekeres property for finite families of rational semialgebraic predicates on real vectors, with dimension supplied as input and possibly different positive arities | Pending submission |
 | [chan-pak-three-polytopes](chan-pak-three-polytopes/) | Chan and Pak, §10.8. Three distinct totally unimodular polytopes suffice for Alexandrov–Fenchel equality hardness. A polynomial hierarchy decision procedure would collapse the hierarchy to a finite level. The repeated polytope has codimension one. | Pending submission |

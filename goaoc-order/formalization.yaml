@@ -1,0 +1,161 @@
+version: "v0.4"
+project:
+  name: "Sampling bias for unlabelled planar order types"
+  description: >-
+    Fix n ≥ 2^88 and any Borel probability measure on the plane giving
+    zero mass to each line. For n independent draws, some realizable
+    oriented order type has probability strictly greater than n^(n/30)
+    times that of another. The smaller probability may be zero.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["52C10", "60D05"]
+sources:
+  - title: "Discrete Geometry"
+    type: paper
+    id: "https://doi.org/10.4171/OWR/2017/19"
+    contributors:
+      - name: "Xavier Goaoc"
+        role: problem-proposer
+    location: "Oberwolfach Report 19/2017, printed p. 1198, item 6, Question"
+    relationship: adapts
+    note: >-
+      Goaoc asks for a factor c^n with c > 0, leaving n free. We interpret
+      exponential bias as requiring c > 1 for all sufficiently large n.
+      We obtain c = 2 as a corollary
+      uniformly for n ≥ 2^88 and prove a stronger bound by counting
+      extensions of two overlapping configurations.
+    author_endorsement: not-contacted
+  - title: "Limits of Order Types"
+    authors: ["Xavier Goaoc", "Alfredo Hubard", "Rémi de Joannis de Verclos", "Jean-Sébastien Sereni", "Jan Volec"]
+    type: paper
+    id: "https://doi.org/10.4230/LIPIcs.SOCG.2015.300"
+    location: "SoCG 2015, pp. 301–302, definitions and Proposition 2"
+    relationship: background
+    note: >-
+      Orientation-preserving bijections, limits and independent sampling.
+      The six-point statement prints an additional strict lower bound
+      on the smaller mass. We use the convention in the question.
+    author_endorsement: not-contacted
+  - title: "Limits of Order Types"
+    authors: ["Xavier Goaoc", "Alfredo Hubard", "Rémi de Joannis de Verclos", "Jean-Sébastien Sereni", "Jan Volec"]
+    type: paper
+    id: "https://arxiv.org/abs/1811.02236v1"
+    location: "Expanded version, pp. 2–4, Proposition 2 on p. 3"
+    relationship: background
+    note: "The six-point comparison in this version omits the final positivity requirement."
+    author_endorsement: not-contacted
+  - title: "On Order Types of Random Point Sets"
+    authors: ["Olivier Devillers", "Philippe Duchon", "Marc Glisse", "Xavier Goaoc"]
+    type: paper
+    id: "https://arxiv.org/abs/1812.08525v3"
+    location: "p. 2, Open problem 2 and Conjecture 3"
+    relationship: background
+    note: "Sampling bias and conjectured concentration for uniform sampling in the square."
+    author_endorsement: not-contacted
+  - title: "Convex Hulls of Random Order Types"
+    authors: ["Xavier Goaoc", "Emo Welzl"]
+    type: paper
+    id: "https://arxiv.org/abs/2003.08456v3"
+    location: "Theorem 1.1, p. 4, and Conjecture 1.8, p. 9"
+    relationship: background
+    note: "Concentration for particular distributions and a general conjecture. Our bound compares two extreme probabilities."
+    author_endorsement: not-contacted
+  - title: "Counting extensions to compare sampling probabilities"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "Proof following the Lean development, including the separate reflection and limit results."
+related_formalizations:
+  - id: "https://github.com/1337isnot1337/solved-conjectures/blob/44d6dbfb905edabeaafdda87836f839a2bfc1d35/integrations/mission-proofs/projective_equivalence.lean"
+    relationship: other
+    note: >-
+      Jaaaayden's Prove2MeProjectiveRigidity.Proof_projective_equivalence.sample_general_position
+      and Prove2MeProjectiveRigidity.Proof_projective_equivalence.measurable_chirotope
+      supply related support results for infinite independent samples and labelled
+      orientations. Source comparison only. No code reuse.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Probability/StochasticGeometry/EuclideanTour/RectangleNice.lean"
+    relationship: other
+    note: >-
+      EuclideanGeometry.PlanarBox.ae_injective_pi and EuclideanGeometry.PlanarBox.ae_not_collinear_pi
+      treat uniform sampling in a box. Source comparison only. No code reuse.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Geometry/Euclidean/OrderType/Defs.lean"
+    relationship: other
+    note: >-
+      PaperLib.EuclideanSpace.orientationDet_ne_zero_iff_affineIndependent
+      relates the determinant criterion to affine independence. Our proof
+      works directly with planar determinants. No code reuse.
+status:
+  scope: "Question 6 for all sufficiently large sizes, with a uniform superexponential comparison."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "OrderGap.measurable_orbit"
+      file: "OrderCore.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OrderGap.ae_simple"
+      file: "OrderCore.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OrderGap.unlabelled_gap"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OrderGap.exponential_gap"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      framework: "AI-assisted mathematical research and Lean development"
+      tool_setup: "Lean 4.36.0, Lake and Mathlib"
+      prompting_notes: "Formalize the uniform sampling bound, check its probability interpretation and verify the comparisons."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+fidelity:
+  divergences: >-
+    We quantify over every n ≥ 2^88 and then every admissible measure.
+    Both types may depend on n and the measure. We preserve orientation
+    under arbitrary relabelling. A separate result in Extra.lean allows
+    global reversal. No claim of a positive smaller mass or a sharp cutoff.
+alignment:
+  namespace: OrderGap
+  statements:
+    - source: "Sampling model for Question 6. Every order-type event is Borel measurable."
+      lean: "OrderGap.measurable_orbit"
+      module: Challenge
+      status: complete
+    - source: "Sampling model for Question 6. The independent draws are almost surely simple."
+      lean: "OrderGap.ae_simple"
+      module: Challenge
+      status: complete
+    - source: "Strengthening of Question 6 with factor n^(n/30) for n ≥ 2^88."
+      lean: "OrderGap.unlabelled_gap"
+      module: Challenge
+      status: complete
+    - source: "Goaoc, Oberwolfach Report 19/2017, p. 1198, Question 6, c = 2 for n ≥ 2^88."
+      lean: "OrderGap.exponential_gap"
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib are used as dependencies. The project configuration follows the repository layout. See README.md for provenance."
