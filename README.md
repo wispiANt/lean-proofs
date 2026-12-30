@@ -88,6 +88,7 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
+| [ekns](ekns/) | For every alphabet of at least three letters, some largest symmetric intersecting family of length-eight words is not set-intersecting. This refutes the universal reading of the suggestion of Eberhard, Kahn, Narayanan and Spirkl (§4). | Pending submission |
 | [cliqueintersecting](cliqueintersecting/) | Sharp size bound and equality cases for clique-intersecting k-uniform hypergraphs on n vertices when n ≥ t ≥ 4096 and 3 ≤ k ≤ t − 2 (Fang–Huang, Question 7.2) | Pending submission |
 | [cross-biased](cross-biased/) | Exact maximum product and all maximizing pairs of cross-t-intersecting families for 1 ≤ t ≤ n and two Bernoulli biases strictly between zero and one half. Examples on 23 points and for every fixed t ≥ 2 show why blocks alone do not suffice. | Pending submission |
 | [cross-uniform](cross-uniform/) | For every 1 ≤ t ≤ k ≤ n, the exact maximum product for two cross-t-intersecting families of k-sets and all maximizing pairs, including ties and the complement case. | Pending submission |

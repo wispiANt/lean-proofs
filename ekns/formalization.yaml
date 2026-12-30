@@ -1,0 +1,133 @@
+version: "v0.4"
+project:
+  name: "Largest symmetric intersecting word families need not come from one letter"
+  description: >-
+    For every alphabet size k at least three, some largest symmetric intersecting
+    family of words of length eight is not set-intersecting in the sense of
+    Eberhard, Kahn, Narayanan and Spirkl. This refutes the universal reading
+    of their structural suggestion. The argument leaves open whether a
+    set-intersecting maximizer always exists.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05E18"]
+sources:
+  - title: "On symmetric intersecting families of vectors"
+    authors: ["Sean Eberhard", "Jeff Kahn", "Bhargav Narayanan", "Sophie Spirkl"]
+    contributors:
+      - name: Sean Eberhard
+        role: problem-proposer
+      - name: Jeff Kahn
+        role: problem-proposer
+      - name: Bhargav Narayanan
+        role: problem-proposer
+      - name: Sophie Spirkl
+        role: problem-proposer
+    id: "arXiv:1909.11578v4"
+    type: paper
+    location: "pp. 1–2 and §4, p. 5, paragraph following the definition of set-intersecting"
+    relationship: adapts
+    note: >-
+      The four authors suggest that the largest symmetric intersecting families
+      are set-intersecting. This project supplies the length-eight counterexamples
+      to the every-maximizer interpretation and deduces the negation.
+    author_endorsement: not-contacted
+  - title: "On symmetric intersecting families of vectors"
+    authors: ["Sean Eberhard", "Jeff Kahn", "Bhargav Narayanan", "Sophie Spirkl"]
+    id: "arXiv:1909.11578v2"
+    type: paper
+    location: "§4, p. 5. See also arXiv:1909.11578v1, §4, p. 7."
+    relationship: background
+    note: >-
+      The authors ask about a common witnessing letter for ternary maxima
+      and give a cyclic construction using two of three letter conditions
+      that a single-letter example beats. The targets use the v4 definition.
+  - title: "Regular Intersecting Families"
+    authors: ["Ferdinand Ihringer", "Andrey Kupavskii"]
+    id: "arXiv:1709.10462v3"
+    type: paper
+    location: "Theorem 7"
+    relationship: background
+    note: >-
+      The regular intersecting family bound, attributed there to Füredi,
+      excludes a transitive intersecting family of triples on eight points
+      with at least one member. The Lean proof uses a separate group argument.
+  - title: "A support exchange at length eight"
+    authors: ["wispiANt"]
+    type: other
+    relationship: other
+    location: "informal-proof.md in this package"
+    note: "Companion argument for both declarations. Priority is unknown."
+status:
+  scope: >-
+    Both the length-eight existence theorem for k at least three and the
+    negation of the universal structural assertion are proved. The unrestricted
+    maximum is not computed. Counts exclude the two deliberate Challenge stubs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: EKNS.eight
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: EKNS.disproof
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      tool_setup: "Lean 4.36.0, Lake and Mathlib. Finite checks use kernel reduction."
+  notes: >-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+fidelity:
+  divergences: >-
+    The unnumbered possibility is interpreted universally over all largest families,
+    n at least one and k at least three. Fin uses zero-based labels. Membership
+    equivalence under precomposition encodes coordinate automorphisms. Competitors
+    may have different groups. The lift uses containment of a generating set.
+alignment:
+  namespace: EKNS
+  statements:
+    - source: "Witness against the §4 possibility at n = 8 for every k ≥ 3."
+      lean: EKNS.eight
+      module: Challenge
+      status: complete
+    - source: "Negation of the universal reading of arXiv:1909.11578v4, §4, p. 5."
+      lean: EKNS.disproof
+      module: Challenge
+      status: complete
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2024/tree/386f845dce130a8604f86e8df99303918c544a9f/arxiv/2408.08221/Papers/arxiv_2408_08221"
+    relationship: other
+    note: >-
+      Papers.arxiv_2408_08221.IsTupleTIntersecting at t = 1 gives the same
+      agreement condition. The bound card_le_pow_sub_of_isTupleTIntersecting
+      concerns unrestricted families. No code reused.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/InformationTheory/Coding/WordIntersection.lean"
+    relationship: other
+    note: "InformationTheory.IsWordTIntersecting counts only nonzero agreements. No code reused."
+  - id: "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/Combinatorics/BalancedRyser/Model.lean"
+    relationship: other
+    note: "OAI.Balanced.PartiteHypergraph.Intersecting combines agreement and nonemptiness in a covering problem. No code reused."
+  - id: "https://github.com/rainwangphy/aftd-platform/blob/8a38053f7f9ee1b12ba6527bc95718fb3f1aa0c5/lean/AFTD/Kb/GameTheoryEconomics/MmsIntersectingWordGap.lean"
+    relationship: other
+    note: "mms_intersecting_word_gap bounds pairwise agreeing families without a constant coordinate for alphabet size q ≥ 100 and length r ≤ q + 1. No code reused."
+acknowledgements: "Lean and Mathlib. All proof sources are by this project. See README.md for provenance."
