@@ -158,6 +158,7 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
+| [valtr-lines](valtr-lines/) | For fixed D ≥ 1, every sufficiently large set of n points in the plane with minimum spacing at least 1 and diameter at most D√n spans Ω_D(n²) pairwise essentially different lines (Valtr, Conjecture 5). | Pending submission |
 | [goaoc-order](goaoc-order/) | Goaoc’s Question 6, for every n ≥ 2⁸⁸. For n independent samples from any planar probability measure giving every line mass zero, some unlabelled order type has probability strictly greater than 2ⁿ times that of another realizable type. | Pending submission |
 | [brass-three-four](brass-three-four/) | Lopez-Campos’s prediction that the Brass number Br(3,4) is infinite: for every m there is a finite set in ℝ⁴ whose diameter graph stays non-3-colourable after deleting any set of at most m points | [PALOMAR-2026-12-20-000085](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000085&version=1) |
 | [bukh-matousek](bukh-matousek/) | Bukh and Matoušek’s Question 2. A terminating algorithm decides the Erdős–Szekeres property for finite families of rational semialgebraic predicates on real vectors, with dimension supplied as input and possibly different positive arities | Pending submission |

@@ -1,0 +1,109 @@
+version: "v0.4"
+project:
+  name: "Quadratically many separated lines in dense planar sets"
+  description: >-
+    For every real D ≥ 1, all sufficiently large n-point planar sets with
+    distances between 1 and D√n span at least c n² pairwise essentially
+    different lines. Each line has two witnesses at distance at least η√n.
+    Positive c and η and the threshold depend only on D.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10"]
+sources:
+  - title: "Lines, line-point incidences and crossing families in dense sets"
+    authors: ["Pavel Valtr"]
+    contributors:
+      - name: "Pavel Valtr"
+        role: problem-proposer
+    type: paper
+    id: "https://archive.dimacs.rutgers.edu/archive/TechnicalReports/TechReports/1994/94-55.ps"
+    location: "DIMACS 94-55 (December 1994), pp. 1–2, Conjecture 5, normalization on p. 4"
+    relationship: adapts
+    note: >-
+      Valtr posed the quadratic bound. His Lemmas 19–21 and proof of Theorem 7
+      give related extraction, packing and pair counts. We use a finite slope
+      sweep and two second moment bounds to obtain the endpoint with long witnesses.
+    author_endorsement: not-contacted
+  - title: "Discrete Geometry"
+    type: paper
+    id: "https://doi.org/10.4171/OWR/2017/19"
+    contributors:
+      - name: "Pavel Valtr"
+        role: problem-proposer
+    location: "Oberwolfach Report 19/2017, p. 1199, item 9, Conjecture 2"
+    relationship: background
+    note: "Valtr restates the question with an undefined m in √m. We use n as in DIMACS 94-55."
+    author_endorsement: not-contacted
+  - title: "From a slope sweep to separated lines"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "Proof of both results following the Lean development."
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Covering/BesicovitchVectorSpace.lean"
+    relationship: other
+    note: "Packing.lean adapts the volume proof of Besicovitch.card_le_of_separated by Sébastien Gouëzel to arbitrary radii and indexed points. Apache-2.0."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Combinatorics/PlanarIncidence/BeckExt.lean"
+    relationship: other
+    note: "AffineSubspace.exists_const_beck_two_extremes_euclidean gives a rich line or an ordinary quadratic count. No code reuse."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Analysis/TwoEndsFurstenberg/TubeGeometry.lean"
+    relationship: other
+    note: "Metric.dirSine_unitChord_mul_dist_le_two_mul also bounds angular error in a tube. No code reuse."
+status:
+  scope: "Valtr’s Conjecture 5 and the stronger conclusion with long witnesses."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Valtr.long_witnesses"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Valtr.valtr"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      framework: "AI-assisted mathematical research and Lean development"
+      tool_setup: "Lean 4.36.0, Lake and Mathlib"
+      prompting_notes: "Formalize the full dense-set question, check the long-witness strengthening and compare both statements."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+fidelity:
+  divergences: >-
+    Normalize minimum spacing to one as in the 1994 report. The theorem allows
+    spacing at least one. The diameter bound is D√n and closed tubes include
+    their boundaries. Lines have canonical graph or vertical equations.
+    The absolute normalized determinant gives the sine of the smaller angle.
+    The extra witness length is dropped in Valtr.valtr.
+alignment:
+  namespace: Valtr
+  statements:
+    - source: "Strengthening of DIMACS 94-55, Conjecture 5 with witness length at least η√n."
+      lean: "Valtr.long_witnesses"
+      module: Challenge
+      status: complete
+    - source: "Valtr, DIMACS 94-55, pp. 1–2, Conjecture 5. Quadratically many pairwise essentially different lines."
+      lean: "Valtr.valtr"
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib. See README.md for code provenance."
