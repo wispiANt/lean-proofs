@@ -1,0 +1,157 @@
+version: "v0.4"
+project:
+  name: "Strict transversal bounds for linear five-uniform hypergraphs"
+  description: >-
+    For a finite simple linear five-uniform hypergraph with n vertices and
+    m ≥ 1 edges, the transversal number satisfies 3520τ < 580n + 735m
+    and 44τ < 9n + 7m. The weak form of the second inequality includes
+    the empty edge family.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C65", "05C69"]
+sources:
+  - title: "Total Domination in Graphs"
+    authors: ["Michael A. Henning", "Anders Yeo"]
+    contributors:
+      - name: "Michael A. Henning"
+        role: problem-proposer
+      - name: "Anders Yeo"
+        role: problem-proposer
+    type: book
+    id: "https://doi.org/10.1007/978-1-4614-6525-6_18"
+    location: "2013, §18.6, Conjecture 18.6. Definitions in §1.5."
+    relationship: adapts
+    note: >-
+      Henning and Yeo ask for 44τ ≤ 9n + 7m for five-uniform hypergraphs.
+      We prove the linear case and strictness for positive m.
+      The auxiliary weighted bound is a result of this project.
+    author_endorsement: not-contacted
+  - title: "Connected τ-critical hypergraphs of minimal size"
+    authors: ["Matěj Stehlík"]
+    type: paper
+    id: "https://doi.org/10.46298/dmtcs.3397"
+    location: "EuroComb 2005, p. 158, Corollaries 2 and 3"
+    relationship: independently-proves
+    note: "We prove the critical bound and its equality-case pairing in the five-uniform setting by induction and Hall's theorem."
+    author_endorsement: not-contacted
+  - title: "Upper bounds on the transversal number of intersecting hypergraphs and applications to finite geometry"
+    authors: ["Erfang Shan"]
+    type: paper
+    id: "arXiv:2612.20621v1"
+    location: "§2, p. 2, Conjecture 2.2 and §2.2. Theorem 4.1 and Corollary 4.5"
+    relationship: background
+    note: "Simple convention with isolates and earlier attribution to Henning’s survey. Shan proves the bound for intersecting families and their disjoint unions and reports the weaker Dorfling–Henning bound."
+    author_endorsement: not-contacted
+  - title: "Hypergraph Transversals, Finite Geometry,and Total Domination"
+    authors: ["Erfang Shan"]
+    type: paper
+    id: "arXiv:2612.20621v2"
+    location: "§8.1, Proposition 8.4"
+    relationship: background
+    note: "Restricts possible counterexamples with matching number two and maximum degree at most four."
+  - title: "The Henning–Yeo transversal inequality at matching number two"
+    authors: ["21ybv"]
+    type: paper
+    id: "doi:10.5281/zenodo.25714127"
+    location: "Version 1, DataCite abstract"
+    relationship: background
+    note: "Reports the weak bound for matching number at most two. Only the abstract was available for comparison."
+  - title: "Improved Transversal Bounds for Five- and Six-Uniform Hypergraphs and Total Domination"
+    authors: ["Ali Uyar"]
+    type: paper
+    id: "doi:10.5281/zenodo.24852167"
+    location: "Theorem 1.1, parts 1 and 2"
+    relationship: background
+    note: "Different coefficient pairs for minimum edge size five. The sharper estimate uses a degree-four result of Eustis, Henning and Yeo."
+  - title: "Critical edges and reversible exchanges"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "Companion proof of the three results, including how the finite inequalities are checked."
+related_formalizations:
+  - id: "https://github.com/loganeberwein/open-problems/blob/b8ef5b2dc5a9854bfe006c18a9304fd75704f815/hypergraph-transversals/lean/Hypergraph5/Target19.lean"
+    relationship: other
+    note: "Logan Eberwein’s Hypergraph.henningYeo_noTwoBig and Hypergraph.henningYeo_fewBig state the weak bound under additional degree restrictions described in the README. Source comparison only."
+  - id: "https://github.com/loganeberwein/open-problems/blob/b8ef5b2dc5a9854bfe006c18a9304fd75704f815/hypergraph-transversals/lean/Hypergraph5/Theorems.lean"
+    relationship: other
+    note: "Hypergraph.corollary1 states the weak inequality for maximum degree three. Source comparison only."
+  - id: "https://github.com/loganeberwein/open-problems/blob/b8ef5b2dc5a9854bfe006c18a9304fd75704f815/hypergraph-transversals/lean/Hypergraph5/TH/Final.lean"
+    relationship: other
+    note: "Hypergraph.twoSeventy_unconditional states 270τ ≤ 48n + 55m. This implies the weak estimate for 5m ≤ 3n. Source comparison only."
+  - id: "https://github.com/wispiANt/lean-proofs/blob/1b7bcf1223c379a85bb89a66b47feba7b0bd1ea6/west-transversal-bound/Solution.lean"
+    relationship: other
+    note: "Our West.conjecture12 implies the weak result at maximum degree three and strictness there for 5m < 3n."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Combinatorics/Hypergraph/Transversal.lean"
+    relationship: other
+    note: "Hypergraph.IsVertexCover and Hypergraph.vertexCoverNum provide related infrastructure. Here transversals are finite subsets of the given vertex set."
+  - id: "https://github.com/kyleglsn22-spec/Erdos757-palomar/blob/0e256b516bda5c2f4c2b18f5b81cbc39dfc8e7c8/OPL/Erdos757/LowerBound.lean"
+    relationship: other
+    note: "OpenProblemsLab.E757.LowerBound.HenningYeoBound concerns a different estimate for linear Fano-free triples."
+  - id: "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Combinatorics/Hall/Finite.lean"
+    relationship: other
+    note: "The criticality proof imports Finset.all_card_le_biUnion_card_iff_existsInjective' for the finite matching step."
+status:
+  scope: "Finite simple linear five-uniform hypergraphs, allowing isolated vertices. The nonlinear conjecture is outside the result."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "HenningYeo.linear_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "HenningYeo.linear_strict"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "HenningYeo.linear_weak"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5/5.6", "Claude Fable 5.2", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.36.0 and Mathlib. Python supplied integer weights. Lean verifies their inequalities and applicability."
+      prompting_notes: "Formalize the linear case, preserve the statement, check dependencies and test the package."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus 5.5/5.6", "GPT-6.2/6.3 Astra"]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development. No human mathematical review is claimed.
+fidelity:
+  divergences: >-
+    The book allows an edge multiset and requires a nonempty vertex set.
+    We take finite sets of distinct five-element edges, with pairwise
+    intersections of size at most one. The two strict targets require
+    an edge. The weak target includes the empty vertex set. The vertex
+    set can contain isolates. The infimum defining τ is attained.
+alignment:
+  namespace: HenningYeo
+  statements:
+    - source: "Auxiliary weighted bound, 3520τ < 580n + 735m for m ≥ 1."
+      lean: "HenningYeo.linear_bound"
+      module: Challenge
+      status: complete
+    - source: "Strict linear case of Conjecture 18.6 for m ≥ 1, 44τ < 9n + 7m."
+      lean: "HenningYeo.linear_strict"
+      module: Challenge
+      status: complete
+    - source: "Linear case of Conjecture 18.6 for all m, 44τ ≤ 9n + 7m."
+      lean: "HenningYeo.linear_weak"
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib. The project adapted its existing configuration and compared it with perfect-matching-diameter. No third-party Lean proof files are bundled."
