@@ -1,0 +1,142 @@
+version: "v0.4"
+project:
+  name: "The sharp constant for good four-sets"
+  description: >-
+    The ratio in Chao and Yu's Question 5.2 has supremum 3/2 and every finite
+    instance with positive denominator has a smaller ratio. A degree bound
+    works in every rank k ≥ 2. Balanced examples attain the finite bound on kq vertices.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: Apache-2.0
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05C65"]
+sources:
+  - title: "Kruskal–Katona-Type Problems via the Entropy Method"
+    authors: ["Ting-Wei Chao", "Hung-Hsun Hans Yu"]
+    contributors:
+      - name: "Ting-Wei Chao"
+        role: problem-proposer
+      - name: "Hung-Hsun Hans Yu"
+        role: problem-proposer
+    type: paper
+    id: "arXiv:2307.15379v3"
+    location: "Question 5.2 and following discussion, p. 16"
+    relationship: adapts
+    note: >-
+      Chao and Yu pose the question and predict optimality of their three-class
+      example. We extend it to k classes and prove the matching upper bound.
+    author_endorsement: not-contacted
+  - title: "Joints of varieties"
+    authors: ["Jonathan Tidor", "Hung-Hsun Hans Yu", "Yufei Zhao"]
+    type: paper
+    id: "arXiv:2008.01610v3"
+    location: "Theorem 1.10(a), p. 4"
+    relationship: background
+    note: "Two lines and one plane in dimension four give the earlier upper bound 3 cited after Question 5.2."
+  - title: "When Joints Meet Extremal Graph Theory: Hypergraph Joints"
+    authors: ["Ting-Wei Chao", "Hung-Hsun Hans Yu"]
+    type: paper
+    id: "arXiv:2410.06498v1"
+    location: "Example 1.10 and Theorem 1.12, pp. 5–6"
+    relationship: background
+    note: "The simple joints estimate with weight one half on each of the three edges also gives the upper bound 3."
+  - title: "Recovering the two marked sets"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "Companion proof of the degree estimate and sharpness."
+related_formalizations:
+  - id: "https://github.com/william851119/formalized-papers/blob/575acd4c5fd2cb072938feb99a935c21c861635c/papers/arxiv-2307-15379/KKEntropy/FlatCountsAmbientBounds.lean"
+    relationship: other
+    note: "KKEntropy.Questions.question5_2_via_flats states the upper bound 3."
+  - id: "https://github.com/william851119/formalized-papers/blob/575acd4c5fd2cb072938feb99a935c21c861635c/papers/arxiv-2307-15379/KKEntropy/Questions.lean"
+    relationship: other
+    note: "KKEntropy.Questions.goodFour, fourSets and Question5_2Conjecture encode the rank-three problem. No code imported or copied."
+  - id: "https://github.com/william851119/formalized-papers/blob/575acd4c5fd2cb072938feb99a935c21c861635c/papers/arxiv-2307-15379/KKEntropy/Question52.lean"
+    relationship: other
+    note: "KKEntropy.Questions.fourMarking and question5_2_shearer use a selector and give the weaker Shearer bound."
+  - id: "https://github.com/william851119/formalized-papers/blob/575acd4c5fd2cb072938feb99a935c21c861635c/papers/arxiv-2307-15379/KKEntropy/TripartiteLimit.lean"
+    relationship: other
+    note: "KKEntropy.Questions.Tripartite.exact_ratio and ratio_limit treat the tripartite lower construction. Here a count of extensions gives finite equality in every rank."
+status:
+  scope: "Question 5.2, including finite strictness, the supremum and higher-rank estimates with balanced witnesses."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: GoodSets.capacity
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: GoodSets.finite_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: GoodSets.strict_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: GoodSets.extremizers
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: GoodSets.sharp
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.36.0, Lake and Mathlib"
+      prompting_notes: "Audit reversible counting, prove the bound and verify finite equality examples."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+fidelity:
+  divergences: >-
+    A simple pair and triple family encode the relevant edge sizes. Deleting the
+    two endpoints separately is equivalent to the required labeling. Finite
+    nonempty denominators are required only for ratio bounds. The epsilon
+    witnesses use three classes. The higher-rank results strengthen the question.
+alignment:
+  namespace: GoodSets
+  statements:
+    - source: "Degree refinement for all ranks k ≥ 2."
+      lean: GoodSets.capacity
+      module: Challenge
+      status: complete
+    - source: "Finite bound for n ≥ k ≥ 2."
+      lean: GoodSets.finite_bound
+      module: Challenge
+      status: complete
+    - source: "Question 5.2, p. 16. Upper bound with strict finite correction."
+      lean: GoodSets.strict_bound
+      module: Challenge
+      status: complete
+    - source: "Extension of the p. 16 example to k classes of q ≥ 2 vertices, attaining the finite bound."
+      lean: GoodSets.extremizers
+      module: Challenge
+      status: complete
+    - source: "Question 5.2, p. 16. Examples within every positive epsilon of 3/2."
+      lean: GoodSets.sharp
+      module: Challenge
+      status: complete
+acknowledgements: "Chao and Yu for the question and example, Chao for earlier formal work, and the Lean and Mathlib communities. The Lake and Comparator setup follows the Apache-2.0 perfect-matching-diameter layout linked in the README. No third-party Lean code was copied."
