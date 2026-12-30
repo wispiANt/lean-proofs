@@ -1,0 +1,140 @@
+version: "v0.4"
+project:
+  name: "Total restrained domination in connected cubic graphs"
+  description: >-
+    In every finite simple connected cubic graph, a single set of at most half
+    the vertices totally dominates the graph and leaves no isolated vertex
+    in the subgraph induced by its complement.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69"]
+sources:
+  - title: "Conjectures and Open Problems, in Total Domination in Graphs"
+    authors: ["Michael A. Henning", "Anders Yeo"]
+    contributors:
+      - name: "Michael A. Henning"
+        role: problem-proposer
+      - name: "Anders Yeo"
+        role: problem-proposer
+    type: book
+    id: "doi:10.1007/978-1-4614-6525-6_18"
+    location: "2013, §18.15, p. 155, Conjecture 18.16"
+    relationship: adapts
+    note: "Henning and Yeo posed the bound. We translate it into a single witness and prove it using a neighbor permutation and incidence counts."
+    author_endorsement: not-contacted
+  - title: "Total Domination in Graphs"
+    authors: ["Michael A. Henning", "Anders Yeo"]
+    type: book
+    id: "doi:10.1007/978-1-4614-6525-6"
+    location: "2013, Theorem 5.7, p. 42 and Theorem 17.5 and Observation 17.6, p. 142"
+    relationship: background
+    note: "Ordinary total domination at minimum degree three or more, the earlier cubic bound with two extra vertices and equality examples for the half-order bound."
+  - title: "Total Restrained Domination in Cubic Graphs"
+    authors: ["Hongxing Jiang", "Liying Kang", "Erfang Shan"]
+    type: article
+    id: "doi:10.1007/s00373-009-0854-8"
+    location: "Graphs and Combinatorics 25 (2009), 341–350, abstract"
+    relationship: background
+    note: "Equality with ordinary total domination on claw-free cubic graphs implies the half-order upper bound there by the book’s Theorem 5.7."
+  - title: "An Improved Upper Bound on the Total Restrained Domination Number in Cubic Graphs"
+    authors: ["Justin Southey", "Michael A. Henning"]
+    type: article
+    id: "doi:10.1007/s00373-011-1059-5"
+    location: "Graphs and Combinatorics 28 (2012), 547–554, abstract"
+    relationship: background
+    note: "The bound (n + 4)/2 for connected cubic graphs and two infinite families attaining n/2."
+  - title: "2-Coupon Coloring of Cubic Graphs Containing 3-Cycle or 4-Cycle"
+    authors: ["S. Akbari", "M. Azimian", "A. Fazli Khani", "B. Samimi", "E. Zahiri"]
+    type: preprint
+    id: "arXiv:2308.15114v1"
+    location: "Abstract"
+    relationship: background
+    note: "For connected cubic graphs with a 4-cycle, the smaller of two disjoint total dominating sets gives the required witness."
+  - title: "(Total) Domination in Prisms"
+    authors: ["Jernej Azarija", "Michael A. Henning", "Sandi Klavžar"]
+    type: preprint
+    id: "arXiv:1606.08143v1"
+    location: "Proof of the bipartite prism corollary, TeX label cor:1"
+    relationship: background
+    note: "Lifting a dominating set into both layers gives the cycle prism case by specialization. The general proof here does not use this construction."
+  - title: "A protected pair and a half-order bound"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "Companion proof of Conjecture 18.16."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Combinatorics/TotalDomination/Basic.lean"
+    relationship: other
+    note: >-
+      PaperLib.SimpleGraph.IsTotalDominatingSet uses sets for the open domination
+      condition. Here CubicTRD.TD uses finite sets and the conclusion separately
+      imposes restraint. PaperLib.SimpleGraph.hasCouponColoring_two_iff_exists_disjoint_isTotalDominatingSet
+      relates two colors to the existence of two disjoint total dominating sets.
+      No import or code reuse from PaperLib.
+  - id: "https://github.com/lizaixi01/paper-audit-desk/blob/ce4ee486da7ebd3abae8dca843e8c3ed4dfa5499/lean/Audit/A3461.lean"
+    relationship: other
+    note: "Audit.A3461.lift_restrained lifts a dominating set to a total restrained dominating set of a prism. The cycle size bound requires a separate choice of set."
+  - id: "https://github.com/lizaixi01/paper-audit-desk/blob/ce4ee486da7ebd3abae8dca843e8c3ed4dfa5499/lean/Audit/A4337.lean"
+    relationship: other
+    note: "Audit.A4337.lift_restrained is the replacement version of the same construction."
+  - id: "https://github.com/lizaixi01/paper-audit-desk/blob/ce4ee486da7ebd3abae8dca843e8c3ed4dfa5499/lean/Audit/A3461s3.lean"
+    relationship: other
+    note: "Audit.A3461s3.IsTotalRestrainedDominating matches both neighborhood clauses after coercion to a set. It imposes no half-order bound."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Combinatorics/Domination/Coalition.lean"
+    relationship: other
+    note: "SimpleGraph.IsRestrainedDominatingSet together with the PaperLib total domination predicate gives both conditions on the same set."
+  - id: "https://github.com/google-deepmind/formal-papers-2025/blob/2b76adaaed316373e74e4d8467083fc1f8d8b6c7/arxiv/2512.11440/Papers/arxiv_2512_11440/DominationBounds.lean"
+    relationship: other
+    note: "Papers.arxiv_2512_11440.restrainedDominationNumber_completeBipartiteGraph concerns ordinary restraint. Its chosen pair also totally dominates K₃,₃."
+  - id: "https://github.com/wispiANt/lean-proofs/blob/1b7bcf1223c379a85bb89a66b47feba7b0bd1ea6/west-transversal-bound/Solution.lean"
+    relationship: other
+    note: "West.conjecture12 applied to indexed open neighborhoods gives ordinary total domination within half the order. Restraint is additional."
+  - id: "https://github.com/boeingchoco/wowii-298/blob/cfee575cb25f46c1ba19e422920c6fdd214fd092/WOWII298/Solution.lean"
+    relationship: other
+    note: "WrittenOnTheWallII.GraphConjecture298.conjecture298 implies the ordinary total bound for connected cubic graphs with a 4-cycle, without restraint."
+  - id: "https://github.com/S0ME2/wow298/blob/61203e162b0dfcbb42f45406691e5d61ad8018af/formalization/Solution.lean"
+    relationship: other
+    note: "WrittenOnTheWallII.GraphConjecture298.conjecture298 and WrittenOnTheWallII.GraphConjecture298.cycleMultipleOfFour give ordinary total domination bounds via the annihilation number, without restraint."
+status:
+  scope: "Full Conjecture 18.16 for finite simple connected 3-regular graphs."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: henningYeo_18_16
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      tool_setup: "Lean 4.37.0, Lake and Mathlib v4.37.0."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+fidelity:
+  divergences: >-
+    The finite minimum is expressed by existence of a witness within the bound.
+    Multiplying by two avoids division. Adjacency is decidable classically.
+alignment:
+  statements:
+    - source: "Henning and Yeo (2013), Conjecture 18.16, p. 155. The total restrained domination number is at most half the order."
+      lean: henningYeo_18_16
+      module: Challenge
+      status: complete
+acknowledgements: "The project reused its own Lean proof. No code from the related formalizations was reused. Mathlib supplies Hall's theorem, graph theory and periodic point results. Priority is unknown."

@@ -32,6 +32,7 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
+| [cubic-trd](cubic-trd/) | Every connected cubic graph has a total restrained dominating set of size at most half its order (Henning and Yeo, Conjecture 18.16). | Pending submission |
 | [disjoint-trees](disjoint-trees/) | A tree with a rows and b columns embeds on prescribed shores if each host row has at least b neighbours and there are more than (a−1) times as many edges as host columns. The row bound is sharp for b ≥ 2. | Pending submission |
 | [perfect-divisibility](perfect-divisibility/) | A finite odd-hole-free graph in which deleting any perfect induced subgraph leaves a maximum clique intact. This disproves Hoàng’s Conjecture 4.1 and answers Problem 8.2. | Pending submission |
 | [karp-sipser](karp-sipser/) | Exact matching and coverage bounds away from c = e. Above e, the giant core has asymptotically fair parity independent of two cycle counts, and the core has positive limiting density. | Pending submission |
