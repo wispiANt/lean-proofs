@@ -1,0 +1,1646 @@
+module
+public import SignBounds.Tail
+
+/- Generated certificate. All mathematical claims are checked by Lean. -/
+public section
+namespace QuadraticSigns.Tail
+set_option maxHeartbeats 1000000
+
+theorem row56250 : Five 56250 8014290 0 12000000 :=
+  (five_split 9984375
+  (five_split 9000000
+  (five_split 7875000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 7033184 (by decide +kernel))
+  (five_split 7500000
+  (five_leaf 16000000 16000000 8911992 8911992 8596941 (by decide +kernel))
+  (five_leaf 16800000 16800000 8187063 8187063 8984150 (by decide +kernel))))
+  (five_split 8250000
+  (five_leaf 17600000 16400000 7424723 8554179 9370006 (by decide +kernel))
+  (five_split 8625000
+  (five_leaf 18400000 15600000 6624723 9260571 9754524 (by decide +kernel))
+  (five_leaf 19200000 14800000 5787063 9930373 10137758 (by decide +kernel)))))
+  (five_split 9750000
+  (five_split 9375000
+  (five_leaf 20000000 14000000 4911992 10564404 10519745 (by decide +kernel))
+  (five_split 9562500
+  (five_leaf 20400000 13200000 4460571 11163673 10710269 (by decide +kernel))
+  (five_leaf 20800000 12800000 3999999 11450633 10900510 (by decide +kernel))))
+  (five_split 9890625
+  (five_split 9843750
+  (five_leaf 21000000 12400000 3766312 11729353 10995509 (by decide +kernel))
+  (five_leaf 21100000 12200000 3648623 11865675 11042980 (by decide +kernel)))
+  (five_split 9937500
+  (five_leaf 21200000 12100000 3530373 11933085 11090432 (by decide +kernel))
+  (five_leaf 21300000 12000000 3411564 12000000 11137886 (by decide +kernel))))))
+  (five_split 10406250
+  (five_split 10125000
+  (five_split 10031250
+  (five_leaf 21400000 11900000 3292198 12200000 11185303 (by decide +kernel))
+  (five_split 10078125
+  (five_leaf 21500000 11800000 3172276 12400000 11232700 (by decide +kernel))
+  (five_leaf 21600000 11700000 3051801 12600000 11280079 (by decide +kernel))))
+  (five_split 10218750
+  (five_leaf 21800000 11600000 2809197 12800000 11374782 (by decide +kernel))
+  (five_split 10312500
+  (five_leaf 22000000 11400000 2564404 13200000 11469431 (by decide +kernel))
+  (five_leaf 22200000 11200000 2317437 13600000 11563987 (by decide +kernel)))))
+  (five_split 10875000
+  (five_split 10500000
+  (five_leaf 22400000 11000000 2068314 14000000 11658471 (by decide +kernel))
+  (five_split 10687500
+  (five_leaf 22800000 10800000 1563673 14400000 11847242 (by decide +kernel))
+  (five_leaf 23200000 10400000 1050633 15200000 12035702 (by decide +kernel))))
+  (five_split 11250000
+  (five_split 11062500
+  (five_leaf 23600000 10000000 529353 16000000 12223897 (by decide +kernel))
+  (five_leaf 24000000 9600000 0 16800000 12411784 (by decide +kernel)))
+  (five_split 11625000
+  (five_leaf 24000000 9200000 0 17600000 12786727 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 13160534 (by decide +kernel)))))))
+
+theorem row84375 : Five 84375 7920888 0 12000000 :=
+  (five_split 9984375
+  (five_split 9000000
+  (five_split 7875000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 7272406 (by decide +kernel))
+  (five_split 7500000
+  (five_leaf 16000000 16000000 8911992 8911992 8848503 (by decide +kernel))
+  (five_leaf 16800000 16800000 8187063 8187063 9237970 (by decide +kernel))))
+  (five_split 8250000
+  (five_leaf 17600000 16400000 7424723 8554179 9625760 (by decide +kernel))
+  (five_split 8625000
+  (five_leaf 18400000 15600000 6624723 9260571 10011918 (by decide +kernel))
+  (five_leaf 19200000 14800000 5787063 9930373 10396518 (by decide +kernel)))))
+  (five_split 9750000
+  (five_split 9375000
+  (five_leaf 20000000 14000000 4911992 10564404 10779592 (by decide +kernel))
+  (five_split 9562500
+  (five_leaf 20400000 13200000 4460571 11163673 10970551 (by decide +kernel))
+  (five_leaf 20800000 12800000 3999999 11450633 11161156 (by decide +kernel))))
+  (five_split 9843750
+  (five_leaf 21000000 12400000 3766312 11729353 11256328 (by decide +kernel))
+  (five_split 9937500
+  (five_leaf 21200000 12200000 3530373 11865675 11351395 (by decide +kernel))
+  (five_leaf 21300000 12000000 3411564 12000000 11398894 (by decide +kernel))))))
+  (five_split 10406250
+  (five_split 10125000
+  (five_split 10031250
+  (five_leaf 21400000 11900000 3292198 12200000 11446370 (by decide +kernel))
+  (five_split 10078125
+  (five_leaf 21500000 11800000 3172276 12400000 11493840 (by decide +kernel))
+  (five_leaf 21600000 11700000 3051801 12600000 11541272 (by decide +kernel))))
+  (five_split 10218750
+  (five_leaf 21800000 11600000 2809197 12800000 11636066 (by decide +kernel))
+  (five_split 10312500
+  (five_leaf 22000000 11400000 2564404 13200000 11730787 (by decide +kernel))
+  (five_leaf 22200000 11200000 2317437 13600000 11825403 (by decide +kernel)))))
+  (five_split 10875000
+  (five_split 10500000
+  (five_leaf 22400000 11000000 2068314 14000000 11919929 (by decide +kernel))
+  (five_split 10687500
+  (five_leaf 22800000 10800000 1563673 14400000 12108733 (by decide +kernel))
+  (five_leaf 23200000 10400000 1050633 15200000 12297184 (by decide +kernel))))
+  (five_split 11250000
+  (five_split 11062500
+  (five_leaf 23600000 10000000 529353 16000000 12485284 (by decide +kernel))
+  (five_leaf 24000000 9600000 0 16800000 12673034 (by decide +kernel)))
+  (five_split 11625000
+  (five_leaf 24000000 9200000 0 17600000 13047469 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 13420532 (by decide +kernel)))))))
+
+theorem row112500 : Five 112500 7842014 0 12000000 :=
+  (five_split 10078125
+  (five_split 9375000
+  (five_split 7875000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 7475936 (by decide +kernel))
+  (five_split 7500000
+  (five_leaf 16000000 16000000 8911992 8911992 9061875 (by decide +kernel))
+  (five_leaf 16800000 16800000 8187063 8187063 9453089 (by decide +kernel))))
+  (five_split 8625000
+  (five_split 8250000
+  (five_leaf 17600000 16400000 7424723 8554179 9842380 (by decide +kernel))
+  (five_leaf 18400000 15600000 6624723 9260571 10229792 (by decide +kernel)))
+  (five_split 9000000
+  (five_leaf 19200000 14800000 5787063 9930373 10615390 (by decide +kernel))
+  (five_leaf 20000000 14000000 4911992 10564404 10999225 (by decide +kernel)))))
+  (five_split 9843750
+  (five_split 9562500
+  (five_leaf 20400000 13200000 4460571 11163673 11190493 (by decide +kernel))
+  (five_split 9750000
+  (five_leaf 20800000 12800000 3999999 11450633 11381336 (by decide +kernel))
+  (five_leaf 21000000 12400000 3766312 11729353 11476605 (by decide +kernel))))
+  (five_split 9984375
+  (five_split 9937500
+  (five_leaf 21200000 12200000 3530373 11865675 11571756 (by decide +kernel))
+  (five_leaf 21300000 12000000 3411564 12000000 11619305 (by decide +kernel)))
+  (five_split 10031250
+  (five_leaf 21400000 11900000 3292198 12200000 11666816 (by decide +kernel))
+  (five_leaf 21500000 11800000 3172276 12400000 11714299 (by decide +kernel))))))
+  (five_split 10687500
+  (five_split 10312500
+  (five_split 10125000
+  (five_leaf 21600000 11700000 3051801 12600000 11761770 (by decide +kernel))
+  (five_split 10218750
+  (five_leaf 21800000 11600000 2809197 12800000 11856608 (by decide +kernel))
+  (five_leaf 22000000 11400000 2564404 13200000 11951356 (by decide +kernel))))
+  (five_split 10500000
+  (five_split 10406250
+  (five_leaf 22200000 11200000 2317437 13600000 12045987 (by decide +kernel))
+  (five_leaf 22400000 11000000 2068314 14000000 12140530 (by decide +kernel)))
+  (five_split 10593750
+  (five_leaf 22600000 10800000 1817053 14400000 12234956 (by decide +kernel))
+  (five_leaf 22800000 10600000 1563673 14800000 12329295 (by decide +kernel)))))
+  (five_split 11062500
+  (five_split 10875000
+  (five_split 10781250
+  (five_leaf 23000000 10400000 1308193 15200000 12423515 (by decide +kernel))
+  (five_leaf 23200000 10200000 1050633 15600000 12517649 (by decide +kernel)))
+  (five_split 10968750
+  (five_leaf 23400000 10000000 791013 16000000 12611667 (by decide +kernel))
+  (five_leaf 23600000 9800000 529353 16400000 12705599 (by decide +kernel))))
+  (five_split 11250000
+  (five_split 11156250
+  (five_leaf 23800000 9600000 265675 16800000 12799431 (by decide +kernel))
+  (five_leaf 24000000 9400000 0 17200000 12893147 (by decide +kernel)))
+  (five_split 11625000
+  (five_leaf 24000000 9200000 0 17600000 13267031 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 13639315 (by decide +kernel)))))))
+
+theorem row140625 : Five 140625 7772448 0 12000000 :=
+  (five_split 10125000
+  (five_split 9375000
+  (five_split 7875000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 7656639 (by decide +kernel))
+  (five_split 7500000
+  (five_leaf 16000000 16000000 8911992 8911992 9250796 (by decide +kernel))
+  (five_leaf 16800000 16800000 8187063 8187063 9643451 (by decide +kernel))))
+  (five_split 8625000
+  (five_split 8250000
+  (five_leaf 17600000 16400000 7424723 8554179 10033947 (by decide +kernel))
+  (five_leaf 18400000 15600000 6624723 9260571 10422343 (by decide +kernel)))
+  (five_split 9000000
+  (five_leaf 19200000 14800000 5787063 9930373 10808725 (by decide +kernel))
+  (five_leaf 20000000 14000000 4911992 10564404 11193136 (by decide +kernel)))))
+  (five_split 9937500
+  (five_split 9750000
+  (five_split 9562500
+  (five_leaf 20400000 13200000 4460571 11163673 11384610 (by decide +kernel))
+  (five_leaf 20800000 12800000 3999999 11450633 11575621 (by decide +kernel)))
+  (five_split 9843750
+  (five_leaf 21000000 12400000 3766312 11729353 11670937 (by decide +kernel))
+  (five_leaf 21200000 12200000 3530373 11865675 11766147 (by decide +kernel))))
+  (five_split 10031250
+  (five_split 9984375
+  (five_leaf 21300000 12000000 3411564 12000000 11813703 (by decide +kernel))
+  (five_leaf 21400000 11900000 3292198 12200000 11861241 (by decide +kernel)))
+  (five_split 10078125
+  (five_leaf 21500000 11800000 3172276 12400000 11908739 (by decide +kernel))
+  (five_leaf 21600000 11700000 3051801 12600000 11956206 (by decide +kernel))))))
+  (five_split 10781250
+  (five_split 10406250
+  (five_split 10218750
+  (five_leaf 21800000 11600000 2809197 12800000 12051067 (by decide +kernel))
+  (five_split 10312500
+  (five_leaf 22000000 11400000 2564404 13200000 12145814 (by decide +kernel))
+  (five_leaf 22200000 11200000 2317437 13600000 12240430 (by decide +kernel))))
+  (five_split 10593750
+  (five_split 10500000
+  (five_leaf 22400000 11000000 2068314 14000000 12334946 (by decide +kernel))
+  (five_leaf 22600000 10800000 1817053 14400000 12429349 (by decide +kernel)))
+  (five_split 10687500
+  (five_leaf 22800000 10600000 1563673 14800000 12523621 (by decide +kernel))
+  (five_leaf 23000000 10400000 1308193 15200000 12617795 (by decide +kernel)))))
+  (five_split 11156250
+  (five_split 10968750
+  (five_split 10875000
+  (five_leaf 23200000 10200000 1050633 15600000 12711854 (by decide +kernel))
+  (five_leaf 23400000 10000000 791013 16000000 12805788 (by decide +kernel)))
+  (five_split 11062500
+  (five_leaf 23600000 9800000 529353 16400000 12899622 (by decide +kernel))
+  (five_leaf 23800000 9600000 265675 16800000 12993343 (by decide +kernel))))
+  (five_split 11437500
+  (five_split 11250000
+  (five_leaf 24000000 9400000 0 17200000 13086952 (by decide +kernel))
+  (five_leaf 24000000 9200000 0 17600000 13273817 (by decide +kernel)))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 13460232 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 13831736 (by decide +kernel)))))))
+
+theorem row168750 : Five 168750 7709499 0 12000000 :=
+  (five_split 10125000
+  (five_split 9375000
+  (five_split 7875000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 7821085 (by decide +kernel))
+  (five_split 7500000
+  (five_leaf 16000000 16000000 8911992 8911992 9422318 (by decide +kernel))
+  (five_leaf 16800000 16800000 8187063 8187063 9816180 (by decide +kernel))))
+  (five_split 8625000
+  (five_split 8250000
+  (five_leaf 17600000 16400000 7424723 8554179 10207684 (by decide +kernel))
+  (five_leaf 18400000 15600000 6624723 9260571 10596894 (by decide +kernel)))
+  (five_split 9000000
+  (five_leaf 19200000 14800000 5787063 9930373 10983887 (by decide +kernel))
+  (five_leaf 20000000 14000000 4911992 10564404 11368733 (by decide +kernel)))))
+  (five_split 9937500
+  (five_split 9750000
+  (five_split 9562500
+  (five_leaf 20400000 13200000 4460571 11163673 11560350 (by decide +kernel))
+  (five_leaf 20800000 12800000 3999999 11450633 11751458 (by decide +kernel)))
+  (five_split 9843750
+  (five_leaf 21000000 12400000 3766312 11729353 11846817 (by decide +kernel))
+  (five_leaf 21200000 12200000 3530373 11865675 11942039 (by decide +kernel))))
+  (five_split 10031250
+  (five_split 9984375
+  (five_leaf 21300000 12000000 3411564 12000000 11989611 (by decide +kernel))
+  (five_leaf 21400000 11900000 3292198 12200000 12037140 (by decide +kernel)))
+  (five_split 10078125
+  (five_leaf 21500000 11800000 3172276 12400000 12084652 (by decide +kernel))
+  (five_leaf 21600000 11700000 3051801 12600000 12132116 (by decide +kernel))))))
+  (five_split 10875000
+  (five_split 10500000
+  (five_split 10312500
+  (five_split 10218750
+  (five_leaf 21800000 11600000 2809197 12800000 12226965 (by decide +kernel))
+  (five_leaf 22000000 11400000 2564404 13200000 12321688 (by decide +kernel)))
+  (five_split 10406250
+  (five_leaf 22200000 11200000 2317437 13600000 12416285 (by decide +kernel))
+  (five_leaf 22400000 11000000 2068314 14000000 12510741 (by decide +kernel))))
+  (five_split 10687500
+  (five_split 10593750
+  (five_leaf 22600000 10800000 1817053 14400000 12605087 (by decide +kernel))
+  (five_leaf 22800000 10600000 1563673 14800000 12699308 (by decide +kernel)))
+  (five_split 10781250
+  (five_leaf 23000000 10400000 1308193 15200000 12793404 (by decide +kernel))
+  (five_leaf 23200000 10200000 1050633 15600000 12887375 (by decide +kernel)))))
+  (five_split 11203125
+  (five_split 11062500
+  (five_split 10968750
+  (five_leaf 23400000 10000000 791013 16000000 12981209 (by decide +kernel))
+  (five_leaf 23600000 9800000 529353 16400000 13074933 (by decide +kernel)))
+  (five_split 11156250
+  (five_leaf 23800000 9600000 265675 16800000 13168533 (by decide +kernel))
+  (five_leaf 23900000 9400000 133085 17200000 13215294 (by decide +kernel))))
+  (five_split 11437500
+  (five_split 11250000
+  (five_leaf 24000000 9300000 0 17400000 13262010 (by decide +kernel))
+  (five_leaf 24000000 9200000 0 17600000 13448594 (by decide +kernel)))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 13634675 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 14005375 (by decide +kernel)))))))
+
+theorem row196875 : Five 196875 7651580 0 12000000 :=
+  (five_split 10218750
+  (five_split 9562500
+  (five_split 8250000
+  (five_split 7500000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 7973193 (by decide +kernel))
+  (five_leaf 16000000 16000000 8911992 8911992 9580632 (by decide +kernel)))
+  (five_split 7875000
+  (five_leaf 16800000 16800000 8187063 8187063 9975538 (by decide +kernel))
+  (five_leaf 17600000 16400000 7424723 8554179 10367889 (by decide +kernel))))
+  (five_split 9000000
+  (five_split 8625000
+  (five_leaf 18400000 15600000 6624723 9260571 10757773 (by decide +kernel))
+  (five_leaf 19200000 14800000 5787063 9930373 11145254 (by decide +kernel)))
+  (five_split 9375000
+  (five_leaf 20000000 14000000 4911992 10564404 11530416 (by decide +kernel))
+  (five_leaf 20400000 13200000 4460571 11163673 11722140 (by decide +kernel)))))
+  (five_split 9984375
+  (five_split 9843750
+  (five_split 9750000
+  (five_leaf 20800000 12800000 3999999 11450633 11913300 (by decide +kernel))
+  (five_leaf 21000000 12400000 3766312 11729353 12008672 (by decide +kernel)))
+  (five_split 9937500
+  (five_leaf 21200000 12200000 3530373 11865675 12103904 (by decide +kernel))
+  (five_leaf 21300000 12000000 3411564 12000000 12151463 (by decide +kernel))))
+  (five_split 10078125
+  (five_split 10031250
+  (five_leaf 21400000 11900000 3292198 12200000 12198998 (by decide +kernel))
+  (five_leaf 21500000 11800000 3172276 12400000 12246487 (by decide +kernel)))
+  (five_split 10125000
+  (five_leaf 21600000 11700000 3051801 12600000 12293956 (by decide +kernel))
+  (five_split 10171875
+  (five_leaf 21700000 11600000 2930774 12800000 12341376 (by decide +kernel))
+  (five_leaf 21800000 11500000 2809197 13000000 12388774 (by decide +kernel)))))))
+  (five_split 11015625
+  (five_split 10593750
+  (five_split 10406250
+  (five_split 10312500
+  (five_leaf 22000000 11400000 2564404 13200000 12483458 (by decide +kernel))
+  (five_leaf 22200000 11200000 2317437 13600000 12578003 (by decide +kernel)))
+  (five_split 10500000
+  (five_leaf 22400000 11000000 2068314 14000000 12672415 (by decide +kernel))
+  (five_leaf 22600000 10800000 1817053 14400000 12766690 (by decide +kernel))))
+  (five_split 10781250
+  (five_split 10687500
+  (five_leaf 22800000 10600000 1563673 14800000 12860831 (by decide +kernel))
+  (five_leaf 23000000 10400000 1308193 15200000 12954838 (by decide +kernel)))
+  (five_split 10875000
+  (five_leaf 23200000 10200000 1050633 15600000 13048708 (by decide +kernel))
+  (five_split 10968750
+  (five_leaf 23400000 10000000 791013 16000000 13142435 (by decide +kernel))
+  (five_leaf 23500000 9800000 660437 16400000 13189261 (by decide +kernel))))))
+  (five_split 11203125
+  (five_split 11109375
+  (five_split 11062500
+  (five_leaf 23600000 9700000 529353 16600000 13236039 (by decide +kernel))
+  (five_leaf 23700000 9600000 397765 16800000 13282798 (by decide +kernel)))
+  (five_split 11156250
+  (five_leaf 23800000 9500000 265675 17000000 13329511 (by decide +kernel))
+  (five_leaf 23900000 9400000 133085 17200000 13376203 (by decide +kernel))))
+  (five_split 11343750
+  (five_split 11250000
+  (five_leaf 24000000 9300000 0 17400000 13422849 (by decide +kernel))
+  (five_leaf 24000000 9200000 0 17600000 13516055 (by decide +kernel)))
+  (five_split 11437500
+  (five_leaf 24000000 9000000 0 18000000 13609126 (by decide +kernel))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 13794873 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 14164780 (by decide +kernel))))))))
+
+theorem row225000 : Five 225000 7559992 0 12000000 :=
+  (five_split 10406250
+  (five_split 9843750
+  (five_split 8250000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 8115508 (by decide +kernel))
+  (five_split 7500000
+  (five_leaf 16000000 16000000 8911992 8911992 9728471 (by decide +kernel))
+  (five_leaf 17600000 17200000 7424723 7810591 10517359 (by decide +kernel))))
+  (five_split 9375000
+  (five_split 9000000
+  (five_leaf 19200000 15600000 5787063 9260571 11295681 (by decide +kernel))
+  (five_leaf 20000000 14000000 4911992 10564404 11681084 (by decide +kernel)))
+  (five_split 9750000
+  (five_leaf 20800000 13200000 3999999 11163673 12064044 (by decide +kernel))
+  (five_leaf 21000000 12400000 3766312 11729353 12159409 (by decide +kernel)))))
+  (five_split 10078125
+  (five_split 9984375
+  (five_split 9937500
+  (five_leaf 21200000 12200000 3530373 11865675 12254627 (by decide +kernel))
+  (five_leaf 21300000 12000000 3411564 12000000 12302187 (by decide +kernel)))
+  (five_split 10031250
+  (five_leaf 21400000 11900000 3292198 12200000 12349709 (by decide +kernel))
+  (five_leaf 21500000 11800000 3172276 12400000 12397183 (by decide +kernel))))
+  (five_split 10218750
+  (five_split 10125000
+  (five_leaf 21600000 11700000 3051801 12600000 12444630 (by decide +kernel))
+  (five_leaf 21800000 11600000 2809197 12800000 12539408 (by decide +kernel)))
+  (five_split 10312500
+  (five_leaf 22000000 11400000 2564404 13200000 12634039 (by decide +kernel))
+  (five_leaf 22200000 11200000 2317437 13600000 12728523 (by decide +kernel))))))
+  (five_split 11062500
+  (five_split 10781250
+  (five_split 10593750
+  (five_split 10500000
+  (five_leaf 22400000 11000000 2068314 14000000 12822863 (by decide +kernel))
+  (five_leaf 22600000 10800000 1817053 14400000 12917059 (by decide +kernel)))
+  (five_split 10687500
+  (five_leaf 22800000 10600000 1563673 14800000 13011111 (by decide +kernel))
+  (five_leaf 23000000 10400000 1308193 15200000 13105017 (by decide +kernel))))
+  (five_split 10968750
+  (five_split 10875000
+  (five_leaf 23200000 10200000 1050633 15600000 13198782 (by decide +kernel))
+  (five_leaf 23400000 10000000 791013 16000000 13292404 (by decide +kernel)))
+  (five_split 11015625
+  (five_leaf 23500000 9800000 660437 16400000 13339166 (by decide +kernel))
+  (five_leaf 23600000 9700000 529353 16600000 13385893 (by decide +kernel)))))
+  (five_split 11250000
+  (five_split 11156250
+  (five_split 11109375
+  (five_leaf 23700000 9600000 397765 16800000 13432574 (by decide +kernel))
+  (five_leaf 23800000 9500000 265675 17000000 13479229 (by decide +kernel)))
+  (five_split 11203125
+  (five_leaf 23900000 9400000 133085 17200000 13525838 (by decide +kernel))
+  (five_leaf 24000000 9300000 0 17400000 13572423 (by decide +kernel))))
+  (five_split 11437500
+  (five_split 11343750
+  (five_leaf 24000000 9200000 0 17600000 13665474 (by decide +kernel))
+  (five_leaf 24000000 9000000 0 18000000 13758385 (by decide +kernel)))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 13943780 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 14312873 (by decide +kernel)))))))
+
+theorem row239062 : Five 239062 7508366 0 12000000 :=
+  (five_split 10500000
+  (five_split 9937500
+  (five_split 8250000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 8183575 (by decide +kernel))
+  (five_split 7500000
+  (five_leaf 16000000 16000000 8911992 8911992 9799078 (by decide +kernel))
+  (five_leaf 17600000 17200000 7424723 7810591 10588697 (by decide +kernel))))
+  (five_split 9375000
+  (five_split 9000000
+  (five_leaf 19200000 15600000 5787063 9260571 11367433 (by decide +kernel))
+  (five_leaf 20000000 14000000 4911992 10564404 11752926 (by decide +kernel)))
+  (five_split 9750000
+  (five_leaf 20800000 13200000 3999999 11163673 12135912 (by decide +kernel))
+  (five_leaf 21200000 12400000 3530373 11729353 12326475 (by decide +kernel)))))
+  (five_split 10125000
+  (five_split 9984375
+  (five_leaf 21300000 12000000 3411564 12000000 12374021 (by decide +kernel))
+  (five_split 10031250
+  (five_leaf 21400000 11900000 3292198 12200000 12421529 (by decide +kernel))
+  (five_leaf 21600000 11800000 3051801 12400000 12516431 (by decide +kernel))))
+  (five_split 10312500
+  (five_split 10218750
+  (five_leaf 21800000 11600000 2809197 12800000 12611181 (by decide +kernel))
+  (five_leaf 22000000 11400000 2564404 13200000 12705793 (by decide +kernel)))
+  (five_split 10406250
+  (five_leaf 22200000 11200000 2317437 13600000 12800243 (by decide +kernel))
+  (five_leaf 22400000 11000000 2068314 14000000 12894545 (by decide +kernel))))))
+  (five_split 11062500
+  (five_split 10781250
+  (five_split 10593750
+  (five_leaf 22600000 10800000 1817053 14400000 12988696 (by decide +kernel))
+  (five_split 10687500
+  (five_leaf 22800000 10600000 1563673 14800000 13082699 (by decide +kernel))
+  (five_leaf 23000000 10400000 1308193 15200000 13176556 (by decide +kernel))))
+  (five_split 10968750
+  (five_split 10875000
+  (five_leaf 23200000 10200000 1050633 15600000 13270274 (by decide +kernel))
+  (five_leaf 23400000 10000000 791013 16000000 13363835 (by decide +kernel)))
+  (five_split 11015625
+  (five_leaf 23500000 9800000 660437 16400000 13410560 (by decide +kernel))
+  (five_leaf 23600000 9700000 529353 16600000 13457247 (by decide +kernel)))))
+  (five_split 11250000
+  (five_split 11156250
+  (five_split 11109375
+  (five_leaf 23700000 9600000 397765 16800000 13503899 (by decide +kernel))
+  (five_leaf 23800000 9500000 265675 17000000 13550512 (by decide +kernel)))
+  (five_split 11203125
+  (five_leaf 23900000 9400000 133085 17200000 13597091 (by decide +kernel))
+  (five_leaf 24000000 9300000 0 17400000 13643632 (by decide +kernel))))
+  (five_split 11437500
+  (five_split 11343750
+  (five_leaf 24000000 9200000 0 17600000 13736606 (by decide +kernel))
+  (five_leaf 24000000 9000000 0 18000000 13829445 (by decide +kernel)))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 14014663 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 14383348 (by decide +kernel)))))))
+
+theorem row253125 : Five 253125 7458254 0 12000000 :=
+  (five_split 10593750
+  (five_split 9937500
+  (five_split 8250000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 8249817 (by decide +kernel))
+  (five_split 7500000
+  (five_leaf 16000000 16000000 8911992 8911992 9867734 (by decide +kernel))
+  (five_leaf 17600000 17200000 7424723 7810591 10658042 (by decide +kernel))))
+  (five_split 9375000
+  (five_split 9000000
+  (five_leaf 19200000 15600000 5787063 9260571 11437159 (by decide +kernel))
+  (five_leaf 20000000 14000000 4911992 10564404 11822723 (by decide +kernel)))
+  (five_split 9750000
+  (five_leaf 20800000 13200000 3999999 11163673 12205700 (by decide +kernel))
+  (five_leaf 21200000 12400000 3530373 11729353 12396247 (by decide +kernel)))))
+  (five_split 10218750
+  (five_split 10031250
+  (five_leaf 21400000 12000000 3292198 12000000 12491282 (by decide +kernel))
+  (five_split 10125000
+  (five_leaf 21600000 11800000 3051801 12400000 12586159 (by decide +kernel))
+  (five_leaf 21800000 11600000 2809197 12800000 12680893 (by decide +kernel))))
+  (five_split 10406250
+  (five_split 10312500
+  (five_leaf 22000000 11400000 2564404 13200000 12775460 (by decide +kernel))
+  (five_leaf 22200000 11200000 2317437 13600000 12869874 (by decide +kernel)))
+  (five_split 10500000
+  (five_leaf 22400000 11000000 2068314 14000000 12964133 (by decide +kernel))
+  (five_leaf 22600000 10800000 1817053 14400000 13058253 (by decide +kernel))))))
+  (five_split 11109375
+  (five_split 10875000
+  (five_split 10687500
+  (five_leaf 22800000 10600000 1563673 14800000 13152206 (by decide +kernel))
+  (five_split 10781250
+  (five_leaf 23000000 10400000 1308193 15200000 13246007 (by decide +kernel))
+  (five_leaf 23200000 10200000 1050633 15600000 13339657 (by decide +kernel))))
+  (five_split 11015625
+  (five_split 10968750
+  (five_leaf 23400000 10000000 791013 16000000 13433155 (by decide +kernel))
+  (five_leaf 23500000 9800000 660437 16400000 13479853 (by decide +kernel)))
+  (five_split 11062500
+  (five_leaf 23600000 9700000 529353 16600000 13526513 (by decide +kernel))
+  (five_leaf 23700000 9600000 397765 16800000 13573124 (by decide +kernel)))))
+  (five_split 11250000
+  (five_split 11156250
+  (five_leaf 23800000 9500000 265675 17000000 13619708 (by decide +kernel))
+  (five_split 11203125
+  (five_leaf 23900000 9400000 133085 17200000 13666255 (by decide +kernel))
+  (five_leaf 24000000 9300000 0 17400000 13712752 (by decide +kernel))))
+  (five_split 11437500
+  (five_split 11343750
+  (five_leaf 24000000 9200000 0 17600000 13805646 (by decide +kernel))
+  (five_leaf 24000000 9000000 0 18000000 13898402 (by decide +kernel)))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 14083439 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 14451726 (by decide +kernel)))))))
+
+theorem row267187 : Five 267187 7409541 0 12000000 :=
+  (five_split 10500000
+  (five_split 9750000
+  (five_split 8250000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 8314386 (by decide +kernel))
+  (five_split 7500000
+  (five_leaf 16000000 16000000 8911992 8911992 9934596 (by decide +kernel))
+  (five_leaf 17600000 17200000 7424723 7810591 10725542 (by decide +kernel))))
+  (five_split 9000000
+  (five_leaf 19200000 15600000 5787063 9260571 11504992 (by decide +kernel))
+  (five_split 9375000
+  (five_leaf 20000000 14000000 4911992 10564404 11890626 (by decide +kernel))
+  (five_leaf 20800000 13200000 3999999 11163673 12273601 (by decide +kernel)))))
+  (five_split 10125000
+  (five_split 9937500
+  (five_leaf 21200000 12400000 3530373 11729353 12464106 (by decide +kernel))
+  (five_split 10031250
+  (five_leaf 21400000 12000000 3292198 12000000 12559129 (by decide +kernel))
+  (five_leaf 21600000 11800000 3051801 12400000 12653980 (by decide +kernel))))
+  (five_split 10312500
+  (five_split 10218750
+  (five_leaf 21800000 11600000 2809197 12800000 12748672 (by decide +kernel))
+  (five_leaf 22000000 11400000 2564404 13200000 12843217 (by decide +kernel)))
+  (five_split 10406250
+  (five_leaf 22200000 11200000 2317437 13600000 12937590 (by decide +kernel))
+  (five_leaf 22400000 11000000 2068314 14000000 13031806 (by decide +kernel))))))
+  (five_split 11109375
+  (five_split 10781250
+  (five_split 10593750
+  (five_leaf 22600000 10800000 1817053 14400000 13125865 (by decide +kernel))
+  (five_split 10687500
+  (five_leaf 22800000 10600000 1563673 14800000 13219780 (by decide +kernel))
+  (five_leaf 23000000 10400000 1308193 15200000 13313525 (by decide +kernel))))
+  (five_split 10968750
+  (five_split 10875000
+  (five_leaf 23200000 10200000 1050633 15600000 13407114 (by decide +kernel))
+  (five_leaf 23400000 10000000 791013 16000000 13500560 (by decide +kernel)))
+  (five_split 11062500
+  (five_leaf 23600000 9800000 529353 16400000 13593840 (by decide +kernel))
+  (five_leaf 23700000 9600000 397765 16800000 13640419 (by decide +kernel)))))
+  (five_split 11250000
+  (five_split 11156250
+  (five_leaf 23800000 9500000 265675 17000000 13686963 (by decide +kernel))
+  (five_split 11203125
+  (five_leaf 23900000 9400000 133085 17200000 13733467 (by decide +kernel))
+  (five_leaf 24000000 9300000 0 17400000 13779942 (by decide +kernel))))
+  (five_split 11437500
+  (five_split 11343750
+  (five_leaf 24000000 9200000 0 17600000 13872755 (by decide +kernel))
+  (five_leaf 24000000 9000000 0 18000000 13965416 (by decide +kernel)))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 14150284 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 14518162 (by decide +kernel)))))))
+
+theorem row281250 : Five 281250 7362120 0 12000000 :=
+  (five_split 10500000
+  (five_split 9750000
+  (five_split 8250000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 8377407 (by decide +kernel))
+  (five_split 7500000
+  (five_leaf 16000000 16000000 8911992 8911992 9999802 (by decide +kernel))
+  (five_leaf 17600000 17200000 7424723 7810591 10791355 (by decide +kernel))))
+  (five_split 9000000
+  (five_leaf 19200000 15600000 5787063 9260571 11571114 (by decide +kernel))
+  (five_split 9375000
+  (five_leaf 20000000 14000000 4911992 10564404 11956783 (by decide +kernel))
+  (five_leaf 20800000 13200000 3999999 11163673 12339746 (by decide +kernel)))))
+  (five_split 10125000
+  (five_split 9937500
+  (five_leaf 21200000 12400000 3530373 11729353 12530215 (by decide +kernel))
+  (five_split 10031250
+  (five_leaf 21400000 12000000 3292198 12000000 12625212 (by decide +kernel))
+  (five_leaf 21600000 11800000 3051801 12400000 12720036 (by decide +kernel))))
+  (five_split 10312500
+  (five_split 10218750
+  (five_leaf 21800000 11600000 2809197 12800000 12814704 (by decide +kernel))
+  (five_leaf 22000000 11400000 2564404 13200000 12909202 (by decide +kernel)))
+  (five_split 10406250
+  (five_leaf 22200000 11200000 2317437 13600000 13003535 (by decide +kernel))
+  (five_leaf 22400000 11000000 2068314 14000000 13097717 (by decide +kernel))))))
+  (five_split 11109375
+  (five_split 10781250
+  (five_split 10593750
+  (five_leaf 22600000 10800000 1817053 14400000 13191728 (by decide +kernel))
+  (five_split 10687500
+  (five_leaf 22800000 10600000 1563673 14800000 13285579 (by decide +kernel))
+  (five_leaf 23000000 10400000 1308193 15200000 13379277 (by decide +kernel))))
+  (five_split 10968750
+  (five_split 10875000
+  (five_leaf 23200000 10200000 1050633 15600000 13472806 (by decide +kernel))
+  (five_leaf 23400000 10000000 791013 16000000 13566176 (by decide +kernel)))
+  (five_split 11062500
+  (five_leaf 23600000 9800000 529353 16400000 13659396 (by decide +kernel))
+  (five_leaf 23700000 9600000 397765 16800000 13705945 (by decide +kernel)))))
+  (five_split 11250000
+  (five_split 11156250
+  (five_leaf 23800000 9500000 265675 17000000 13752447 (by decide +kernel))
+  (five_split 11203125
+  (five_leaf 23900000 9400000 133085 17200000 13798918 (by decide +kernel))
+  (five_leaf 24000000 9300000 0 17400000 13845350 (by decide +kernel))))
+  (five_split 11437500
+  (five_split 11343750
+  (five_leaf 24000000 9200000 0 17600000 13938081 (by decide +kernel))
+  (five_leaf 24000000 9000000 0 18000000 14030657 (by decide +kernel)))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 14215344 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 14582810 (by decide +kernel)))))))
+
+theorem row295312 : Five 295312 7315904 0 12000000 :=
+  (five_split 10500000
+  (five_split 9750000
+  (five_split 8250000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 8438991 (by decide +kernel))
+  (five_split 7500000
+  (five_leaf 16000000 16000000 8911992 8911992 10063470 (by decide +kernel))
+  (five_leaf 17600000 17200000 7424723 7810591 10855587 (by decide +kernel))))
+  (five_split 9000000
+  (five_leaf 19200000 15600000 5787063 9260571 11635619 (by decide +kernel))
+  (five_split 9375000
+  (five_leaf 20000000 14000000 4911992 10564404 12021328 (by decide +kernel))
+  (five_leaf 20800000 13200000 3999999 11163673 12404258 (by decide +kernel)))))
+  (five_split 10125000
+  (five_split 9937500
+  (five_leaf 21200000 12400000 3530373 11729353 12594696 (by decide +kernel))
+  (five_split 10031250
+  (five_leaf 21400000 12000000 3292198 12000000 12689657 (by decide +kernel))
+  (five_leaf 21600000 11800000 3051801 12400000 12784459 (by decide +kernel))))
+  (five_split 10312500
+  (five_split 10218750
+  (five_leaf 21800000 11600000 2809197 12800000 12879084 (by decide +kernel))
+  (five_leaf 22000000 11400000 2564404 13200000 12973551 (by decide +kernel)))
+  (five_split 10406250
+  (five_leaf 22200000 11200000 2317437 13600000 13067842 (by decide +kernel))
+  (five_leaf 22400000 11000000 2068314 14000000 13161969 (by decide +kernel))))))
+  (five_split 11109375
+  (five_split 10781250
+  (five_split 10593750
+  (five_leaf 22600000 10800000 1817053 14400000 13255939 (by decide +kernel))
+  (five_split 10687500
+  (five_leaf 22800000 10600000 1563673 14800000 13349734 (by decide +kernel))
+  (five_leaf 23000000 10400000 1308193 15200000 13443375 (by decide +kernel))))
+  (five_split 10968750
+  (five_split 10875000
+  (five_leaf 23200000 10200000 1050633 15600000 13536840 (by decide +kernel))
+  (five_leaf 23400000 10000000 791013 16000000 13630154 (by decide +kernel)))
+  (five_split 11062500
+  (five_leaf 23600000 9800000 529353 16400000 13723294 (by decide +kernel))
+  (five_leaf 23700000 9600000 397765 16800000 13769804 (by decide +kernel)))))
+  (five_split 11250000
+  (five_split 11156250
+  (five_leaf 23800000 9500000 265675 17000000 13816283 (by decide +kernel))
+  (five_split 11203125
+  (five_leaf 23900000 9400000 133085 17200000 13862709 (by decide +kernel))
+  (five_leaf 24000000 9300000 0 17400000 13909096 (by decide +kernel))))
+  (five_split 11437500
+  (five_split 11343750
+  (five_leaf 24000000 9200000 0 17600000 14001747 (by decide +kernel))
+  (five_leaf 24000000 9000000 0 18000000 14094247 (by decide +kernel)))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 14278750 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 14645807 (by decide +kernel)))))))
+
+theorem row309375 : Five 309375 7270795 0 12000000 :=
+  (five_split 10500000
+  (five_split 9750000
+  (five_split 8250000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 8499256 (by decide +kernel))
+  (five_split 7500000
+  (five_leaf 16000000 16000000 8911992 8911992 10125726 (by decide +kernel))
+  (five_leaf 17600000 17200000 7424723 7810591 10918367 (by decide +kernel))))
+  (five_split 9000000
+  (five_leaf 19200000 15600000 5787063 9260571 11698650 (by decide +kernel))
+  (five_split 9375000
+  (five_leaf 20000000 14000000 4911992 10564404 12084382 (by decide +kernel))
+  (five_leaf 20800000 13200000 3999999 11163673 12467266 (by decide +kernel)))))
+  (five_split 10125000
+  (five_split 9937500
+  (five_leaf 21200000 12400000 3530373 11729353 12657659 (by decide +kernel))
+  (five_split 10031250
+  (five_leaf 21400000 12000000 3292198 12000000 12752591 (by decide +kernel))
+  (five_leaf 21600000 11800000 3051801 12400000 12847362 (by decide +kernel))))
+  (five_split 10312500
+  (five_split 10218750
+  (five_leaf 21800000 11600000 2809197 12800000 12941948 (by decide +kernel))
+  (five_leaf 22000000 11400000 2564404 13200000 13036376 (by decide +kernel)))
+  (five_split 10406250
+  (five_leaf 22200000 11200000 2317437 13600000 13130624 (by decide +kernel))
+  (five_leaf 22400000 11000000 2068314 14000000 13224712 (by decide +kernel))))))
+  (five_split 11109375
+  (five_split 10781250
+  (five_split 10593750
+  (five_leaf 22600000 10800000 1817053 14400000 13318619 (by decide +kernel))
+  (five_split 10687500
+  (five_leaf 22800000 10600000 1563673 14800000 13412369 (by decide +kernel))
+  (five_leaf 23000000 10400000 1308193 15200000 13505941 (by decide +kernel))))
+  (five_split 10968750
+  (five_split 10875000
+  (five_leaf 23200000 10200000 1050633 15600000 13599354 (by decide +kernel))
+  (five_leaf 23400000 10000000 791013 16000000 13692590 (by decide +kernel)))
+  (five_split 11062500
+  (five_leaf 23600000 9800000 529353 16400000 13785668 (by decide +kernel))
+  (five_leaf 23700000 9600000 397765 16800000 13832145 (by decide +kernel)))))
+  (five_split 11250000
+  (five_split 11156250
+  (five_leaf 23800000 9500000 265675 17000000 13878572 (by decide +kernel))
+  (five_split 11203125
+  (five_leaf 23900000 9400000 133085 17200000 13924964 (by decide +kernel))
+  (five_leaf 24000000 9300000 0 17400000 13971316 (by decide +kernel))))
+  (five_split 11437500
+  (five_split 11343750
+  (five_leaf 24000000 9200000 0 17600000 14063886 (by decide +kernel))
+  (five_leaf 24000000 9000000 0 18000000 14156299 (by decide +kernel)))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 14340619 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 14707274 (by decide +kernel)))))))
+
+theorem row337500 : Five 337500 7183632 0 12000000 :=
+  (five_split 10593750
+  (five_split 9750000
+  (five_split 8250000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 8616112 (by decide +kernel))
+  (five_split 7500000
+  (five_leaf 16000000 16000000 8911992 8911992 10246312 (by decide +kernel))
+  (five_leaf 17600000 17200000 7424723 7810591 11039914 (by decide +kernel))))
+  (five_split 9000000
+  (five_leaf 19200000 15600000 5787063 9260571 11820613 (by decide +kernel))
+  (five_split 9375000
+  (five_leaf 20000000 14000000 4911992 10564404 12206364 (by decide +kernel))
+  (five_leaf 20800000 13200000 3999999 11163673 12589134 (by decide +kernel)))))
+  (five_split 10125000
+  (five_split 9937500
+  (five_leaf 21200000 12400000 3530373 11729353 12779425 (by decide +kernel))
+  (five_split 10031250
+  (five_leaf 21400000 12000000 3292198 12000000 12874303 (by decide +kernel))
+  (five_leaf 21600000 11800000 3051801 12400000 12969002 (by decide +kernel))))
+  (five_split 10312500
+  (five_leaf 22000000 11600000 2564404 12800000 13157853 (by decide +kernel))
+  (five_split 10500000
+  (five_leaf 22400000 11200000 2068314 13600000 13345995 (by decide +kernel))
+  (five_leaf 22600000 10800000 1817053 14400000 13439805 (by decide +kernel))))))
+  (five_split 11109375
+  (five_split 10875000
+  (five_split 10687500
+  (five_leaf 22800000 10600000 1563673 14800000 13533438 (by decide +kernel))
+  (five_split 10781250
+  (five_leaf 23000000 10400000 1308193 15200000 13626888 (by decide +kernel))
+  (five_leaf 23200000 10200000 1050633 15600000 13720171 (by decide +kernel))))
+  (five_split 10968750
+  (five_leaf 23400000 10000000 791013 16000000 13813269 (by decide +kernel))
+  (five_split 11062500
+  (five_leaf 23600000 9800000 529353 16400000 13906205 (by decide +kernel))
+  (five_leaf 23700000 9600000 397765 16800000 13952605 (by decide +kernel)))))
+  (five_split 11250000
+  (five_split 11156250
+  (five_leaf 23800000 9500000 265675 17000000 13998964 (by decide +kernel))
+  (five_split 11203125
+  (five_leaf 23900000 9400000 133085 17200000 14045278 (by decide +kernel))
+  (five_leaf 24000000 9300000 0 17400000 14091540 (by decide +kernel))))
+  (five_split 11437500
+  (five_split 11343750
+  (five_leaf 24000000 9200000 0 17600000 14183952 (by decide +kernel))
+  (five_leaf 24000000 9000000 0 18000000 14276193 (by decide +kernel)))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 14460142 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 14825971 (by decide +kernel)))))))
+
+theorem row365625 : Five 365625 7100123 0 12000000 :=
+  (five_split 10687500
+  (five_split 9750000
+  (five_split 8250000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 8728594 (by decide +kernel))
+  (five_split 7500000
+  (five_leaf 16000000 16000000 8911992 8911992 10362211 (by decide +kernel))
+  (five_leaf 17600000 17200000 7424723 7810591 11156654 (by decide +kernel))))
+  (five_split 9000000
+  (five_leaf 19200000 15600000 5787063 9260571 11937678 (by decide +kernel))
+  (five_split 9375000
+  (five_leaf 20000000 14000000 4911992 10564404 12323401 (by decide +kernel))
+  (five_leaf 20800000 13200000 3999999 11163673 12706034 (by decide +kernel)))))
+  (five_split 10312500
+  (five_split 9937500
+  (five_leaf 21200000 12400000 3530373 11729353 12896216 (by decide +kernel))
+  (five_split 10125000
+  (five_leaf 21600000 12000000 3051801 12000000 13085637 (by decide +kernel))
+  (five_leaf 22000000 11600000 2564404 12800000 13274323 (by decide +kernel))))
+  (five_split 10500000
+  (five_leaf 22400000 11200000 2068314 13600000 13462270 (by decide +kernel))
+  (five_split 10593750
+  (five_leaf 22600000 10800000 1817053 14400000 13555957 (by decide +kernel))
+  (five_leaf 22800000 10600000 1563673 14800000 13649471 (by decide +kernel))))))
+  (five_split 11156250
+  (five_split 10968750
+  (five_split 10781250
+  (five_leaf 23000000 10400000 1308193 15200000 13742803 (by decide +kernel))
+  (five_split 10875000
+  (five_leaf 23200000 10200000 1050633 15600000 13835953 (by decide +kernel))
+  (five_leaf 23400000 10000000 791013 16000000 13928910 (by decide +kernel))))
+  (five_split 11062500
+  (five_leaf 23600000 9800000 529353 16400000 14021696 (by decide +kernel))
+  (five_split 11109375
+  (five_leaf 23700000 9600000 397765 16800000 14068021 (by decide +kernel))
+  (five_leaf 23800000 9500000 265675 17000000 14114301 (by decide +kernel)))))
+  (five_split 11343750
+  (five_split 11203125
+  (five_leaf 23900000 9400000 133085 17200000 14160537 (by decide +kernel))
+  (five_split 11250000
+  (five_leaf 24000000 9300000 0 17400000 14206725 (by decide +kernel))
+  (five_leaf 24000000 9200000 0 17600000 14298969 (by decide +kernel))))
+  (five_split 11437500
+  (five_leaf 24000000 9000000 0 18000000 14391023 (by decide +kernel))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 14574611 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 14939619 (by decide +kernel)))))))
+
+theorem row393750 : Five 393750 7019870 0 12000000 :=
+  (five_split 10781250
+  (five_split 9750000
+  (five_split 7500000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 8837187 (by decide +kernel))
+  (five_leaf 16000000 16000000 8911992 8911992 10473944 (by decide +kernel)))
+  (five_split 8250000
+  (five_leaf 17600000 17200000 7424723 7810591 11269129 (by decide +kernel))
+  (five_split 9000000
+  (five_leaf 19200000 15600000 5787063 9260571 12050394 (by decide +kernel))
+  (five_leaf 20800000 14000000 3999999 10564404 12818531 (by decide +kernel)))))
+  (five_split 10312500
+  (five_split 9937500
+  (five_leaf 21200000 12400000 3530373 11729353 13008572 (by decide +kernel))
+  (five_split 10125000
+  (five_leaf 21600000 12000000 3051801 12000000 13197845 (by decide +kernel))
+  (five_leaf 22000000 11600000 2564404 12800000 13386344 (by decide +kernel))))
+  (five_split 10500000
+  (five_leaf 22400000 11200000 2068314 13600000 13574079 (by decide +kernel))
+  (five_split 10687500
+  (five_leaf 22800000 10800000 1563673 14400000 13761049 (by decide +kernel))
+  (five_leaf 23000000 10400000 1308193 15200000 13854248 (by decide +kernel))))))
+  (five_split 11156250
+  (five_split 10968750
+  (five_split 10875000
+  (five_leaf 23200000 10200000 1050633 15600000 13947261 (by decide +kernel))
+  (five_leaf 23400000 10000000 791013 16000000 14040075 (by decide +kernel)))
+  (five_split 11062500
+  (five_leaf 23600000 9800000 529353 16400000 14132711 (by decide +kernel))
+  (five_split 11109375
+  (five_leaf 23700000 9600000 397765 16800000 14178957 (by decide +kernel))
+  (five_leaf 23800000 9500000 265675 17000000 14225158 (by decide +kernel)))))
+  (five_split 11343750
+  (five_split 11203125
+  (five_leaf 23900000 9400000 133085 17200000 14271311 (by decide +kernel))
+  (five_split 11250000
+  (five_leaf 24000000 9300000 0 17400000 14317419 (by decide +kernel))
+  (five_leaf 24000000 9200000 0 17600000 14409489 (by decide +kernel))))
+  (five_split 11437500
+  (five_leaf 24000000 9000000 0 18000000 14501376 (by decide +kernel))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 14684587 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 15048766 (by decide +kernel)))))))
+
+theorem row421875 : Five 421875 6942525 0 12000000 :=
+  (five_split 10781250
+  (five_split 9750000
+  (five_split 7500000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 8942293 (by decide +kernel))
+  (five_leaf 16000000 16000000 8911992 8911992 10581947 (by decide +kernel)))
+  (five_split 8250000
+  (five_leaf 17600000 17200000 7424723 7810591 11377778 (by decide +kernel))
+  (five_split 9000000
+  (five_leaf 19200000 15600000 5787063 9260571 12159213 (by decide +kernel))
+  (five_leaf 20800000 14000000 3999999 10564404 12927065 (by decide +kernel)))))
+  (five_split 10312500
+  (five_split 9937500
+  (five_leaf 21200000 12400000 3530373 11729353 13116973 (by decide +kernel))
+  (five_split 10125000
+  (five_leaf 21600000 12000000 3051801 12000000 13306077 (by decide +kernel))
+  (five_leaf 22000000 11600000 2564404 12800000 13494382 (by decide +kernel))))
+  (five_split 10500000
+  (five_leaf 22400000 11200000 2068314 13600000 13681892 (by decide +kernel))
+  (five_split 10687500
+  (five_leaf 22800000 10800000 1563673 14400000 13868615 (by decide +kernel))
+  (five_leaf 23000000 10400000 1308193 15200000 13961682 (by decide +kernel))))))
+  (five_split 11156250
+  (five_split 10968750
+  (five_split 10875000
+  (five_leaf 23200000 10200000 1050633 15600000 14054553 (by decide +kernel))
+  (five_leaf 23400000 10000000 791013 16000000 14147230 (by decide +kernel)))
+  (five_split 11062500
+  (five_leaf 23600000 9800000 529353 16400000 14239712 (by decide +kernel))
+  (five_split 11109375
+  (five_leaf 23700000 9600000 397765 16800000 14285888 (by decide +kernel))
+  (five_leaf 23800000 9500000 265675 17000000 14332008 (by decide +kernel)))))
+  (five_split 11343750
+  (five_split 11203125
+  (five_leaf 23900000 9400000 133085 17200000 14378080 (by decide +kernel))
+  (five_split 11250000
+  (five_leaf 24000000 9300000 0 17400000 14424102 (by decide +kernel))
+  (five_leaf 24000000 9200000 0 17600000 14516001 (by decide +kernel))))
+  (five_split 11437500
+  (five_leaf 24000000 9000000 0 18000000 14607707 (by decide +kernel))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 14790542 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 15153897 (by decide +kernel)))))))
+
+theorem row450000 : Five 450000 6867817 0 12000000 :=
+  (five_split 10781250
+  (five_split 9750000
+  (five_split 7500000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 9044243 (by decide +kernel))
+  (five_leaf 16000000 16000000 8911992 8911992 10686570 (by decide +kernel)))
+  (five_split 8250000
+  (five_leaf 17600000 17200000 7424723 7810591 11482974 (by decide +kernel))
+  (five_split 9000000
+  (five_leaf 19200000 15600000 5787063 9260571 12264510 (by decide +kernel))
+  (five_leaf 20800000 14000000 3999999 10564404 13032025 (by decide +kernel)))))
+  (five_split 10312500
+  (five_split 10125000
+  (five_leaf 21600000 12400000 3051801 11729353 13410717 (by decide +kernel))
+  (five_leaf 22000000 11600000 2564404 12800000 13598818 (by decide +kernel)))
+  (five_split 10500000
+  (five_leaf 22400000 11200000 2068314 13600000 13786100 (by decide +kernel))
+  (five_split 10687500
+  (five_leaf 22800000 10800000 1563673 14400000 13972575 (by decide +kernel))
+  (five_leaf 23000000 10400000 1308193 15200000 14065507 (by decide +kernel))))))
+  (five_split 11156250
+  (five_split 10968750
+  (five_split 10875000
+  (five_leaf 23200000 10200000 1050633 15600000 14158234 (by decide +kernel))
+  (five_leaf 23400000 10000000 791013 16000000 14250760 (by decide +kernel)))
+  (five_split 11062500
+  (five_leaf 23600000 9800000 529353 16400000 14343096 (by decide +kernel))
+  (five_split 11109375
+  (five_leaf 23700000 9600000 397765 16800000 14389184 (by decide +kernel))
+  (five_leaf 23800000 9500000 265675 17000000 14435223 (by decide +kernel)))))
+  (five_split 11343750
+  (five_split 11203125
+  (five_leaf 23900000 9400000 133085 17200000 14481209 (by decide +kernel))
+  (five_split 11250000
+  (five_leaf 24000000 9300000 0 17400000 14527148 (by decide +kernel))
+  (five_leaf 24000000 9200000 0 17600000 14618872 (by decide +kernel))))
+  (five_split 11437500
+  (five_leaf 24000000 9000000 0 18000000 14710399 (by decide +kernel))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 14892862 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 15255382 (by decide +kernel)))))))
+
+theorem row478125 : Five 478125 6795501 0 12000000 :=
+  (five_split 10781250
+  (five_split 9750000
+  (five_split 7500000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 9143338 (by decide +kernel))
+  (five_leaf 16000000 16000000 8911992 8911992 10788136 (by decide +kernel)))
+  (five_split 8250000
+  (five_leaf 17600000 17200000 7424723 7810591 11585030 (by decide +kernel))
+  (five_split 9000000
+  (five_leaf 19200000 15600000 5787063 9260571 12366615 (by decide +kernel))
+  (five_leaf 20800000 14000000 3999999 10564404 13133741 (by decide +kernel)))))
+  (five_split 10312500
+  (five_split 10125000
+  (five_leaf 21600000 12400000 3051801 11729353 13512092 (by decide +kernel))
+  (five_leaf 22000000 11600000 2564404 12800000 13699981 (by decide +kernel)))
+  (five_split 10500000
+  (five_leaf 22400000 11200000 2068314 13600000 13887034 (by decide +kernel))
+  (five_split 10687500
+  (five_leaf 22800000 10800000 1563673 14400000 14073243 (by decide +kernel))
+  (five_leaf 23000000 10400000 1308193 15200000 14166042 (by decide +kernel))))))
+  (five_split 11156250
+  (five_split 10968750
+  (five_split 10875000
+  (five_leaf 23200000 10200000 1050633 15600000 14258624 (by decide +kernel))
+  (five_leaf 23400000 10000000 791013 16000000 14350999 (by decide +kernel)))
+  (five_split 11062500
+  (five_leaf 23600000 9800000 529353 16400000 14443176 (by decide +kernel))
+  (five_split 11109375
+  (five_leaf 23700000 9600000 397765 16800000 14489184 (by decide +kernel))
+  (five_leaf 23800000 9500000 265675 17000000 14535139 (by decide +kernel)))))
+  (five_split 11343750
+  (five_split 11203125
+  (five_leaf 23900000 9400000 133085 17200000 14581042 (by decide +kernel))
+  (five_split 11250000
+  (five_leaf 24000000 9300000 0 17400000 14626894 (by decide +kernel))
+  (five_leaf 24000000 9200000 0 17600000 14718453 (by decide +kernel))))
+  (five_split 11437500
+  (five_leaf 24000000 9000000 0 18000000 14809797 (by decide +kernel))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 14991878 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 15353571 (by decide +kernel)))))))
+
+theorem row506250 : Five 506250 6725366 0 12000000 :=
+  (five_split 10875000
+  (five_split 9750000
+  (five_split 7500000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 9239814 (by decide +kernel))
+  (five_leaf 16000000 16000000 8911992 8911992 10886900 (by decide +kernel)))
+  (five_split 9000000
+  (five_leaf 19200000 17200000 5787063 7810591 12465786 (by decide +kernel))
+  (five_leaf 20800000 14000000 3999999 10564404 13232485 (by decide +kernel))))
+  (five_split 10312500
+  (five_split 10125000
+  (five_leaf 21600000 12400000 3051801 11729353 13610473 (by decide +kernel))
+  (five_leaf 22000000 11600000 2564404 12800000 13798152 (by decide +kernel)))
+  (five_split 10500000
+  (five_leaf 22400000 11200000 2068314 13600000 13984963 (by decide +kernel))
+  (five_split 10687500
+  (five_leaf 22800000 10800000 1563673 14400000 14170912 (by decide +kernel))
+  (five_leaf 23200000 10400000 1050633 15200000 14356004 (by decide +kernel))))))
+  (five_split 11203125
+  (five_split 11062500
+  (five_split 10968750
+  (five_leaf 23400000 10000000 791013 16000000 14448225 (by decide +kernel))
+  (five_leaf 23600000 9800000 529353 16400000 14540243 (by decide +kernel)))
+  (five_split 11109375
+  (five_leaf 23700000 9600000 397765 16800000 14586167 (by decide +kernel))
+  (five_split 11156250
+  (five_leaf 23800000 9500000 265675 17000000 14632039 (by decide +kernel))
+  (five_leaf 23900000 9400000 133085 17200000 14677865 (by decide +kernel)))))
+  (five_split 11343750
+  (five_split 11250000
+  (five_leaf 24000000 9300000 0 17400000 14723631 (by decide +kernel))
+  (five_leaf 24000000 9200000 0 17600000 14815006 (by decide +kernel)))
+  (five_split 11437500
+  (five_leaf 24000000 9000000 0 18000000 14906174 (by decide +kernel))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 15087873 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 15448728 (by decide +kernel)))))))
+
+theorem row534375 : Five 534375 6657248 0 12000000 :=
+  (five_split 10875000
+  (five_split 9750000
+  (five_split 7500000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 9333882 (by decide +kernel))
+  (five_leaf 16000000 16000000 8911992 8911992 10983088 (by decide +kernel)))
+  (five_split 9000000
+  (five_leaf 19200000 17200000 5787063 7810591 12562263 (by decide +kernel))
+  (five_leaf 20800000 14000000 3999999 10564404 13328509 (by decide +kernel))))
+  (five_split 10312500
+  (five_split 10125000
+  (five_leaf 21600000 12400000 3051801 11729353 13706116 (by decide +kernel))
+  (five_leaf 22000000 11600000 2564404 12800000 13893570 (by decide +kernel)))
+  (five_split 10500000
+  (five_leaf 22400000 11200000 2068314 13600000 14080133 (by decide +kernel))
+  (five_split 10687500
+  (five_leaf 22800000 10800000 1563673 14400000 14265820 (by decide +kernel))
+  (five_leaf 23200000 10400000 1050633 15200000 14450617 (by decide +kernel))))))
+  (five_split 11203125
+  (five_split 11062500
+  (five_split 10968750
+  (five_leaf 23400000 10000000 791013 16000000 14542683 (by decide +kernel))
+  (five_leaf 23600000 9800000 529353 16400000 14634538 (by decide +kernel)))
+  (five_split 11109375
+  (five_leaf 23700000 9600000 397765 16800000 14680380 (by decide +kernel))
+  (five_split 11156250
+  (five_leaf 23800000 9500000 265675 17000000 14726177 (by decide +kernel))
+  (five_leaf 23900000 9400000 133085 17200000 14771908 (by decide +kernel)))))
+  (five_split 11343750
+  (five_split 11250000
+  (five_leaf 24000000 9300000 0 17400000 14817588 (by decide +kernel))
+  (five_leaf 24000000 9200000 0 17600000 14908791 (by decide +kernel)))
+  (five_split 11437500
+  (five_leaf 24000000 9000000 0 18000000 14999767 (by decide +kernel))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 15181088 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 15541114 (by decide +kernel)))))))
+
+theorem row562500 : Five 562500 6590983 0 12000000 :=
+  (five_split 10875000
+  (five_split 9750000
+  (five_split 7500000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 9425723 (by decide +kernel))
+  (five_leaf 16000000 16000000 8911992 8911992 11076896 (by decide +kernel)))
+  (five_split 9000000
+  (five_leaf 19200000 17200000 5787063 7810591 12656255 (by decide +kernel))
+  (five_leaf 20800000 14000000 3999999 10564404 13422001 (by decide +kernel))))
+  (five_split 10312500
+  (five_split 10125000
+  (five_leaf 21600000 12400000 3051801 11729353 13799224 (by decide +kernel))
+  (five_leaf 22000000 11600000 2564404 12800000 13986446 (by decide +kernel)))
+  (five_split 10500000
+  (five_leaf 22400000 11200000 2068314 13600000 14172765 (by decide +kernel))
+  (five_split 10687500
+  (five_leaf 22800000 10800000 1563673 14400000 14358165 (by decide +kernel))
+  (five_leaf 23200000 10400000 1050633 15200000 14542673 (by decide +kernel))))))
+  (five_split 11203125
+  (five_split 11062500
+  (five_split 10968750
+  (five_leaf 23400000 10000000 791013 16000000 14634582 (by decide +kernel))
+  (five_leaf 23600000 9800000 529353 16400000 14726274 (by decide +kernel)))
+  (five_split 11156250
+  (five_leaf 23800000 9600000 265675 16800000 14817743 (by decide +kernel))
+  (five_leaf 23900000 9400000 133085 17200000 14863391 (by decide +kernel))))
+  (five_split 11343750
+  (five_split 11250000
+  (five_leaf 24000000 9300000 0 17400000 14908988 (by decide +kernel))
+  (five_leaf 24000000 9200000 0 17600000 15000004 (by decide +kernel)))
+  (five_split 11437500
+  (five_leaf 24000000 9000000 0 18000000 15090803 (by decide +kernel))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 15271737 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 15630924 (by decide +kernel)))))))
+
+theorem row618750 : Five 618750 6463512 0 12000000 :=
+  (five_split 10875000
+  (five_split 9750000
+  (five_split 7500000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 9603368 (by decide +kernel))
+  (five_leaf 16000000 16000000 8911992 8911992 11258040 (by decide +kernel)))
+  (five_split 9000000
+  (five_leaf 19200000 17200000 5787063 7810591 12837482 (by decide +kernel))
+  (five_leaf 20800000 14000000 3999999 10564404 13602131 (by decide +kernel))))
+  (five_split 10312500
+  (five_split 10125000
+  (five_leaf 21600000 12400000 3051801 11729353 13978537 (by decide +kernel))
+  (five_leaf 22000000 11600000 2564404 12800000 14165289 (by decide +kernel)))
+  (five_split 10500000
+  (five_leaf 22400000 11200000 2068314 13600000 14351084 (by decide +kernel))
+  (five_split 10687500
+  (five_leaf 22800000 10800000 1563673 14400000 14535930 (by decide +kernel))
+  (five_leaf 23200000 10400000 1050633 15200000 14719829 (by decide +kernel))))))
+  (five_split 11203125
+  (five_split 11062500
+  (five_split 10968750
+  (five_leaf 23400000 10000000 791013 16000000 14811425 (by decide +kernel))
+  (five_leaf 23600000 9800000 529353 16400000 14902789 (by decide +kernel)))
+  (five_split 11156250
+  (five_leaf 23800000 9600000 265675 16800000 14993915 (by decide +kernel))
+  (five_leaf 23900000 9400000 133085 17200000 15039395 (by decide +kernel))))
+  (five_split 11343750
+  (five_split 11250000
+  (five_leaf 24000000 9300000 0 17400000 15084809 (by decide +kernel))
+  (five_leaf 24000000 9200000 0 17600000 15175468 (by decide +kernel)))
+  (five_split 11437500
+  (five_leaf 24000000 9000000 0 18000000 15265895 (by decide +kernel))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 15446052 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 15803574 (by decide +kernel)))))))
+
+theorem row675000 : Five 675000 6342043 0 12000000 :=
+  (five_split 10875000
+  (five_split 9750000
+  (five_split 7500000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 9773820 (by decide +kernel))
+  (five_leaf 16000000 16000000 8911992 8911992 11431489 (by decide +kernel)))
+  (five_split 9000000
+  (five_leaf 19200000 17200000 5787063 7810591 13010672 (by decide +kernel))
+  (five_leaf 20800000 14000000 3999999 10564404 13774116 (by decide +kernel))))
+  (five_split 10312500
+  (five_split 10125000
+  (five_leaf 21600000 12400000 3051801 11729353 14149658 (by decide +kernel))
+  (five_leaf 22000000 11600000 2564404 12800000 14335912 (by decide +kernel)))
+  (five_split 10500000
+  (five_leaf 22400000 11200000 2068314 13600000 14521177 (by decide +kernel))
+  (five_split 10687500
+  (five_leaf 22800000 10800000 1563673 14400000 14705451 (by decide +kernel))
+  (five_leaf 23200000 10400000 1050633 15200000 14888728 (by decide +kernel))))))
+  (five_split 11203125
+  (five_split 11062500
+  (five_split 10968750
+  (five_leaf 23400000 10000000 791013 16000000 14980000 (by decide +kernel))
+  (five_leaf 23600000 9800000 529353 16400000 15071033 (by decide +kernel)))
+  (five_split 11156250
+  (five_leaf 23800000 9600000 265675 16800000 15161814 (by decide +kernel))
+  (five_leaf 23900000 9400000 133085 17200000 15207117 (by decide +kernel))))
+  (five_split 11343750
+  (five_split 11250000
+  (five_leaf 24000000 9300000 0 17400000 15252353 (by decide +kernel))
+  (five_leaf 24000000 9200000 0 17600000 15342653 (by decide +kernel)))
+  (five_split 11437500
+  (five_leaf 24000000 9000000 0 18000000 15432706 (by decide +kernel))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 15612076 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 15967920 (by decide +kernel)))))))
+
+theorem row731250 : Five 731250 6225862 0 12000000 :=
+  (five_split 10875000
+  (five_split 9750000
+  (five_split 7500000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 9937947 (by decide +kernel))
+  (five_leaf 16000000 16000000 8911992 8911992 11598163 (by decide +kernel)))
+  (five_split 9000000
+  (five_leaf 19200000 17200000 5787063 7810591 13176793 (by decide +kernel))
+  (five_leaf 20800000 14000000 3999999 10564404 13938913 (by decide +kernel))))
+  (five_split 10500000
+  (five_split 10125000
+  (five_leaf 21600000 12400000 3051801 11729353 14313552 (by decide +kernel))
+  (five_leaf 22400000 11600000 2068314 12800000 14684019 (by decide +kernel)))
+  (five_split 10687500
+  (five_leaf 22800000 10800000 1563673 14400000 14867698 (by decide +kernel))
+  (five_leaf 23200000 10400000 1050633 15200000 15050351 (by decide +kernel)))))
+  (five_split 11203125
+  (five_split 11062500
+  (five_split 10968750
+  (five_leaf 23400000 10000000 791013 16000000 15141292 (by decide +kernel))
+  (five_leaf 23600000 9800000 529353 16400000 15231985 (by decide +kernel)))
+  (five_split 11156250
+  (five_leaf 23800000 9600000 265675 16800000 15322424 (by decide +kernel))
+  (five_leaf 23900000 9400000 133085 17200000 15367541 (by decide +kernel))))
+  (five_split 11343750
+  (five_split 11250000
+  (five_leaf 24000000 9300000 0 17400000 15412602 (by decide +kernel))
+  (five_leaf 24000000 9200000 0 17600000 15502534 (by decide +kernel)))
+  (five_split 11437500
+  (five_leaf 24000000 9000000 0 18000000 15592204 (by decide +kernel))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 15770797 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 16124959 (by decide +kernel)))))))
+
+theorem row787500 : Five 787500 6114389 0 12000000 :=
+  (five_split 10875000
+  (five_split 9750000
+  (five_split 7500000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 10096438 (by decide +kernel))
+  (five_leaf 16000000 16000000 8911992 8911992 11758806 (by decide +kernel)))
+  (five_split 9000000
+  (five_leaf 19200000 17200000 5787063 7810591 13336609 (by decide +kernel))
+  (five_leaf 20800000 14000000 3999999 10564404 14097329 (by decide +kernel))))
+  (five_split 10500000
+  (five_split 10125000
+  (five_leaf 21600000 12400000 3051801 11729353 14471033 (by decide +kernel))
+  (five_leaf 22400000 11600000 2068314 12800000 14840400 (by decide +kernel)))
+  (five_split 10687500
+  (five_leaf 22800000 10800000 1563673 14400000 15023483 (by decide +kernel))
+  (five_leaf 23200000 10400000 1050633 15200000 15205500 (by decide +kernel)))))
+  (five_split 11203125
+  (five_split 11062500
+  (five_split 10968750
+  (five_leaf 23400000 10000000 791013 16000000 15296105 (by decide +kernel))
+  (five_leaf 23600000 9800000 529353 16400000 15386453 (by decide +kernel)))
+  (five_split 11156250
+  (five_leaf 23800000 9600000 265675 16800000 15476538 (by decide +kernel))
+  (five_leaf 23900000 9400000 133085 17200000 15521482 (by decide +kernel))))
+  (five_split 11343750
+  (five_split 11250000
+  (five_leaf 24000000 9300000 0 17400000 15566359 (by decide +kernel))
+  (five_leaf 24000000 9200000 0 17600000 15655919 (by decide +kernel)))
+  (five_split 11437500
+  (five_leaf 24000000 9000000 0 18000000 15745216 (by decide +kernel))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 15923019 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 16275496 (by decide +kernel)))))))
+
+theorem row900000 : Five 900000 5903716 0 12000000 :=
+  (five_split 10875000
+  (five_split 9750000
+  (five_split 7500000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 10398736 (by decide +kernel))
+  (five_leaf 16000000 16000000 8911992 8911992 12064369 (by decide +kernel)))
+  (five_split 9000000
+  (five_leaf 19200000 17200000 5787063 7810591 13639820 (by decide +kernel))
+  (five_leaf 20800000 14000000 3999999 10564404 14397491 (by decide +kernel))))
+  (five_split 10500000
+  (five_split 10125000
+  (five_leaf 21600000 12400000 3051801 11729353 14769233 (by decide +kernel))
+  (five_leaf 22400000 11600000 2068314 12800000 15136345 (by decide +kernel)))
+  (five_split 10687500
+  (five_leaf 22800000 10800000 1563673 14400000 15318192 (by decide +kernel))
+  (five_leaf 23200000 10400000 1050633 15200000 15498904 (by decide +kernel)))))
+  (five_split 11203125
+  (five_split 11062500
+  (five_split 10968750
+  (five_leaf 23400000 10000000 791013 16000000 15588834 (by decide +kernel))
+  (five_leaf 23600000 9800000 529353 16400000 15678489 (by decide +kernel)))
+  (five_split 11156250
+  (five_leaf 23800000 9600000 265675 16800000 15767857 (by decide +kernel))
+  (five_leaf 23900000 9400000 133085 17200000 15812434 (by decide +kernel))))
+  (five_split 11343750
+  (five_split 11250000
+  (five_leaf 24000000 9300000 0 17400000 15856942 (by decide +kernel))
+  (five_leaf 24000000 9200000 0 17600000 15945758 (by decide +kernel)))
+  (five_split 11437500
+  (five_leaf 24000000 9000000 0 18000000 16034284 (by decide +kernel))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 16210510 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 16559608 (by decide +kernel)))))))
+
+theorem row1012500 : Five 1012500 5707014 0 12000000 :=
+  (five_split 10875000
+  (five_split 9750000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 10684305 (by decide +kernel))
+  (five_split 9000000
+  (five_leaf 19200000 19200000 5787063 5787063 13924335 (by decide +kernel))
+  (five_leaf 20800000 14000000 3999999 10564404 14678685 (by decide +kernel))))
+  (five_split 10500000
+  (five_split 10125000
+  (five_leaf 21600000 12400000 3051801 11729353 15048353 (by decide +kernel))
+  (five_leaf 22400000 11600000 2068314 12800000 15413131 (by decide +kernel)))
+  (five_split 10687500
+  (five_leaf 22800000 10800000 1563673 14400000 15593707 (by decide +kernel))
+  (five_leaf 23200000 10400000 1050633 15200000 15773077 (by decide +kernel)))))
+  (five_split 11250000
+  (five_split 11156250
+  (five_split 11062500
+  (five_leaf 23600000 10000000 529353 16000000 15951262 (by decide +kernel))
+  (five_leaf 23800000 9600000 265675 16800000 16039906 (by decide +kernel)))
+  (five_split 11203125
+  (five_leaf 23900000 9400000 133085 17200000 16084122 (by decide +kernel))
+  (five_leaf 24000000 9300000 0 17400000 16128255 (by decide +kernel))))
+  (five_split 11437500
+  (five_split 11343750
+  (five_leaf 24000000 9200000 0 17600000 16216308 (by decide +kernel))
+  (five_leaf 24000000 9000000 0 18000000 16304063 (by decide +kernel)))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 16478692 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 16824404 (by decide +kernel))))))
+
+theorem row1125000 : Five 1125000 5522101 0 12000000 :=
+  (five_split 11062500
+  (five_split 10125000
+  (five_split 9000000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 10955768 (by decide +kernel))
+  (five_leaf 19200000 19200000 5787063 5787063 14193072 (by decide +kernel)))
+  (five_split 9750000
+  (five_leaf 20800000 14000000 3999999 10564404 14943878 (by decide +kernel))
+  (five_leaf 21600000 12400000 3051801 11729353 15311385 (by decide +kernel))))
+  (five_split 10687500
+  (five_split 10500000
+  (five_leaf 22400000 11600000 2068314 12800000 15673748 (by decide +kernel))
+  (five_leaf 22800000 10800000 1563673 14400000 15853024 (by decide +kernel)))
+  (five_split 10875000
+  (five_leaf 23200000 10400000 1050633 15200000 16031039 (by decide +kernel))
+  (five_leaf 23600000 10000000 529353 16000000 16207798 (by decide +kernel)))))
+  (five_split 11296875
+  (five_split 11203125
+  (five_split 11156250
+  (five_leaf 23800000 9600000 265675 16800000 16295706 (by decide +kernel))
+  (five_leaf 23900000 9400000 133085 17200000 16339547 (by decide +kernel)))
+  (five_split 11250000
+  (five_leaf 24000000 9300000 0 17400000 16383307 (by decide +kernel))
+  (five_leaf 24000000 9200000 0 17600000 16426987 (by decide +kernel))))
+  (five_split 11437500
+  (five_split 11343750
+  (five_leaf 24000000 9100000 0 17800000 16470592 (by decide +kernel))
+  (five_leaf 24000000 9000000 0 18000000 16557571 (by decide +kernel)))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 16730592 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 17072908 (by decide +kernel))))))
+
+theorem row1237500 : Five 1237500 5347323 0 12000000 :=
+  (five_split 11062500
+  (five_split 9750000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 11215102 (by decide +kernel))
+  (five_split 9000000
+  (five_leaf 19200000 19200000 5787063 5787063 14448256 (by decide +kernel))
+  (five_leaf 20800000 14000000 3999999 10564404 15195316 (by decide +kernel))))
+  (five_split 10500000
+  (five_split 10125000
+  (five_leaf 21600000 12400000 3051801 11729353 15560584 (by decide +kernel))
+  (five_leaf 22400000 11600000 2068314 12800000 15920473 (by decide +kernel)))
+  (five_split 10875000
+  (five_leaf 23200000 10800000 1050633 14400000 16275053 (by decide +kernel))
+  (five_leaf 23600000 10000000 529353 16000000 16450370 (by decide +kernel)))))
+  (five_split 11296875
+  (five_split 11203125
+  (five_split 11156250
+  (five_leaf 23800000 9600000 265675 16800000 16537538 (by decide +kernel))
+  (five_leaf 23900000 9400000 133085 17200000 16581001 (by decide +kernel)))
+  (five_split 11250000
+  (five_leaf 24000000 9300000 0 17400000 16624381 (by decide +kernel))
+  (five_leaf 24000000 9200000 0 17600000 16667679 (by decide +kernel))))
+  (five_split 11437500
+  (five_split 11343750
+  (five_leaf 24000000 9100000 0 17800000 16710895 (by decide +kernel))
+  (five_leaf 24000000 9000000 0 18000000 16797085 (by decide +kernel)))
+  (five_split 11625000
+  (five_leaf 24000000 8800000 0 18400000 16968491 (by decide +kernel))
+  (five_leaf 24000000 8400000 0 19200000 17307412 (by decide +kernel))))))
+
+theorem row1350000 : Five 1350000 5181384 0 12000000 :=
+  (five_split 11156250
+  (five_split 9750000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 11463857 (by decide +kernel))
+  (five_split 9000000
+  (five_leaf 19200000 19200000 5787063 5787063 14691604 (by decide +kernel))
+  (five_leaf 20800000 14000000 3999999 10564404 15434750 (by decide +kernel))))
+  (five_split 10875000
+  (five_split 10500000
+  (five_leaf 22400000 12400000 2068314 11729353 16155073 (by decide +kernel))
+  (five_leaf 23200000 10800000 1050633 14400000 16506907 (by decide +kernel)))
+  (five_split 11062500
+  (five_leaf 23600000 10000000 529353 16000000 16680767 (by decide +kernel))
+  (five_leaf 23800000 9600000 265675 16800000 16767182 (by decide +kernel)))))
+  (five_split 11343750
+  (five_split 11250000
+  (five_split 11203125
+  (five_leaf 23900000 9400000 133085 17200000 16810267 (by decide +kernel))
+  (five_leaf 24000000 9300000 0 17400000 16853262 (by decide +kernel)))
+  (five_split 11296875
+  (five_leaf 24000000 9200000 0 17600000 16896174 (by decide +kernel))
+  (five_leaf 24000000 9100000 0 17800000 16939004 (by decide +kernel))))
+  (five_split 11625000
+  (five_split 11437500
+  (five_leaf 24000000 9000000 0 18000000 17024400 (by decide +kernel))
+  (five_leaf 24000000 8800000 0 18400000 17194183 (by decide +kernel)))
+  (five_split 11812500
+  (five_leaf 24000000 8400000 0 19200000 17362614 (by decide +kernel))
+  (five_leaf 24000000 8000000 0 20000000 17529694 (by decide +kernel))))))
+
+theorem row1462500 : Five 1462500 5023260 0 12000000 :=
+  (five_split 11156250
+  (five_split 9750000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 11703256 (by decide +kernel))
+  (five_split 9000000
+  (five_leaf 19200000 19200000 5787063 5787063 14924498 (by decide +kernel))
+  (five_leaf 20800000 14000000 3999999 10564404 15663577 (by decide +kernel))))
+  (five_split 10875000
+  (five_split 10500000
+  (five_leaf 22400000 12400000 2068314 11729353 16378965 (by decide +kernel))
+  (five_leaf 23200000 10800000 1050633 14400000 16728003 (by decide +kernel)))
+  (five_split 11062500
+  (five_leaf 23600000 10000000 529353 16000000 16900388 (by decide +kernel))
+  (five_leaf 23800000 9600000 265675 16800000 16986056 (by decide +kernel)))))
+  (five_split 11343750
+  (five_split 11250000
+  (five_split 11203125
+  (five_leaf 23900000 9400000 133085 17200000 17028751 (by decide +kernel))
+  (five_leaf 24000000 9300000 0 17400000 17071364 (by decide +kernel)))
+  (five_split 11296875
+  (five_leaf 24000000 9200000 0 17600000 17113884 (by decide +kernel))
+  (five_leaf 24000000 9100000 0 17800000 17156320 (by decide +kernel))))
+  (five_split 11625000
+  (five_split 11437500
+  (five_leaf 24000000 9000000 0 18000000 17240925 (by decide +kernel))
+  (five_leaf 24000000 8800000 0 18400000 17409081 (by decide +kernel)))
+  (five_split 11812500
+  (five_leaf 24000000 8400000 0 19200000 17575830 (by decide +kernel))
+  (five_leaf 24000000 8000000 0 20000000 17741179 (by decide +kernel))))))
+
+theorem row1575000 : Five 1575000 4872119 0 12000000 :=
+  (five_split 11156250
+  (five_split 9750000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 11934299 (by decide +kernel))
+  (five_split 9000000
+  (five_leaf 19200000 19200000 5787063 5787063 15148047 (by decide +kernel))
+  (five_leaf 20800000 14000000 3999999 10564404 15882927 (by decide +kernel))))
+  (five_split 10875000
+  (five_split 10500000
+  (five_leaf 22400000 12400000 2068314 11729353 16593278 (by decide +kernel))
+  (five_leaf 23200000 10800000 1050633 14400000 16939500 (by decide +kernel)))
+  (five_split 11062500
+  (five_leaf 23600000 10000000 529353 16000000 17110399 (by decide +kernel))
+  (five_leaf 23800000 9600000 265675 16800000 17195302 (by decide +kernel)))))
+  (five_split 11343750
+  (five_split 11250000
+  (five_split 11203125
+  (five_leaf 23900000 9400000 133085 17200000 17237610 (by decide +kernel))
+  (five_leaf 24000000 9300000 0 17400000 17279834 (by decide +kernel)))
+  (five_split 11296875
+  (five_leaf 24000000 9200000 0 17600000 17321965 (by decide +kernel))
+  (five_leaf 24000000 9100000 0 17800000 17364004 (by decide +kernel))))
+  (five_split 11625000
+  (five_split 11437500
+  (five_leaf 24000000 9000000 0 18000000 17447815 (by decide +kernel))
+  (five_leaf 24000000 8800000 0 18400000 17614333 (by decide +kernel)))
+  (five_split 11812500
+  (five_leaf 24000000 8400000 0 19200000 17779399 (by decide +kernel))
+  (five_leaf 24000000 8000000 0 20000000 17943013 (by decide +kernel))))))
+
+theorem row1800000 : Five 1800000 4588136 0 12000000 :=
+  (five_split 11156250
+  (five_split 9750000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 12374488 (by decide +kernel))
+  (five_split 9000000
+  (five_leaf 19200000 19200000 5787063 5787063 15570664 (by decide +kernel))
+  (five_leaf 20800000 14000000 3999999 10564404 16296781 (by decide +kernel))))
+  (five_split 10875000
+  (five_split 10500000
+  (five_leaf 22400000 12400000 2068314 11729353 16996814 (by decide +kernel))
+  (five_leaf 23200000 10800000 1050633 14400000 17337303 (by decide +kernel)))
+  (five_split 11062500
+  (five_leaf 23600000 10000000 529353 16000000 17505200 (by decide +kernel))
+  (five_leaf 23800000 9600000 265675 16800000 17588565 (by decide +kernel)))))
+  (five_split 11343750
+  (five_split 11250000
+  (five_split 11203125
+  (five_leaf 23900000 9400000 133085 17200000 17630098 (by decide +kernel))
+  (five_leaf 24000000 9300000 0 17400000 17671535 (by decide +kernel)))
+  (five_split 11296875
+  (five_leaf 24000000 9200000 0 17600000 17712881 (by decide +kernel))
+  (five_leaf 24000000 9100000 0 17800000 17754124 (by decide +kernel))))
+  (five_split 11625000
+  (five_split 11437500
+  (five_leaf 24000000 9000000 0 18000000 17836324 (by decide +kernel))
+  (five_leaf 24000000 8800000 0 18400000 17999556 (by decide +kernel)))
+  (five_split 11812500
+  (five_leaf 24000000 8400000 0 19200000 18161251 (by decide +kernel))
+  (five_leaf 24000000 8000000 0 20000000 18321395 (by decide +kernel))))))
+
+theorem row2025000 : Five 2025000 4325121 0 12000000 :=
+  (five_split 11203125
+  (five_split 10500000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 12789571 (by decide +kernel))
+  (five_split 9000000
+  (five_leaf 19200000 19200000 5787063 5787063 15965211 (by decide +kernel))
+  (five_leaf 22400000 14000000 2068314 10564404 17371594 (by decide +kernel))))
+  (five_split 11062500
+  (five_split 10875000
+  (five_leaf 23200000 10800000 1050633 14400000 17706252 (by decide +kernel))
+  (five_leaf 23600000 10000000 529353 16000000 17871103 (by decide +kernel)))
+  (five_split 11156250
+  (five_leaf 23800000 9600000 265675 16800000 17952913 (by decide +kernel))
+  (five_leaf 23900000 9400000 133085 17200000 17993664 (by decide +kernel)))))
+  (five_split 11343750
+  (five_split 11250000
+  (five_leaf 24000000 9300000 0 17400000 18034314 (by decide +kernel))
+  (five_split 11296875
+  (five_leaf 24000000 9200000 0 17600000 18074858 (by decide +kernel))
+  (five_leaf 24000000 9100000 0 17800000 18115302 (by decide +kernel))))
+  (five_split 11625000
+  (five_split 11437500
+  (five_leaf 24000000 9000000 0 18000000 18195877 (by decide +kernel))
+  (five_leaf 24000000 8800000 0 18400000 18355812 (by decide +kernel)))
+  (five_split 11812500
+  (five_leaf 24000000 8400000 0 19200000 18514118 (by decide +kernel))
+  (five_leaf 24000000 8000000 0 20000000 18670789 (by decide +kernel))))))
+
+theorem row2250000 : Five 2250000 4079945 0 12000000 :=
+  (five_split 11203125
+  (five_split 10500000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 13183313 (by decide +kernel))
+  (five_split 9000000
+  (five_leaf 19200000 19200000 5787063 5787063 16335900 (by decide +kernel))
+  (five_leaf 22400000 14000000 2068314 10564404 17721918 (by decide +kernel))))
+  (five_split 11062500
+  (five_split 10875000
+  (five_leaf 23200000 10800000 1050633 14400000 18050664 (by decide +kernel))
+  (five_leaf 23600000 10000000 529353 16000000 18212438 (by decide +kernel)))
+  (five_split 11156250
+  (five_leaf 23800000 9600000 265675 16800000 18292678 (by decide +kernel))
+  (five_leaf 23900000 9400000 133085 17200000 18332640 (by decide +kernel)))))
+  (five_split 11437500
+  (five_split 11296875
+  (five_split 11250000
+  (five_leaf 24000000 9300000 0 17400000 18372488 (by decide +kernel))
+  (five_leaf 24000000 9200000 0 17600000 18412228 (by decide +kernel)))
+  (five_split 11343750
+  (five_leaf 24000000 9100000 0 17800000 18451867 (by decide +kernel))
+  (five_leaf 24000000 9000000 0 18000000 18530819 (by decide +kernel))))
+  (five_split 11625000
+  (five_split 11531250
+  (five_leaf 24000000 8800000 0 18400000 18609342 (by decide +kernel))
+  (five_leaf 24000000 8600000 0 18800000 18687436 (by decide +kernel)))
+  (five_split 11812500
+  (five_leaf 24000000 8400000 0 19200000 18842345 (by decide +kernel))
+  (five_leaf 24000000 8000000 0 20000000 18995537 (by decide +kernel))))))
+
+theorem row2700000 : Five 2700000 3634089 0 12000000 :=
+  (five_split 11203125
+  (five_split 10500000
+  (five_split 6000000
+  (five_leaf 12800000 12800000 11450633 11450633 13917537 (by decide +kernel))
+  (five_split 9000000
+  (five_leaf 19200000 19200000 5787063 5787063 17017728 (by decide +kernel))
+  (five_leaf 22400000 14000000 2068314 10564404 18361558 (by decide +kernel))))
+  (five_split 11062500
+  (five_split 10875000
+  (five_leaf 23200000 10800000 1050633 14400000 18678265 (by decide +kernel))
+  (five_leaf 23600000 10000000 529353 16000000 18833797 (by decide +kernel)))
+  (five_split 11156250
+  (five_leaf 23800000 9600000 265675 16800000 18910862 (by decide +kernel))
+  (five_leaf 23900000 9400000 133085 17200000 18949221 (by decide +kernel)))))
+  (five_split 11437500
+  (five_split 11296875
+  (five_split 11250000
+  (five_leaf 24000000 9300000 0 17400000 18987461 (by decide +kernel))
+  (five_leaf 24000000 9200000 0 17600000 19025589 (by decide +kernel)))
+  (five_split 11343750
+  (five_leaf 24000000 9100000 0 17800000 19063599 (by decide +kernel))
+  (five_leaf 24000000 9000000 0 18000000 19139268 (by decide +kernel))))
+  (five_split 11625000
+  (five_split 11531250
+  (five_leaf 24000000 8800000 0 18400000 19214470 (by decide +kernel))
+  (five_leaf 24000000 8600000 0 18800000 19289211 (by decide +kernel)))
+  (five_split 11812500
+  (five_leaf 24000000 8400000 0 19200000 19437301 (by decide +kernel))
+  (five_leaf 24000000 8000000 0 20000000 19583537 (by decide +kernel))))))
+
+end QuadraticSigns.Tail

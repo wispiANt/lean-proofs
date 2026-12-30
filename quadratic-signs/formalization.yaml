@@ -1,0 +1,143 @@
+version: "v0.4"
+project:
+  name: "Open and closed tails of centered quadratic forms in fair signs"
+  description: >-
+    Each open sign has probability at least 1/8 for a nonzero centered quadratic
+    form on a finite uniform sign cube. Equality is characterized and attained.
+    For every form each closed sign has probability strictly greater than 2/15.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.PR", "math.CO"]
+  msc2020: ["60E15", "05D40"]
+sources:
+  - title: "Robust Solutions of Uncertain Quadratic and Conic-Quadratic Problems"
+    authors: ["A. Ben-Tal", "A. Nemirovski", "C. Roos"]
+    contributors:
+      - {name: "A. Ben-Tal", role: problem-proposer}
+      - {name: "A. Nemirovski", role: problem-proposer}
+      - {name: "C. Roos", role: problem-proposer}
+    type: paper
+    id: "doi:10.1137/S1052623401392354"
+    location: "Appendix A, Lemmas A.1 and A.4, Conjecture A.5 on p. 554"
+    relationship: background
+    note: "The authors conjectured 1/4 for the nonpositive event. We study the ensuing sharp-constant question and its strict variant."
+    author_endorsement: not-contacted
+  - title: "A Counter-Example to a Conjecture of Ben-Tal, Nemirovski and Roos"
+    authors: ["Ya-xiang Yuan"]
+    type: paper
+    id: "doi:10.1007/s40305-012-0001-8"
+    location: "Section 2, p. 156, equations (2.1)–(2.2)"
+    relationship: adapts
+    note: "Yuan disproved the proposed 1/4 bound with the negative all-ones matrix in dimension six. The elementary strict witness uses the positive all-ones matrix in dimension four."
+    author_endorsement: not-contacted
+  - title: "Nine Signs and the Lower Tail of Quadratic Rademacher Forms"
+    authors: ["Xu Cao", "Wenxuan Xiao"]
+    type: paper
+    id: "doi:10.5281/zenodo.25628549"
+    location: "v1.1, opening definition, Theorems 1–2 and section 4"
+    relationship: adapts
+    note: "Theorem 1 implies the closed bound here through eight signs by padding and negation. Theorem 2 gives a 3/40 lower bound for the infimum. Section 4 gives strict probabilities above 3/40 for nonconstant centered polynomials of degree at most two. The cosine averaging step adapts the weighted arithmetic-geometric mean method in section 4.2 to a finite trigonometric polynomial."
+    author_endorsement: not-contacted
+  - title: "Improved Bounds and Exact Small-Size Thresholds for Quadratic Sign Probabilities and the Vector Tomaszewski Problem"
+    authors: ["Tomás Correia"]
+    contributors:
+      - {name: "Tomás Correia", role: problem-proposer}
+    type: paper
+    id: "doi:10.5281/zenodo.25262578"
+    location: "v1.0, p. 2, Theorem 2(i) and (iii), Table 1 and Remark 1.1"
+    relationship: adapts
+    note: "Correia states the all-size strict 1/8 conjecture in Remark 1.1. This package proves it and characterizes equality. Theorem 2 gives the strict minimum for four through eight signs, a hollow rank-two equality classification and closed minima through eight signs."
+    author_endorsement: not-contacted
+  - title: "Vector Tomaszewski Inequalities, Exact Small-n Extremals, and Moment Geometry of Rademacher Quadratic Chaos"
+    authors: ["Lluís Eriksson"]
+    type: paper
+    id: "https://github.com/lluiseriksson/vector-tomaszewski-rademacher-chaos/blob/07c3a5423ad84ae453ae7fd15676e8f5147b88fb/paper.tex"
+    location: "Theorems 1.1–1.2 and section 3"
+    relationship: background
+    note: "The closed minima through six signs already imply the closed inequality here in those dimensions."
+    author_endorsement: not-contacted
+  - title: "Energy and concentration on sign cubes"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "Companion argument for both bounds, sharpness and equality."
+related_formalizations:
+  - id: "https://github.com/lluiseriksson/vector-tomaszewski-rademacher-chaos/blob/07c3a5423ad84ae453ae7fd15676e8f5147b88fb/VectorTomaszewski.lean"
+    relationship: independent
+    note: >-
+      In namespace VectorTomaszewski, n4_oa_balanced checks pair balance on two parity classes,
+      A5_count_le_zero counts six nonpositive masks out of 32 for one example, and
+      n6_coset_zero_sum_general gives cancellation for hollow integer matrices on selected cosets.
+      These are finite ingredients. Source inspection only. No code reused.
+status:
+  scope: "All finite dimensions. Sharp for the open signs. The exact closed infimum is outside the result."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "QuadraticSigns.strictSigns"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "QuadraticSigns.equalitySigns"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "QuadraticSigns.sharp"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "QuadraticSigns.closedSigns"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5/5.6", "Claude Fable 5.2", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4, Lake, Mathlib, Python integer and rational certificate generators. Lean checks the general bounds and the certificate data."
+      prompting_notes: "Formalize two lower bounds on finite cubes, preserve the equality case and independently specify the target statements."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus 5.5/5.6", "GPT-6.2/6.3 Astra"]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development. No human mathematical review is claimed.
+fidelity:
+  divergences: >-
+    The closed bound is partial progress on the sharp-constant question after Yuan's counterexample.
+    The open events exclude ties and require a nonzero centered function.
+    The symmetric matrix restriction appears in all universal targets. Internal lemmas also work
+    with ordered matrix entries. This is equivalent because the skew-symmetric part cancels.
+alignment:
+  namespace: QuadraticSigns
+  statements:
+    - source: "Each open tail of a nonzero centered form has mass at least 1/8."
+      lean: "QuadraticSigns.strictSigns"
+      module: Challenge
+      status: complete
+    - source: "Equality for either open tail holds exactly for the corresponding switched four-coordinate form."
+      lean: "QuadraticSigns.equalitySigns"
+      module: Challenge
+      status: complete
+    - source: "A symmetric four-dimensional witness and its negative attain the two open bounds."
+      lean: "QuadraticSigns.sharp"
+      module: Challenge
+      status: complete
+    - source: "Both closed tails have probability strictly greater than 2/15 in every finite dimension."
+      lean: "QuadraticSigns.closedSigns"
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib. Lake and comparator layout adapted from the Apache-2.0 perfect-matching-diameter package at wispiANt/lean-proofs revision 7cb22d4e19f3dd7fcb8d4b85130465ec32a0ea66. The companion proof explains the role of the weighted cosine argument."
