@@ -1,0 +1,209 @@
+version: "v0.4"
+project:
+  name: "Square-root excess and partial rainbow matchings"
+  description: >-
+    For indexed bipartite matchings we prove explicit and asymptotic
+    sufficient sizes for a full rainbow, a two-shore bound on a maximum
+    partial rainbow and an excess of order μ log²(2n) when every pair
+    appears in at most μ colors and μ ≥ 1.
+    Endpoint pairs may coincide in different colors.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C70", "05C15"]
+sources:
+  - title: "Rainbow matchings in r-partite r-graphs"
+    authors: ["Ron Aharoni", "Eli Berger"]
+    contributors:
+      - name: "Ron Aharoni"
+        role: problem-proposer
+      - name: "Eli Berger"
+        role: problem-proposer
+    type: paper
+    id: "https://doi.org/10.37236/208"
+    location: "EJC 16(1), R119 (2009), pp. 2–3, Conjecture 2.4 and following paragraph"
+    relationship: background
+    note: "The problem asks for n+1 edges per color. The results here give partial progress only."
+    author_endorsement: not-contacted
+  - title: "Short proofs of rainbow matching results"
+    authors: ["David Munhá Correia", "Alexey Pokrovskiy", "Benny Sudakov"]
+    type: paper
+    id: "arXiv:2108.07734v2"
+    location: "Theorem 1.3, p. 3"
+    relationship: background
+    note: "Comparison with the excess exponent 3/4."
+    author_endorsement: not-contacted
+  - title: "A two-thirds excess bound for full rainbow matchings in bipartite multigraphs"
+    authors: ["Elias Badalov"]
+    type: paper
+    id: "https://doi.org/10.6084/m9.figshare.35185450.v1"
+    location: "Theorem 1, p. 1"
+    relationship: background
+    note: "Comparison with the excess exponent 2/3."
+    author_endorsement: not-contacted
+  - title: "Two refinements for full rainbow matchings in bipartite multigraphs"
+    authors: ["Elias Badalov"]
+    type: paper
+    id: "https://doi.org/10.6084/m9.figshare.35201386.v1"
+    location: "Theorem 2, p. 2"
+    relationship: background
+    note: "Refinement retaining the excess exponent 2/3."
+    author_endorsement: not-contacted
+  - title: "Rainbow matchings in bipartite multigraphs"
+    authors: ["János Barát", "András Gyárfás", "Gábor N. Sárközy"]
+    type: paper
+    id: "arXiv:1505.01779v3"
+    location: "Theorem 2 and following discussion, p. 2"
+    relationship: background
+    note: "Prior bound n − √n for a partial rainbow in n matchings of size n."
+    author_endorsement: not-contacted
+  - title: "Rainbow sets in the intersection of two matroids"
+    authors: ["Ron Aharoni", "Daniel Kotlar", "Ran Ziv"]
+    type: paper
+    id: "arXiv:1405.3119v3"
+    location: "Theorem 1.4, p. 2"
+    relationship: background
+    note: "The two endpoint partition matroids yield the n − √n bound."
+    author_endorsement: not-contacted
+  - title: "Proof of Aharoni Berger Conjecture"
+    authors: ["Vladimir Blinovsky"]
+    type: paper
+    id: "arXiv:1904.06747v1"
+    location: "Statement and shifting argument, p. 1"
+    relationship: background
+    note: "Prior all-orders claim. We could not verify the shifting argument."
+    author_endorsement: not-contacted
+  - title: "The Aharoni–Berger Rainbow Matching Conjecture for n ≤ 6: Exact Thresholds, Obstruction Classifications, and a Deterministic Global Bound in Lean 4"
+    authors: ["Ali Uyar"]
+    type: paper
+    id: "https://aliuyar.dev/papers/math/aharoni-berger-rainbow.pdf?v=f226b3e7"
+    location: "December 2026 revision, Theorems 2.1 and 2.3, pp. 2–3"
+    relationship: background
+    note: "Reports the n+1 result through six colors and an eventual fixed-slope bound."
+    author_endorsement: not-contacted
+  - title: "The Aharoni–Berger rainbow matching conjecture for seven matchings"
+    authors: ["Lide Su"]
+    type: other
+    id: "https://doi.org/10.5281/zenodo.25450205"
+    location: "DataCite deposit description, opening paragraphs"
+    relationship: background
+    note: "Reported seven-color result. The record describes staged checks and a pending clean rebuild."
+    author_endorsement: not-contacted
+  - title: "Closed components and deleting targets"
+    type: original-proof
+    relationship: other
+    location: "informal-proof.md"
+    note: "Companion argument for the six declarations, including deterministic choices of deletions."
+related_formalizations:
+  - id: "https://github.com/aliuyar1234/verified-combinatorics/tree/119cd44bb8ee8a8909150754136c0ff10288afb2/43-aharoni-berger-rainbow/lean/AharoniBerger"
+    relationship: other
+    note: "AharoniBerger.Solution.partial_product and square_root_rainbow (Near.lean) give hd ≤ s and a partial deficit with leading coefficient 1. In the same namespace ab_asymptotic (Asymptotic.lean) gives eventual fixed slopes and ab_n6 (CoverSixResult.lean) covers six colors."
+  - id: "https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Combinatorics/RainbowMatching.lean"
+    relationship: other
+    note: "TopComb.exists_rainbowMatching_of_sum implies hd ≤ s in the uniform case. TopComb.exists_rainbowMatching_of_card concerns the Drisko regime with more colors than representatives."
+  - id: "https://github.com/sulide115/AB7-rainbow-matchings/blob/401d8655747a71d319237c8b468351bcd27f3340/PaperResults.lean"
+    relationship: other
+    note: "AB.Paper.seven uses seven colors of size at least eight. PaperResults.log reports Lean.ofReduceBool among its axioms."
+  - id: "https://github.com/Sinity/local-lemma-one-half/blob/27463c3d152973d5e13d4b5f67eb69183d35a8cd/LocalLemmaSolution.lean"
+    relationship: other
+    note: "Main.rainbowMatchings_uniform counts full rainbows for degree at most D ≥ 2 and at least 4(D−1) edges per color."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Combinatorics/Hypergraph/CopyPacking.lean"
+    relationship: other
+    note: "TauCeti.UniformHypergraph.hasRainbowMatching_iff_subsets gives a related encoding by disjoint embeddings."
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv/2602.23801/Papers/arxiv_2602_23801/BipartiteMatchingMain.lean"
+    relationship: other
+    note: "Papers.arxiv_2602_23801.exists_isPerfectMatching_colorCount_ge concerns colors in a perfect matching of a dense, properly colored balanced bipartite graph."
+status:
+  scope: "Partial bounds toward Conjecture 2.4 and a maximum-size estimate for matchings of common size n."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Rainbow.square"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Rainbow.asymptotic"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Rainbow.twoShores"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Rainbow.partialSize"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Rainbow.boundedFull"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Rainbow.compactFull"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5/5.6", "Claude Fable 5.2", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      framework: "Lean 4 with Lake and Mathlib"
+      tool_setup: "Lean 4.35.0-rc2, independent challenge and declaration-level checks."
+      prompting_notes: "Formalize partial rainbow matching bounds and check repeated colors and boundary cases."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development. No human mathematical review is claimed.
+fidelity:
+  divergences: >-
+    Each row is a finite set with injective projections. The index set is a
+    finite subset of an arbitrary type. Distinct indices can have equal rows.
+    Lower d k quantifies over all finite witnesses and expresses k at most
+    the minimum number of positions in a closed component. Set f(0)=0.
+    For d>0 with no such component, f(d)=∞ and every natural k qualifies.
+    With a global maximum s among s+h rows of size at least s+d,
+    h≥2 and d>0, a component exists.
+    The full n+1 conjecture is outside the scope.
+alignment:
+  namespace: Rainbow
+  statements:
+    - source: "Explicit full rainbow for n ≥ 1 and m > n−1 + 8√(n−1)."
+      lean: "Rainbow.square"
+      module: Challenge
+      status: complete
+    - source: "For each ε > 0, a full rainbow for large n and m ≥ n + (√2+ε)√n."
+      lean: "Rainbow.asymptotic"
+      module: Challenge
+      status: complete
+    - source: "Global maximum s among s+h rows of size at least s+d, h ≥ 2 and d > 0, satisfies s ≥ (h−2)d + 2k for every k ≤ f(d)."
+      lean: "Rainbow.twoShores"
+      module: Challenge
+      status: complete
+    - source: "For each ε > 0 and large n, size at least n−(1/√2+ε)√n for m=n."
+      lean: "Rainbow.partialSize"
+      module: Challenge
+      status: complete
+    - source: "Full rainbow for multiplicity at most μ ≥ 1 and m ≥ n + 14000 μ log³(2n)."
+      lean: "Rainbow.boundedFull"
+      module: Challenge
+      status: complete
+    - source: "Full rainbow with exactly m right vertices, μ ≥ 1 bounding multiplicity and m ≥ n + 1300 μ log²(2n)."
+      lean: "Rainbow.compactFull"
+      module: Challenge
+      status: complete
+acknowledgements: "The formalization uses Lean and Mathlib. No third-party proof code was copied. External formalizations were compared from source without independent rebuilds."

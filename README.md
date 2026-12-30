@@ -215,6 +215,7 @@ These projects give new bounds, special cases or extensions. Some asymptotic con
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
+| [aharoni-berger](aharoni-berger/) | For every ε > 0 and all sufficiently large n, any n bipartite matchings of size at least n + (√2 + ε)√n admit a full rainbow matching. With size n, a rainbow of size at least n − (1/√2 + ε)√n exists. [Proof](aharoni-berger/informal-proof.md) | Pending submission |
 | [scott-exact](scott-exact/) | Finite-exception form of Scott’s Conjecture 4.4. For each fixed r ≥ 4 and all sufficiently large m, every simple r-uniform hypergraph with m edges admits a bipartition with at most m/2^r edges inside each part. | Pending submission |
 | [cancellative-counterexamples](cancellative-counterexamples/) | For every r ≥ 8, a cancellative family of r-sets on 4r−2 points exceeds the balanced r-partite bound conjectured by Bollobás. For each fixed r ≥ 9, the bound fails for all sufficiently large orders. See [Shearer’s construction and related work](cancellative-counterexamples/#mathematical-sources). | Pending submission |
 | [cancellative-five-exact](cancellative-five-exact/) | For every n, the largest cancellative family of five-element subsets has size $\prod_{i=0}^4\lfloor(n+i)/5\rfloor$. Equality holds precisely for the complete balanced five-partite family up to relabeling. See the [prior attribution](cancellative-five-exact/#source-and-scope). | Pending submission |
