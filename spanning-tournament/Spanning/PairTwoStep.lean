@@ -1,0 +1,160 @@
+module
+
+public import Spanning.PairTwoChoice
+public import Spanning.PairTwoExtension
+public import Spanning.PairCore
+
+@[expose] public section
+namespace Spanning
+open Classical
+
+private theorem pair_two_core {n k : Nat} {D : Digraph n} {x y : Fin n} {E M : Fin n → Prop}
+    (hk : 15 ≤ k) (hn : 2*k+5 ≤ n ∧ n+5 ≤ 3*k) (d : Semicomplete D) (h : Strong D (2*k-1))
+    (ne : x ≠ y)
+    (ih : ∀ {m : Nat} (f : Fin m → Fin n), m+2 = n →
+      (∀ i, f i ≠ x ∧ f i ≠ y) → (∀ i j, f i = f j → i = j) →
+      Semicomplete (fun i j => D (f i) (f j)) → Strong (fun i j => D (f i) (f j)) (2*(k-1)-1) →
+      ∃ T, Tournament T ∧ Subgraph T (fun i j => D (f i) (f j)) ∧ Strong T (k-1) ∧
+        ∀ i, (E (f i) ∨ M (f i)) → Mark T (if E (f i) ∧ M (f i) then k else k-1) i) :
+    ∃ U : Digraph n, Subgraph U D ∧
+      (∀ a b, a ≠ x → a ≠ y → b ≠ x → b ≠ y → a ≠ b → U a b ∨ U b a) ∧
+      (∀ a b, U a b → ¬ U b a) ∧
+      (∀ r : List (Fin n), r.Nodup → r.length < k-1 → Crosses U (x :: y :: r)) ∧
+      ∀ z, z ≠ x → z ≠ y → E z ∨ M z → ∀ r : List (Fin n),
+        r.length ≤ (if E z ∧ M z then k else k-1) →
+        (∃ i, i ≠ x ∧ i ≠ y ∧ i ∉ r ∧ U i z) ∧
+        (∃ j, j ≠ x ∧ j ≠ y ∧ j ∉ r ∧ U z j) := by
+  obtain ⟨m,f,g,size,avoid,gf,fg⟩ := core_labels (by omega) ne
+  have inj (i j) (eq : f i = f j) : i = j := by rw [← gf i,eq,gf]
+  have hd : Semicomplete (fun i j => D (f i) (f j)) :=
+    ⟨fun _ => d.1 _,fun i j ne' => d.2 _ _ (fun e => ne' (inj i j e))⟩
+  have strong := core_strong (k := k-1) (D := D) (by omega)
+    (by rwa [show 2*(k-1)+1 = 2*k-1 by omega]) f g (by omega) avoid gf fg
+  obtain ⟨V,t,sub,str,mark⟩ := ih f size avoid inj hd strong
+  obtain ⟨sd,pairs,asym,cuts⟩ := lift_core (D := D) f g avoid gf fg t sub str
+  refine ⟨_,sd,pairs,asym,cuts,?_⟩
+  intro z zx zy ez r len
+  have gz := fg z zx zy
+  have eg : E (f (g z)) ∨ M (f (g z)) := by rwa [gz]
+  obtain ⟨⟨i,hi,iz⟩,⟨j,hj,zj⟩⟩ := mark (g z) eg (r.map g) (by simpa only [List.length_map,gz] using len)
+  have live (u) (hu : u ∉ r.map g) : f u ∉ r :=
+    fun e => hu (List.mem_map.mpr ⟨f u,e,gf u⟩)
+  exact ⟨⟨f i,(avoid i).1,(avoid i).2,live i hi,
+    by simp only [gf],gz,by rwa [gf]⟩,
+    ⟨f j,(avoid j).1,(avoid j).2,live j hj,gz,
+    by simp only [gf],by rwa [gf]⟩⟩
+
+/-- Insert a pair and preserve all specified marks. Ordinary core vertices
+gain both kinds of neighbor from the pair. Each marked exception already
+has the stronger degree guarantee in the core. -/
+theorem pair_two_step {n k : Nat} {D : Digraph n} {x y : Fin n} {E M : Fin n → Prop}
+    (hk : 15 ≤ k) (hn : 2*k+5 ≤ n ∧ n+5 ≤ 3*k) (d : Semicomplete D) (h : Strong D (2*k-1))
+    (ne : x ≠ y) (small : ∃ L : List (Fin n), L.length ≤ 2 ∧ ∀ i, E i → i ∈ L)
+    (off : ∀ z, E z → z ≠ x ∧ z ≠ y)
+    (ih : ∀ {m : Nat} (f : Fin m → Fin n), m+2 = n →
+      (∀ i, f i ≠ x ∧ f i ≠ y) → (∀ i j, f i = f j → i = j) →
+      Semicomplete (fun i j => D (f i) (f j)) → Strong (fun i j => D (f i) (f j)) (2*(k-1)-1) →
+      ∃ T, Tournament T ∧ Subgraph T (fun i j => D (f i) (f j)) ∧ Strong T (k-1) ∧
+        ∀ i, (E (f i) ∨ M (f i)) → Mark T (if E (f i) ∧ M (f i) then k else k-1) i)
+    (xy : D x y) (legal : CompatibleOff D x y E) :
+    ∃ T : Digraph n, Tournament T ∧ Subgraph T D ∧ Strong T k ∧ ∀ z, M z → Mark T k z := by
+  obtain ⟨P,ok,first,second⟩ := pair_two_choice (k := k) (by omega) (by omega) (by omega)
+    d h ne small legal
+  obtain ⟨U,sub,pairs,asym,core,mark⟩ := pair_two_core (E := E) (M := M) hk hn d h ne ih
+  let R := fun z => z ≠ x ∧ z ≠ y
+  let A := fun z => if E z then D x z else P z
+  let B := fun z => if E z then D y z else ¬ P z
+  let T : Digraph n := fun a b =>
+    (a = x ∧ b = y) ∨ (a = x ∧ R b ∧ A b) ∨ (a = y ∧ R b ∧ B b) ∨
+    (R a ∧ ¬ B a ∧ b = y) ∨ (R a ∧ ¬ A a ∧ b = x) ∨ (R a ∧ R b ∧ U a b)
+  have gate (z) (rz : R z) :
+      (A z → D x z) ∧ (B z → D y z) ∧ (¬ B z → D z y) ∧ (¬ A z → D z x) := by
+    by_cases ez : E z
+    · have := d.2 z x rz.1
+      have := d.2 z y rz.2
+      simp only [A,B,ez,ite_true]
+      grind
+    · have := ok z rz.1 rz.2 ez
+      simp only [A,B,ez,ite_false]
+      grind
+  have keep : Subgraph T D := by
+    intro a b e
+    rcases e with ⟨rfl,rfl⟩|⟨rfl,r,p⟩|⟨rfl,r,p⟩|⟨r,p,rfl⟩|⟨r,p,rfl⟩|⟨_,_,u⟩
+    · exact xy
+    · exact (gate _ r).1 p
+    · exact (gate _ r).2.1 p
+    · exact (gate _ r).2.2.1 p
+    · exact (gate _ r).2.2.2 p
+    · exact sub _ _ u
+  have t : Tournament T := by
+    refine ⟨⟨fun a e => d.1 a (keep _ _ e),?_⟩,?_⟩
+    · intro a b ab
+      have := pairs a b
+      unfold T R
+      grind
+    · intro a b
+      have := asym a b
+      unfold T R
+      grind
+  have preserve {i j} (ri : R i) (rj : R j) (e : U i j) : T i j :=
+    .inr (.inr (.inr (.inr (.inr ⟨ri,rj,e⟩))))
+  have path (z) (zx : z ≠ x) (zy : z ≠ y) (ez : ¬ E z) :
+      (P z → T x z ∧ T z y) ∧ (¬ P z → T y z ∧ T z x) := by
+    unfold T R A B
+    simp only [ez,ite_false]
+    grind
+  have pat : CompatibleOff T x y E := by
+    intro z zx zy ez
+    exact (Classical.em (P z)).imp (path z zx zy ez).1 (path z zx zy ez).2
+  have attach (z) (zx : z ≠ x) (zy : z ≠ y) (key : E z ∨ M z) (r : List (Fin n))
+      (len : r.length ≤ (if E z ∧ M z then k else k-1)) :
+      (∃ i, i ∉ r ∧ T i z) ∧ (∃ j, j ∉ r ∧ T z j) := by
+    obtain ⟨⟨i,ix,iy,ir,iz⟩,⟨j,jx,jy,jr,zj⟩⟩ := mark z zx zy key r len
+    exact ⟨⟨i,ir,preserve ⟨ix,iy⟩ ⟨zx,zy⟩ iz⟩,⟨j,jr,preserve ⟨zx,zy⟩ ⟨jx,jy⟩ zj⟩⟩
+  have ext : Strong T k ∧ Mark T k x ∧ Mark T k y := by
+    refine pair_two_extension (E := E) (by omega) t (.inl ⟨rfl,rfl⟩) ne ?_ pat ?_ ?_ small ?_
+    · intro r nr sz C a b ha hb ca cb
+      obtain ⟨i,j,hi,hj,ci,cj,e⟩ := core r nr sz C a b ha hb ca cb
+      refine ⟨i,j,hi,hj,ci,cj,?_⟩
+      simp only [List.mem_cons,not_or] at hi hj
+      exact preserve ⟨hi.1,hi.2.1⟩ ⟨hj.1,hj.2.1⟩ e
+    · intro r sz
+      obtain ⟨z,zx,zy,out,ez,p⟩ := first r sz
+      exact ⟨z,zx,zy,out,(path z zx zy ez).1 p⟩
+    · intro r sz
+      obtain ⟨z,zx,zy,out,ez,p⟩ := second r sz
+      exact ⟨z,zx,zy,out,(path z zx zy ez).2 p⟩
+    · intro z ez r sz
+      obtain ⟨zx,zy⟩ := off z ez
+      obtain ⟨⟨i,ix,iy,ir,iz⟩,⟨j,jx,jy,jr,zj⟩⟩ :=
+        mark z zx zy (.inl ez) r (by split <;> omega)
+      exact ⟨⟨i,ix,iy,ir,preserve ⟨ix,iy⟩ ⟨zx,zy⟩ iz⟩,
+        ⟨j,jx,jy,jr,preserve ⟨zx,zy⟩ ⟨jx,jy⟩ zj⟩⟩
+  refine ⟨T,t,keep,ext.1,?_⟩
+  intro z mz
+  by_cases zx : z = x
+  · exact zx.symm ▸ ext.2.1
+  by_cases zy : z = y
+  · exact zy.symm ▸ ext.2.2
+  intro r hr
+  by_cases ez : E z
+  · exact attach z zx zy (.inr mz) r (by simp [ez,mz,hr])
+  have lost (v) (hv : v ∈ r) (endpt : v = x ∨ v = y) :
+      (∃ i, i ∉ r ∧ T i z) ∧ (∃ j, j ∉ r ∧ T z j) := by
+    have short : (r.erase v).length ≤ (if E z ∧ M z then k else k-1) := by
+      rw [List.length_erase_of_mem hv]
+      split <;> omega
+    obtain ⟨⟨i,ix,iy,ir,iz⟩,⟨j,jx,jy,jr,zj⟩⟩ := mark z zx zy (.inr mz) _ short
+    have ni : i ≠ v := by grind
+    have nj : j ≠ v := by grind
+    exact ⟨⟨i,fun h => ir ((List.mem_erase_of_ne ni).mpr h),preserve ⟨ix,iy⟩ ⟨zx,zy⟩ iz⟩,
+      ⟨j,fun h => jr ((List.mem_erase_of_ne nj).mpr h),preserve ⟨zx,zy⟩ ⟨jx,jy⟩ zj⟩⟩
+  by_cases hx : x ∈ r
+  · exact lost x hx (.inl rfl)
+  by_cases hy : y ∈ r
+  · exact lost y hy (.inr rfl)
+  rcases pat z zx zy ez with ⟨xz,zy'⟩|⟨yz,zx'⟩
+  · exact ⟨⟨x,hx,xz⟩,⟨y,hy,zy'⟩⟩
+  exact ⟨⟨y,hy,yz⟩,⟨x,hx,zx'⟩⟩
+
+end Spanning

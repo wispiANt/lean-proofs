@@ -1,0 +1,138 @@
+version: "v0.4"
+project:
+  name: "Spanning k-strong tournaments in semicomplete digraphs"
+  description: >-
+    For every integer k ≥ 1, every (2k − 1)-vertex-strong semicomplete
+    digraph of order at least 2k + 1 has a spanning k-vertex-strong tournament.
+    A single choice of directions works for all deletions of fewer than k vertices.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C40"]
+sources:
+  - title: "Tournaments and Semicomplete Digraphs"
+    authors: ["Jørgen Bang-Jensen", "Frédéric Havet"]
+    contributors:
+      - name: "Jørgen Bang-Jensen"
+        role: problem-proposer
+      - name: "Tibor Jordán"
+        role: problem-proposer
+    type: book
+    id: "https://doi.org/10.1007/978-3-319-71840-8_2"
+    location: "Classes of Directed Graphs (2018), Chapter 2, p. 44, Conjecture 2.3.4"
+    relationship: adapts
+    note: "Statement source. The chapter attributes the conjecture to Bang-Jensen and Jordán. The chapter gives k = 1 in Proposition 2.2.8 and describes the connectivity obstruction on p. 45. The proof covers the entire stated range."
+    author_endorsement: not-contacted
+  - title: "Spanning local tournaments in locally semicomplete digraphs"
+    authors: ["Yubao Guo"]
+    type: paper
+    id: "https://doi.org/10.1016/S0166-218X(97)00037-1"
+    location: "Discrete Applied Mathematics 79 (1997), pp. 119–125"
+    relationship: background
+    note: "For k ≥ 1 and n ≥ 2k+1, Christiansen, Theorem 9.7, reports that connectivity 3k−2 suffices for semicomplete digraphs. Chapter Theorem 2.3.2 literally says tournament."
+    author_endorsement: not-contacted
+  - title: "Algorithmic and structural problems in digraphs"
+    authors: ["Tilde My Christiansen"]
+    type: other
+    id: "https://www.imada.sdu.dk/~jbj/PHD/TildePHD.pdf"
+    location: "PhD dissertation, University of Southern Denmark (2018), Part III, Theorem 9.7, p. 74 and Theorems 10.4, 10.8, 10.10"
+    relationship: background
+    note: "Source for Guo’s semicomplete hypothesis. For k = 3 the dissertation treats 5-strong inputs containing an induced 3-strong tournament, 6-strong inputs of order at least seven, and 5-strong inputs with minimum semidegree at least seven."
+    author_endorsement: not-contacted
+  - title: "k-arc-strong orientations of semicomplete digraphs"
+    authors: ["Tong Zhou", "Jørgen Bang-Jensen", "Jia Zhou", "Jin Yan"]
+    type: paper
+    id: "arXiv:2607.17116v2"
+    location: "p. 3, Conjecture 1.2 and Theorem 1.3"
+    relationship: background
+    note: "The theorem concerns arc deletions. The Lean target concerns vertex deletions."
+    author_endorsement: not-contacted
+  - title: "Spanning 2-strong tournaments in 3-strong semicomplete digraphs"
+    authors: ["Jørgen Bang-Jensen", "Tibor Jordán"]
+    type: paper
+    id: "https://doi.org/10.1016/j.disc.2009.04.019"
+    location: "Discrete Mathematics 310 (2010), pp. 1424–1428"
+    relationship: background
+    note: "Original problem attribution and the k = 2 case, as reported in Theorem 2.3.3 and Conjecture 2.3.4 of the chapter."
+    author_endorsement: not-contacted
+  - title: "Spanning 3-strong tournaments in 5-strong semicomplete digraphs"
+    authors: ["Kaike Wang", "Yuzhen Qi", "Jin Yan"]
+    type: paper
+    id: "https://doi.org/10.1016/j.disc.2023.113664"
+    location: "Discrete Mathematics 347, article 113664"
+    relationship: background
+    note: "Bang-Jensen and Wei, arXiv:2609.36551v1, p. 3, credit Wang, Qi and Yan for k = 3 at orders at least nine. Coverage of seven and eight in the original article is unverified. Lean covers all orders at least seven."
+    author_endorsement: not-contacted
+  - title: "Degree conditions for k-strong orientations of digraphs"
+    authors: ["Jørgen Bang-Jensen", "Shuo Wei"]
+    type: paper
+    id: "arXiv:2609.36551v1"
+    location: "Lemma 4.1 and equation (4.1), pp. 7–8"
+    relationship: adapts
+    note: "Inspiration for balancing flexible pairs. Here a preliminary matching and counts conditional on vertex balance yield the expansion estimates."
+    author_endorsement: not-contacted
+  - title: "Choosing a tournament that survives every small vertex deletion"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "Companion argument for the full vertex-connectivity theorem."
+related_formalizations:
+  - id: "https://github.com/the-omega-institute/trureturing/blob/2e5364ac04902f849b037b8fbfacb407b4783c81/D5/S3/Combinatorics/Graph/Walks/SemicompleteHamilton.lean"
+    relationship: other
+    note: "D5.S3.Combinatorics.Graph.Walks.SemicompleteHamilton.finite_semicomplete_hamilton gives a spanning cycle. Retaining its arcs at order at least three gives the k = 1 case after completion. No code reuse."
+  - id: "https://github.com/joangorting/ainders-kstrong-orientation-threshold-cert/blob/fa310273fec957aa9c8a616547676eaadf4f7412/lean/KStrongThresholdCert/MainTheorem.lean"
+    relationship: other
+    note: "Anders Houlberg, KStrongThresholdCert.exact_k_strong_orientation_threshold, gives a k-strong orientation for k ≥ 1, n ≥ 10⁹, n ≥ 3k+1 and minimum semidegree at least ⌊(n+k−1)/2⌋. This gives a tournament on semicomplete inputs under a different hypothesis. No code reuse."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Combinatorics/Digraph/Semicomplete.lean"
+    relationship: other
+    note: "Digraph.IsSemicomplete.exists_spanning_isTournament_isStronglyConnected proves the k = 1 case via a spanning cycle. This package proves that case by deleting redundant directions. No code reuse."
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Combinatorics/Digraph/Connectivity.lean"
+    relationship: other
+    note: "Digraph.isVertexStrong_iff gives the vertex-deletion condition on an induced digraph. The present proof uses a list of deleted vertices and its own reachability predicate. No code reuse."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Combinatorics/Digraph/TournamentConnectivity.lean"
+    relationship: other
+    note: "Digraph.IsVertexStrong.induce_union extends a k-strong core when each added vertex has k neighbors of each kind inside it. Here pair insertion raises connectivity from k−1 to k. No code reuse."
+status:
+  scope: "Conjecture 2.3.4 for all positive k, including order 2k + 1."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Spanning.bangJensenJordan"
+      file: "Spanning.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5/5.6", "Claude Fable 5.2", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      framework: "Lean 4 and Lake"
+      tool_setup: "Lean 4.36.0, Init, omega, grind and kernel reduction. Python assisted in finding finite witnesses and inequalities."
+      prompting_notes: "Develop a proof for all parameters and formalize it against a fixed challenge."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon. AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+
+    The finite route witnesses, score bounds and integer inequalities are checked within Lean.
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus 5.5/5.6", "GPT-6.2/6.3 Astra"]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development. No human mathematical review is claimed.
+fidelity:
+  divergences: >-
+    Vertices are labeled by Fin n. Every finite vertex set of size n admits such a labeling.
+    Duplicate-free lists represent deletion sets. Reachability uses directed walks with both endpoints outside the deletion set.
+    The tournament is chosen before quantification over deletions.
+alignment:
+  namespace: Spanning
+  statements:
+    - source: "Classes of Directed Graphs, Chapter 2, p. 44, Conjecture 2.3.4"
+      lean: "Spanning.bangJensenJordan"
+      module: Challenge
+      status: complete
+acknowledgements: "The configuration follows the perfect-matching-diameter package in wispiANt/lean-proofs. See README.md for provenance."
