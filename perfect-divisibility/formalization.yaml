@@ -1,0 +1,100 @@
+version: "v0.4"
+project:
+  name: "An odd-hole-free graph that is not perfectly divisible"
+  description: >-
+    There is a finite odd-hole-free graph with an edge in which deleting any
+    perfect induced subgraph leaves a maximum clique. This gives a negative
+    answer to Hoàng's perfect divisibility conjecture.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C17"]
+sources:
+  - title: "On the structure of perfectly divisible graphs"
+    authors: ["Chính T. Hoàng"]
+    contributors:
+      - name: "Chính T. Hoàng"
+        role: problem-proposer
+    type: paper
+    id: "arXiv:2506.12660v2"
+    location: "Conjecture 4.1, p. 5 and definition on pp. 1-2"
+    relationship: adapts
+    note: "Hoàng states the conjecture. This project constructs a counterexample with an obstruction on the whole graph."
+    author_endorsement: not-contacted
+  - title: "On the structure of (banner, odd hole)-free graphs"
+    authors: ["Chính T. Hoàng"]
+    contributors:
+      - name: "Chính T. Hoàng"
+        role: problem-proposer
+    type: paper
+    id: "arXiv:1510.02324v3"
+    location: "Problem 8.2, p. 22 and the compact set definition in Section 7, p. 19"
+    relationship: adapts
+    note: "Hoàng asks for an example. This project proves its existence and shows that no perfect set meets all maximum cliques."
+    author_endorsement: not-contacted
+  - title: "A counterexample from ordered independent sets"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "Companion argument for both targets."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Combinatorics/StructuralDecomposition/PerfectGraph.lean"
+    relationship: other
+    note: "PaperLib.SimpleGraph.HasOddHole uses the same induced embedding test, in positive form. Definition comparison only, with no code reuse."
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/e2c8ac2987a2e87e2003d6742532d36824f7ad20/TauCeti/Combinatorics/SimpleGraph/Perfect/Basic.lean"
+    relationship: other
+    note: "SimpleGraph.IsPerfect quantifies over finsets. On a finite ambient type this gives the same test as all vertex subsets here. No code reuse."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Combinatorics/SimpleGraph/Chordal/Defs.lean"
+    relationship: other
+    note: "SimpleGraph.IsPerfect quantifies over finite subsets. Our ambient type is finite. No code reuse."
+  - id: "https://github.com/mahdi-jfri/StrongPerfectGraphTheorem/blob/dc7b3dab5263ab0c25b7cc4968601f45bb94218f/Challenge.lean"
+    relationship: other
+    note: "SimpleGraph.IsPerfect uses the same equality for every subset. SimpleGraph.HasOddHole uses induced containment. No theorem or code reuse."
+status:
+  scope: "Finite simple graphs. A whole-graph obstruction and the resulting failure of perfect divisibility."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Hoang.strong"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Hoang.counterexample"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5/5.6", "Claude Fable 5.2", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.35.0, Lake, Mathlib and a frozen statement."
+      prompting_notes: "Formalize the finite counterexample and check the stronger conclusion before deducing the answer."
+  notes: "Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon. AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification."
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus 5.5/5.6", "GPT-6.2/6.3 Astra"]
+  notes: "Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.\n\nIndependent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development. No human mathematical review is claimed."
+fidelity:
+  divergences: >-
+    The graph is existentially quantified. The induced subgraph test requires an edge
+    as in the 2025 definition. An induced cycle is expressed by a graph embedding.
+    The chromatic number is compared to the natural clique number by coercion.
+    In the stronger statement the whole graph, which has an edge, witnesses failure. It therefore also answers Problem 8.2 under the 2017 definition, which has no edge condition.
+alignment:
+  namespace: Hoang
+  statements:
+    - source: "Strengthening of Hoàng, Problem 8.2, arXiv:1510.02324v3. The whole graph has no perfect transversal of its maximum cliques."
+      lean: "Hoang.strong"
+      module: Challenge
+      status: complete
+    - source: "Negation of Hoàng, Conjecture 4.1, arXiv:2506.12660v2, p. 5."
+      lean: "Hoang.counterexample"
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib. See the provenance table in README.md."
