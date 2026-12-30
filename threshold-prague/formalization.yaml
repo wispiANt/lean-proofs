@@ -1,0 +1,129 @@
+version: "v0.4"
+project:
+  name: "Threshold Prague dimension of two unequal cliques"
+  description: >-
+    Two cliques of orders m−1 and m+1 disprove the proposed ceiling for every odd m ≥ 3.
+    The six-vertex example has threshold Prague dimension four.
+    For all m ≥ 3, threshold m is realizable exactly when a Hadamard matrix of order 2m exists.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C62", "05B20"]
+sources:
+  - title: "The Helly number of Hamming balls and related problems"
+    authors: ["Noga Alon", "Zhihan Jin", "Benny Sudakov"]
+    contributors:
+      - name: "Noga Alon"
+        role: problem-proposer
+      - name: "Zhihan Jin"
+        role: problem-proposer
+      - name: "Benny Sudakov"
+        role: problem-proposer
+    type: paper
+    id: "arXiv:2405.10275v2"
+    location: "§4.3, pp. 17–18, last sentence before §5"
+    relationship: adapts
+    note: >-
+      Alon, Jin and Sudakov suggest the ceiling ⌈n/2⌉. This project supplies
+      counterexamples by adapting their coordinate comparison for equal cliques.
+    author_endorsement: not-contacted
+  - title: "Deletion and equality for two cliques"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "Companion proof of the counterexamples and sign matrix criterion."
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/InformationTheory/Hamming.lean"
+    relationship: other
+    note: "The imported hammingDist counts unequal coordinates. No source copied."
+  - id: "https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/HammingBalls/PointPairs.lean"
+    relationship: other
+    note: >-
+      TopComb.HammingBalls.hellyNumber_hammingBalls and TopComb.HammingBalls.card_le_two_pow_of_pairs
+      treat other results in the same paper, on ball intersections and pairs of words.
+      No code reused.
+  - id: "https://github.com/LionSR/FTQCLean/blob/a609fc08055ac78f785f8699681b57e2ee81347f/FTQCLean/Classical/Hadamard.lean"
+    relationship: other
+    note: >-
+      Hadamard.exists_two_pow and Hadamard.two_mul_hammingDist concern the Sylvester construction
+      and the distance between rows. The proof of TPD.four uses four-coordinate rotations.
+      No code reused.
+  - id: "https://github.com/quantum-atlas-ai/qatlib/blob/98d8f86bce8b759e9e52c4977b960bd1d5bbf19a/Qatlib/Papers/HammingDist09/MainResults/Basic.lean"
+    relationship: other
+    note: >-
+      Qatlib.Papers.HammingDist09.MainResults.lemma_4_1_hadamard assumes a square binary
+      code with pairwise distance half its length. The forward implication of TPD.transfer
+      starts with arbitrary integer words realizing a graph. No code reused.
+status:
+  scope: "Counterexamples for n ≡ 2 modulo 4 with n ≥ 6, the exact six-vertex value and the threshold m criterion."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "TPD.six"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "TPD.four"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "TPD.family"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "TPD.transfer"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.36.0, Lake and Mathlib"
+      prompting_notes: "Audit the counterexample, freeze statements and prove them over unrestricted finite integer words."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+fidelity:
+  divergences: >-
+    The negative answer uses explicit graph witnesses. Testing distinct vertices permits
+    repeated words. Threshold zero is included and fails on cross pairs.
+    Integer signs encode real signs exactly. The row and column types have size 2m for m ≥ 3.
+alignment:
+  namespace: TPD
+  statements:
+    - source: "Counterexample to the suggestion in §4.3, p. 18. No threshold at most three works on K₂ ⊔ K₄."
+      lean: "TPD.six"
+      module: Challenge
+      status: complete
+    - source: "Not in the paper. Threshold four is realizable on K₂ ⊔ K₄. Together with TPD.six this gives the exact value."
+      lean: "TPD.four"
+      module: Challenge
+      status: complete
+    - source: "Family of counterexamples to §4.3 for odd m ≥ 3."
+      lean: "TPD.family"
+      module: Challenge
+      status: complete
+    - source: "Not in the paper. For m ≥ 3, threshold m is realizable on Kₘ₋₁ ⊔ Kₘ₊₁ exactly when a Hadamard matrix of order 2m exists."
+      lean: "TPD.transfer"
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib. See README.md for provenance."
