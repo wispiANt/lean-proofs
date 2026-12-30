@@ -1,0 +1,73 @@
+name = "Disjoint"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Disjoint"
+
+[[lean_lib]]
+name = "Orders"
+
+[[lean_lib]]
+name = "Average"
+
+[[lean_lib]]
+name = "Pieces"
+
+[[lean_lib]]
+name = "Projection"
+
+[[lean_lib]]
+name = "Reduction"
+
+[[lean_lib]]
+name = "Waiting"
+
+[[lean_lib]]
+name = "Gluing"
+
+[[lean_lib]]
+name = "Position"
+
+[[lean_lib]]
+name = "Witness"
+
+[[lean_lib]]
+name = "Strip"
+
+[[lean_lib]]
+name = "Indices"
+
+[[lean_lib]]
+name = "Column"
+
+[[lean_lib]]
+name = "Insertion"
+
+[[lean_lib]]
+name = "Split"
+
+[[lean_lib]]
+name = "Score"
+
+[[lean_lib]]
+name = "Row"
+
+[[lean_lib]]
+name = "Cost"
+
+[[lean_lib]]
+name = "Copies"
+
+[[lean_lib]]
+name = "Tree"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Challenge"

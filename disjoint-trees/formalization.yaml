@@ -1,0 +1,132 @@
+version: "v0.4"
+project:
+  name: "Embedding trees across disjoint shores"
+  description: >-
+    A tree with a ≥ 1 rows and b ≥ 1 columns embeds with prescribed shores in a finite simple bipartite host
+    if every host row has at least b neighbours and the host has
+    more than (a−1)|Y| edges. The row bound is sharp for b at least two.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: Apache-2.0
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C05"]
+sources:
+  - title: "Embedding trees from lists of neighbours"
+    authors: ["Mingchang Liu"]
+    contributors:
+      - name: "Mingchang Liu"
+        role: problem-proposer
+    id: "https://hexagonmath.org/2612.05425v1"
+    type: paper
+    location: "§8, p. 14, disjoint shores and the following minimum degree question"
+    relationship: adapts
+    note: >-
+      Liu asks for the 2a−1 bound with b ≥ 2 and no column leaves,
+      asks how low it can go and gives the complete bipartite obstruction.
+      We prove the stronger b bound for arbitrary nonempty target shores and
+      formalize Liu’s obstruction. Liu’s Theorem 1.5 (p. 3) already covers
+      the 2a−1 question for trees with at least b−1 leaf rows.
+    author_endorsement: not-contacted
+  - title: "Bipartite Extremal Numbers of Trees"
+    authors: ["Lucas Waite", "Nuh Aydin"]
+    id: "arXiv:2607.29579v2"
+    type: paper
+    location: "Proposition 5.4, pp. 10–11"
+    relationship: background
+    note: >-
+      With |X| ≥ a−1 and |Y| ≥ b−1 their prescribed placement uses
+      more than (a−1)|Y| + (b−1)(|X|−a+1) edges and no row minimum.
+    author_endorsement: not-contacted
+  - title: "A short proof of the Erdős–Sós Conjecture"
+    authors: ["Oliver Riordan", "Alex Scott"]
+    id: "arXiv:2609.15893v3"
+    type: paper
+    location: "Theorem 7, proof, Case 2, pp. 3–4"
+    relationship: adapts
+    note: "We use the suffix reversal argument for row orders and add a separate exterior-power count for columns."
+    author_endorsement: not-contacted
+  - title: "Row orders and marked exterior products"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "Companion argument for the three results."
+related_formalizations:
+  - id: "https://github.com/epoch-research/LeanOpenProblems-results/blob/92d87bf2d98fbdde7027ff6ad7e0bdaddcd1a4fb/runs/bloom68-gpt6astra-hxlmrsfzzg3h01o7/Erdos548.erdos_548/Submission/Bipartite.lean"
+    relationship: other
+    note: "Erdos548.Bipartite.exists_color_preserving_copy_of_neighborSet_ncard uses pointwise bounds on both shores. No code reused."
+  - id: "https://github.com/epoch-research/LeanOpenProblems-results/blob/92d87bf2d98fbdde7027ff6ad7e0bdaddcd1a4fb/runs/bloom68-gpt6astra-attempts/b68i-ep-15-xxijxydiss6iz83a/Erdos548.erdos_548/Submission/BipartiteEmbedding.lean"
+    relationship: other
+    note: "SimpleGraph.IsTree.exists_copy_of_bipartite_degree and SimpleGraph.IsTree.exists_copy_root_of_bipartite_degree use two minimum degrees. The latter also prescribes a root. No code reused."
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv/2606.11410/Papers/arxiv_2606_11410/Defs.lean"
+    relationship: other
+    note: "Papers.arxiv_2606_11410.exists_copy_into_bipartite uses pointwise bounds on two disjoint sets. No code reused."
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv/2602.13750/Papers/arxiv_2602_13750/SpanningTreeDegrees.lean"
+    relationship: other
+    note: "Papers.arxiv_2602_13750.IsTree.sum_ncard_neighborSet_right_eq states the tree degree sum behind the bound on b in Shore.liu. No code reused."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Combinatorics/ExtremalGraphTheory/AlmostRegular.lean"
+    relationship: other
+    note: "SimpleGraph.exists_copy_isTree_of_isBipartiteWith_of_le_degree uses minimum degree a+b−1 throughout. SimpleGraph.exists_copy_isTree_respecting_bipartition_of_gt uses a higher density threshold. No code reused."
+  - id: "https://github.com/tadamcz/erdos548/blob/4d1fc53e731c1bf68538543c47634ee761459ee9/Erdos548/Resolutions/Erdos548_192usd_21h.lean"
+    relationship: other
+    note: "Erdos548.marked_word_gluing_count and Erdos548.rooted_word_leaf_move_count count marked words for ordinary trees. No Lean code reused."
+status:
+  scope: "Simple bipartite relations with separate row and column labels."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Shore.embed"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Shore.liu"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Shore.sharp"
+      file: "Reduction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.36.0, Lake and Mathlib"
+      prompting_notes: "Formalize the disjoint-shore argument and verify the row threshold."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development. No human mathematical review is claimed.
+fidelity:
+  divergences: >-
+    The main theorem removes the minimum target column degree and lowers the
+    required host row degree. The obstruction precludes a column injection
+    independently of the tree. Host incidences have no multiplicities.
+alignment:
+  namespace: Shore
+  statements:
+    - source: "Strengthening of Liu §8 to host row degree b for all a,b ≥ 1."
+      lean: "Shore.embed"
+      module: Challenge
+      status: complete
+    - source: "Liu §8 p. 14, disjoint shores with degree 2a−1."
+      lean: "Shore.liu"
+      module: Challenge
+      status: complete
+    - source: "Liu §8 p. 14, complete bipartite obstruction at degree b−1."
+      lean: "Shore.sharp"
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib, including the exterior-power basis and finite graph theory."

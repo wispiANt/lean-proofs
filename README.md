@@ -32,6 +32,7 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
+| [disjoint-trees](disjoint-trees/) | A tree with a rows and b columns embeds on prescribed shores if each host row has at least b neighbours and there are more than (a−1) times as many edges as host columns. The row bound is sharp for b ≥ 2. | Pending submission |
 | [karp-sipser](karp-sipser/) | Exact matching and coverage bounds away from c = e. Above e, the giant core has asymptotically fair parity independent of two cycle counts, and the core has positive limiting density. | Pending submission |
 | [biclique](biclique/) | A proposed counterexample to the Gyárfás–Lehel bound and a formal proof of the spanning biclique cover formula 2k − 1 for all sufficiently large k (Hawranick–Luo, Question 1.9) | [PALOMAR-2026-12-19-000274](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000274&version=1) |
 | [dispersion](dispersion/) | On a complete graph with all particles starting together, the probability that dispersion takes at least t rounds is nondecreasing in the number of particles from two onward, for every finite t. | Pending submission |
