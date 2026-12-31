@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "YK3.oriented_gap",
+    "YK3.triangle_gap",
+    "YK3.triangle_range",
+    "YK3.half_gap"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": true
+}

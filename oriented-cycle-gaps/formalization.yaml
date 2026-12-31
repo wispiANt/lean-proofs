@@ -1,0 +1,126 @@
+version: "v0.4"
+project:
+  name: "Oriented cycle packing and covering"
+  description: >-
+    Oriented graphs with a positive quadratic gap above half the cycle length
+    times fractional packing, for each fixed length at least three.
+  authors: [wispiANt]
+  responsible_maintainers: [wispiANt]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C20, 05C38, 05C70]
+sources:
+  - title: "Oriented cycle packing and covering"
+    type: other
+    relationship: other
+    location: "informal-proof.md"
+    note: "Guide to the construction and proofs in this package."
+  - title: "Packing and Covering Directed Triangles"
+    authors: ["Jessica McDonald", "Gregory J. Puleo", "Craig Tennenhouse"]
+    contributors:
+      - name: "Jessica McDonald"
+        role: problem-proposer
+      - name: "Gregory J. Puleo"
+        role: problem-proposer
+      - name: "Craig Tennenhouse"
+        role: problem-proposer
+    type: paper
+    id: "arXiv:1806.08809v2"
+    location: "Conjecture 1.2, p. 2"
+    relationship: adapts
+    note: "The authors propose the integral triangle bound. This package gives oriented counterexamples."
+    author_endorsement: not-contacted
+  - title: "Packing and covering a given directed graph in a directed graph"
+    authors: ["Raphael Yuster"]
+    contributors:
+      - name: "Raphael Yuster"
+        role: problem-proposer
+    type: paper
+    id: "arXiv:2312.01901v1"
+    location: "Conjecture 1.5, p. 3 and Section 2, pp. 4–5"
+    relationship: adapts
+    note: "Yuster poses the integral bound. This package gives oriented counterexamples with a fractional quadratic gap for each fixed length at least three."
+    author_endorsement: not-contacted
+  - title: "A Randomized Rounding Approach for DAG Edge Deletion"
+    authors: ["Sina Kalantarzadeh", "Nathan Klein", "Victor Reis"]
+    type: paper
+    id: "arXiv:2507.07943v1"
+    location: "Claim 2, p. 9"
+    relationship: background
+    note: "The cosine test for potential differences motivates a piecewise linear test here."
+  - title: "Packing and covering directed triangles asymptotically"
+    authors: ["Jacob W. Cooper", "Andrzej Grzesik", "Adam Kabela", "Daniel Král’"]
+    type: paper
+    id: "arXiv:1909.07120v2"
+    location: "Theorems 1–2, p. 2"
+    relationship: background
+    note: "The fractional and asymptotic integral upper bounds give context for the triangle examples."
+related_formalizations:
+  - id: "https://github.com/wispiANt/lean-proofs/tree/1ada99238495910191b7423bcb0954b878486483/yuster-directed-c4"
+    relationship: other
+    note: "YusterC4.disproof treats length four with opposite arcs allowed. The integral definitions descend from this development under Apache-2.0."
+  - id: "https://github.com/wispiANt/lean-proofs/tree/4ee08c1a082bd253086356c2d5be925ddce351c6/directed-cycle-cover-factor"
+    relationship: other
+    note: "YusterSharp.lower_bound gives oriented fractional examples for all sufficiently large cycle lengths, with a stronger asymptotic coefficient. See README.md for the informal quadratic consequence of the earlier construction."
+  - id: "https://github.com/wispiANt/lean-proofs/tree/52c464d724b3a280b8df9ef1b246b602466b0471/yuster-directed-cycles"
+    relationship: other
+    note: "YusterAllK.quadratic_gap allows digons and assumes k ≥ 4. Integral definitions and amplification ideas adapted under Apache-2.0. See README.md."
+status:
+  scope: >-
+    All four unconditional theorems and their dependencies. Excludes the four
+    intentional placeholders in the independent specification Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: YK3.oriented_gap
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: YK3.triangle_gap
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: YK3.triangle_range
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: YK3.half_gap
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      tool_setup: "Lean 4, Mathlib and Lake."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+fidelity:
+  divergences: >-
+    Simple oriented examples suffice for both source graph classes. For each fixed
+    length the result gives a positive quadratic gap at all large orders for every
+    feasible fractional packing and also for integral packing.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+alignment:
+  namespace: YK3
+  statements:
+    - {lean: YK3.oriented_gap, module: Challenge, status: complete, source: "Quantitative strengthening"}
+    - {lean: YK3.triangle_gap, module: Challenge, status: complete, source: "Conjecture 1.2 and Conjecture 1.5 at length three"}
+    - {lean: YK3.triangle_range, module: Challenge, status: complete, source: "Triangle strengthening"}
+    - {lean: YK3.half_gap, module: Challenge, status: complete, source: "Yuster Conjecture 1.5"}
