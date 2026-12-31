@@ -89,6 +89,7 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
+| [asymmetric-covering](asymmetric-covering/) | For every fixed integer R ≥ 1, the minimum size of a binary asymmetric covering code of length n and radius R is asymptotic to 2^R R! 2^n/n^R (Cooper, Ellis and Kahng). | Pending submission |
 | [ekns](ekns/) | For every alphabet of at least three letters, some largest symmetric intersecting family of length-eight words is not set-intersecting. This refutes the universal reading of the suggestion of Eberhard, Kahn, Narayanan and Spirkl (§4). | Pending submission |
 | [cliqueintersecting](cliqueintersecting/) | Sharp size bound and equality cases for clique-intersecting k-uniform hypergraphs on n vertices when n ≥ t ≥ 4096 and 3 ≤ k ≤ t − 2 (Fang–Huang, Question 7.2) | Pending submission |
 | [cross-biased](cross-biased/) | Exact maximum product and all maximizing pairs of cross-t-intersecting families for 1 ≤ t ≤ n and two Bernoulli biases strictly between zero and one half. Examples on 23 points and for every fixed t ≥ 2 show why blocks alone do not suffice. | Pending submission |

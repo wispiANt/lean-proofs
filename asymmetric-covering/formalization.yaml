@@ -1,0 +1,137 @@
+version: "v0.4"
+project:
+  name: "Sharp asymptotics for binary asymmetric covering"
+  description: "For every fixed positive integer R, the normalized minimum size of a directed binary covering tends to 2^R R!."
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["94B75"]
+sources:
+  - title: "Combinatorial Problems I Like"
+    authors: ["Joshua Cooper"]
+    contributors:
+      - name: "Joshua Cooper"
+        role: problem-proposer
+      - name: "Robert Ellis"
+        role: problem-proposer
+      - name: "Andrew Kahng"
+        role: problem-proposer
+    id: "https://people.math.sc.edu/cooper/combprob.html"
+    type: web
+    location: "Words and Codes, Ellis/Kahng asymmetric covering entry"
+    relationship: adapts
+    note: "Cooper, Ellis and Kahng posed the asymmetric covering question. The entry records a conjectured leading constant of 2^R R! for fixed positive radius R without naming its proponents. We prove this conjecture on the corrected scale 2^n/n^R explained in the README."
+  - title: "Asymmetric binary covering codes"
+    authors: ["Joshua N. Cooper", "Robert B. Ellis", "Andrew B. Kahng"]
+    id: "arXiv:math/0309081v1"
+    type: paper
+    location: "Theorem 2 and Corollary 8"
+    relationship: background
+    note: "The directed convention and fixed-radius order. Their finite bound implies the lower constant by concentration."
+  - title: "On Asymmetric Coverings and Covering Numbers"
+    authors: ["David Applegate", "E. M. Rains", "N. J. A. Sloane"]
+    id: "arXiv:math/0205303v1"
+    type: paper
+    location: "Theorems 1 and 2 and Corollary 1"
+    relationship: background
+    note: "Small exact minima and the radius-one fractional lower bound."
+  - title: "Density of normal binary covering codes"
+    authors: ["Robert B. Ellis"]
+    id: "arXiv:math/0409171v1"
+    type: paper
+    location: "Section 5, p. 14"
+    relationship: background
+    note: "Question on the radius-one limsup for unrestricted asymmetric covering."
+  - title: "An improved bound on the minimum size of Turán (r+1,r)-systems"
+    authors: ["Jun Gao", "Peiru Kuang", "Oleg Pikhurko", "Yan Wang"]
+    id: "arXiv:2608.23967v1"
+    type: paper
+    location: "Theorem 1.1, Lemma 2.1 and p. 4"
+    relationship: background
+    note: "Transfer to asymmetric codes yielding a radius-one upper coefficient of eight."
+  - title: "Constructions of Turán systems that are tight up to a multiplicative constant"
+    authors: ["Oleg Pikhurko"]
+    id: "arXiv:2406.07443v3"
+    type: paper
+    location: "Theorem 1.2 and Corollary 1.3"
+    relationship: background
+    note: "Fixed-gap Turán bounds applicable via the transfer of Gao et al."
+  - title: "Asymptotic Domination in Cartesian Products of Graphs"
+    authors: ["Xuda Ye"]
+    id: "hexagon:2612.03402v2"
+    type: paper
+    location: "Sections 4 and 5, Lemmas 1, 2, 9, 10, 11, 13 and 14 and Propositions 1 and 2"
+    relationship: adapts
+    note: "Backward query recursion and transfer to outgoing destinations."
+  - title: "The minimum density of binary covering codes"
+    authors: ["Miao Liu"]
+    id: "arXiv:2612.45940v1"
+    type: paper
+    location: "Claim 3.1, Theorem 1.5"
+    relationship: adapts
+    note: "The count uses arbitrary reachable label sets. The required outer codes are constructed by a finite matching and concentration argument."
+  - title: "Finite steps in asymmetric covering"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "Companion argument for the finite lemmas."
+status:
+  scope: "Full leading-constant limit for all fixed positive integer radii."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: AsymmetricCovering.asymmetric_covering_limit
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: AsymmetricCovering.directed_compression
+      file: AsymmetricCovering/Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: AsymmetricCovering.Offers.local_matching
+      file: AsymmetricCovering/LocalMatching.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: AsymmetricCovering.eventually_lower
+      file: AsymmetricCovering/AsymptoticLower.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: AsymmetricCovering.parity_lift
+      file: AsymmetricCovering/Parity.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: AsymmetricCovering.Offers.mean_queries
+      file: AsymmetricCovering/Mean.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: AsymmetricCovering.syndrome_count
+      file: AsymmetricCovering/Lift.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5/5.6", "Claude Fable 5.2", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.36.0, Lake, Mathlib"
+  notes: >-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon. AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus 5.5/5.6", "GPT-6.2/6.3 Astra"]
+  notes: |
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+related_formalizations:
+  - id: "https://github.com/tomato414941/truth-mines/blob/1fb24174cd2737e027a8311a6bfeb52174369bbf/TruthMines/Results/CalibratedTuranSystems/CoveringCodeApplications.lean"
+    relationship: other
+    note: "TruthMines.Results.CalibratedTuranSystems.asymmetricCoveringCode_rho3_le gives a different upper estimate. No code reuse."
+  - id: "https://github.com/xuda-ye-math/ADCP/blob/6570d62d686f3057b4ac0c7718fc0dbf73edefaa/Lean/Supplement/Reduction/Uniform.lean"
+    relationship: other
+    note: "ADCP.Mixed.uniform_reduction treats simple graphs. The query and transfer proofs here were written separately. No code reuse."
