@@ -1,0 +1,203 @@
+version: "v0.4"
+project:
+  name: "A sharp permanent bound at small Frobenius density"
+  description: >-
+    For nonnegative row-stochastic matrices of order n and squared Frobenius budget γ,
+    prove a sharp envelope for 0 < γ/n ≤ 10⁻⁹. For n = gk with budget g and k ≥ 10⁹,
+    the exact maximum is (k!/k^k)^g and equality characterizes g uniform square blocks.
+    An explicit real-budget estimate gives the upper half of the Oberwolfach question.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.CA"]
+  msc2020: ["15A15", "15B51"]
+sources:
+  - title: "Permanent of doubly stochastic matrices with bounded Frobenius norm"
+    authors: ["Alexander Barvinok", "Alex Samorodnitsky"]
+    contributors:
+      - name: "Alexander Barvinok"
+        role: problem-proposer
+      - name: "Alex Samorodnitsky"
+        role: problem-proposer
+    id: "https://ems.press/content/serial-article-files/46191"
+    type: "workshop report"
+    location: "Discrete Geometry, Oberwolfach Report 44/2008, §9, pp. 2549–2550"
+    relationship: adapts
+    note: >-
+      The authors ask for polynomial factors around exp(−n) under a fixed squared Frobenius
+      budget. We prove a stronger upper bound using only row sums. The classical van der
+      Waerden lower bound for doubly stochastic matrices remains external.
+    author_endorsement: not-contacted
+  - title: "A tight analysis of Bethe approximation for permanent"
+    authors: ["Nima Anari", "Alireza Rezaei"]
+    id: "arXiv:1811.02933v2"
+    type: paper
+    location: "§4, equation (6), p. 12. See Nguyen v1, Proposition 1.1 and §2.1"
+    relationship: background
+    note: "Random-order marginal entropy method. See also Kriebel §5 for related implications."
+    author_endorsement: not-contacted
+  - title: "Random-order entropy bounds for permanents and two conjectures of Gurvits and Samorodnitsky"
+    authors: ["The Nguyen"]
+    type: paper
+    id: "arXiv:2612.40351v1"
+    location: "Proposition 1.1, §2.1, Theorem 1.4 and §6, Proposition 6.1"
+    relationship: adapts
+    note: "We use the row functional and adapt the deletion step with equal input and test vectors."
+    author_endorsement: not-contacted
+  - title: "A sharp Brégman–Minc bound for permanents"
+    authors: ["Suvrit Sra"]
+    type: paper
+    id: "https://hexagonmath.org/2610.00731v1"
+    location: "Theorem 1.1, Lemma 2.1 and Theorem 5.4"
+    relationship: independently-proves
+    note: "The marginal Gamma bound is proved here by pairing swaps. Sra proves it and characterizes equality for a transformed permanent."
+    author_endorsement: not-contacted
+  - title: "An explicit Frobenius corollary of established marginal entropy bounds for permanents"
+    authors: ["Alec Kriebel"]
+    type: paper
+    id: "doi:10.5281/zenodo.23430776"
+    location: "v1.0, Corollary 1 p. 1, equal blocks p. 3, discussion in §5"
+    relationship: background
+    note: "The bound exp(−n + e⁴ G (1 + log n)) already answers the polynomial question. Equal blocks require exponent at least g/2 at integer budget g."
+    author_endorsement: not-contacted
+  - title: "Deterministic relative approximation of permanents by a regularized determinant bound"
+    authors: ["Peiwei Wu", "Qian Peng"]
+    type: paper
+    id: "doi:10.5281/zenodo.25764958"
+    location: "30 December 2026, §§1.2 and 3.7, pp. 3 and 14"
+    relationship: background
+    note: "Spectral estimate for doubly stochastic matrices and approximation algorithms."
+    author_endorsement: not-contacted
+  - title: "A sharp permanent bound at small Frobenius density"
+    type: other
+    relationship: other
+    location: "informal-proof.md"
+    note: "Companion proof of the five statements. Historical priority is unknown."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/3277add1c37e23653991faf650d50e8ba22f5312/PaperLib/Combinatorics/MatchingEnumeration/PermanentCapacity.lean"
+    relationship: independent
+    note: "permanent_le_prod_bregmanWeight_div_of_rowSum_eq_one uses entry caps. permanent_ge_factorial_div_pow_of_mem_doublyStochastic gives the external lower bound. Source comparison only."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/3277add1c37e23653991faf650d50e8ba22f5312/PaperLib/Combinatorics/MatchingEnumeration/BregmanEquality.lean"
+    relationship: independent
+    note: "nat_permanent_eq_prod_bregmanWeight_iff covers Boolean matrices with positive permanent. It does not give the weighted budget rigidity theorem."
+  - id: "https://github.com/google-deepmind/formal-papers/tree/3277add1c37e23653991faf650d50e8ba22f5312/PaperLib/LinearAlgebra/Permanent"
+    relationship: independent
+    note: "BlockDiagonal.lean permanent_blockDiagonal and KroneckerBounds.lean permanent_allOnes give ingredients for the witness. No proof code reused."
+  - id: "https://github.com/google-deepmind/formal-papers-2025/blob/2b76adaaed316373e74e4d8467083fc1f8d8b6c7/arxiv/2502.12787/Papers/arxiv_2502_12787/Theorem1.lean"
+    relationship: independent
+    note: "Papers.arxiv_2502_12787.theorem1_8 and theorem1_8_eq_iff give the Boolean maximum and equality criterion. With kn ones and n = gk, scaling the k-regular rows by 1/k gives the corresponding special case."
+  - id: "https://github.com/google-deepmind/formal-papers-2025/blob/2b76adaaed316373e74e4d8467083fc1f8d8b6c7/arxiv/2502.12787/Papers/arxiv_2502_12787/Defs.lean"
+    relationship: independent
+    note: "Papers.arxiv_2502_12787.permanent_repeatAllOnes counts (k!)^g before scaling the blocks in the witness."
+  - id: "https://github.com/OurGoldbachProofs/Our-Proof-Nero/blob/a1eb3a8520dc674a757492d5e851659176be4fae/Counting%20prime%20pyramids/Lean/Weights.lean"
+    relationship: independent
+    note: "The private lemma Q404.rounded_le applied to kA yields the exact upper value under the entry cap 1/k. Q404.weighted_permanent_le gives a coarser estimate."
+  - id: "https://github.com/jtraverso/latinon-entropy-ldp-lean/blob/86429c6fafc19f783f05ae0c5f9b90e2a6d87c0e/PermanentCap.lean"
+    relationship: independent
+    note: "LatinonEntropy.permanent_le_exp_cap and log_permanent_cap give polynomial losses for fixed integer m under the cap m/n."
+  - id: "https://github.com/cslib-community/cslib-frontier/blob/c123fffb731672c8aadd5b431cae4a5a612ee344/CslibFrontier/Foundations/Combinatorics/Bregman.lean"
+    relationship: independent
+    note: "Matrix.permanent_le_factorial_rpow_card_div covers regular Boolean rows. Matrix.permanent_eq_prod_factorial_rpow_of_eq_ite gives equality examples."
+  - id: "https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/InformationTheory/BregmanPermanent.lean"
+    relationship: independent
+    note: "InformationTheory.permanent_le_prod_factorial_rpow gives the Boolean support bound, which specializes to regular rows before scaling."
+  - id: "https://github.com/karlesmarin/formalizations/blob/eda46e8cebf6115520c68b09c5653229c79c5cbb/Formalizations/Combinatorics/Permanent/Bregman.lean"
+    relationship: independent
+    note: "Bregman.permanent_le gives the Boolean support bound, including the regular case."
+  - id: "https://github.com/OurGoldbachProofs/Our-Proof-Nero/blob/a1eb3a8520dc674a757492d5e851659176be4fae/Counting%20prime%20pyramids/Lean/UpperBregman.lean"
+    relationship: independent
+    note: "Bregman.permanent_le supplies the Boolean inequality used in the rounding proof. The file also appears in karlesmarin/formalizations."
+  - id: "https://github.com/crowdsharp/slices/blob/9a9dc14e8b24165425fc8cfafe1a52b5dd306090/summits/summit-bregman-minc-permanent-upper/SharpBoundsTarget.lean"
+    relationship: independent
+    note: "Bregman.permanent_le includes the Boolean regular case before scaling."
+status:
+  scope: >-
+    The solution proves all five targets. The explicit asymptotic is one-sided.
+    The lower bound in the doubly stochastic case is cited only. The counts exclude
+    the deliberate placeholders in the independent Challenge module.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Barvinok.sharp"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Barvinok.sharp_log"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Barvinok.exact_maximum"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Barvinok.attained"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Barvinok.asymptotic"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5/5.6", "Claude Fable 5.2", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      framework: "Lean 4, Lake and Mathlib"
+      tool_setup: "Lean 4.37.1 and Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf. Checked builds, axioms and independent kernel replay."
+      prompting_notes: "Formalize the upper bound, exact equality and asymptotic at the specified density."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+fidelity:
+  divergences: >-
+    Unit column sums are unnecessary for the upper bound. The exponential statement
+    includes zero permanent. The log statement requires positivity. Two equivalences
+    to Fin g × Fin k encode the independent permutations for n = g k. The witness
+    exists for every positive k. The sharp bound uses k ≥ 10⁹. No optimality is
+    asserted for fractional budgets.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: >-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+alignment:
+  namespace: "Barvinok"
+  statements:
+    - source: "Strengthening of the upper bound asked for in Oberwolfach Report 44/2008, §9, pp. 2549–2550. See informal-proof.md, §§1–6"
+      lean: "Barvinok.sharp"
+      module: "Challenge"
+      status: "complete"
+      note: "Exponential upper bound for 0 < γ/n ≤ 10⁻⁹."
+    - source: "Strengthening of the upper bound asked for in Oberwolfach Report 44/2008, §9, pp. 2549–2550. See informal-proof.md, §§1–6"
+      lean: "Barvinok.sharp_log"
+      module: "Challenge"
+      status: "complete"
+      note: "Log form at positive permanent."
+    - source: "Additional extremal result in informal-proof.md, §6. The question in Oberwolfach Report 44/2008, §9 asks only for polynomial factors."
+      lean: "Barvinok.exact_maximum"
+      module: "Challenge"
+      status: "complete"
+      note: "Exact bound and equality iff independently permuted uniform blocks for k ≥ 10⁹."
+    - source: "Additional extremal result in informal-proof.md, §6. The question in Oberwolfach Report 44/2008, §9 asks only for polynomial factors."
+      lean: "Barvinok.attained"
+      module: "Challenge"
+      status: "complete"
+      note: "Attainment at every positive block size."
+    - source: "Oberwolfach Report 44/2008, §9, pp. 2549–2550, upper bound for fixed budget. See informal-proof.md, §6"
+      lean: "Barvinok.asymptotic"
+      module: "Challenge"
+      status: "complete"
+      note: "Explicit relative upper correction 6γ²/n for fixed γ ≥ 1 and sufficiently large n."
+acknowledgements: "Lean and Mathlib. The proof code was written for this project."

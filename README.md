@@ -281,6 +281,7 @@ These projects give new bounds, special cases or extensions. Some asymptotic con
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
+| [barvinok-permanent](barvinok-permanent/) | Sharp upper bound for row-stochastic permanents when the squared Frobenius budget per row is at most 10⁻⁹. For positive integer budgets dividing the order, equality characterizes uniform blocks of equal size (Barvinok–Samorodnitsky, Oberwolfach Report 44/2008, §9). | Pending submission |
 | [brualdi-interchange-diameter](brualdi-interchange-diameter/) | For r × c binary matrices with equal row and column sums, the interchange distance is at most rc/4 minus an agreement term plus o(rc), uniformly in the margins and the aspect ratio, and the agreement correction is sharp to leading order; for every size it is at most (2 − π²/6)rc < 0.3551rc. Brualdi's exact rc/4 conjecture remains open | Pending submission |
 | [brualdi-shen-stability](brualdi-shen-stability/) | For positive even m ≤ n, every Eulerian orientation of Kₘ,ₙ decomposes into directed four-cycles if m⁶ ≤ 2n. For sufficiently large m, any counterexample lies within 390 mn m^(−1/400000) edits of a balanced paired signed staircase. | — |
 | [cao](cao/) | Extending [the gauge bound](bourin-monotone-pair/), the constant 2 in Cao’s Question 6.4 holds directly for every two-sided unitarily invariant matrix norm, every monotone positive semidefinite pair and every normal middle matrix. | Pending submission |
