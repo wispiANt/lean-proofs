@@ -1,0 +1,33 @@
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.Data.Finset.Powerset
+
+@[expose] public section
+
+namespace OneSymbol
+variable {n k : ℕ}
+
+def Agrees (F : Finset (Fin n → Fin k)) : Prop :=
+  ∀ x ∈ F, ∀ y ∈ F, ∃ i, x i = y i
+
+def StableWords (G : Subgroup (Equiv.Perm (Fin n))) (F : Finset (Fin n → Fin k)) : Prop :=
+  ∀ g ∈ G, ∀ x ∈ F, x ∘ g.symm ∈ F
+
+def StableSets (G : Subgroup (Equiv.Perm (Fin n))) (B : Finset (Finset (Fin n))) : Prop :=
+  ∀ g ∈ G, ∀ S ∈ B, S.map g.toEmbedding ∈ B
+
+def Increasing (B : Finset (Finset (Fin n))) : Prop :=
+  ∀ S ∈ B, ∀ T : Finset (Fin n), S ⊆ T → T ∈ B
+
+def Meets (B : Finset (Finset (Fin n))) : Prop :=
+  ∀ S ∈ B, ∀ T ∈ B, (S ∩ T).Nonempty
+
+noncomputable def mass (p : ℝ) (B : Finset (Finset (Fin n))) : ℝ :=
+  ∑ S ∈ B, p ^ S.card * (1 - p) ^ (n - S.card)
+
+noncomputable def loss (F : Finset (Fin n → Fin k)) : ℝ :=
+  -Real.log ((F.card : ℝ) / (k : ℝ) ^ n)
+
+end OneSymbol

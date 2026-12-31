@@ -1,0 +1,103 @@
+version: "v0.4"
+project:
+  name: "Growing-alphabet one-symbol comparison"
+  description: >-
+    For k tending to infinity with k² log(k)/n tending to a positive finite h,
+    every intersecting family of words of loss D at most D₀ n/k admits an
+    increasing intersecting family of sets with the same site symmetry
+    and loss at bias 1/k at most D + O_{D₀,h}((n/k) log(log k)/log k).
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05D40"]
+sources:
+  - title: "On symmetric intersecting families of vectors"
+    authors: ["Sean Eberhard", "Jeff Kahn", "Bhargav Narayanan", "Sophie Spirkl"]
+    contributors:
+      - {name: "Sean Eberhard", role: problem-proposer}
+      - {name: "Jeff Kahn", role: problem-proposer}
+      - {name: "Bhargav Narayanan", role: problem-proposer}
+      - {name: "Sophie Spirkl", role: problem-proposer}
+    type: paper
+    id: "arXiv:1909.11578v4"
+    location: "§4, p. 5, discussion of set-intersecting families"
+    relationship: background
+    note: "The authors ask whether every largest symmetric intersecting family is set-intersecting. We compare sizes in a growing-alphabet window."
+    author_endorsement: not-contacted
+  - title: "A second moment proof of the spread lemma"
+    authors: ["Elchanan Mossel", "Jonathan Niles-Weed", "Nike Sun", "Ilias Zadik"]
+    type: paper
+    id: "arXiv:2209.11347v2"
+    location: "Definition 1.1 and Theorem 1.2, pp. 1–2"
+    relationship: formalizes
+    note: "OneSymbol.spread gives the failure bound for real weights on the support."
+    author_endorsement: not-contacted
+  - title: "Proof of the growing-alphabet one-symbol comparison"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+related_formalizations:
+  - id: "https://github.com/thatnealpatel/proofs/blob/523bc69e76a9b500ea3fc45731b69bb0474a4dba/Proofs/Sorry/Erdos/Erdos20/SpreadLemma.lean"
+    relationship: other
+    note: >-
+      Adapted the MIT-licensed proof through SpreadLemma.fail_prob_le_biased
+      to real weights. See LICENSE-Patel and README.md.
+  - id: "https://github.com/wispiANt/lean-proofs/blob/edc0fb5ae47b50fd1f8862c42c070c54777a46bc/ekns/Solution.lean"
+    relationship: other
+    note: "EKNS.eight refutes the universal claim at length eight."
+  - id: "https://github.com/facebookresearch/atlas-lean/blob/97ec02d03393309886ba140f7e76d8f2a7438b6f/library/MathlibExt/Combinatorics/SetFamily/SpreadLemma.lean"
+    relationship: other
+    note: "Finset.spread_containment states the spread bound for probability laws."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/f46b1d70369c9e78cf9f779fffcbb993c8c8dfae/PaperLib/Combinatorics/SetFamily/SpreadLemma.lean"
+    relationship: other
+    note: "PaperLib.SetFamily.spread_lemma treats spread families with an adjustable error."
+  - id: "https://github.com/cslib-community/cslib-frontier/blob/c123fffb731672c8aadd5b431cae4a5a612ee344/CslibFrontier/Foundations/Combinatorics/SetFamily/SpreadLemmaAndSunflowerBound.lean"
+    relationship: other
+    note: "Cslib.SetFamily.rat_spread_lemma treats spread families with rational parameters."
+status:
+  scope: "Growing-alphabet comparison with arbitrary site symmetry. This does not classify exact maximizers for fixed or growing alphabets."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "OneSymbol.comparison"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5/5.6", "Claude Fable 5.2", "GPT-6.2 Sol", "GPT-6.2/6.3 Astra", "Gemini 4 Neon"]
+      tool_setup: "Lean 4.36.0 and Lake with Mathlib"
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus 5.5/5.6", "GPT-6.2/6.3 Astra"]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the standalone Challenge, statements, definitions, proof argument and build configuration. Review of the adapted spread proof included its statements and selected proof bodies. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+fidelity:
+  divergences: >-
+    Site actions are represented by their permutation images. The challenge
+    excludes empty families to encode finite logarithmic loss.
+alignment:
+  namespace: OneSymbol
+  statements:
+    - source: "Growing-alphabet loss comparison"
+      lean: "OneSymbol.comparison"
+      module: Challenge
+      status: complete
+    - source: "Spread lemma, Theorem 1.2 in failure form"
+      lean: "OneSymbol.spread"
+      module: OneSymbol.Rate
+      status: complete
+acknowledgements: "Lean, Mathlib and Neal Patel for the spread argument."
