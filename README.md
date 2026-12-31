@@ -32,6 +32,7 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
+| [alon-three](alon-three/) | For every c < 1/2 and all sufficiently large n, an n-vertex graph of chromatic number three can have independence number greater than cn and require linearly many vertices to meet every maximum independent set (Alon, OWR 1/2022, Problem 5). | Pending submission |
 | [spanning-tournament](spanning-tournament/) | Every (2k−1)-strong semicomplete digraph on at least 2k+1 vertices contains a spanning k-strong tournament for k ≥ 1 (Bang-Jensen–Jordán, Conjecture 2.3.4). | Pending submission |
 | [stiebitz-critical](stiebitz-critical/) | For k ≥ 4 and n ≥ 1, every n-vertex subgraph of a k-critical graph occurs as an induced subgraph of a k-critical graph with at most (5k + 13)n vertices (Stiebitz, Problem 4.67). | Pending submission |
 | [cubic-trd](cubic-trd/) | Every connected cubic graph has a total restrained dominating set of size at most half its order (Henning and Yeo, Conjecture 18.16). | Pending submission |

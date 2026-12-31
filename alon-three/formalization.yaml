@@ -1,0 +1,114 @@
+version: "v0.4"
+project:
+  name: "Hitting all maximum independent sets in three-colorable graphs"
+  description: >-
+    A counterexample to Alon's bounded-color conjecture. For each real c below
+    one half, every sufficiently large order n admits a graph with chromatic number
+    three, independence number greater than cn and linear hitting number for
+    maximum independent sets.
+  authors: [wispiANt]
+  responsible_maintainers: [wispiANt]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C69", "05C15"]
+sources:
+  - title: "Hitting all maximum independent sets"
+    contributors:
+      - name: Noga Alon
+        role: problem-proposer
+    type: problem
+    id: "https://doi.org/10.4171/OWR/2022/1"
+    location: "Graph Theory, OWR 1/2022, Problem Session, item 5, p. 67"
+    relationship: adapts
+    note: "Noga Alon asked whether bounded chromatic number implies hitting number o(n). This project supplies a counterexample with chromatic number three and independence density above any fixed c below one half."
+  - title: "Hitting all maximum independent sets"
+    authors: [Noga Alon]
+    id: "https://arxiv.org/abs/2103.05998v2"
+    relationship: adapts
+    note: "Theorem 1.4 supplies the cube method adapted here."
+  - title: "Hitting maximum independent sets in three-colourable graphs"
+    authors: ["21ybv"]
+    id: "https://doi.org/10.5281/zenodo.25219745"
+    relationship: background
+    location: "Abstract"
+    note: "The abstract reports no uniform power saving below a minimum-degree threshold. The present proof does not depend on this result."
+related_formalizations:
+  - id: "https://github.com/mbucic4/maximum-independent-sets-palomar/tree/11c48503ce37da52177d043aeb3a15ba3d757c8e"
+    relationship: adapts
+    note: >-
+      Matija Bucić and OpenAI Codex, MaximumIndependentSets.at_density.
+      The mathematical approach uses their frame and erasure method.
+      Fourteen unmodified Transversals modules supply allocation, placement, quotas, graph and erasure infrastructure, directory records and the tester under Apache-2.0.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/a530d936fc0a53e9ce478e3e6e5d33033104bbaf/PaperLib/Combinatorics/SimpleGraph/MaxIndepHitting.lean"
+    relationship: other
+    note: "SimpleGraph.IsMaxIndepTransversal treats the same hitting condition. This development states the quantifier directly."
+  - id: "https://github.com/google-deepmind/formal-papers-2024/blob/386f845dce130a8604f86e8df99303918c544a9f/arxiv/2405.18264/Papers/arxiv_2405_18264/InducedBipartite.lean"
+    relationship: other
+    note: "isLittleO_hittingNum_fin_of_isInducedSubgraphFree_completeBipartiteGraph gives an upper bound under a further induced-subgraph restriction."
+status:
+  scope: >-
+    The unconditional main theorem in Solution.lean, including exact chromatic
+    number three at all sufficiently large orders. The Challenge stub is separate from this proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      tool_setup: "Lean 4 and Mathlib with local Lake builds"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Cloud Linux"
+      prompting_notes: "Translate the proposed paper proof and check each module."
+  spend_usd: "not tracked"
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+fidelity:
+  divergences: "The target is unconditional. The initial block uses dyadic choices of multiplicity and omissions. The filled rise uses the upstream allocation bound of 500 m² and minimum width 32. The descent uses the upstream integer potential at twice the growth parameter with a shifted loss exponent and an explicit allowance for rounding."
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review compared the standalone Challenge and solution with the source, examined the definitions, proof structure and selected proofs, and checked the build configuration and recorded verification evidence. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+alignment:
+  namespace: AlonThree
+  statements:
+    - source: "OWR 1/2022, Problem Session, item 5, p. 67"
+      lean: AlonThree.counterexample
+      module: Solution
+      status: proved
+    - source: "informal-proof.md, The cube seed and Choosing a message"
+      lean: AlonThree.exists_seed
+      module: AlonThree.Seed
+      status: proved
+    - source: "informal-proof.md, One filled rise"
+      lean: AlonThree.Rise.eventual_step
+      module: AlonThree.RiseStep
+      status: proved
+    - source: "informal-proof.md, Iterating the rise, first rise"
+      lean: AlonThree.exists_initial
+      module: AlonThree.Initial
+      status: proved
+    - source: "informal-proof.md, Iterating the rise, tower estimates"
+      lean: AlonThree.Stage.surviving_tower
+      module: AlonThree.Survive
+      status: proved
+    - source: "informal-proof.md, Descent and Erasures"
+      lean: AlonThree.Plan.uniform
+      module: AlonThree.Assemble
+      status: proved
+    - source: "informal-proof.md, Every sufficiently large order"
+      lean: AlonThree.of_construction
+      module: AlonThree.Finish
+      status: proved
+      note: "Conditional on Construction c."
+acknowledgements: "Mathlib, Noga Alon, Matija Bucić, Cinna Davis and OpenAI Codex."
