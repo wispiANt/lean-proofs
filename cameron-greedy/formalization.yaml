@@ -1,0 +1,96 @@
+version: "v0.4"
+project:
+  name: "Greedy bases on uniform subsets"
+  description: >-
+    Every greedy base for the symmetric or alternating group on r-subsets
+    of n letters has length strictly below five times the minimum base size
+    when 2 ≤ r and 2r < n. This includes every choice among largest orbits.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20B15", "20B30"]
+sources:
+  - title: "Greedy bases for primitive groups"
+    authors: ["Coen del Valle"]
+    contributors:
+      - name: "Peter J. Cameron"
+        role: problem-proposer
+    type: paper
+    id: "doi:10.4171/OWR/2025/16"
+    location: "OWR 16/2025, pp. 697–698, Conjecture 1"
+    relationship: adapts
+    note: "Del Valle attributes Conjecture 1 to Cameron (1999). It asks for an absolute factor for all finite primitive permutation groups. Both results here prove special cases on uniform subsets."
+    author_endorsement: not-contacted
+  - title: "On Cameron's Greedy Conjecture"
+    authors: ["Coen del Valle", "Colva M. Roney-Dougal"]
+    type: paper
+    id: "arXiv:2503.23964v1"
+    location: "Theorem 1.2 (p. 2), Section 2, Algorithm 2.1 and Theorem 2.9 (p. 7)"
+    relationship: adapts
+    note: "The proof adapts the membership cells and marginal binomial ratios. Theorem 2.9 gives the sharper factor 17/10 for n ≥ 4r²."
+    author_endorsement: not-contacted
+  - title: "Greedy bases on uniform subsets"
+    type: other
+    location: "informal-proof.md"
+    relationship: other
+    note: "Proof using the exact binary entropy and a bound on the largest cell."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/a530d936fc0a53e9ce478e3e6e5d33033104bbaf/PaperLib/GroupTheory/Perm/PermutationBase/Defs.lean"
+    relationship: independent
+    note: "PaperLib.MulAction.IsRegularTuple and PaperLib.MulAction.baseSize describe the minimum via tuples. No greedy bound or code from this file is used."
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/20ae8a5501ee5723520886dcce0052971b6901a7/TauCeti/GroupTheory/GroupAction/Stabilizer/Chain.lean"
+    relationship: independent
+    note: "Subgroup.stabilizerChain and prod_ncard_orbit_stabilizerChain_eq_card relate orbit sizes to group order. No greedy bound or code from this file is used."
+status:
+  scope: "Both uniform subset actions. The general primitive-group conjecture is outside the formalization."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "CameronGreedy.symmetric_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "CameronGreedy.alternating_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      framework: "OpenAI agent environment"
+      tool_setup: "Lean 4.36.0, Lake and Mathlib."
+      prompting_notes: "Audit a proposed argument and formalize the resulting proof."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development. No human mathematical review is claimed.
+fidelity:
+  divergences: >-
+    The two statements give an explicit factor for uniform subsets. They quantify
+    over every greedy list and leave the other primitive actions to separate results.
+    Theorem 2.9 of arXiv:2503.23964v1 already gives factor 17/10 for n ≥ 4r².
+alignment:
+  namespace: CameronGreedy
+  statements:
+    - source: "Cameron conjecture, symmetric group on uniform subsets, 2 ≤ r and 2r < n."
+      lean: "CameronGreedy.symmetric_bound"
+      module: Challenge
+      status: complete
+    - source: "Cameron conjecture, alternating group on uniform subsets, 2 ≤ r and 2r < n."
+      lean: "CameronGreedy.alternating_bound"
+      module: Challenge
+      status: complete
+acknowledgements: "Lean and Mathlib. Build configuration follows the Apache-2.0 lean-proofs layout. No third-party Lean proofs were copied. See README.md for provenance."

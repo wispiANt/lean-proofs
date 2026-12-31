@@ -299,6 +299,15 @@ These projects give new bounds, special cases or extensions. Some asymptotic con
 
 </details>
 
+<details>
+<summary>Permutation groups</summary>
+
+| Folder | Result | Palomar ID |
+| --- | --- | --- |
+| [cameron-greedy](cameron-greedy/) | For Sₙ and Aₙ acting on r-subsets with 2 ≤ r < n/2, every greedy base has length strictly less than five times the minimum base size, including all choices among tied orbits. | Pending submission |
+
+</details>
+
 ## Formalizations of known theorems
 
 Some of these proofs differ from the published arguments. Each folder explains the approach.
