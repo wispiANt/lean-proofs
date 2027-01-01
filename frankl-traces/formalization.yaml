@@ -1,0 +1,162 @@
+version: "v0.4"
+project:
+  name: "Frankl's bound for antichains of bounded VC dimension"
+  description: >-
+    If n ≥ 2d and no (d+1)-set is shattered by an antichain F on n points,
+    then F has at most binom(n,d) members. More strongly, their weights
+    max(n-d, |A|, n-|A|) sum to at most (n-d) binom(n,d).
+    Polynomial interpolation along cube edges gives the dimension estimate.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05D05"]
+sources:
+  - title: "Interpolation along Boolean cube edges"
+    type: other
+    relationship: other
+    location: "informal-proof.md (in the submitted package)"
+    note: "Companion argument including the weighted strengthening."
+  - title: "Traces of antichains"
+    authors: ["Peter Frankl"]
+    contributors:
+      - name: Peter Frankl
+        role: problem-proposer
+    id: "doi:10.1007/BF01788682"
+    type: paper
+    relationship: background
+    location: "Graphs and Combinatorics 5 (1989), 295–299"
+    note: "Original question attributed by the two restatements below. They credit Frankl with d ≤ 2. Only the publication record was verified directly."
+    author_endorsement: not-contacted
+  - title: "Four-vertex traces of finite sets"
+    authors: ["Peter Frankl", "Jian Wang"]
+    contributors:
+      - name: Peter Frankl
+        role: problem-proposer
+    id: "arXiv:2301.05830v1"
+    type: paper
+    relationship: adapts
+    location: "Conjecture 4.8, p. 13"
+    note: "Frankl's question with k nonnegative, translated as Frankl.frankl with d = k. The proof is supplied here."
+    author_endorsement: not-contacted
+  - title: "Largest Sperner families with bounded VC-dimension"
+    authors: ["Gennian Ge", "Hanyu Wang", "Zixiang Xu", "Yixuan Zhang"]
+    contributors:
+      - name: Peter Frankl
+        role: problem-proposer
+    id: "arXiv:2611.06860v1"
+    type: paper
+    relationship: adapts
+    location: "Conjecture 1.1 and Theorem 1.2, p. 1"
+    note: "The positive-d version of Frankl's conjecture proved here. Their theorem treats fixed d ≥ 3 and sufficiently large n, including equality cases."
+    author_endorsement: not-contacted
+  - title: "Sperner families of bounded VC-dimension"
+    authors: ["R. P. Anstee", "A. Sali"]
+    id: "doi:10.1016/S0012-365X(96)00137-9"
+    type: paper
+    relationship: background
+    location: "Discrete Mathematics 175 (1997), 13–21"
+    note: "The two restatements above credit this work with d = 3. The original text was unavailable."
+  - title: "A note on linear Sperner families"
+    authors: ["Gábor Hegedűs", "Lajos Rónyai"]
+    id: "arXiv:1702.00569v1"
+    type: paper
+    relationship: background
+    location: "Theorem 1.1 and Corollary 1.3, pp. 4–6"
+    note: "A level of a positive integer weighted sum, with forbidden size ℓ = d+1 and n ≥ 2d+2."
+  - title: "The Frankl-Pach upper bound is not tight for any uniformity"
+    authors: ["Gennian Ge", "Zixiang Xu", "Chi Hoi Yip", "Shengtong Zhang", "Xiaochen Zhao"]
+    id: "arXiv:2412.11901v2"
+    type: paper
+    relationship: background
+    location: "Theorems 1.3 and 1.4, p. 2"
+    note: "The Frankl–Pach bound for (d+1)-uniform families and a strict improvement for d ≥ 2 and n ≥ 2d+2."
+  - title: "Katona’s Shadow Equality Persists under Bounded VC-Dimension"
+    authors: ["Xiaochen Zhao", "Gennian Ge"]
+    contributors:
+      - name: Peter Frankl
+        role: problem-proposer
+    id: "arXiv:2611.24505v1"
+    type: paper
+    relationship: adapts
+    location: "Conjectures 4.1–4.2 and Proposition 4.3, p. 7. Theorems 1.2 and 4.4, pp. 2 and 8."
+    note: "Conjecture 4.2 restates Frankl's positive-d conjecture, proved here as Frankl.frankl. The stronger shadow question 4.1 implies it. The authors treat uniform families and d = 1, 2. The general shadow problem remains separate."
+    author_endorsement: not-contacted
+  - title: "Frankl's conjecture on Sperner families of bounded VC-dimension"
+    authors: ["XunDi Bai"]
+    id: "doi:10.5281/zenodo.25558364"
+    type: paper
+    relationship: background
+    location: "Version 2, Theorems 1.2–1.4, pp. 3–4"
+    note: "Cardinality for d ≤ 6, n ≤ 2d+2, n ≥ binom(d,2)+8 or d ≥ 2 with n ≥ 2d log₂ d, and an asymptotic improvement. The truncated LYM bound implies the weighted inequality for d ≤ 5 or at most one rank strictly between d and n-d."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/8391c739c56881e15eedc60678b787bd7d558f9f/PaperLib/Combinatorics/SetFamily/FranklPach.lean#L632"
+    relationship: independent
+    note: "Finset.card_le_choose_of_sized_vcDim_le proves the (d+1)-uniform bound."
+  - id: "https://github.com/google-deepmind/formal-papers-2024/tree/fa87d36320a2618e0579d4e98164f5dd451ec118/arxiv/2412.11901/Papers/arxiv_2412_11901"
+    relationship: independent
+    note: >-
+      In namespace Papers.arxiv_2412_11901, ShadowBound.lean proves card_le_card_shadow_of_sized_vcDim_le and
+      card_le_choose_of_subset_powersetCard_vcDim_le for (d+1)-uniform families.
+      MainTheorem.lean proves card_lt_choose_of_sized_vcDim_le for d ≥ 1 and n ≥ 2d+2.
+  - id: "doi:10.5281/zenodo.25558364"
+    relationship: independent
+    note: >-
+      Bai v2 §20, Table 4 reports Frankl.card_le_choose_le_six, Frankl.frankl_two_mul_add_two,
+      Frankl.card_le_choose_of_choose_two_add_le, Frankl.card_le_choose_of_logb_le,
+      Frankl.exists_threshold, Frankl.truncatedLYM_one_middle_size and Frankl.truncatedLYM_le_five.
+      These cover restricted ranges. The separate Lean archive was unavailable for verification.
+status:
+  scope: "Both inequalities for all natural n and d with n ≥ 2d. Counts refer to Solution. Challenge contains only statements and definitions with deliberate target placeholders."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Frankl.weighted
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Frankl.frankl
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      tool_setup: "Lean 4 with Mathlib, Lake builds, axiom inspection and external sanity proofs."
+      prompting_notes: "Audit an interpolation argument and formalize both inequalities."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+fidelity:
+  divergences: >-
+    Fin n labels the points starting at zero. Finset.Shatters uses the full trace.
+    The d = 0 case follows Frankl and Wang. The weighted estimate strengthens the stated question.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development.
+
+    No human mathematical review is claimed.
+alignment:
+  namespace: Frankl
+  statements:
+    - source: "Weighted inequality in the companion proof"
+      lean: Frankl.weighted
+      module: Challenge
+      status: complete
+      note: "Every member has weight at least n-d."
+    - source: "Frankl–Wang 4.8 and Ge–Wang–Xu–Zhang 1.1, also Zhao–Ge 4.2 for positive d"
+      lean: Frankl.frankl
+      module: Challenge
+      status: complete
+      note: "The bound holds including the zero endpoint."
+acknowledgements: "Lean 4 and Mathlib. No third-party Lean code was copied or adapted."
