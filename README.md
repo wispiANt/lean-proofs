@@ -299,6 +299,7 @@ These projects give new bounds, special cases or extensions. Some asymptotic con
 | [quadratic-signs](quadratic-signs/) | For centered quadratic forms in independent fair signs, each closed tail has probability above 2/15. For nonzero forms each strict tail has probability at least 1/8, with equality characterized. | Pending submission |
 | [recht-re-gram-means](recht-re-gram-means/) | Two uniform rate estimates for the worst ratio in Recht and Ré’s expected Gram comparison, which De Sa disproved, and a six-label violation in dimension 16 | Pending submission |
 | [simultaneous-cubes](simultaneous-cubes/) | Square integer matrices with every entry at least 2 and determinant 1 both before and after entrywise cubing exist for every order n ≥ 4. There are infinitely many for each fixed n ≥ 6. Order 3 remains outside this result. | Pending submission |
+| [stabilizer-extent-gap](stabilizer-extent-gap/) | For two unit n-qubit states, the maximum stabilizer extent ratio lies between $2^{n-O(\sqrt n)}$ and $O(2^n/n^2)$ (Heimendahl et al., Oberwolfach Report 49/2021, p. 2682). | Pending submission |
 | [weighted-freewan-hayajneh](weighted-freewan-hayajneh/) | Freewan–Hayajneh’s Conjecture 3 for s, r ≥ 1, every weight t in [0, 1] and every p > 0, in every unitarily invariant norm: ‖Σᵢ (Aᵢˢ #ₜ Bᵢˢ)ʳ‖ ≤ ‖(A^((1−t)srp/2) B^(tsrp) A^((1−t)srp/2))^(1/p)‖ | Pending submission |
 
 </details>

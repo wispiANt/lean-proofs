@@ -1,0 +1,168 @@
+version: "v0.4"
+project:
+  name: The exponential rate of the stabilizer extent gap
+  description: >-
+    For pairs of unit n-qubit states the maximum extent ratio has nth root tending to two
+    and is little-o of two to the n. The upper estimate also holds for unequal widths.
+  authors: [wispiANt]
+  responsible_maintainers: [wispiANt]
+  license: Apache-2.0
+classification:
+  arxiv: [quant-ph, math.CO]
+  msc2020: ["81P45", "05D40"]
+sources:
+  - title: The exponential rate of the stabilizer extent gap
+    type: other
+    relationship: other
+    location: informal-proof.md (in the submitted package)
+    note: Companion argument following the formal proof.
+  - title: Stabilizer extent is not multiplicative
+    type: paper
+    id: "https://ems.press/content/serial-article-files/46927"
+    authors: [Arne Heimendahl, Felipe Montealegre-Mora, Frank Vallentin, David Gross]
+    contributors:
+      - name: Arne Heimendahl
+        role: problem-proposer
+    location: "Oberwolfach Report 49/2021, pp. 2680–2682, Open questions on p. 2682"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: The contribution by Heimendahl reports joint work with the other three authors. The question asks how large the gap can get.
+  - title: Stabilizer extent is not multiplicative
+    authors: [Arne Heimendahl, Felipe Montealegre-Mora, Frank Vallentin, David Gross]
+    type: paper
+    id: "arXiv:2007.04363v3"
+    location: "Theorem 1, pp. 2–3. Quantum 5, 400 (2021)"
+    relationship: background
+    note: Strict failure for conjugate Haar pairs in large dimension.
+  - title: Refutation of Multiplicativity of Stabilizer Fidelity for Clifford Magic States (PC-004517)
+    authors: [Qingyun Qian]
+    type: other
+    id: "https://github.com/QingyunQian/OpenProblemHunter/blob/2db8f033231fd5b85103f443cc15eb871e1f177a/problems/PC-004517-stabilizer-fidelity-multiplicativity/proof.md"
+    location: "Theorem 2, final extent inequality and its proof in Section 5"
+    relationship: background
+    note: Earlier two-copy cubic lower estimate with two-thirds power loss. The present proof improves the asymptotic loss to square root and gives a universal upper bound. No proof code reused.
+  - title: Simulation of quantum circuits by low-rank stabilizer decompositions
+    authors: [Sergey Bravyi, Dan Browne, Padraic Calpin, Earl Campbell, David Gosset, Mark Howard]
+    type: paper
+    id: "arXiv:1808.00128v2"
+    location: "Proposition 2 and Theorems 4–5. Quantum 3, 181 (2019)"
+    relationship: background
+    note: Stabilizer extent, duality and alignment background.
+  - title: Low-Degree Polynomials Are Good Extractors
+    authors: [Omar Alrabiah, Jesse Goodman, Jonathan Mosheiff, João Ribeiro]
+    type: paper
+    id: "arXiv:2405.10297v2"
+    location: "Lemma 6, p. 16"
+    relationship: adapts
+    note: Character moment identity, crediting Ben-Eliezer, Hod and Lovett. The formal proof derives a weighted inequality by toggling a cubic.
+  - title: Hilbert Functions and Low-Degree Randomness Extractors
+    authors: [Alexander Golovnev, Zeyu Guo, Pooya Hatami, Satyajeet Nagargoje, Chao Yan]
+    type: paper
+    id: "arXiv:2405.10277v1"
+    location: "Theorems 1.2, 1.3 and 1.6"
+    relationship: background
+    note: Related closure estimates. The proof here uses recursive affine bisection.
+  - title: New Proofs of Plünnecke-type Estimates for Product Sets in Groups
+    authors: [Giorgis Petridis]
+    type: paper
+    id: "arXiv:1101.3507v3"
+    location: "Proposition 2.1"
+    relationship: adapts
+    note: Adapt the minimal growth argument to a penalized dimension functional on binary subspaces.
+  - title: Critical pairs for the Product Singleton Bound
+    authors: [Diego Mirandola, Gilles Zémor]
+    type: paper
+    id: "arXiv:1501.06419v2"
+    location: "Theorem 3.3"
+    relationship: background
+    note: Related product-code rank inequality. The proof here uses binary pivot coordinates directly.
+  - title: Improved bounds on stabilizer extent and Clifford rank
+    authors: [Pulkit Sinha, Benjamin Lovitz]
+    type: paper
+    id: "arXiv:2610.06819v1"
+    location: "Section 4 and Appendix A, Lemma A.1, p. 28"
+    relationship: background
+    note: Affine phase description of the dictionary.
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2024/blob/fa87d36320a2618e0579d4e98164f5dd451ec118/arxiv/2409.06659/Papers/arxiv_2409_06659/StabilizerExtent.lean"
+    relationship: other
+    note: "Papers.arxiv_2409_06659.stabilizerExtent_tensor_le. Tensor submultiplicativity gives a lower bound of one for the ratio of unit inputs. No code reused."
+  - id: "https://github.com/google-deepmind/formal-papers-2021/blob/44d59df0aa601f2129f6a1eab8d44caedfddbccc/arxiv/2103.09999/Papers/arxiv_2103_09999/StabilizerExtent.lean"
+    relationship: other
+    note: "Papers.arxiv_2103_09999.stabilizerExtent_tState. This gives the extent of a single T state. No code reused."
+status:
+  scope: >-
+    The bounds, limits and attainment for the two-block ratio. These bounds leave the exact
+    multiplicative order undetermined. Counts apply to the solution and its proof dependencies.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: ExtentGap.bounds
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: ExtentGap.unequalWidths
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: ExtentGap.limits
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: ExtentGap.maximum
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      framework: Lean 4 and mathlib
+      tool_setup: Interactive proof development with Lake, Lean kernel checks and separate finite exploratory checks.
+      prompting_notes: Research and formalization of the two-block growth question.
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+fidelity:
+  divergences: >-
+    The report repeats the first factor. We take one extent from each state as in
+    submultiplicativity and specify a ratio and equal widths for the asymptotic question.
+    We use affine binary support and quadratic phases as the definition of stabilizer
+    representatives. Complex coefficients absorb arbitrary global phases.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the submitted Lean statements, definitions, proofs, and build configuration, including the standalone Challenge file. Reviews were conducted in separate sessions from development. No human mathematical review is claimed.
+alignment:
+  namespace: ExtentGap
+  statements:
+    - source: "Oberwolfach Report 49/2021, p. 2682, Open questions. Quantitative formulation"
+      lean: ExtentGap.bounds
+      module: Challenge
+      status: complete
+      note: Explicit estimates for every positive width. They determine the exponential rate and leave the order up to constant factors open.
+    - source: "Same question, unequal-width upper estimate"
+      lean: ExtentGap.unequalWidths
+      module: Challenge
+      status: complete
+      note: The denominator uses the full joint dictionary.
+    - source: "Same question, exponential rate and normalized limit"
+      lean: ExtentGap.limits
+      module: Challenge
+      status: complete
+      note: Both limits for the equal-width maximum.
+    - source: "Supporting result on the maximum in the quantitative formulation"
+      lean: ExtentGap.maximum
+      module: Challenge
+      status: complete
+      note: The supremum is attained at every width.
+acknowledgements: Lean 4 and mathlib.
