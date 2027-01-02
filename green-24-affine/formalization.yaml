@@ -1,0 +1,181 @@
+version: "v0.4"
+project:
+  name: "The maximum number of affine copies of {0, 1, 3} in a set of integers"
+  description: >-
+    For every positive n, the largest number of pairs (s,d) of integers
+    with d nonzero and s, s+d, s+3d in a set of n integers is
+    floor(n²/3) + 1 − n, plus one more if n = 7. Both signs count.
+    The proof gives a construction at each size.
+  authors: ["wispiANt"]
+  responsible_maintainers: ["wispiANt"]
+  license: Apache-2.0
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B30", "05D05"]
+sources:
+  - title: "Counting affine copies of a three-point set"
+    type: other
+    relationship: other
+    location: "informal-proof.md and Green24/Maximum.lean, Green24.exact_maximum"
+    note: "Account of the argument formalized here. Priority is unknown."
+  - title: "100 open problems"
+    authors: ["Ben Green"]
+    contributors:
+      - name: "Shirshendu Ganguly"
+        role: problem-proposer
+    id: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf"
+    type: paper
+    location: "December 2025 edition, Problem 24, p. 15"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Green reports the question from Robin Pemantle and tentatively
+      attributes it to Ganguly. We give an exact value for the signed,
+      nonconstant affine images. The comment suggests the leading term n²/3.
+  - title: "Affine Copies of Three-Point Patterns in Sets of Integers"
+    authors: ["Samuel Korsky"]
+    id: "arXiv:2609.02308v1"
+    type: paper
+    location: "Theorem 1.4, Lemma 2.3 and Section 5"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Earlier signed upper bound. We adapt the splitting modulo three
+      and prove the three-set estimate credited there to Lev and Pinchasi
+      for the coefficients we need, using a chain decomposition.
+  - title: "Maximising the number of solutions to linear equations"
+    authors: ["Žarko Ranđelović", "Xuancheng Shao", "Max Wenqiang Xu", "Shengtong Zhang", "Yuan Zhou"]
+    id: "arXiv:2609.06975v1"
+    type: paper
+    location: "Theorem 1.4 and Lemma 1.5"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Asymptotic framework for linear equations. Our induction works with finite sets directly."
+  - title: "Maximising the number of solutions to a linear equation in a set of integers"
+    authors: ["James Aaronson"]
+    id: "arXiv:1801.07135v4"
+    type: paper
+    relationship: background
+    location: "pp. 2–3, after (1.4), and reference [6] on p. 18"
+    note: "Cites S. Ganguly’s question and conjectures limsup 1/3. The equation count adds n constant solutions."
+  - title: "On the Number of Similar Instances of a Pattern in a Finite Set"
+    authors: ["Bernardo M. Ábrego", "Silvia Fernández-Merchant", "Daniel J. Katz", "Levon Kolesnikov"]
+    id: "doi:10.37236/4972"
+    type: paper
+    relationship: background
+    location: "Journal version, Construction 20 and Proposition 21, pp. 14–15"
+    note: "Construction for positive dilations at multiples of 96. Both orientations count here."
+  - title: "Affine copies of {0, 1, 3} in sets of integers"
+    authors: ["fenhollow"]
+    id: "doi:10.5281/zenodo.25136342"
+    type: other
+    relationship: background
+    location: "DataCite abstract"
+    note: "Reports the unrestricted asymptotic result, Lean proofs and an earlier certification. Proofs and certification unverified."
+  - title: "Affine copies of {0,1,3} in unions of integer intervals"
+    authors: ["Luís Iansen"]
+    id: "doi:10.5281/zenodo.25085529"
+    type: other
+    relationship: background
+    location: "DataCite abstract"
+    note: "Reports the eventual formula for boundedly many interval components."
+  - title: "A linear threshold and sharp component penalty for affine copies of (0,1,3)"
+    authors: ["Luís Iansen"]
+    id: "doi:10.5281/zenodo.25184177"
+    type: other
+    relationship: background
+    location: "DataCite abstract"
+    note: "Reports a linear threshold in the component bound. The related abstract doi:10.5281/zenodo.25290527 (Luís Inasen in metadata) concerns periodic profiles and inverse results."
+  - title: "Green’s Problem 24 on {0,1,3}-Copies: A Sharp Residue-Profile Bound for Sets with Few Step-3 Runs"
+    authors: ["Yi Yu"]
+    id: "doi:10.5281/zenodo.24699915"
+    type: other
+    relationship: background
+    location: "DataCite abstract"
+    note: >-
+      Few-run bound. Related abstracts at 10.5281/zenodo.24702262,
+      10.5281/zenodo.24706401, 10.5281/zenodo.24741043, 10.5281/zenodo.24741046
+      and 10.5281/zenodo.24741189 report fixed-profile or balance results.
+      Only these abstracts were checked.
+  - title: "affine-013 problem notes"
+    authors: ["wustep/maths"]
+    id: "https://github.com/wustep/maths/blob/88932b216e88460a5d20044ed8626bee08cf9049/problems/affine-013/PROBLEM.md"
+    type: other
+    relationship: background
+    location: "Moved endpoint and the count 18 at size seven"
+    note: "Earlier lower-bound values. Subtracting seven constants gives eleven copies."
+related_formalizations:
+  - id: "https://github.com/autonomy414941/truth-mines/tree/d2d1202e41dc6f5d2ab34a29b50cb165786d9277/TruthMines/AffineTriples"
+    relationship: other
+    note: >-
+      TruthMines.AffineTriples.exact_lower, bounded_remainder and eventual_exact
+      in Construction and Main give the baseline lower bound, bounded error
+      and equality from 10^84. Comparisons below and here use source inspection
+      without independent builds or transitive axiom checks.
+  - id: "git:c3afe27d8aa7175c7898f7b31291f9fc0bd276b6"
+    relationship: other
+    note: >-
+      kent234535, PR 380566, proofs/Green24.green_24.lean, AffineRows.upper
+      and lower characterize the maximum by elimination including n = 0.
+      OMA.solution assumes identification of the answer placeholder with
+      the algorithm. The variants.conjecture.R1 reductions and OMA.solution
+      lemmas (JaviSoto, Oceanswave, PhantasticUniverse and EugeneDraitsev,
+      including PR 383782) address the leading coefficient. Deldor14’s
+      lower_HL and upper_HL variants give weaker bounds.
+  - id: "https://github.com/vincentkoc/solved-conjectures/tree/77993a03d612b29cc19b3eea2cdcb48a152be783"
+    relationship: other
+    note: "Green24BalancedIntervalMaximum.maximum and canonical_lower give interval optimality for balanced row sizes at n ≥ 4."
+  - id: "https://github.com/google-deepmind/formal-papers-2026/tree/1159bbbade0a6fc16bc8f303f95ff344090e204b/arxiv/2609.02308"
+    relationship: other
+    note: "Pattern013.lean, Papers.arxiv_2609_02308.copyCount_one_three_le and one_third_le_copyDensity_one_three_le formalize Korsky’s bounds."
+  - id: "https://github.com/google-deepmind/formal-papers/tree/8391c739c56881e15eedc60678b787bd7d558f9f"
+    relationship: other
+    note: "Finset.card_threeSetLinear_le and ZMod.residueOrderedPairSum_le_one_third_of_odd are general supporting estimates in PaperLib."
+  - id: "https://github.com/google-deepmind/formal-conjectures/tree/8f887c20fab71e8d11e27b45393c615fafe8b678"
+    relationship: other
+    note: "Green24.max013AffineTranslates gives the count. Green24.green_24 has an open answer, and variants.upper_trivial gives the square bound."
+  - id: "https://github.com/ChironTheCentaur/formal-conjectures-proofs/tree/552bee2e566a8321f057abaec9b8db381177a40c"
+    relationship: other
+    note: "Skyler Niedzielski, PALOMAR-2026-12-04-000085 v1. Green24.variants.lower_HL and upper_HL give limsup bounds 1/12 and 3/4."
+  - id: "https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/tree/6da7deb8ecfbd0111fd3fc6de77f4d60a9487b51"
+    relationship: other
+    note: "Green24.variants.lower_HL proves a limsup lower bound of 1/12."
+  - id: "https://github.com/davidichalfyorov-wq/conjectures-contribution/tree/146dad7cb915a9ef6523ceec699545c6fd0e7349"
+    relationship: other
+    note: "Contribution.Green24CyclicProfiles.gamma_le_of_remaining_profiles is conditional. linearCount_eq_affineCount_add_card gives the diagonal correction."
+status:
+  scope: "The exact maximum for positive sizes, with both signs of the nonzero step. No classification of the maximizing sets."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, Gemini 4 Neon]
+      framework: "Lean 4, Std and Lake"
+      tool_setup: "Python and C++ produced candidate certificates. Lean checks the supplied integers by kernel reduction."
+  notes: |-
+    Claude Opus 5.5/5.6, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2/6.3 Astra, and Gemini 4 Neon.
+
+    AI assistance encompassed mathematical research, proof development, Lean formalization, documentation, and verification.
+fidelity:
+  divergences: >-
+    A duplicate-free list represents a finite set. The step is signed and
+    nonzero. The empty set is outside the theorem. A copy is counted once
+    by its starting point and step, with no quotient by reflection.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5/5.6, GPT-6.2/6.3 Astra]
+  notes: |-
+    Claude Opus 5.5/5.6 and GPT-6.2/6.3 Astra.
+
+    Independent review covered the statement and definitions, including the standalone Challenge file, the proof structure and certificate checkers, build configuration and recorded verification results. Some supporting modules were reviewed through declarations and uses. Generated data were sampled or inspected structurally. Reviews were conducted in separate sessions from development. No human mathematical review is claimed.
+alignment:
+  namespace: "Green24"
+  statements:
+    - source: "Green, 100 open problems, December 2025, Problem 24, p. 15"
+      lean: "Green24.exact_maximum"
+      module: "Challenge"
+      status: complete
+      note: "Upper bound and attainment for every positive size."
+acknowledgements: "The project uses Lean and its standard library. All local Lean proofs and certificate checkers were developed for this problem."

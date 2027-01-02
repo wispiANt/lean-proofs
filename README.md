@@ -148,6 +148,7 @@ These proofs answer an open question or settle a named case. For [Yuster’s Con
 
 | Folder | Result | Palomar ID |
 | --- | --- | --- |
+| [green-24-affine](green-24-affine/) | For every n ≥ 1, the maximum number of affine copies of {0,1,3} in n integers, counting both signs of the step, is ⌊n²/3⌋ − n + 1 with one additional copy at n = 7 (Green, Problem 24). | Pending submission |
 | [cyclic-restricted-doubling](cyclic-restricted-doubling/) | Exact minimum size of the restricted double sum of an m-element subset of ℤ/n for 3 ≤ m ≤ n, correcting Bajnok’s formula after Romman’s counterexample | [PALOMAR-2026-12-20-000026](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000026&version=1) |
 | [cyclicprob](cyclicprob/) | Cyclic probabilities of finite groups are nowhere dense and have an isolated accumulation point (the case 1/2 follows from Chatterjee and Das) | Pending submission |
 | [abelian-squares](abelian-squares/) | For each fixed alphabet of at least two letters, the maximum number of nonequivalent abelian squares in a length n word grows faster than n^(3/2), refuting two proposed bounds. | Pending submission |
